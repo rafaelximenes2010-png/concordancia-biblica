@@ -2697,7 +2697,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
   </div>
   <div id="spNow" class="sp-now" hidden></div>
   <div id="spList"></div>
-  <div class="card sp-add">
+  <div class="card sp-add" id="spAddCard" hidden>
     <b>Adicionar do Spotify</b>
     <p class="muted" style="margin:4px 0 8px">No Spotify, toque em <b>⋯ › Compartilhar › Copiar link</b> de uma playlist, álbum, podcast ou episódio e cole aqui.</p>
     <div class="sp-row"><input id="spUrl" type="url" inputmode="url" placeholder="https://open.spotify.com/playlist/…" autocomplete="off"><button type="button" class="btn btn-primary" id="spAddBtn">Adicionar</button></div>
@@ -7138,7 +7138,10 @@ function spHinosHtml(){ DA_REG[SP_HDOC.id]=SP_HDOC; const on=DA.doc&&DA.doc.id==
   <div class="card sp-hinos da-host" data-docid="${SP_HDOC.id}">${daBarHtml(SP_HDOC)}
   <ol class="sp-hl">${SP_HDOC.items.map((h,i)=>`<li><button type="button" class="sp-h${on&&DA.i===i?" on":""}" data-da="from" data-i="${i}"><span class="sp-hn">${i+1}</span><span class="sp-ht"><b>${esc(h.t)}</b><small>${esc(h.s)}</small></span><svg class="icon"><use href="#i-playfill"/></svg></button></li>`).join("")}</ol>
   <p class="muted sp-hnote">Órgão do SOLA sobre harmonizações de J. S. Bach (domínio público). Tocam inteiros aqui, com a tela bloqueada e no carro.</p></div>`; }
-async function renderOuvir(){ const D=await spLoad(); const u=spUser(); let h=""; $("#spLogin").hidden=!!store.get("spLogged",0);
+async function renderOuvir(){
+  /* os hinos são do próprio app: aparecem na hora; o resto entra quando a lista do Spotify carregar (sem a tela pular) */
+  if(!$("#spList").innerHTML.trim()) $("#spList").innerHTML=spHinosHtml()+`<p class="muted" style="padding:10px 2px">Carregando louvor, pregações e entrevistas…</p>`;
+  const D=await spLoad(); const u=spUser(); let h=""; $("#spLogin").hidden=!!store.get("spLogged",0);
   const gh=g=>`<h3 class="sp-g"><span class="sp-gi" style="--gc:${g.cor}"><svg class="icon"><use href="#${g.icone}"/></svg></span>${esc(g.titulo)}</h3>`;
   const mineG={ titulo:"Minhas listas", icone:"g-minhas", cor:"#a8455e" };
   if(u.length) h+=gh(mineG)+u.map(it=>spItemHtml(it,true,mineG)).join("");
@@ -7146,7 +7149,7 @@ async function renderOuvir(){ const D=await spLoad(); const u=spUser(); let h=""
   if(!h) h=`<div class="notice info">Ainda não há listas aqui. Cole abaixo o link de uma playlist ou podcast do Spotify, ou comece por uma das buscas sugeridas.</div>`;
   $("#spList").innerHTML=spHinosHtml()+h;
   $("#spSearch").innerHTML=(D.buscas||[]).length?`<h3 class="sp-g"><span class="sp-gi" style="--gc:#1DB954"><svg class="icon"><use href="#i-search"/></svg></span>Procurar no Spotify</h3><div class="sp-chips">${D.buscas.map(b=>`<a href="https://open.spotify.com/search/${encodeURIComponent(b.q)}" target="_blank" rel="noopener">${esc(b.nome)} ↗</a>`).join("")}</div><p class="muted" style="font-size:13px;margin-top:6px">Abre o Spotify; ao achar, copie o link e cole acima para tocar aqui.</p>`:"";
-  spPaintNow(); }
+  $("#spAddCard").hidden=false; spPaintNow(); }
 function spPaintNow(){ const box=$("#spNow"); if(!SP.cur){ box.hidden=true; return; } box.hidden=false;
   if(!box.querySelector("#spFrameHost")){ box.innerHTML=`<div class="sp-now-h"><svg class="icon"><use href="#i-music"/></svg><b id="spNowT"></b><a class="btn btn-sm" id="spOpen" target="_blank" rel="noopener">Abrir no Spotify ↗</a><button type="button" class="sp-x" id="spClose" aria-label="Fechar tocador">×</button></div><div id="spFrameHost"></div>${SP_IOS?`<a class="sp-lg-btn sp-app" id="spApp" href="#">▶ Ouvir completo no app Spotify</a><p class="sp-login">No iPhone a prévia tem 30 segundos: a Apple não deixa o login do Spotify entrar no tocador de outro app. O app do Spotify já abre logado, com Face ID.</p>`:`<p class="sp-login">Só 30 segundos? Toque em <b>Entrar</b> dentro do tocador, ou <a href="https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F" target="_blank" rel="noopener">entre no Spotify</a> (com <b>Continuar com a Apple</b> ou Google, sem senha).</p>`}`; }
   $("#spNowT").textContent=SP.cur.nome; $("#spOpen").href=`https://open.spotify.com/${SP.cur.type}/${SP.cur.id}`; }
@@ -7800,8 +7803,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.48.3";
+const APP_VERSION = "3.48.4";
 const CHANGELOG = [
+  { v:"3.48.4", d:"novembro de 2026", items:["Ouvir abre sem a tela pular: os hinos aparecem na hora e o quadro “Adicionar do Spotify” só aparece, já no lugar certo, quando a lista termina de carregar."] },
   { v:"3.48.3", d:"novembro de 2026", items:["Ouvir mais estável: os hinos agora tocam direto do servidor, sem travar, pular ou parar no meio no iPhone."] },
   { v:"3.48.2", d:"novembro de 2026", items:["Os botões do Spotify voltaram a abrir o próprio app do Spotify, com as músicas completas."] },
   { v:"3.48.1", d:"novembro de 2026", items:["Bíblia em 1 ano: botões para trocar entre a ordem canônica e a cronológica quando quiser, guardando o progresso de cada uma."] },
