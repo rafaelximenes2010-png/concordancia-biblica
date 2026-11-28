@@ -6105,7 +6105,7 @@ function hcTitulo(noite, d=new Date()){
   const saud = noite ? (h<5?"Madrugada de paz":"Boa noite") : (h<12?"Bom dia":"Boa tarde");
   const tit = noite ? _t("Texto da noite") : _t("Texto do dia");
   return `<header class="hc-tit${noite?" hc-tit-n":""}"><span class="hc-ic" aria-hidden="true"><svg class="icon"><use href="#${noite?"i-moon":"i-sun"}"/></svg></span>
-    <span class="hc-tt"><small>${esc(_t(saud))} · ${esc(dia.charAt(0).toUpperCase()+dia.slice(1))}</small><b>${esc(tit)} ${d.getDate()}</b></span></header>`;
+    <span class="hc-tt"><small>${esc(_t(saud))} · ${esc(dia.charAt(0).toUpperCase()+dia.slice(1))}</small><b>${esc(tit)}</b></span></header>`;
 }
 async function renderNoite(){
   const box=$("#homeNoite"); if(!box) return;
@@ -7901,8 +7901,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.52.2";
+const APP_VERSION = "3.52.3";
 const CHANGELOG = [
+  { v:"3.52.3", d:"novembro de 2026", items:["Cartão do Início: título “Texto do dia” ou “Texto da noite”, com a data completa logo acima."] },
   { v:"3.52.2", d:"novembro de 2026", items:["Devocional: logo depois do texto bíblico vem um parágrafo de introdução; em seguida, a história por trás do texto e, por fim, a meditação “Para o seu dia”."] },
   { v:"3.52.1", d:"novembro de 2026", items:["No Início, os três cartões escuros (boas-vindas, versículo e frase do dia) agora têm a mesma cor e o mesmo brilho, em todas as aparências.","Todos os devocionais (inclusive os anteriores e os dos planos) agora em formato contínuo: só “A história por trás do texto” e uma meditação corrida “Para o seu dia”, com as perguntas dentro do texto."] },
   { v:"3.52.0", d:"novembro de 2026", items:["Devocional diário em texto corrido, no estilo de Charles Swindoll: depois de “A história por trás do texto”, uma única meditação “Para o seu dia”, com exemplos do cotidiano e as perguntas dentro do próprio texto, sem tantas quebras. Já vale para todo o Advento de dezembro."] },
