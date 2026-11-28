@@ -518,6 +518,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .pz-go{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 11px}
 .pz-go .icon{width:15px;height:15px}
 .hc-texto .pz,.hc-noite .pz{margin-top:2px}
+.hc-tit{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.hc-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ffe29a,#f2b544 70%);box-shadow:0 4px 14px rgba(242,181,68,.35)}
+.hc-ic .icon{width:24px;height:24px;color:#7a4b00;stroke:#7a4b00}
+.hc-tit-n .hc-ic{background:radial-gradient(circle at 35% 30%,var(--deep-c),var(--deep-a) 75%);box-shadow:0 4px 14px rgba(19,33,58,.35)}
+.hc-tit-n .hc-ic .icon{color:#f4d27a;stroke:#f4d27a}
+.hc-tt{display:flex;flex-direction:column;min-width:0}
+.hc-tt small{font:700 11.5px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text)}
+.hc-tt b{font:600 24px/1.15 var(--font-text);color:var(--ink);margin-top:3px}
 .hc-texto{border-top:5px solid var(--gold)} .hc-devo{border-top:5px solid var(--coral)}
 .hc-estudo{border-top:5px solid var(--sage)} .hc-notas{border-top:5px solid var(--accent)}
 .hc-busca{border-top:5px solid var(--sky)} .hc-ler{border-top:5px solid var(--plum)}
@@ -6071,6 +6079,14 @@ async function noiteConteudo(d){   // d = data da noite (a madrugada conta como 
   return { ps, p, frase, msg, acoes };
 }
 const noiteHoje=()=>{ const d=new Date(); if(d.getHours()<5) d.setDate(d.getDate()-1); return d; };
+/* Título dos cartões do Início: muda com a hora (manhã, tarde, noite) e traz o dia do mês */
+function hcTitulo(noite, d=new Date()){
+  const h=new Date().getHours(), dia=d.toLocaleDateString(LOC(),{ weekday:"long", day:"numeric", month:"long" });
+  const saud = noite ? (h<5?"Madrugada de paz":"Boa noite") : (h<12?"Bom dia":"Boa tarde");
+  const tit = noite ? _t("Texto da noite") : _t("Texto do dia");
+  return `<header class="hc-tit${noite?" hc-tit-n":""}"><span class="hc-ic" aria-hidden="true"><svg class="icon"><use href="#${noite?"i-moon":"i-sun"}"/></svg></span>
+    <span class="hc-tt"><small>${esc(_t(saud))} · ${esc(dia.charAt(0).toUpperCase()+dia.slice(1))}</small><b>${esc(tit)} ${d.getDate()}</b></span></header>`;
+}
 async function renderNoite(){
   const box=$("#homeNoite"); if(!box) return;
   const dia=$("#homeTexto");
@@ -6080,7 +6096,7 @@ async function renderNoite(){
   box._msg=msg; box._ps=ps; box._p=p; box._dv=null; box.hidden=false;
   const corta=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t;
   /* Mesmo padrão do card "Texto do dia": referência, versículo, versão, palavra resumida e ações */
-  box.innerHTML=`${ps?Paisagem.hero(ps,true):`<h3><svg class="icon noite-ic" aria-hidden="true"><use href="#i-moon"/></svg>Texto da noite</h3>`}
+  box.innerHTML=`${hcTitulo(true, noiteHoje())}${ps?Paisagem.hero(ps,true):""}
     <p class="animo-mini"><b>Uma palavra para descansar:</b> ${esc(corta(frase,170))}</p>
     <div class="row-actions">
       <button type="button" class="btn btn-sm btn-primary" data-go="texto" data-noitego="1">Ler o texto da noite</button>
@@ -6107,6 +6123,7 @@ function textoAbaSet(aba){
   $("#votdBody").hidden=n; $("#noiteBody").hidden=!n;
   document.querySelectorAll("[data-textoaba]").forEach(b=>{ const on=b.dataset.textoaba===aba; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
   $("#votdTitle").textContent=_t(n?"Texto da noite":"Texto do dia");
+  if(currentView==="texto") $("#backTitle").textContent=_t(n?"Texto da noite":"Texto do dia");
   if(n) renderTextoNoite();
 }
 document.querySelectorAll("[data-textoaba]").forEach(b=>b.addEventListener("click",()=>textoAbaSet(b.dataset.textoaba)));
@@ -6126,7 +6143,7 @@ async function renderHome(){
   const ht=$("#homeTexto"), hd=$("#homeDevo");
   try{
     const p=votdFor(new Date()), ps=await getPassage(p), animo=animoFor(new Date()); ht._ps=ps; ht._p=p; ht._animo=animo;
-    ht.innerHTML = `${Paisagem.hero(ps,false)}
+    ht.innerHTML = `${hcTitulo(false)}${Paisagem.hero(ps,false)}
       <p class="animo-mini"><b>Uma palavra de ânimo:</b> ${esc(animo.length>170?animo.slice(0,170).replace(/\s+\S*$/,"")+"…":animo)}</p>
       <div class="row-actions">
         <button type="button" class="btn btn-sm btn-primary" data-go="texto" data-diago="1">Ler o texto do dia</button>
@@ -7860,8 +7877,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.51.1";
+const APP_VERSION = "3.51.2";
 const CHANGELOG = [
+  { v:"3.51.2", d:"novembro de 2026", items:["No Início, o cartão ganhou título que muda com a hora: “Bom dia / Boa tarde · Texto do dia 28” com um sol, e a partir das 18h “Boa noite · Texto da noite 28” com a lua."] },
   { v:"3.51.1", d:"novembro de 2026", items:["Todo dia, a partir das 18h, o Texto da noite toma o lugar do Texto do dia no Início (e a aba Texto abre na noite); às 5h da manhã volta o Texto do dia."] },
   { v:"3.51.0", d:"novembro de 2026", items:["Aparências Oliveira, Céu e Branco mais caprichadas: o cartão de boas-vindas, o versículo, a frase do dia e os tocadores agora acompanham a cor escolhida (verde-oliva, azul-céu ou azul-marinho), com dourados ajustados para cada uma.","Bíblia em 1 ano com arte própria: a Bíblia aberta sob um arco de 12 meses, que acendem em dourado conforme você avança, também dentro do plano."] },
   { v:"3.50.0", d:"novembro de 2026", items:["Sincronização com cópias semanais: o servidor guarda as 4 últimas semanas e você pode restaurar uma delas em Configurações → Sincronizar entre aparelhos → Cópias semanais.","Se a voz natural estiver indisponível (sem internet ou cota do mês esgotada), artigos, credos e catecismos passam a ser lidos com a voz do próprio aparelho, em vez de parar."] },
@@ -9014,7 +9032,7 @@ function showView(name, {push=true}={}){
   if(push && name!==currentView){ navStack.push(currentView); if(navStack.length>50) navStack.shift(); }
   currentView=name; try{ window.__uso&&window.__uso(name); }catch(_){}
   $("#backBar").hidden = name==="inicio";
-  $("#backTitle").textContent = VIEW_TITLE[name]||"";
+  $("#backTitle").textContent = name==="texto" && textoAba ? _t(textoAba==="noite"?"Texto da noite":"Texto do dia") : (VIEW_TITLE[name]||"");
   VIEWS.forEach(v=>{ $("#view-"+v).hidden = v!==name; });
   document.querySelectorAll(".nav-btn[data-view], .sub-tab[data-view]").forEach(b=>{
     const on = b.dataset.view===name || (b.dataset.group && b.dataset.group===VIEW_GROUP[name]);
