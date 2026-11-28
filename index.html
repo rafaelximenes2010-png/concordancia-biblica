@@ -1605,6 +1605,11 @@ dialog.reader.has-sel .reader-nav{display:none}
 .pl-day .pl-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--gold-soft);color:var(--gold-text)}
 .pl-day.done .pl-n{background:var(--gold);color:#fff}
 .pl-day span.pl-dt{flex:1;min-width:0}.pl-day small{display:block;color:var(--ink-2)}
+.devo-flow{margin:16px 0 6px;padding:18px 18px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold)}
+.devo-flow h4{margin:0 0 10px;font:800 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text)}
+.devo-flow p{margin:0 0 14px;font:400 18px/1.72 var(--font-text);color:var(--ink)}
+.devo-flow p:first-of-type::first-letter{float:left;font:600 46px/0.9 var(--font-text);margin:6px 8px 0 0;color:var(--gold-text)}
+.devo-flow em{font-style:italic;color:var(--ink-2)}
 .devo-close{margin:14px 0;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--deep-b),var(--deep-c));color:#f1ece0}
 .devo-close h4{margin:0 0 8px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e1b553}
 .devo-close p{margin:0;font:italic 17.5px/1.7 var(--font-text)}
@@ -5663,12 +5668,15 @@ async function renderDevo(){
       <p class="day-ref" style="font-size:16px">${esc(ps.label)}</p>${versionTag(ps.t)}
       ${listenBar("devo")}
       <p class="day-text" style="font-size:19px">${passageHtml(ps)}</p>
+      ${dv.texto?.length ? `
+      ${dv.story?.length?`<div class="devo-story"><h4>A história por trás do texto</h4>${dv.story.map((t,i)=>`<p><span class="ds-n">${i+1}</span>${esc(t)}</p>`).join("")}</div>`:""}
+      <div class="devo-flow"><h4>Para o seu dia</h4>${dv.texto.map(t=>`<p>${esc(t).replace(/\*([^*]+)\*/g,"<em>$1</em>")}</p>`).join("")}</div>` : `
       ${dv.ponder?`<div class="devo-ponder"><h4>Uma pausa para pensar</h4><p>${esc(dv.ponder)}</p></div>`:""}
       <div class="devo-block devo-lead"><h4>Em poucas palavras</h4><p>${esc(dv.reflection)}</p></div>
       ${dv.story?.length?`<div class="devo-story"><h4>A história por trás do texto</h4>${dv.story.map((t,i)=>`<p><span class="ds-n">${i+1}</span>${esc(t)}</p>`).join("")}</div>`:""}
       ${dv.close?`<div class="devo-close"><h4>Para pensar</h4><p>${esc(dv.close)}</p></div>`:""}
       ${dv.questions?.length?`<div class="devo-qs"><h4>Perguntas para o coração</h4><ol>${dv.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>`:""}
-      <div class="devo-block"><h4>Aplicação prática</h4><p>${esc(dv.application)}</p></div>
+      <div class="devo-block"><h4>Aplicação prática</h4><p>${esc(dv.application)}</p></div>`}
       <div class="row-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">
         ${devoOffset===0?doneBtn():""}
         <button type="button" class="btn btn-sm" data-day="ctx"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>Abrir contexto</button>
@@ -6052,7 +6060,7 @@ async function dayAction(act, box){
   }
   if(act==="copy") return navigator.clipboard?.writeText(dayShareText(ps,dv,box._animo)).then(()=>toast("Texto copiado."),()=>toast("Não foi possível copiar."));
   if(act==="note") return openNoteEditor({ type:"estudo", title: dv?`Devocional: ${dv.title}`:`${box.id==="noiteBody"||box.id==="homeNoite"?_t("Texto da noite"):_t("Texto do dia")}: ${ps.label}`, ref:ps.label,
-      text:`“${ps.text}” (${ps.t})\n\n${dv?`${_t("Reflexão:")} ${dv.reflection}\n\n${_t("Aplicação:")} ${dv.application}\n\n`:""}${_t("Minhas anotações:")}\n` });
+      text:`“${ps.text}” (${ps.t})\n\n${dv?(dv.texto?.length?`${dv.texto.join("\n\n").replace(/\*/g,"")}\n\n`:`${_t("Reflexão:")} ${dv.reflection}\n\n${_t("Aplicação:")} ${dv.application}\n\n`):""}${_t("Minhas anotações:")}\n` });
   if(act==="com"){ showView("busca"); el.q.value=ps.label; setMode("ref"); await runSearch({auto:false}); selectTab("com"); openStudyOnMobile(); }
 }
 ["#votdBody","#noiteBody","#devoBody","#homeTexto","#homeNoite","#homeDevo"].forEach(sel=>$(sel).addEventListener("click",e=>{
@@ -6157,7 +6165,7 @@ async function renderHome(){
     hd.innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-lamp"/></svg>Devocional</h3>
       <p style="margin:0;font-weight:700;font-size:16px">${esc(dv.title)}</p>
       <p class="muted" style="margin:0">${esc(ps2.label)} · ${esc(ps2.t)}</p>
-      <p style="margin:0;color:var(--ink-2)">${esc(dv.reflection.slice(0,150).replace(/\s+\S*$/,""))}…</p>
+      <p style="margin:0;color:var(--ink-2)">${esc((dv.texto?.[0]||dv.reflection).slice(0,150).replace(/\s+\S*$/,""))}…</p>
       <div class="row-actions">
         <button type="button" class="btn btn-sm btn-primary" data-go="devocional">Ler o devocional</button>
         <a class="btn btn-sm btn-wa" href="${esc(waUrl(dayShareText(ps2,dv)))}" target="_blank" rel="noopener noreferrer" aria-label="Enviar devocional pelo WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
@@ -6840,10 +6848,13 @@ function dayShareText(ps, dv, animo){
   return [
     `📖 *${dv.title}*`,
     `“${ps.text}”\n— ${ps.label} (${ver?_t(ver.name):ps.t})`,
+    ...(dv.texto?.length ? [
+      (dv.story||[]).length ? `*${_t("A história por trás do texto")}*\n${dv.story.map((t,i)=>`${i+1}. ${t}`).join("\n\n")}` : "",
+      `*${_t("Para o seu dia")}*\n${dv.texto.map(t=>t.replace(/\*([^*]+)\*/g,"_$1_")).join("\n\n")}` ] : [
     `*${_t("Em poucas palavras")}*\n${dv.reflection}`,
     (dv.story||[]).length ? `*${_t("A história por trás do texto")}*\n${dv.story.map((t,i)=>`${i+1}. ${t}`).join("\n\n")}` : "",
     dv.close ? `*${_t("Para pensar")}*\n_${dv.close}_` : "",
-    `*${_t("Aplicação prática")}*\n${dv.application}`,
+    `*${_t("Aplicação prática")}*\n${dv.application}` ]),
     `🎵 *${_t("Para terminar em adoração")}* — ${_t("louvores sobre {tema}",{tema:_t(theme)})}:\nhttps://open.spotify.com/search/${encodeURIComponent("louvor "+theme)}`,
     _t("Devocional do app *SOLA | Bíblia & Teologia* — “A minha graça te basta.”\nInstale grátis: {url}\n📬 Receba todo dia no Canal SOLA: {canal}",{url:APP_URL+"?instalar",canal:WA_CHANNEL})
   ].filter(Boolean).join("\n\n");
@@ -7877,8 +7888,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.51.2";
+const APP_VERSION = "3.52.0";
 const CHANGELOG = [
+  { v:"3.52.0", d:"novembro de 2026", items:["Devocional diário em texto corrido, no estilo de Charles Swindoll: depois de “A história por trás do texto”, uma única meditação “Para o seu dia”, com exemplos do cotidiano e as perguntas dentro do próprio texto, sem tantas quebras. Já vale para todo o Advento de dezembro."] },
   { v:"3.51.2", d:"novembro de 2026", items:["No Início, o cartão ganhou título que muda com a hora: “Bom dia / Boa tarde · Texto do dia 28” com um sol, e a partir das 18h “Boa noite · Texto da noite 28” com a lua."] },
   { v:"3.51.1", d:"novembro de 2026", items:["Todo dia, a partir das 18h, o Texto da noite toma o lugar do Texto do dia no Início (e a aba Texto abre na noite); às 5h da manhã volta o Texto do dia."] },
   { v:"3.51.0", d:"novembro de 2026", items:["Aparências Oliveira, Céu e Branco mais caprichadas: o cartão de boas-vindas, o versículo, a frase do dia e os tocadores agora acompanham a cor escolhida (verde-oliva, azul-céu ou azul-marinho), com dourados ajustados para cada uma.","Bíblia em 1 ano com arte própria: a Bíblia aberta sob um arco de 12 meses, que acendem em dourado conforme você avança, também dentro do plano."] },
@@ -9712,7 +9724,9 @@ function narrText(kind){
   const parts=[]; if(dv) parts.push(dv.title+".");
   parts.push(ps.label.replace(/(\d+):(\d+)/g,"$1, versículos $2").replace(/–|-/g," a ")+".");
   parts.push(ps.text);
-  if(dv){ parts.push("Em poucas palavras.", dv.reflection); if(dv.story?.length){ parts.push("A história por trás do texto."); dv.story.forEach(t=>parts.push(t)); }
+  if(dv && dv.texto?.length){ if(dv.story?.length){ parts.push("A história por trás do texto."); dv.story.forEach(t=>parts.push(t)); }
+    parts.push("Para o seu dia."); dv.texto.forEach(t=>parts.push(t.replace(/\*/g,""))); parts.push("Para terminar, que tal ouvir um louvor sobre este tema?"); }
+  else if(dv){ parts.push("Em poucas palavras.", dv.reflection); if(dv.story?.length){ parts.push("A história por trás do texto."); dv.story.forEach(t=>parts.push(t)); }
     if(dv.close) parts.push("Para pensar.", dv.close); parts.push("Aplicação prática.", dv.application); parts.push("Para terminar, que tal ouvir um louvor sobre este tema?"); }
   return falaRefs(pronuncia(parts.join("\n\n")));
 }
