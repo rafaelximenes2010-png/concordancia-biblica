@@ -1941,6 +1941,10 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 }
 .frase-dia{margin:0 0 14px;padding:22px 20px 18px;border-radius:18px;text-align:center;position:relative;overflow:hidden;color:#f4f1ea;
   background:radial-gradient(120% 90% at 50% 0%,rgba(225,181,83,.22),transparent 55%),linear-gradient(160deg,var(--deep-a),var(--deep-d));box-shadow:0 8px 22px rgba(19,36,71,.28)}
+/* Os três cartões escuros do Início (boas-vindas, versículo e frase do dia) com o MESMO fundo, em todas as aparências */
+#view-inicio .hero,#view-inicio .sola-verse,#view-inicio .frase-dia{background:radial-gradient(90% 70% at 50% 0%,rgba(225,181,83,.16),transparent 60%),linear-gradient(160deg,var(--deep-c) 0%,var(--deep-b) 55%,var(--deep-a) 100%)!important;
+  box-shadow:0 8px 22px rgba(10,20,40,.22)!important;border:0}
+#view-inicio .sola-verse::after{display:none}
 .frase-dia .fd-eyebrow{margin:0 0 10px;font:800 11.5px/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e1b553}
 .frase-dia blockquote{margin:0 auto;max-width:34ch;font:italic 21px/1.5 var(--font-text);color:#fbf8f1}
 .frase-dia figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -5654,7 +5658,15 @@ const DevoSeries = {
     return DEVOS[((dayIndex(d)%DEVOS.length)+DEVOS.length)%DEVOS.length];
   }
 };
-const devoFor = d => DevoSeries.forDate(d);
+/* Formato contínuo: tudo o que não é "A história por trás do texto" vira uma só meditação corrida,
+   com as perguntas dentro do texto (em itálico). Devocionais novos já trazem "texto"; os antigos são montados aqui. */
+function devoTexto(dv){
+  if(dv.texto?.length) return dv.texto;
+  const qs=(dv.questions||[]).map(q=>`*${q.trim()}*`).join(" ");
+  const fim=[qs, dv.application].filter(Boolean).join(" ");
+  return [dv.reflection, dv.ponder||dv.meditation, dv.close, fim].filter(Boolean);
+}
+const devoFor = d => { const dv=DevoSeries.forDate(d); if(dv && !dv.texto?.length) dv.texto=devoTexto(dv); return dv; };
 DevoSeries.load(monthKey(new Date())).then(s=>{ if(!s) return; if(currentView==="inicio") renderHome(); if(currentView==="devocional") renderDevo(); });
 async function renderDevo(){
   const d=addDays(devoOffset), box=$("#devoBody"); await DevoSeries.load(monthKey(d)); const dv=devoFor(d);
@@ -5785,9 +5797,7 @@ async function plDay(id,key){
     <figure class="devo-art">${devoArt(d)}</figure>
     <h3 style="font-size:22px;margin:10px 0 4px">${esc(d.title)}</h3>
     ${ps?`<p class="day-ref" style="font-size:16px">${esc(ps.label)}</p>${versionTag(ps.t)}<p class="day-text" style="font-size:19px">${passageHtml(ps)}</p>`:`<p class="day-ref">${esc(passageLabel(d.p))}</p>`}
-    <div class="devo-ponder"><h4>Uma pausa para pensar</h4><p>${esc(d.meditation)}</p></div>
-    <div class="devo-qs"><h4>Perguntas para o coração</h4><ol>${d.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>
-    <div class="devo-block"><h4>Aplicação prática</h4><p>${esc(d.application)}</p></div>
+    <div class="devo-flow"><h4>Para o seu dia</h4>${devoTexto(d).map(t=>`<p>${esc(t).replace(/\*([^*]+)\*/g,"<em>$1</em>")}</p>`).join("")}</div>
     <div class="row-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">
       <button type="button" class="btn btn-primary" data-pldone="${d.key}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${feito?"Dia concluído · próximo":"Concluir o dia"}</button>
       <button type="button" class="btn btn-sm" data-plshare><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Compartilhar</button>
@@ -7888,8 +7898,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.52.0";
+const APP_VERSION = "3.52.1";
 const CHANGELOG = [
+  { v:"3.52.1", d:"novembro de 2026", items:["No Início, os três cartões escuros (boas-vindas, versículo e frase do dia) agora têm a mesma cor e o mesmo brilho, em todas as aparências.","Todos os devocionais (inclusive os anteriores e os dos planos) agora em formato contínuo: só “A história por trás do texto” e uma meditação corrida “Para o seu dia”, com as perguntas dentro do texto."] },
   { v:"3.52.0", d:"novembro de 2026", items:["Devocional diário em texto corrido, no estilo de Charles Swindoll: depois de “A história por trás do texto”, uma única meditação “Para o seu dia”, com exemplos do cotidiano e as perguntas dentro do próprio texto, sem tantas quebras. Já vale para todo o Advento de dezembro."] },
   { v:"3.51.2", d:"novembro de 2026", items:["No Início, o cartão ganhou título que muda com a hora: “Bom dia / Boa tarde · Texto do dia 28” com um sol, e a partir das 18h “Boa noite · Texto da noite 28” com a lua."] },
   { v:"3.51.1", d:"novembro de 2026", items:["Todo dia, a partir das 18h, o Texto da noite toma o lugar do Texto do dia no Início (e a aba Texto abre na noite); às 5h da manhã volta o Texto do dia."] },
