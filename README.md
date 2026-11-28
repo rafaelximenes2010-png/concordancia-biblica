@@ -107,3 +107,8 @@ Cada mês tem um arquivo `devocionais/AAAA-MM.json` com um devocional por dia (`
 - A cada envio ao `main`, o GitHub roda `tests/smoke.py`: abre o app num navegador de celular e confere Início, Bíblia, link do versículo, Busca, Planos/Bíblia em 1 ano, Ouvir (hinos e arranjos), Configurações, os 5 temas e as demais telas, além de qualquer erro de JavaScript.
 - **Se algo falhar, o site não é atualizado**: o app no ar continua na versão anterior, que funcionava. O erro aparece em GitHub › Actions › “Publicar app no GitHub Pages”.
 - Para rodar no computador: `pip install playwright` e `python3 tests/smoke.py`.
+
+## Custos e cópias da sincronização
+- `/uso` mostra o espaço da sincronização (soma dos cofres × 5, contando as 4 cópias semanais), com alerta em 70% e 90% de 1 GB (`LIM_SYNC_BYTES` muda o limite). Cada pessoa tem até 2 MB.
+- Cada cofre guarda sozinho uma cópia por semana (as 4 últimas), antes de gravar mudanças. No app: Configurações › Sincronizar › Cópias semanais › Restaurar.
+- Sem a voz natural (cota, internet ou servidor fora), o app lê com a voz do aparelho em vez de parar.

@@ -433,7 +433,7 @@ function limites(env){
   const n = (v, d) => (Number(v) > 0 ? Number(v) : d);
   return { devChars: n(env.LIM_DEV_CHARS, 40000), devReq: n(env.LIM_DEV_REQ, 600), ipChars: n(env.LIM_IP_CHARS, 150000),
            ipReq: n(env.LIM_IP_REQ, 3000), ttsDev: n(env.LIM_TTS_DEV, 15), azMes: n(env.AZ_MES, 2000000), spMes: n(env.SPEECH_MES, 500000),
-           kvW: 1000, kvR: 100000, kvL: 1000, req: 100000 };
+           kvW: 1000, kvR: 100000, kvL: 1000, req: 100000, syncBytes: n(env.LIM_SYNC_BYTES, 1000000000) };   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
 }
 /* contadores do KV e de pedidos deste isolado, enviados ao COTA junto com a próxima chamada */
 const ISO = { req: 0, kvR: 0, kvW: 0, kvL: 0, kvErr: 0, trCache: 0, azErr: 0, dia: "", porDev: new Map(), porIp: new Map(), ultimo: 0 };
@@ -486,20 +486,32 @@ export class Cota {
     let b = {}; try { b = await request.json(); } catch {}
     if (path === "cofre") {                                  // cofre de sincronização: cada chave fica com a versão mais recente
       this.sql.exec("CREATE TABLE IF NOT EXISTS cofre (k TEXT PRIMARY KEY, j TEXT, ts INTEGER)");
-      if (b.apagar) {                                         // "Apagar meus dados da nuvem"
-        this.sql.exec("DELETE FROM cofre"); try { await this.state.storage.deleteAlarm(); } catch {}
-        return new Response(JSON.stringify({ ok: true, apagado: true }), { headers: { "Content-Type": "application/json" } });
+      this.sql.exec("CREATE TABLE IF NOT EXISTS copia (sem TEXT PRIMARY KEY, j TEXT, ts INTEGER, b INTEGER)");   // cópias semanais (as 4 últimas)
+      const resp = o => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
+      const tudo = () => { const data = {}, ts = {}; for (const r of this.sql.exec("SELECT k, j, ts FROM cofre")) { data[r.k] = JSON.parse(r.j); ts[r.k] = r.ts; } return { data, ts }; };
+      const tamanho = () => [...this.sql.exec("SELECT COALESCE(SUM(LENGTH(j)),0) AS n FROM cofre")][0].n;
+      if (b.apagar) {                                         // "Apagar meus dados da nuvem": apaga também as cópias semanais
+        this.sql.exec("DELETE FROM cofre"); this.sql.exec("DELETE FROM copia"); try { await this.state.storage.deleteAlarm(); } catch {}
+        return resp({ ok: true, apagado: true, bytes: 0 });
       }
+      if (b.copias) return resp({ ok: true, copias: [...this.sql.exec("SELECT sem, ts, b FROM copia ORDER BY ts DESC")].map(r => ({ sem: r.sem, ts: r.ts, bytes: r.b })) });
+      if (b.restaurar) { const r = [...this.sql.exec("SELECT j FROM copia WHERE sem = ?", String(b.restaurar))][0];
+        return resp(r ? { ok: true, ...JSON.parse(r.j) } : { ok: false, message: "cópia não encontrada" }); }
       try { await this.state.storage.setAlarm(Date.now() + 365 * 864e5); } catch {}   // sem uso por 12 meses: apaga sozinho
-      const ok = /^[A-Za-z0-9]{1,24}$/;
-      for (const [k, v] of Object.entries(b.data || {})) {
-        if (!ok.test(k)) continue; const ts = Number((b.ts || {})[k]) || 1;
-        const r = [...this.sql.exec("SELECT ts FROM cofre WHERE k = ?", k)][0];
-        if (!r || ts > r.ts) this.sql.exec("INSERT INTO cofre (k, j, ts) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET j = excluded.j, ts = excluded.ts", k, JSON.stringify(v), ts);
+      /* cópia semanal ANTES de gravar as mudanças: se um aparelho estragar os dados, dá para voltar à semana anterior */
+      const ult = [...this.sql.exec("SELECT MAX(ts) AS t FROM copia")][0].t || 0, atual = tamanho();
+      if (atual > 0 && Date.now() - ult > 7 * 864e5) {
+        this.sql.exec("INSERT OR REPLACE INTO copia (sem, j, ts, b) VALUES (?, ?, ?, ?)", new Date().toISOString().slice(0, 10), JSON.stringify(tudo()), Date.now(), atual);
+        this.sql.exec("DELETE FROM copia WHERE sem NOT IN (SELECT sem FROM copia ORDER BY ts DESC LIMIT 4)");
       }
-      const data = {}, ts = {};
-      for (const r of this.sql.exec("SELECT k, j, ts FROM cofre")) { data[r.k] = JSON.parse(r.j); ts[r.k] = r.ts; }
-      return new Response(JSON.stringify({ ok: true, data, ts }), { headers: { "Content-Type": "application/json" } });
+      const ok = /^[A-Za-z0-9]{1,24}$/, LIM = 2000000;          // até 2 MB por pessoa
+      for (const [k, v] of Object.entries(b.data || {})) {
+        if (!ok.test(k)) continue; const ts = Number((b.ts || {})[k]) || 1, j = JSON.stringify(v);
+        const r = [...this.sql.exec("SELECT ts, LENGTH(j) AS n FROM cofre WHERE k = ?", k)][0];
+        if (tamanho() - (r ? r.n : 0) + j.length > LIM) continue;
+        if (!r || ts > r.ts) this.sql.exec("INSERT INTO cofre (k, j, ts) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET j = excluded.j, ts = excluded.ts", k, j, ts);
+      }
+      return resp({ ok: true, ...tudo(), bytes: tamanho() });
     }
     const dia = brToday(), mes = dia.slice(0, 7), L = limites(this.env);
     const D = this.tot("d:" + dia), M = this.tot("m:" + mes);
@@ -538,6 +550,12 @@ export class Cota {
       else { add(D, "ttsNovo", -1); add(D, "spChars", -n); add(M, "spChars", -n); }
     } else if (path === "conta") {                           // só os contadores acumulados (vêm em b.iso)
       if (b.sync) add(D, "syncReq", 1);
+      if (b.syncId && typeof b.syncBytes === "number") {      // espaço ocupado pela sincronização (soma de todos os cofres)
+        this.sql.exec("CREATE TABLE IF NOT EXISTS syncsz (id TEXT PRIMARY KEY, b INTEGER, ts INTEGER)");
+        if (b.syncBytes > 0) this.sql.exec("INSERT INTO syncsz (id, b, ts) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET b = excluded.b, ts = excluded.ts", String(b.syncId), b.syncBytes, Date.now());
+        else this.sql.exec("DELETE FROM syncsz WHERE id = ?", String(b.syncId));
+        this.sql.exec("DELETE FROM syncsz WHERE ts < ?", Date.now() - 366 * 864e5);
+      }
       if (b.bloqueio) { add(D, "trBloq", 1); if (b.dev) this.soma(dia, "bloq:" + b.dev, 0, 1); }
     } else if (path === "stat") {                            // uso anônimo do app: telas abertas e aparelhos por dia
       const A = this.tot("app:" + dia), T = b.telas && typeof b.telas === "object" ? b.telas : {};
@@ -559,7 +577,9 @@ export class Cota {
   async alarm(){                                              // cofre de sincronização sem uso há 12 meses
     try { this.sql.exec("DELETE FROM cofre"); } catch {}
   }
-    medidas(D, M, L){
+    syncTotal(){ try { this.sql.exec("CREATE TABLE IF NOT EXISTS syncsz (id TEXT PRIMARY KEY, b INTEGER, ts INTEGER)"); return [...this.sql.exec("SELECT COALESCE(SUM(b),0) AS n, COUNT(*) AS c FROM syncsz")][0].n; } catch { return 0; } }
+  syncPessoas(){ try { return [...this.sql.exec("SELECT COUNT(*) AS c FROM syncsz")][0].c; } catch { return 0; } }
+  medidas(D, M, L){
     const dm = new Date(); const diaMes = Number(brToday().slice(8, 10)), diasMes = new Date(dm.getUTCFullYear(), dm.getUTCMonth() + 1, 0).getDate();
     return [
       ["Tradução (Microsoft) no mês", M.trChars || 0, L.azMes, "caracteres"],
@@ -568,6 +588,7 @@ export class Cota {
       ["Leituras do KV hoje", D.kvR || 0, L.kvR, "leituras"],
       ["Gravações do KV hoje", D.kvW || 0, L.kvW, "gravações"],
       ["Listagens do KV hoje", D.kvL || 0, L.kvL, "listagens"],
+      ["Espaço da sincronização (com as cópias semanais)", this.syncTotal() * 5, L.syncBytes, "bytes"],
       ["Ritmo da tradução (projeção do mês)", Math.round((M.trChars || 0) / Math.max(1, diaMes) * diasMes), L.azMes, "caracteres"]
     ].map(([nome, v, lim, un]) => ({ nome, valor: v, limite: lim, unidade: un, pct: Math.round(v / lim * 100) }));
   }
@@ -580,7 +601,7 @@ export class Cota {
       hoje: { traducoesDoCache: D.trCache || 0, traducoesNovas: D.trNovo || 0, caracteresNovos: D.trChars || 0, vozesNovas: D.ttsNovo || 0,
               aparelhosQueTraduziram: aparelhos, aparelhosNoLimite: bloq, pedidosRecusadosPorLimite: (D.trBloq || 0) + (D.ttsBloq || 0), errosDoAzure: D.azErr || 0, falhasDeGravacaoKV: D.kvErr || 0 },
       limitesPorAparelho: { caracteresPorDia: L.devChars, pedidosPorDia: L.devReq, vozesNovasPorDia: L.ttsDev },
-      alertasHoje: (this.tot("al:" + dia).lista || []), telegramAtivo: !!this.tot("admin").chat, app: this.usoApp(dia), sincronizacoesHoje: D.syncReq || 0 };
+      alertasHoje: (this.tot("al:" + dia).lista || []), telegramAtivo: !!this.tot("admin").chat, app: this.usoApp(dia), sincronizacoesHoje: D.syncReq || 0, pessoasComSincronizacao: this.syncPessoas() };
   }
   usoApp(dia){
     const dias = []; const t0 = new Date(dia + "T12:00:00Z");
@@ -654,10 +675,12 @@ export default {
       if (u0.pathname === "/stat") { ctx.waitUntil(cota(env, "stat", { dev: devOk(b.dev), inst: !!b.inst, telas: b.telas, lang: String(b.lang || "").slice(0, 2) })); return json({ ok: true }, 200, h1); }
       const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (code.length < 16 || code.length > 40) return json({ ok: false, message: "código inválido" }, 400, h1);
-      const st = env.COTA.get(env.COTA.idFromName("sync:" + await sha("sola-sync:" + code)));
-      const r = await st.fetch("https://cota/cofre", { method: "POST", body: JSON.stringify(b.apagar ? { apagar: true } : { data: b.data || {}, ts: b.ts || {} }) });
-      ctx.waitUntil(cota(env, "conta", { sync: 1 }));
-      return new Response(await r.text(), { status: r.status, headers: { ...h1, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      const pedido = b.apagar ? { apagar: true } : b.copias ? { copias: true } : b.restaurar ? { restaurar: String(b.restaurar) } : { data: b.data || {}, ts: b.ts || {} };
+      const id = await sha("sola-sync:" + code);
+      const r = await (env.COTA.get(env.COTA.idFromName("sync:" + id))).fetch("https://cota/cofre", { method: "POST", body: JSON.stringify(pedido) });
+      const txt = await r.text(); let bytes = null; try { bytes = JSON.parse(txt).bytes; } catch {}
+      ctx.waitUntil(cota(env, "conta", { sync: 1, syncId: id.slice(0, 24), syncBytes: typeof bytes === "number" ? bytes : null }));
+      return new Response(txt, { status: r.status, headers: { ...h1, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
     if (u0.pathname.startsWith("/push/")) return pushRoute(request, env, cors(request.headers.get("Origin") || "", env));
     if (u0.pathname === "/telegram/teste") {             // teste manual: /telegram/teste?k=<últimos 6 caracteres do TG_TOKEN>

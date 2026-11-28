@@ -7782,6 +7782,10 @@ const DA = { doc:null, i:0, el:null, playing:false, loading:false, urls:{},
       await a.play();
       if(i+1<d.items.length) this.url(d,i+1).catch(()=>{}); }
     catch(e){ this.loading=false; if(e && (e.name==="AbortError" || e.name==="NotAllowedError")){ this.playing=!(this.el&&this.el.paused); daPaint(); return; }   // pausa durante o início não é erro
+      if(d.kind!=="hino" && !(e && e.message==="tr") && "speechSynthesis" in window){   // sem a voz natural (cota, internet, servidor): lê com a voz do aparelho
+        try{ const tx=await this.text(d,i); if(this.i!==i || this.doc!==d) return; this.playing=false; daPaint();
+          toast("Voz natural indisponível agora; lendo com a voz do aparelho.",3500);
+          Speak.kind="doc"; Speak.parts=(tx.match(/[^.!?…]+[.!?…”"]*\s*/g)||[tx]).map(x=>x.trim()).filter(Boolean); Speak.i=0; Speak.on=true; speakNext(); return; }catch(_){} }
       this.playing=false; daPaint(); toast(e && e.message==="tr" ? "A tradução deste trecho não ficou pronta. Toque em ▶ de novo em instantes." : "Não foi possível carregar a voz agora. Verifique a internet.",3500); } },
   toggle(){ const a=this.player(); if(this.loading) return; if(a.paused){ if(a.src) a.play(); else this.go(this.i); } else a.pause(); },
   stop(){ if(this.el){ this.el.pause(); } this.playing=false; this.loading=false; this.doc=null; daPaint(); }
@@ -7816,8 +7820,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.49.2";
+const APP_VERSION = "3.50.0";
 const CHANGELOG = [
+  { v:"3.50.0", d:"novembro de 2026", items:["Sincronização com cópias semanais: o servidor guarda as 4 últimas semanas e você pode restaurar uma delas em Configurações → Sincronizar entre aparelhos → Cópias semanais.","Se a voz natural estiver indisponível (sem internet ou cota do mês esgotada), artigos, credos e catecismos passam a ser lidos com a voz do próprio aparelho, em vez de parar."] },
   { v:"3.49.2", d:"novembro de 2026", items:["Privacidade: nova política explica a sincronização entre aparelhos e a contagem anônima de uso, e o botão “Apagar meus dados da nuvem” apaga na hora a cópia guardada no servidor."] },
   { v:"3.49.1", d:"novembro de 2026", items:["Ouvir: o tocador dos hinos e o do Spotify ficam parados no lugar ao rolar a tela, sem um passar por cima do outro."] },
   { v:"3.49.0", d:"novembro de 2026", items:["Hinos do SOLA em quatro arranjos: órgão, coro a capela, órgão e coro, e orquestra. Escolha na seta “Arranjo” em Estudos → Ouvir; são 10 hinos em cada um, todos sobre as harmonizações de J. S. Bach, em domínio público."] },
@@ -8460,8 +8465,10 @@ const Sync = {
       <button type="button" class="btn btn-sm" data-sync="link">Enviar o link para meu outro aparelho</button>
       <button type="button" class="btn btn-sm" data-sync="copiar">Copiar o código</button>
       <button type="button" class="btn btn-sm btn-ghost" data-sync="off">Desligar neste aparelho</button>
+      <button type="button" class="btn btn-sm" data-sync="copias">Cópias semanais</button>
       <button type="button" class="btn btn-sm btn-danger" data-sync="apagar">Apagar meus dados da nuvem</button></div>
-      <p class="muted" style="font-size:13px;margin-top:8px">Sem uso por 12 meses, a cópia na nuvem é apagada sozinha. <a href="site/privacidade.html#sync" target="_blank" rel="noopener">Privacidade</a></p>`
+      <div id="syncCopias"></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">Até 2 MB por pessoa. Sem uso por 12 meses, a cópia na nuvem (e as cópias semanais) é apagada sozinha. <a href="site/privacidade.html#sync" target="_blank" rel="noopener">Privacidade</a></p>`
     : `<p class="muted">Opcional (vem desligada). Guarda na nuvem suas notas, favoritos, grifos, comentários salvos, planos e conquistas, para usar o SOLA em mais de um aparelho ou não perder nada ao trocar de celular. Sem senha e sem e-mail: você recebe um código secreto.</p>
       <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="criar">Ligar a sincronização</button>
       <button type="button" class="btn btn-sm" data-sync="entrar">Já tenho um código</button></div>`; }
@@ -8475,6 +8482,20 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("[data-syn
   if(a==="link"){ const t=`Link para ligar a sincronização do SOLA no meu outro aparelho (não compartilhe com ninguém):\n${Sync.link()}`;
     if(navigator.share){ try{ await navigator.share({ text:t }); return; }catch(err){ if(err && err.name==="AbortError") return; } } return copyText(t,"Link copiado. Abra no outro aparelho."); }
   if(a==="off"){ if(confirm("Desligar a sincronização neste aparelho?")) Sync.desligar(); }
+  if(a==="copias"){ const box=$("#syncCopias"); box.innerHTML=`<p class="muted">Buscando…</p>`;
+    try{ const r=await fetch(Sync.url(),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ code:Sync.code(), copias:true }) }); const j=await r.json();
+      if(!j.ok) throw 0; const L=j.copias||[];
+      box.innerHTML = L.length ? `<p class="muted" style="margin:10px 0 6px">O servidor guarda uma cópia por semana (as 4 últimas). Restaurar volta notas, favoritos, grifos e planos ao estado daquele dia, em todos os seus aparelhos.</p>`
+        + L.map(c=>`<div class="row-actions" style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="flex:1">${esc(new Date(c.ts).toLocaleDateString(LOC(),{ day:"numeric", month:"long", year:"numeric" }))}</span><button type="button" class="btn btn-sm" data-sync="restaurar" data-sem="${esc(c.sem)}">Restaurar</button></div>`).join("")
+        : `<p class="muted" style="margin-top:8px">Ainda não há cópias: a primeira é feita uma semana depois de ligar a sincronização.</p>`;
+    }catch(_){ box.innerHTML=`<p class="muted">Não consegui buscar as cópias agora.</p>`; } return; }
+  if(a==="restaurar"){ if(!confirm("Restaurar a cópia desta data? Notas, favoritos, grifos e planos voltam a como estavam naquele dia, neste e nos seus outros aparelhos.")) return;
+    try{ const r=await fetch(Sync.url(),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ code:Sync.code(), restaurar:b.dataset.sem }) }); const j=await r.json();
+      if(!j.ok || !j.data) throw 0; const m=Sync.mt(), t=Date.now();
+      Sync.aplicando=true; Object.entries(j.data).forEach(([k,v])=>{ if(Sync.KEYS.includes(k)){ store.set(k,v); m[k]=t; } }); Sync.aplicando=false;
+      localStorage.setItem("cb:syncMt",JSON.stringify(m)); state.favorites=store.get("favorites",[]);
+      toast("Cópia restaurada. Atualizando…"); await Sync.agora(); setTimeout(()=>location.reload(),900);
+    }catch(_){ Sync.aplicando=false; toast("Não consegui restaurar agora. Tente de novo."); } return; }
   if(a==="apagar"){ if(!confirm("Apagar a cópia dos seus dados guardada na nuvem do SOLA? Os dados continuam neste aparelho, mas os outros aparelhos deixam de receber atualizações.")) return;
     try{ const r=await fetch(Sync.url(),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ code:Sync.code(), apagar:true }) }); const j=await r.json().catch(()=>null);
       if(!r.ok || !j || !j.ok) throw 0; store.set("syncCode",""); store.set("syncUlt",0); Sync.pinta(); toast("Pronto: seus dados foram apagados da nuvem. Neste aparelho, nada mudou."); }
