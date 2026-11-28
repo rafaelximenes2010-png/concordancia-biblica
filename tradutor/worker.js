@@ -433,7 +433,8 @@ function limites(env){
   const n = (v, d) => (Number(v) > 0 ? Number(v) : d);
   return { devChars: n(env.LIM_DEV_CHARS, 40000), devReq: n(env.LIM_DEV_REQ, 600), ipChars: n(env.LIM_IP_CHARS, 150000),
            ipReq: n(env.LIM_IP_REQ, 3000), ttsDev: n(env.LIM_TTS_DEV, 15), azMes: n(env.AZ_MES, 2000000), spMes: n(env.SPEECH_MES, 500000),
-           kvW: 1000, kvR: 100000, kvL: 1000, req: 100000, syncBytes: n(env.LIM_SYNC_BYTES, 1000000000) };   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
+           kvW: 1000, kvR: 100000, kvL: 1000, req: 100000, syncBytes: n(env.LIM_SYNC_BYTES, 1000000000),
+           loteDia: n(env.LIM_LOTE_DIA, 40000) };   // tradução automática do GitHub: até 40 mil caracteres por dia (~1,2 milhão/mês)   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
 }
 /* contadores do KV e de pedidos deste isolado, enviados ao COTA junto com a próxima chamada */
 const ISO = { req: 0, kvR: 0, kvW: 0, kvL: 0, kvErr: 0, trCache: 0, azErr: 0, dia: "", porDev: new Map(), porIp: new Map(), ultimo: 0 };
@@ -470,6 +471,13 @@ const quem = (request, body) => ({ dev: devOk(body && body.dev), ip: request.hea
 async function flagGet(env, k){ const r = await cota(env, "flag", { op: "get", k }); if (r) return !!r.v; return env.TR_CACHE ? !!(await env.TR_CACHE.get(k)) : false; }
 async function flagSet(env, k, ttl){ const r = await cota(env, "flag", { op: "set", k, ttl }); if (r && r.ok) return; if (env.TR_CACHE) await env.TR_CACHE.put(k, "1", { expirationTtl: ttl || 86400 }); }
 
+/* Cache das traduções em Durable Objects (SQLite), dividido em 256 gavetas pelo começo do hash da chave */
+function trcStub(env, key){ if (!env.COTA) return null; const h = key.slice(-2); return env.COTA.get(env.COTA.idFromName("trc:" + h)); }
+async function trcGet(env, key){ const st = trcStub(env, key); if (!st) return null;
+  try { const r = await st.fetch("https://cota/trc", { method: "POST", body: JSON.stringify({ op: "get", k: key }) }); const j = await r.json(); return typeof j.v === "string" ? j.v : null; } catch { return null; } }
+async function trcPut(env, key, v){ const st = trcStub(env, key); if (!st) return;
+  try { await st.fetch("https://cota/trc", { method: "POST", body: JSON.stringify({ op: "put", k: key, v }) }); } catch (e) { console.log("trc", e.message); } }
+
 export class Cota {
   constructor(state, env){
     this.state = state; this.env = env; this.sql = state.storage.sql;
@@ -484,6 +492,12 @@ export class Cota {
   async fetch(request){
     const path = new URL(request.url).pathname.slice(1);
     let b = {}; try { b = await request.json(); } catch {}
+    if (path === "trc") {                                    // gaveta do cache de traduções
+      this.sql.exec("CREATE TABLE IF NOT EXISTS trc (k TEXT PRIMARY KEY, v TEXT)");
+      if (b.op === "put" && typeof b.v === "string") this.sql.exec("INSERT OR REPLACE INTO trc (k, v) VALUES (?, ?)", String(b.k), b.v);
+      const r = b.op === "get" ? [...this.sql.exec("SELECT v FROM trc WHERE k = ?", String(b.k))][0] : null;
+      return new Response(JSON.stringify({ ok: true, v: r ? r.v : null }), { headers: { "Content-Type": "application/json" } });
+    }
     if (path === "cofre") {                                  // cofre de sincronização: cada chave fica com a versão mais recente
       this.sql.exec("CREATE TABLE IF NOT EXISTS cofre (k TEXT PRIMARY KEY, j TEXT, ts INTEGER)");
       this.sql.exec("CREATE TABLE IF NOT EXISTS copia (sem TEXT PRIMARY KEY, j TEXT, ts INTEGER, b INTEGER)");   // cópias semanais (as 4 últimas)
@@ -528,7 +542,8 @@ export class Cota {
       const dv = b.dev ? this.linha(dia, tipo + ":d:" + b.dev) : { c: 0, r: 0 }, ip = b.ip ? this.linha(dia, tipo + ":i:" + b.ip) : { c: 0, r: 0 };
       let motivo = "";
       if (tipo === "tr") {
-        if (b.dev && dv.c + n > L.devChars) motivo = "aparelho";
+        if (b.lote && (D.loteChars || 0) + n > L.loteDia) motivo = "lote";
+        else if (b.dev && dv.c + n > L.devChars) motivo = "aparelho";
         else if (b.ip && ip.c + n > L.ipChars) motivo = "rede";
         else if ((M.trChars || 0) + n > L.azMes * 0.97) motivo = "mensal";
       } else {
@@ -539,14 +554,14 @@ export class Cota {
       if (motivo) { add(D, tipo === "tr" ? "trBloq" : "ttsBloq", 1); if (b.dev) this.soma(dia, "bloq:" + b.dev, 0, 1); out = { ok: false, motivo }; }
       else {
         if (b.dev) this.soma(dia, tipo + ":d:" + b.dev, n, 1); if (b.ip) this.soma(dia, tipo + ":i:" + b.ip, n, 1);
-        if (tipo === "tr") { add(D, "trNovo", 1); add(D, "trChars", n); add(M, "trChars", n); }
+        if (tipo === "tr") { add(D, "trNovo", 1); add(D, "trChars", n); add(M, "trChars", n); if (b.lote) add(D, "loteChars", n); }
         else { add(D, "ttsNovo", 1); add(D, "spChars", n); add(M, "spChars", n); }
         out = { ok: true, resta: tipo === "tr" ? Math.max(0, L.devChars - dv.c - n) : Math.max(0, L.ttsDev - dv.r - 1) };
       }
     } else if (path === "estorno") {                        // o Azure falhou: devolve o que foi reservado
       const tipo = b.tipo === "tts" ? "tts" : "tr", n = Math.max(0, Number(b.chars) || 0);
       if (b.dev) this.soma(dia, tipo + ":d:" + b.dev, -n, -1); if (b.ip) this.soma(dia, tipo + ":i:" + b.ip, -n, -1);
-      if (tipo === "tr") { add(D, "trNovo", -1); add(D, "trChars", -n); add(M, "trChars", -n); }
+      if (tipo === "tr") { add(D, "trNovo", -1); add(D, "trChars", -n); add(M, "trChars", -n); if (b.lote) add(D, "loteChars", -n); }
       else { add(D, "ttsNovo", -1); add(D, "spChars", -n); add(M, "spChars", -n); }
     } else if (path === "conta") {                           // só os contadores acumulados (vêm em b.iso)
       if (b.sync) add(D, "syncReq", 1);
@@ -589,11 +604,12 @@ export class Cota {
       ["Gravações do KV hoje", D.kvW || 0, L.kvW, "gravações"],
       ["Listagens do KV hoje", D.kvL || 0, L.kvL, "listagens"],
       ["Espaço da sincronização (com as cópias semanais)", this.syncTotal() * 5, L.syncBytes, "bytes"],
+      ["Tradução automática do GitHub hoje", D.loteChars || 0, L.loteDia, "caracteres"],
       ["Ritmo da tradução (projeção do mês)", Math.round((M.trChars || 0) / Math.max(1, diaMes) * diasMes), L.azMes, "caracteres"]
     ].map(([nome, v, lim, un]) => ({ nome, valor: v, limite: lim, unidade: un, pct: Math.round(v / lim * 100) }));
   }
   resumo(D, M, L, dia){
-    const med = this.medidas(D, M, L), max = Math.max(...med.map(m => m.pct));
+    const med = this.medidas(D, M, L), max = Math.max(...med.filter(m => !m.nome.startsWith("Tradução automática")).map(m => m.pct));
     const bloq = [...this.sql.exec("SELECT COUNT(*) AS n FROM uso WHERE dia = ? AND k LIKE 'bloq:%'", dia)][0].n;
     const aparelhos = [...this.sql.exec("SELECT COUNT(*) AS n FROM uso WHERE dia = ? AND k LIKE 'tr:d:%'", dia)][0].n;
     const status = max >= 90 || (D.kvErr || 0) > 0 ? "critico" : max >= ALERTA * 100 || bloq >= 10 || (D.azErr || 0) >= 5 ? "atencao" : "ok";
@@ -613,7 +629,7 @@ export class Cota {
   async alertas(D, M, L, dia){
     const A = this.tot("al:" + dia); A.lista = A.lista || []; const novos = [];
     const marca = (id, txt) => { if (!A.lista.some(x => x.id === id)) { const a = { id, txt, ts: Date.now() }; A.lista.push(a); novos.push(a); } };
-    for (const m of this.medidas(D, M, L)) {
+    for (const m of this.medidas(D, M, L).filter(m => !m.nome.startsWith("Tradução automática"))) {   // o teto diário do GitHub é esperado: não é alerta
       if (m.pct >= 90) marca("90:" + m.nome, `🔴 ${m.nome}: ${m.pct}% do limite (${m.valor.toLocaleString("pt-BR")} de ${m.limite.toLocaleString("pt-BR")} ${m.unidade}).`);
       else if (m.pct >= ALERTA * 100) marca("70:" + m.nome, `🟠 ${m.nome}: ${m.pct}% do limite (${m.valor.toLocaleString("pt-BR")} de ${m.limite.toLocaleString("pt-BR")} ${m.unidade}).`);
     }
@@ -708,11 +724,13 @@ export default {
 
     const lote = body.lote === true;   // tradução em lote do GitHub (traduzir-conteudo.mjs): já guarda tudo no repositório, então não grava no KV
     const key = `v1:${from}>${to}:${await sha(text)}`;
-    if (env.TR_CACHE) {
+    if (env.TR_CACHE) {                                       // traduções antigas (até 28/11/2026) continuam no KV, só para leitura
       const hit = await env.TR_CACHE.get(key);
       if (hit !== null) { ISO.trCache++; return json({ text: hit, cached: true }, 200, h); }
     }
-    const res = await cota(env, "reserva", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length });
+    const dc = await trcGet(env, key);                         // traduções novas ficam no banco SQLite (100 mil gravações/dia grátis)
+    if (dc !== null) { ISO.trCache++; return json({ text: dc, cached: true }, 200, h); }
+    const res = await cota(env, "reserva", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length, lote });
     if (res && !res.ok) return json(limiteMsg(res.motivo), 429, h);
     try {
       const parts = chunks(text);
@@ -721,11 +739,11 @@ export default {
         out.push(...await azure(parts.slice(i, i + 20), from, to, env));
       }
       const result = out.join("");
-      if (env.TR_CACHE && !lote) { try { await env.TR_CACHE.put(key, result); } catch (e) { console.log("kv", e.message); } }  // guardado para sempre
+      const gp = trcPut(env, key, result); if (ctx && ctx.waitUntil) ctx.waitUntil(gp); else await gp;   // guardado para sempre (no SQLite, não no KV)
       return json({ text: result, cached: false }, 200, h);
     } catch (e) {
       ISO.azErr++;
-      if (res && res.ok) { const p = cota(env, "estorno", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); }
+      if (res && res.ok) { const p = cota(env, "estorno", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length, lote }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); }
       return json({ error: e.message === "quota" ? "quota" : "upstream", detalhe: String(e.message || "").slice(0, 60) }, e.message === "quota" ? 429 : 502, h);
     }
   }

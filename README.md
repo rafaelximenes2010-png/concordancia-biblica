@@ -112,3 +112,7 @@ Cada mês tem um arquivo `devocionais/AAAA-MM.json` com um devocional por dia (`
 - `/uso` mostra o espaço da sincronização (soma dos cofres × 5, contando as 4 cópias semanais), com alerta em 70% e 90% de 1 GB (`LIM_SYNC_BYTES` muda o limite). Cada pessoa tem até 2 MB.
 - Cada cofre guarda sozinho uma cópia por semana (as 4 últimas), antes de gravar mudanças. No app: Configurações › Sincronizar › Cópias semanais › Restaurar.
 - Sem a voz natural (cota, internet ou servidor fora), o app lê com a voz do aparelho em vez de parar.
+
+## Cache das traduções e teto diário da tradução automática
+- Traduções novas ficam no SQLite dos Durable Objects (256 gavetas `trc:xx`, 100 mil gravações/dia no plano grátis), e não mais no KV (1.000 gravações/dia). As antigas continuam sendo lidas do KV.
+- A tradução automática do GitHub (`lote`) tem teto de 40 mil caracteres por dia (`LIM_LOTE_DIA`); passando disso, o script para e continua no dia seguinte.
