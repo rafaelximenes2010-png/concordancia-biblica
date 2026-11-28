@@ -484,6 +484,20 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .spotify-box .sp-theme{display:block;margin-top:4px;font:600 16px/1.3 var(--font-text);letter-spacing:0;text-transform:none;color:var(--ink)}
 .tx-acts .spotify-box .br-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tx-acts .spotify-box .btn-sp{white-space:normal;justify-content:center;text-align:center;min-height:44px;border-radius:10px}
+/* Paisagem do dia: Texto do dia / da noite sobre foto real (estilo cartão de versículo) */
+.pz{position:relative;display:block;width:100%;min-height:300px;border:0;padding:0;margin:0 0 12px;border-radius:18px;overflow:hidden;background:#2b3a4a;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.pz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.pz-img.ok{opacity:1}
+.pz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.10) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.72) 100%)}
+.pz-in{position:relative;z-index:1;padding:20px 20px 46px;display:flex;flex-direction:column;gap:4px;min-height:300px;justify-content:center}
+.pz-k{margin:0;font-size:13px;font-weight:600;opacity:.92;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pz-ref{margin:0;font-size:17px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pz-v{margin:8px 0 0;font-family:var(--font-text);font-size:24px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.pz-bar{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 10px}
+.pz-cr{font-size:10.5px;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pz-go{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 11px}
+.pz-go .icon{width:15px;height:15px}
+.hc-texto .pz,.hc-noite .pz{margin-top:2px}
 .hc-texto{border-top:5px solid var(--gold)} .hc-devo{border-top:5px solid var(--coral)}
 .hc-estudo{border-top:5px solid var(--sage)} .hc-notas{border-top:5px solid var(--accent)}
 .hc-busca{border-top:5px solid var(--sky)} .hc-ler{border-top:5px solid var(--plum)}
@@ -5317,6 +5331,55 @@ $("#cardDlg").addEventListener("click",e=>{ const V=VerseCard;
 $("#vcFile").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const V=VerseCard; if(V.photoUrl) URL.revokeObjectURL(V.photoUrl);
   V.photoUrl=URL.createObjectURL(f); const im=new Image(); im.onload=()=>{ V.photo=im; V.bg={kind:"foto"}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui abrir essa imagem."); im.src=V.photoUrl; e.target.value=""; });
 
+/* ---------- Paisagem do dia: Texto do dia e Texto da noite sobre fotos reais de lugares lindos e históricos.
+   Fotos de qualidade do Wikimedia Commons (com crédito do fotógrafo); um lugar por dia, guardado no aparelho. ---------- */
+const Paisagem={
+  DIA:[["Jerusalém","Jerusalem Old City panorama"],["Cataratas do Iguaçu","Iguazu Falls"],["Alpes suíços","Matterhorn"],["Mar da Galileia","Sea of Galilee"],["Alasca","Denali Alaska"],
+       ["Amazônia","Amazon rainforest river"],["Cataratas do Niágara","Niagara Falls"],["Santorini","Santorini Oia"],["Machu Picchu","Machu Picchu"],["Monte das Oliveiras","Mount of Olives Jerusalem"],
+       ["Grand Canyon","Grand Canyon"],["Dolomitas","Dolomites Tre Cime"],["Cristo Redentor","Christ the Redeemer Rio de Janeiro"],["Petra","Petra Jordan Treasury"],["Fiordes da Noruega","Geirangerfjord"],
+       ["Pirâmides de Gizé","Giza pyramids"],["Torres del Paine","Torres del Paine"],["Lençóis Maranhenses","Lençóis Maranhenses"],["Belém","Bethlehem"],["Lago de Bled","Lake Bled"],
+       ["Muralha da China","Great Wall of China"],["Chapada Diamantina","Chapada Diamantina"],["Monte Fuji","Mount Fuji"],["Deserto da Judeia","Judaean Desert"],["Yosemite","Yosemite Valley"],
+       ["Highlands escocesas","Glencoe Scotland"],["Fernando de Noronha","Fernando de Noronha"],["Lago Moraine","Moraine Lake Banff"],["Capadócia","Cappadocia balloons"],["Monte Sinai","Mount Sinai"]],
+  NOITE:[["Jerusalém ao entardecer","Jerusalem sunset"],["Aurora boreal no Alasca","Aurora borealis Alaska"],["Cataratas do Niágara à noite","Niagara Falls night"],["Mar da Galileia ao pôr do sol","Sea of Galilee sunset"],
+       ["Via Láctea sobre as montanhas","Milky Way mountains night"],["Aurora na Islândia","Aurora borealis Iceland"],["Santorini ao entardecer","Santorini sunset"],["Veneza ao entardecer","Venice sunset"],
+       ["Pôr do sol na Amazônia","Amazon river sunset"],["Monte Fuji ao entardecer","Mount Fuji sunset"],["Wadi Rum à noite","Wadi Rum night"],["Praga à noite","Prague night"],
+       ["Rio de Janeiro ao anoitecer","Rio de Janeiro Sugarloaf sunset"],["Ilhas Lofoten","Lofoten aurora"],["Torre de Davi à noite","Tower of David Jerusalem night"],["Grand Canyon ao pôr do sol","Grand Canyon sunset"],
+       ["Alpes ao anoitecer","Alps sunset"],["Paris ao anoitecer","Paris Seine night"]],
+  mem:{}, imgs:{},
+  dia(d){ const x=new Date(d); x.setHours(12,0,0,0); return Math.floor(x.getTime()/864e5); },
+  chave(d,noite){ const x=new Date(d); return (noite?"n":"d")+x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate(); },
+  get(d,noite){ const k=this.chave(d,noite); if(this.mem[k]) return this.mem[k];
+    const salvo=store.get("paisagens",{}); if(salvo[k]) return this.mem[k]=Promise.resolve(salvo[k]);
+    const L=noite?this.NOITE:this.DIA, n=this.dia(d), [nome,q]=L[((n*7)%L.length+L.length)%L.length];
+    return this.mem[k]=(async()=>{
+      const busca=async extra=>{ const j=await Lugares.api(`action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q+extra+" filetype:bitmap")}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&iiextmetadatafilter=Artist|LicenseShortName`);
+        return (j.query&&j.query.pages||[]).sort((a,b)=>(a.index||0)-(b.index||0)).filter(pg=>{ const ii=pg.imageinfo&&pg.imageinfo[0]; return ii&&ii.thumburl&&/jpeg/.test(ii.mime||"")&&ii.width>=1400&&ii.width<=ii.height*2.2&&ii.height<=ii.width*1.6; }); };
+      try{ let c=await busca(" incategory:Quality_images"); if(!c.length) c=await busca("");
+        if(!c.length) return null;
+        const pg=c[Math.floor(n/L.length)%c.length], ii=pg.imageinfo[0], md=ii.extmetadata||{};
+        const autor=Lugares.limpa(md.Artist&&md.Artist.value).slice(0,40), lic=Lugares.limpa(md.LicenseShortName&&md.LicenseShortName.value);
+        const r={ nome, url:ii.thumburl, cred:`${nome} · Foto: ${autor||"Wikimedia Commons"}${lic?` · ${lic}`:""} · Wikimedia Commons` };
+        const sv=store.get("paisagens",{}); sv[k]=r; const ks=Object.keys(sv); ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete sv[x]); store.set("paisagens",sv);
+        return r; }catch(e){ delete this.mem[k]; return null; } })(); },
+  img(url){ return this.imgs[url] || (this.imgs[url]=new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok(im); im.onerror=()=>{ delete this.imgs[url]; no(); }; im.src=url; })); },
+  /* HTML do cartão com foto (o texto aparece na hora; a foto entra assim que carregar) */
+  hero(ps, noite){ const corta=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t, txt=ps.text.replace(/\s+/g," ").trim();
+    return `<button type="button" class="pz" data-pz="${noite?"noite":"dia"}" aria-label="${esc(_t(noite?"Texto da noite":"Texto do dia"))}: abrir a imagem para postar no Instagram, Facebook ou baixar">
+      <img class="pz-img" alt="" crossorigin="anonymous">
+      <span class="pz-in"><span class="pz-k">${esc(_t(noite?"Texto da noite":"Texto do dia"))}</span><span class="pz-ref">${esc(ps.label)} ${esc(ps.t)}</span><span class="pz-v">${esc(corta(txt, txt.length>220?200:240))}</span></span>
+      <span class="pz-bar"><span class="pz-cr"></span><span class="pz-go"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Postar</span></span></button>`; },
+  async preenche(box, d, noite){ const el=box.querySelector(".pz"); if(!el) return; box._pzD=d; box._pzN=noite;
+    const r=await this.get(d,noite); if(!r || !box.contains(el)) return; box._pz=r;
+    const im=el.querySelector(".pz-img"); im.onload=()=>im.classList.add("ok"); im.src=r.url; el.querySelector(".pz-cr").textContent=r.cred; },
+  /* abre o cartão do farol (Stories/Feed) já com a foto do dia: postar no Instagram, Facebook ou baixar */
+  async postar(box){ const ps=box._ps; if(!ps) return; const V=VerseCard;
+    const txt=ps.text.replace(/\s+/g," ").trim(), o={ text: txt.length>520?txt.slice(0,500).replace(/\s+\S*$/,"")+"…":txt, ref:ps.label, t:ps.t };
+    const r=box._pz || await this.get(box._pzD||new Date(), !!box._pzN);
+    if(r){ toast("Preparando a imagem…",1500); try{ V.photo=await this.img(r.url); V.bg={ kind:"lugar", url:r.url, cred:r.cred }; V.tab="lugares"; }catch(e){ toast("Não consegui baixar a foto agora. Escolha outro fundo."); } }
+    return V.open(o); }
+};
+document.addEventListener("click",e=>{ const b=e.target.closest(".pz[data-pz]"); if(!b) return; const box=b.closest("#homeTexto,#homeNoite,#votdBody,#noiteBody"); if(box){ e.preventDefault(); e.stopPropagation(); Paisagem.postar(box); } },true);
+
 /* ---------- Frase do dia (autores clássicos da fé) — muda todo dia; Stories/Feed pelo cartão do farol ---------- */
 const FRASES=[
  ["Fizeste-nos para ti, e inquieto está o nosso coração enquanto não repousa em ti.","Agostinho","Confissões"],
@@ -5505,13 +5568,13 @@ async function renderVotd(){
   box.innerHTML=`<p class="muted">Carregando…</p>`;
   try{
     const ps=await getPassage(p), animo=animoFor(d); box._animo=animo;
-    box.innerHTML = `<p class="day-ref">${esc(ps.label)}</p>${versionTag(ps.t)}
+    box.innerHTML = `${Paisagem.hero(ps,false)}<p class="day-ref">${esc(ps.label)}</p>${versionTag(ps.t)}
       <p class="day-text" lang="${Repo.version(ps.t).lang}">${passageHtml(ps)}</p>
       <p class="day-meta">${esc(Repo.version(ps.t).license)}</p>
       <div class="animo-box"><p class="animo-k"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Uma palavra de ânimo</p><p class="animo-tx">${esc(animo)}</p></div>
       ${textoAcoes({ done:votdOffset===0, wa:waUrl(dayShareText(ps,null,animo)), share:'data-day="share"', copy:'data-day="copy"', ps })}`;
     box.querySelector(".day-ref")?.insertAdjacentHTML("afterend", listenBar("votd"));
-    box.dataset.kind="votd"; box._ps=ps; box._p=p;
+    box.dataset.kind="votd"; box._ps=ps; box._p=p; Paisagem.preenche(box, d, false);
   }catch(e){ box.innerHTML=`<div class="notice error">Não foi possível carregar a Bíblia. ${navigator.onLine?"Tente novamente.":"Conecte-se uma vez para baixá-la."}</div>`; }
 }
 
@@ -5846,10 +5909,7 @@ async function renderNoite(){
   box._msg=msg; box._ps=ps; box._p=p; box._dv=null; box.hidden=false;
   const corta=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t;
   /* Mesmo padrão do card "Texto do dia": referência, versículo, versão, palavra resumida e ações */
-  box.innerHTML=`<h3><svg class="icon noite-ic" aria-hidden="true"><use href="#i-moon"/></svg>Texto da noite</h3>
-    ${ps?`<p class="day-ref" style="font-size:16px;margin:0">${esc(ps.label)}</p>
-    <p class="verse-sm">${esc(corta(ps.text,260))}</p>
-    <div>${versionTag(ps.t)}</div>`:""}
+  box.innerHTML=`${ps?Paisagem.hero(ps,true):`<h3><svg class="icon noite-ic" aria-hidden="true"><use href="#i-moon"/></svg>Texto da noite</h3>`}
     <p class="animo-mini"><b>Uma palavra para descansar:</b> ${esc(corta(frase,170))}</p>
     <div class="row-actions">
       <button type="button" class="btn btn-sm btn-primary" data-go="texto" data-noitego="1">Ler o texto da noite</button>
@@ -5858,6 +5918,7 @@ async function renderNoite(){
       <button type="button" class="btn btn-sm" data-noite="share" aria-label="Compartilhar mensagem de boa noite"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
       ${ps?`<button type="button" class="btn btn-sm" data-day="note" aria-label="Salvar texto da noite nas notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button>`:""}
     </div>`;
+  if(ps) Paisagem.preenche(box, noiteHoje(), true);
 }
 /* Aba Texto: seções "Texto do dia" e "Texto da noite" (a noite abre sozinha depois das 19h) */
 let textoAba=null;
@@ -5865,9 +5926,10 @@ async function renderTextoNoite(){
   const box=$("#noiteBody"); const d=addDays(votdOffset); if(votdOffset===0 && new Date().getHours()<5) d.setDate(d.getDate()-1);
   box.innerHTML=`<p class="muted">Carregando…</p>`;
   const { ps, p, frase, msg }=await noiteConteudo(d); box._msg=msg; box._ps=ps; box._p=p; box._dv=null; box.dataset.kind="noite";
-  box.innerHTML=`${ps?`<p class="day-ref">${esc(ps.label)}</p>${versionTag(ps.t)}<p class="day-text" lang="${Repo.version(ps.t).lang}">${passageHtml(ps)}</p><p class="day-meta">${esc(Repo.version(ps.t).license)}</p>`:""}
+  box.innerHTML=`${ps?`${Paisagem.hero(ps,true)}<p class="day-ref">${esc(ps.label)}</p>${versionTag(ps.t)}<p class="day-text" lang="${Repo.version(ps.t).lang}">${passageHtml(ps)}</p><p class="day-meta">${esc(Repo.version(ps.t).license)}</p>`:""}
     <div class="noite-box"><p class="noite-k"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Uma palavra para descansar</p><p class="noite-fr">${esc(frase)}</p></div>
     ${ps?textoAcoes({ done:votdOffset===0, wa:waUrl(msg), share:'data-noite="share"', copy:'data-noite="copy"', ps }):""}`;
+  if(ps) Paisagem.preenche(box, d, true);
 }
 function textoAbaSet(aba){
   textoAba=aba; const n=aba==="noite";
@@ -5893,10 +5955,7 @@ async function renderHome(){
   const ht=$("#homeTexto"), hd=$("#homeDevo");
   try{
     const p=votdFor(new Date()), ps=await getPassage(p), animo=animoFor(new Date()); ht._ps=ps; ht._p=p; ht._animo=animo;
-    ht.innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-sunrise"/></svg>Texto do dia</h3>
-      <p class="day-ref" style="font-size:16px;margin:0">${esc(ps.label)}</p>
-      <p class="verse-sm">${esc(ps.text.length>260?ps.text.slice(0,260).replace(/\s+\S*$/,"")+"…":ps.text)}</p>
-      <div>${versionTag(ps.t)}</div>
+    ht.innerHTML = `${Paisagem.hero(ps,false)}
       <p class="animo-mini"><b>Uma palavra de ânimo:</b> ${esc(animo.length>170?animo.slice(0,170).replace(/\s+\S*$/,"")+"…":animo)}</p>
       <div class="row-actions">
         <button type="button" class="btn btn-sm btn-primary" data-go="texto" data-diago="1">Ler o texto do dia</button>
@@ -5905,6 +5964,7 @@ async function renderHome(){
         <button type="button" class="btn btn-sm" data-day="share" aria-label="Compartilhar texto do dia"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
         <button type="button" class="btn btn-sm" data-day="note" aria-label="Salvar texto do dia nas notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button>
       </div>`;
+    Paisagem.preenche(ht, new Date(), false);
     const dv=devoFor(new Date()), ps2=await getPassage(dv.p); hd._ps=ps2; hd._p=dv.p; hd._dv=dv;
     hd.innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-lamp"/></svg>Devocional</h3>
       <p style="margin:0;font-weight:700;font-size:16px">${esc(dv.title)}</p>
@@ -7609,8 +7669,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.45.0";
+const APP_VERSION = "3.46.0";
 const CHANGELOG = [
+  { v:"3.46.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite agora aparecem sobre uma foto real de um lugar lindo ou histórico (Jerusalém, Mar da Galileia, Alpes, Alasca, Amazônia, Cataratas do Iguaçu e do Niágara e outras maravilhas do mundo), com o crédito do fotógrafo. Toque na foto para postar no Instagram ou no Facebook, ou para baixar a imagem."] },
   { v:"3.45.0", d:"novembro de 2026", items:["Nova aparência Céu: um azul claro e sereno, com o dourado do farol. Agora são quatro opções (Dia, Noite, Oliveira e Céu): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema."] },
   { v:"3.44.0", d:"novembro de 2026", items:["Nova aparência Oliveira: um verde-menta claro e calmo para leitura longa, além de Dia e Noite. Toque no botão de tema no topo para alternar entre as três, ou escolha em Configurações → Tema."] },
   { v:"3.43.0", d:"novembro de 2026", items:["Traduções só quando você pedir: comentários e Bíblias em inglês aparecem no original, com o botão Traduzir. Assim o app gasta menos com o tradutor e quem quiser treina o inglês. Dá para ligar a tradução automática em Configurações → Comentários e tradução."] },
