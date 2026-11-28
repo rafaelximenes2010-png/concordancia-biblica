@@ -1567,6 +1567,7 @@ dialog.reader.has-sel .reader-nav{display:none}
 .devo-qs{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1px dashed var(--gold)}
 .devo-qs ol{margin:0;padding-left:22px;font-family:var(--font-text);font-size:17px;line-height:1.65}
 .devo-qs li{margin:0 0 8px}.devo-qs li:last-child{margin:0}
+.ba-card{flex-direction:row!important;align-items:center;gap:0}.ba-card .ba-ic{flex:none;display:grid;place-items:center;width:64px;align-self:stretch;background:var(--accent);color:var(--accent-ink)}.ba-card .ba-ic .icon{width:28px;height:28px}.ba-card .pl-tx{flex:1}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pl-card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;color:inherit;font:inherit}
 .pl-card .pl-art svg{display:block;width:100%;height:110px}
@@ -2985,6 +2986,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <a href="#config" data-cfg="cfgComentarios"><span class="ci" style="background:#3f6c99"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><b>Comentários e tradução</b><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgAjuda"><span class="ci" style="background:#4f7a63"><svg class="icon" aria-hidden="true"><use href="#i-listen"/></svg></span><b>Voz, ajuda e lembretes</b><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgDados"><span class="ci" style="background:#6b5a8e"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><b>Meus dados e backup</b><span class="chev" aria-hidden="true">›</span></a>
+    <a href="#config" data-cfg="cfgSync"><span class="ci" style="background:#3f80bd"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></span><b>Sincronizar entre aparelhos</b><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgAtual"><span class="ci" style="background:#2f6b3a"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><b>Atualizações</b><small id="ciVer"></small><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-opensh><span class="ci" style="background:#1fa855"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><b>Enviar o SOLA para alguém</b><small>WhatsApp</small><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-view="meudevocional"><span class="ci" style="background:#b8862e"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg></span><b>Meu devocional diário</b><small>Canal no WhatsApp</small><span class="chev" aria-hidden="true">›</span></a>
@@ -3089,8 +3091,14 @@ dialog.reader .rd-aa{width:42px;height:44px}
       <div class="cfg-form">
         <button type="button" class="btn btn-sm" id="cfgExport">Exportar cópia de segurança (notas, grifos, favoritos…)</button>
         <label class="btn btn-sm">Importar cópia de segurança<input type="file" id="cfgImport" accept="application/json,.json" hidden></label>
+        <label class="radio"><input type="checkbox" id="cfgUso"><span>Ajudar a melhorar o SOLA: enviar contagens anônimas de uso (quais telas são abertas; sem nome, e-mail ou conteúdo)</span></label>
         <button type="button" class="btn btn-sm btn-danger" id="cfgWipe">Apagar todos os dados deste aparelho</button>
       </div>
+    </section>
+
+    <section class="cfg-card" id="cfgSync" aria-labelledby="cfgSyncT">
+      <h3 id="cfgSyncT"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Sincronizar entre aparelhos</h3>
+      <div id="syncBox"></div>
     </section>
 
     <section class="cfg-card" id="cfgAtual" aria-labelledby="cfgUpdT">
@@ -5709,8 +5717,8 @@ async function renderPlanos(){
   const of=plOfertados(list).filter(pl=>!fazendo.includes(pl));
   const feitos=list.filter(pl=>(pr[pl.id]?.done||[]).length>=tot(pl) && !of.includes(pl));
   const mName=new Date().toLocaleDateString(LOC(),{month:"long"});
-  box.innerHTML=`${conquistasHtml(list)}${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
-    <h3 class="st-h" style="margin-top:${fazendo.length?18:0}px">Temas de ${esc(mName)} <small>novos temas todo mês</small></h3><div class="pl-grid">${of.map(plCard).join("")}</div>
+  box.innerHTML=`${conquistasHtml(list)}<h3 class="st-h" style="margin-top:18px">Leitura da Bíblia</h3><div class="pl-grid">${baCardHtml()}</div>${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
+    <h3 class="st-h" style="margin-top:18px">Temas de ${esc(mName)} <small>novos temas todo mês</small></h3><div class="pl-grid">${of.map(plCard).join("")}</div>
     ${feitos.length?`<h3 class="st-h" style="margin-top:18px">Planos concluídos</h3><div class="pl-grid">${feitos.map(plCard).join("")}</div>`:""}`;
 }
 async function plOpen(id){
@@ -5780,6 +5788,98 @@ $("#plBox").addEventListener("click",e=>{
 
 
 /* =====================================================================
+   BÍBLIA EM 1 ANO — leitura diária da Bíblia inteira (1.189 capítulos em 365 dias),
+   em ordem canônica ou cronológica. Progresso no aparelho (store "bibliaAno").
+   ===================================================================== */
+const BA = {
+  CH:"GEN:50,EXO:40,LEV:27,NUM:36,DEU:34,JOS:24,JDG:21,RUT:4,1SA:31,2SA:24,1KI:22,2KI:25,1CH:29,2CH:36,EZR:10,NEH:13,EST:10,JOB:42,PSA:150,PRO:31,ECC:12,SNG:8,ISA:66,JER:52,LAM:5,EZK:48,DAN:12,HOS:14,JOL:3,AMO:9,OBA:1,JON:4,MIC:7,NAM:3,HAB:3,ZEP:3,HAG:2,ZEC:14,MAL:4,MAT:28,MRK:16,LUK:24,JHN:21,ACT:28,ROM:16,1CO:16,2CO:13,GAL:6,EPH:6,PHP:4,COL:4,1TH:5,2TH:3,1TI:6,2TI:4,TIT:3,PHM:1,HEB:13,JAS:5,1PE:5,2PE:3,1JN:5,2JN:1,3JN:1,JUD:1,REV:22",
+  /* ordem cronológica aproximada dos acontecimentos (Jó junto dos patriarcas, Salmos com Davi, profetas dentro de Reis e Crônicas, cartas dentro de Atos) */
+  CRONO:"GEN 1-11;JOB;GEN 12-50;EXO;LEV;NUM;DEU;PSA 90;JOS;JDG;RUT;1SA;PSA 1-41;2SA;PSA 42-72;1CH;PSA 73-89;1KI 1-11;2CH 1-9;PRO;ECC;SNG;PSA 91-119;1KI 12-22;2CH 10-20;2KI 1-13;OBA;JOL;2KI 14-15;JON;AMO;HOS;2KI 16-17;2CH 21-28;ISA 1-39;MIC;2KI 18-20;2CH 29-32;ISA 40-66;2KI 21-23;2CH 33-35;NAM;ZEP;HAB;JER;2KI 24-25;2CH 36;LAM;EZK;DAN;EZR 1-6;HAG;ZEC;EST;EZR 7-10;NEH;PSA 120-150;MAL;MRK;MAT;LUK;JHN;ACT 1-14;JAS;GAL;ACT 15-19;1TH;2TH;1CO;2CO;ROM;ACT 20-28;EPH;PHP;COL;PHM;1TI;TIT;1PE;2TI;2PE;JUD;HEB;1JN;2JN;3JN;REV",
+  MODOS:{ canonica:{ t:"Ordem canônica", s:"De Gênesis a Apocalipse, na ordem das nossas Bíblias" },
+          cronologica:{ t:"Ordem cronológica", s:"Na ordem em que os acontecimentos se deram: Jó com os patriarcas, Salmos com Davi, profetas com os reis e cartas dentro de Atos" } },
+  _d:{},
+  cont(){ const m={}; this.CH.split(",").forEach(x=>{ const [b,n]=x.split(":"); m[b]=+n; }); return m; },
+  seq(modo){ const C=this.cont(); let s=[];
+    if(modo==="cronologica") this.CRONO.split(";").forEach(x=>{ const [b,r]=x.split(" "); const [a,z]=r?r.split("-").map(Number):[1,C[b]]; for(let c=a;c<=(z||a);c++) s.push([b,c]); });
+    else Object.keys(C).forEach(b=>{ for(let c=1;c<=C[b];c++) s.push([b,c]); });
+    return s; },
+  /* 365 dias: divide os capítulos de forma uniforme (3 ou 4 por dia) */
+  dias(modo){ if(this._d[modo]) return this._d[modo]; const s=this.seq(modo), N=s.length, out=[];
+    for(let i=0;i<365;i++) out.push(s.slice(Math.floor(i*N/365), Math.floor((i+1)*N/365)));
+    return this._d[modo]=out; },
+  rotulo(chs){ const g=[]; chs.forEach(([b,c])=>{ const l=g[g.length-1]; if(l && l.b===b && l.z===c-1) l.z=c; else g.push({ b, a:c, z:c }); });
+    return g.map(x=>`${BOOK[x.b]?.name||x.b} ${x.a}${x.z>x.a?"–"+x.z:""}`).join(" · "); },
+  st(){ const v=store.get("bibliaAno",null); return v && typeof v==="object" && v.modo ? v : null; },
+  set(v){ store.set("bibliaAno",v); },
+  hojeN(v){ if(!v) return 0; const a=new Date(v.ini+"T12:00:00"), h=new Date(); h.setHours(12,0,0,0); return Math.max(0,Math.min(364,Math.round((h-a)/864e5))); },
+  feitos(v){ return new Set((v&&v.done)||[]); },
+  proximo(v){ const f=this.feitos(v); for(let i=0;i<365;i++) if(!f.has(i)) return i; return 364; }
+};
+function baCardHtml(){
+  const v=BA.st();
+  if(!v) return `<button type="button" class="pl-card ba-card" data-baopen><span class="ba-ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+    <span class="pl-tx"><b>Bíblia em 1 ano</b><small>A Bíblia inteira em 365 dias, cerca de 3 capítulos por dia, em ordem canônica ou cronológica.</small></span></button>`;
+  const n=BA.feitos(v).size, pct=Math.round(n/365*100), hj=BA.hojeN(v), atras=Math.max(0, hj+1-n);
+  return `<button type="button" class="pl-card ba-card" data-baopen><span class="ba-ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+    <span class="pl-tx"><b>Bíblia em 1 ano</b><small>${esc(BA.MODOS[v.modo].t)} · ${n} de 365 dias${n>=365?" · concluída!":atras>1?` · ${atras} dias para pôr em dia`:""}</small>
+    <span class="pl-bar"><i style="width:${pct}%"></i></span></span></button>`;
+}
+async function baOpen(){
+  PL.at={ ba:1 }; const box=$("#plBox"), v=BA.st(); window.scrollTo({top:0});
+  if(!v){ box.innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
+    <div class="pl-head" style="margin-top:12px"><h3 style="font-size:24px;margin:4px 0 2px">Bíblia em 1 ano</h3>
+    <p style="font-family:var(--font-text);font-size:17px;line-height:1.65">Ler a Bíblia inteira é como conhecer alguém de verdade: não pelos trechos famosos, mas pela história completa. São cerca de 3 capítulos por dia, uns 15 minutos. Escolha como quer ler:</p></div>
+    ${Object.entries(BA.MODOS).map(([k,m])=>`<button type="button" class="pl-day" data-bastart="${k}"><span class="pl-n"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="pl-dt"><b>${esc(m.t)}</b><small>${esc(m.s)}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("")}`;
+    return; }
+  const D=BA.dias(v.modo), f=BA.feitos(v), hj=BA.hojeN(v), nx=BA.proximo(v), pct=Math.round(f.size/365*100);
+  const ini=new Date(v.ini+"T12:00:00"), data=i=>{ const d=new Date(ini); d.setDate(d.getDate()+i); return d.toLocaleDateString(LOC(),{day:"numeric",month:"short"}); };
+  const mostrar=Math.min(364, Math.max(hj, nx)+7);
+  box.innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
+    <div class="pl-head" style="margin-top:12px"><h3 style="font-size:24px;margin:4px 0 2px">Bíblia em 1 ano</h3><p class="muted" style="margin:0 0 8px">${esc(BA.MODOS[v.modo].t)} · começou em ${esc(ini.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}))}</p>
+    <p class="muted" style="margin:0">${f.size} de 365 dias lidos${hj+1-f.size>1?` · hoje é o dia ${hj+1}`:""}</p><span class="pl-bar"><i style="width:${pct}%"></i></span>
+    <div class="row-actions" style="margin-top:12px"><button type="button" class="btn btn-primary" data-baday="${nx}">${f.size>=365?"Ler de novo":"Leitura de hoje · dia "+(nx+1)}</button>
+    ${f.size>=365?`<button type="button" class="btn btn-sm" data-hnopen="biblia-ano-${v.modo}"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Ver nota de honra</button>`:""}
+    <button type="button" class="btn btn-sm btn-ghost" data-bareset>Recomeçar ou trocar a ordem</button></div></div>
+    ${D.slice(0,mostrar+1).map((chs,i)=>`<button type="button" class="pl-day${f.has(i)?" done":""}" data-baday="${i}"><span class="pl-n">${f.has(i)?'<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>':i+1}</span><span class="pl-dt"><b>Dia ${i+1}${i===hj?" · hoje":""} <small style="font-weight:400">${esc(data(i))}</small></b><small>${esc(BA.rotulo(chs))}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("")}
+    ${mostrar<364?`<button type="button" class="btn btn-sm" data-bamais="${mostrar}" style="margin-top:8px">Ver todos os 365 dias</button>`:""}`;
+}
+function baDay(i){
+  const v=BA.st(); if(!v) return baOpen(); i=Math.max(0,Math.min(364,+i)); PL.at={ ba:1, i };
+  const chs=BA.dias(v.modo)[i], feito=BA.feitos(v).has(i), lidos=new Set((v.caps||{})[i]||[]);
+  $("#plBox").innerHTML=`<button type="button" class="btn btn-sm" data-baopen>‹ Bíblia em 1 ano</button>
+    <div class="day-card" style="margin-top:12px"><p class="devo-series"><span>Bíblia em 1 ano · ${esc(BA.MODOS[v.modo].t)}</span><strong>Dia ${i+1} de 365</strong></p>
+    <h3 style="font-size:22px;margin:10px 0 4px">${esc(BA.rotulo(chs))}</h3><p class="muted" style="margin:0 0 10px">Toque em cada capítulo para ler. Ao voltar, ele fica marcado.</p>
+    ${chs.map(([b,c])=>{ const k=b+"."+c, ok=feito||lidos.has(k); return `<button type="button" class="pl-day${ok?" done":""}" data-baler="${k}"><span class="pl-n">${ok?'<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>':'<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>'}</span><span class="pl-dt"><b>${esc(BOOK[b]?.name||b)} ${c}</b></span><span class="chev" aria-hidden="true">›</span></button>`; }).join("")}
+    <div class="row-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">
+      <button type="button" class="btn btn-primary" data-badone="${i}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${feito?"Dia lido · próximo":"Concluir o dia"}</button>
+      ${feito?`<button type="button" class="btn btn-sm btn-ghost" data-baundo="${i}">Desmarcar</button>`:""}</div></div>
+    <div class="day-nav">${i>0?`<button type="button" class="btn" data-baday="${i-1}">‹ Dia ${i}</button>`:"<span></span>"}${i<364?`<button type="button" class="btn" data-baday="${i+1}">Dia ${i+2} ›</button>`:""}</div>`;
+  window.scrollTo({top:0});
+}
+function baMarca(i,on){ const v=BA.st(); if(!v) return; const f=BA.feitos(v); on?f.add(i):f.delete(i); v.done=[...f].sort((a,b)=>a-b);
+  if(v.caps) delete v.caps[i]; BA.set(v);
+  if(on){ try{ Streak.mark(); }catch(_){}
+    if(f.size>=365 && !v.fim){ v.fim=todayKey(new Date()); BA.set(v); Honra.dar("biblia-ano-"+v.modo); return baOpen(); } }
+}
+$("#plBox").addEventListener("click",e=>{
+  const t=e.target.closest("[data-baopen],[data-bastart],[data-baday],[data-baler],[data-badone],[data-baundo],[data-bareset],[data-bamais]"); if(!t) return;
+  e.stopPropagation();
+  if(t.dataset.baopen!=null) return baOpen();
+  if(t.dataset.bastart){ BA.set({ modo:t.dataset.bastart, ini:todayKey(new Date()), done:[] }); toast("Plano iniciado. Boa leitura!"); return baDay(0); }
+  if(t.dataset.baday!=null) return baDay(t.dataset.baday);
+  if(t.dataset.bamais){ const v=BA.st(); if(!v) return; const D=BA.dias(v.modo), f=BA.feitos(v), from=+t.dataset.bamais+1;
+    t.insertAdjacentHTML("beforebegin", D.slice(from).map((chs,k)=>{ const i=from+k; return `<button type="button" class="pl-day${f.has(i)?" done":""}" data-baday="${i}"><span class="pl-n">${f.has(i)?'<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>':i+1}</span><span class="pl-dt"><b>Dia ${i+1}</b><small>${esc(BA.rotulo(chs))}</small></span><span class="chev" aria-hidden="true">›</span></button>`; }).join("")); t.remove(); return; }
+  if(t.dataset.baler){ const v=BA.st(), i=PL.at?.i; const [b,c]=t.dataset.baler.split(".");
+    if(v && i!=null){ v.caps=v.caps||{}; const s=new Set(v.caps[i]||[]); s.add(t.dataset.baler); v.caps[i]=[...s]; BA.set(v);
+      const chs=BA.dias(v.modo)[i]; if(chs.every(([x,y])=>s.has(x+"."+y)) && !BA.feitos(v).has(i)){ baMarca(i,true); toast("Dia "+(i+1)+" concluído!"); } }
+    openReader({ b, c:+c, hi:null, asView:false }); setTimeout(()=>{ if(PL.at?.ba && PL.at.i===i) baDay(i); },400); return; }
+  if(t.dataset.badone!=null){ const i=+t.dataset.badone, v=BA.st(); const ja=BA.feitos(v).has(i); if(!ja){ baMarca(i,true); toast("Muito bem! Dia "+(i+1)+" lido."); }
+    if(BA.st()?.fim && BA.feitos(BA.st()).size>=365) return; return baDay(Math.min(364, BA.proximo(BA.st()))); }
+  if(t.dataset.baundo!=null){ baMarca(+t.dataset.baundo,false); return baDay(+t.dataset.baundo); }
+  if(t.dataset.bareset!=null){ if(!confirm("Recomeçar o plano Bíblia em 1 ano? O progresso atual será apagado.")) return; store.set("bibliaAno",null); return baOpen(); }
+}, true);
+
+/* =====================================================================
    CONQUISTAS E NOTAS DE HONRA — como no YouVersion: sequência de dias,
    devocionais feitos e planos concluídos. Cada conquista vira uma
    "nota de honra" guardada no aparelho (store "honras").
@@ -5798,6 +5898,7 @@ const Honra = {
     if((m=id.match(/^seq-(\d+)$/))){ const x=HONRA_SEQ.find(a=>a[0]==m[1]); return x&&{ titulo:x[1], icone:x[2], tipo:"Sequência de estudo", desc:_t("{n} dias seguidos lendo a Palavra e fazendo o devocional.",{n:x[0]}) }; }
     if((m=id.match(/^devo-(\d+)$/))){ const x=HONRA_DEVO.find(a=>a[0]==m[1]); return x&&{ titulo:x[1], icone:x[2], tipo:"Devocionais", desc:x[0]===1?_t("O primeiro devocional concluído no SOLA."):_t("{n} devocionais concluídos.",{n:x[0]}) }; }
     if((m=id.match(/^planos-(\d+)$/))){ const x=HONRA_PLANOS.find(a=>a[0]==m[1]); return x&&{ titulo:x[1], icone:x[2], tipo:"Planos", desc:_t("{n} planos de devocionais concluídos do começo ao fim.",{n:x[0]}) }; }
+    if((m=id.match(/^biblia-ano-(\w+)$/))) return { titulo:"Bíblia em 1 ano", icone:"i-trophy", tipo:"Leitura da Bíblia", desc:_t("A Bíblia inteira lida em 365 dias, em {modo}.",{modo:(BA.MODOS[m[1]]?.t||"").toLowerCase()}) };
     if((m=id.match(/^plano-(.+)$/))){ const pl=(PL.data||[]).find(p=>p.id===m[1]); const h=this.list().find(h=>h.id===id);
       const t=pl?.title||h?.titulo||m[1]; const n=pl?PL.days(pl).length:0;
       return { titulo:t, icone:"i-medal", tipo:"Plano concluído", desc:n?_t("Plano concluído: {c} capítulos e {n} dias de leitura e meditação.",{c:pl.chapters.length,n}):"" }; }
@@ -6067,7 +6168,7 @@ $("#bpList").addEventListener("click",e=>{
 const SyncAdapter = {
   enabled:false,               // nenhuma conta ou servidor conectado nesta versão
   queue(note){ /* futuro: enviar note ao servidor */ },
-  queueDelete(id){ /* futuro: enviar exclusão ao servidor */ }
+  queueDelete(id){ try{ const d=store.get("notesDel",[])||[]; if(!d.includes(id)){ d.push(id); store.set("notesDel",d.slice(-2000)); } }catch(_){} }
 };
 const storageOK = (()=>{ try{ localStorage.setItem("cb:t","1"); localStorage.removeItem("cb:t"); return true; }catch(e){ return false; } })();
 const NotesStore = {
@@ -6655,13 +6756,13 @@ document.addEventListener("click",e=>{
 }, true);
 function verseShareText(v){
   const ver=Repo.version(v.t);
-  return `“${v.text}”\n— ${refLabel(v.b,v.c,v.v)} (${ver?_t(ver.name):v.t})\n\n${_t("Via app SOLA | Bíblia & Teologia:")} ${APP_URL}`;
+  return `“${v.text}”\n— ${refLabel(v.b,v.c,v.v)} (${ver?_t(ver.name):v.t})\n\n${_t("Leia no app SOLA | Bíblia & Teologia:")} ${verseLink(v.b,v.c,v.v,v.v,v.t)}`;
 }
 const ANIMO=["Bom dia! Você não começa este dia sozinho. Antes de abrir os olhos, Deus já estava trabalhando na sua história. As misericórdias dele são novas hoje, prontas para os desafios que você ainda nem conhece. Não precisa ter todas as respostas; basta dar o próximo passo com ele. Coragem: quem chamou você é fiel.", "Talvez hoje pareça mais um dia comum. Mas Deus gosta de agir no comum: numa mesa de trabalho, numa conversa no corredor, num serviço que ninguém vê. Faça o que estiver diante de você com o coração inteiro, como quem serve ao Senhor. Nada do que é feito para ele se perde.", "Se ontem foi difícil, hoje é uma nova página. Deus não guarda os seus erros para jogar na sua cara; em Cristo, ele os lançou no fundo do mar. Levante a cabeça. Você não é definido pelo pior dia que teve, mas pela graça que recebeu. Comece de novo, com humildade e esperança.", "A força de que você precisa para hoje não está na sua reserva, está em Deus. Isaías diz que os que esperam no Senhor renovam as forças. Não é energia de café; é ânimo que vem de dentro, do Espírito. Peça essa força logo cedo e siga em frente. Você vai mais longe do que imagina.", "Antes de olhar o celular, olhe para cima. As notícias e as mensagens podem esperar alguns minutos. Comece o dia lembrando quem governa o mundo e quem cuida de você. Uma oração curta muda o tom de todo o resto: Senhor, este dia é teu. Usa a minha vida para o bem de alguém.", "Você tem um propósito hoje, mesmo que ninguém aplauda. Ser fiel no pouco é grande aos olhos de Deus. A palavra gentil, o trabalho bem-feito, a paciência com quem incomoda: tudo isso é adoração. Não despreze os dias pequenos. É neles que o caráter é formado e a fé fica firme.", "Medo e fé podem até caminhar juntos, mas só um deve guiar. Hoje, quando o medo falar, responda com o que Deus já disse: Não temas, porque eu sou contigo. Essa promessa não depende de o dia ser fácil. Ela vale no hospital, no escritório, na estrada e em casa. Siga com coragem.", "Deus não chamou você para ser perfeito, mas para ser fiel. Você vai errar hoje em alguma coisa, e tudo bem reconhecer isso. A graça não é licença para relaxar, é força para continuar. Quando tropeçar, levante, peça perdão e prossiga. Os santos não são os que nunca caem, mas os que sempre voltam.", "Bom dia! Que tal escolher hoje ser bênção para alguém? Uma mensagem de incentivo, um elogio sincero, uma ajuda sem esperar retorno. O amor de Deus que alcançou você quer passar por você. Quem encoraja os outros acaba encorajado também. Seja hoje a resposta da oração de alguém.", "Talvez você esteja esperando uma resposta de Deus há muito tempo. A espera não é desperdício. Enquanto você espera, ele está trabalhando em você e nas circunstâncias. José esperou anos, e Deus transformou o mal em bem. Não desista hoje. O tempo de Deus é diferente, mas nunca é atrasado.", "Você não precisa carregar o dia inteiro de uma vez. Jesus ensinou a pedir o pão de cada dia, não o estoque do mês. Viva um passo de cada vez, uma tarefa de cada vez, uma oração de cada vez. Hoje tem graça suficiente para hoje. Amanhã, a mesma graça estará esperando por você.", "O mesmo Deus que pintou o amanhecer conhece o seu nome. Você não é um número na multidão; é alguém amado e chamado. Quando se sentir pequeno ou esquecido, lembre-se: ele contou até os fios do seu cabelo. Comece o dia com essa certeza. Você importa para Deus.", "Coragem não é ausência de medo; é obedecer apesar dele. Josué ouviu três vezes: Sê forte e corajoso. Deus repete porque sabe que precisamos ouvir de novo. Talvez hoje você enfrente uma conversa difícil ou uma decisão importante. Vá com Deus. Ele vai à sua frente.", "Gratidão é um bom jeito de começar o dia. Antes de listar os problemas, liste três presentes: a vida, as pessoas, a graça. Quem agradece enxerga melhor. A gratidão não ignora as dificuldades, mas coloca cada uma no tamanho certo. Comece dizendo: obrigado, Senhor, por mais um dia.", "Às vezes a fé é simplesmente continuar. Levantar, se arrumar, trabalhar, cuidar, orar, mesmo sem sentir grande coisa. Isso também é fé. Deus honra a perseverança silenciosa. Paulo disse: Não nos cansemos de fazer o bem, porque a seu tempo ceifaremos. A colheita vem.", "Hoje você vai encontrar pessoas cansadas, apressadas, feridas. Seja gentil. Você não sabe a batalha que cada uma está travando. Uma palavra branda desvia o furor e abre portas. Deixe que a sua presença lembre os outros do Deus que é paciente e cheio de amor.", "Bom dia! O Evangelho não é só a notícia de que você foi perdoado no passado; é força para viver hoje. Cristo vive em você. Isso muda a maneira de trabalhar, de falar, de reagir. Você não depende apenas da sua força de vontade. Conte com a vida de Cristo em você hoje.", "Se a sua lista de hoje está longa, comece pela oração. Lutero dizia que, quanto mais trabalho tinha, mais tempo precisava orar. Orar não atrasa o dia; organiza o coração. Entregue a Deus a agenda, as pessoas e os imprevistos. Depois, trabalhe com calma e diligência.", "Você pode recomeçar a qualquer hora do dia. Se a manhã começou mal, não precisa esperar amanhã para mudar. Pare, respire, ore e retome. A misericórdia de Deus não tem horário marcado. Ela alcança você às 7h, às 15h e às 22h. Hoje ainda pode ser um bom dia.", "A Palavra de Deus é lâmpada para os pés. Ela não ilumina a estrada inteira, mas o suficiente para o próximo passo. Não se angustie por não ver o fim do caminho. Leia, obedeça e siga. Quem anda com Deus nunca está perdido, mesmo quando não sabe exatamente onde vai chegar.", "Você foi criado para mais do que sobreviver ao dia. Foi criado para glorificar a Deus e desfrutar dele. Isso pode acontecer numa planilha, numa sala de aula, numa cozinha ou num caminhão. Faça tudo para a glória de Deus. Até as tarefas mais simples ganham sentido quando são oferecidas a ele.", "Quando o desânimo bater, lembre-se do que Deus já fez. Davi encorajava a si mesmo lembrando as vitórias passadas. Faça uma lista mental: as orações respondidas, os livramentos, as portas abertas. O Deus que foi fiel ontem não vai falhar hoje.", "Não compare o seu bastidor com o palco dos outros. Cada um tem o seu caminho, o seu tempo e o seu chamado. Deus não está pedindo que você seja outra pessoa, mas que seja fiel onde ele colocou você. Corra a sua corrida, olhando para Jesus, e não para a pista ao lado.", "Bom dia! Hoje, escolha a esperança. Não é ingenuidade; é confiar que a história está nas mãos de um Deus bom. Os problemas são reais, mas não são a última palavra. A ressurreição de Cristo garante que o mal não vence no final. Viva hoje com os olhos nessa vitória.", "Ouvir é um ato de amor. Hoje, tente ouvir mais e falar menos, como ensina Tiago. Ouvir a Deus na Palavra e ouvir as pessoas com atenção. Muitos conflitos se dissolvem quando alguém se sente realmente ouvido. Seja essa pessoa hoje.", "Seu trabalho tem valor para Deus. Não importa se é visto ou anônimo, bem pago ou simples. A Reforma lembrou que toda vocação honesta pode ser feita para a glória de Deus. Hoje, trabalhe com excelência, integridade e alegria. Você está servindo a Cristo, o Senhor.", "Deus não desperdiça nenhuma dor. Romanos 8 diz que todas as coisas cooperam para o bem dos que amam a Deus. Isso não significa que tudo é bom, mas que Deus é bom em tudo. Se hoje começa com uma dificuldade, entregue-a a ele. Ele sabe transformar até isso em algo bom.", "Pequenos hábitos constroem uma vida firme. Um capítulo da Bíblia, uma oração sincera, um gesto de bondade. Repetidos dia após dia, eles moldam o coração. Não subestime o que você faz hoje. A árvore plantada junto às águas cresce devagar, mas dá fruto no tempo certo.", "Você é mais do que vencedor, não pelo que conquista, mas por aquele que amou você. Isso dá segurança para enfrentar o dia sem precisar provar nada a ninguém. Já foi aceito, já é amado. Agora pode servir com liberdade, alegria e coragem.", "Se hoje for um dia de luta, lembre-se: o Senhor é o seu pastor. Ele conduz, restaura e acompanha, inclusive no vale. Você não está andando sozinho. O bordão e o cajado dele dão direção e proteção. Siga confiante: a bondade e a misericórdia vão acompanhar você hoje.", "Bom dia! Que hoje o seu coração esteja aberto para as surpresas de Deus. Ele pode falar numa conversa inesperada, num versículo lido de novo, num desvio no caminho. Ande atento. O mesmo Deus que guiou os discípulos guia você. Viva este dia como quem espera ver a mão dele."];   // palavras de ânimo do Texto do dia (até 450 caracteres)
 const animoFor=d=>_t(ANIMO[dayIndex(d)%ANIMO.length]);
 function dayShareText(ps, dv, animo){
   const ver=Repo.version(ps.t);
-  if(!dv) return `☀️ *${_t("Texto do dia")}*\n\n“${ps.text}”\n— ${ps.label} (${ver?_t(ver.name):ps.t})\n\n${animo?`*${_t("Uma palavra de ânimo")}*\n${animo}\n\n`:""}${_t("Via app SOLA | Bíblia & Teologia:")} ${APP_URL}`;
+  if(!dv) return `☀️ *${_t("Texto do dia")}*\n\n“${ps.text}”\n— ${ps.label} (${ver?_t(ver.name):ps.t})\n\n${animo?`*${_t("Uma palavra de ânimo")}*\n${animo}\n\n`:""}${_t("Leia no app SOLA | Bíblia & Teologia:")} ${ps.b?verseLink(ps.b,ps.c,ps.verses[0]?.v,ps.verses[ps.verses.length-1]?.v,ps.t):APP_URL}`;
   /* Devocional completo, do título às sugestões de louvor */
   const theme=dv.theme||themeOf(ps.text+" "+dv.title);
   return [
@@ -7054,6 +7155,10 @@ async function spPlay(k,nome){ const [type,id]=k.split(":"); SP.cur={ k, type, i
   }catch(e){ SP.ctl=null;   // sem a API: tocador simples
     host.innerHTML=`<iframe class="sp-frame" src="https://open.spotify.com/embed/${type}/${id}?utm_source=sola" height="${spHeight(type)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify: ${esc(nome)}"></iframe>`; }
   $("#spNow").scrollIntoView({ behavior:"smooth", block:"start" }); }
+/* "Tocar louvor aqui no SOLA": abre Ouvir e toca a primeira playlist de Louvor (ou a última que a pessoa ouviu) */
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-sptocar]"); if(!b) return; e.preventDefault();
+  const D=await spLoad(), g=(D.grupos||[]).find(x=>x.titulo==="Louvor"), it=(g&&g.itens||[]).find(x=>spParse(x.url)); if(!it){ toast("Ainda não há playlists de louvor na lista."); return; }
+  const p=spParse(it.url); showView("ouvir"); setTimeout(()=>spPlay(p.type+":"+p.id, it.nome),350); });
 function spPauseAll(){ try{ SP.ctl && SP.ctl.pause(); }catch(e){} }
 function spClose(){ spPauseAll(); try{ SP.ctl && SP.ctl.destroy(); }catch(e){} SP.ctl=null; SP.cur=null; $("#spNow").innerHTML=""; spPaintNow(); document.querySelectorAll(".sp-it.on").forEach(c=>c.classList.remove("on")); }
 // quando qualquer áudio do SOLA começa, o Spotify pausa
@@ -7684,8 +7789,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.47.0";
+const APP_VERSION = "3.48.0";
 const CHANGELOG = [
+  { v:"3.48.0", d:"novembro de 2026", items:["Novo plano Bíblia em 1 ano (Estudos → Planos): a Bíblia inteira em 365 dias, em ordem canônica ou cronológica, com marcação de cada capítulo e do dia lido e nota de honra ao terminar.","Links que abrem direto no versículo: ao compartilhar um texto, quem recebe abre o SOLA já na passagem, com o convite para instalar.","Sincronização entre aparelhos (opcional) em Configurações: notas, favoritos, grifos, planos e conquistas guardados na nuvem com um código secreto, sem senha e sem e-mail.","Louvor tocando dentro do app: “Tocar louvor aqui no SOLA” abre o tocador do Spotify no próprio SOLA, com playlists de louvor em Estudos → Ouvir.","Contagem anônima de uso (quais telas são abertas), para decidir as próximas melhorias. Pode ser desligada em Configurações → Meus dados."] },
   { v:"3.47.0", d:"novembro de 2026", items:["Nova aparência Branco: fundo totalmente branco, limpo e claro. Agora são cinco opções (Dia, Noite, Oliveira, Céu e Branco): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema.","A estrela de favoritos no Texto do dia, Texto da noite e Devocional agora fica marcada (dourada) quando o texto está nos seus favoritos."] },
   { v:"3.46.1", d:"novembro de 2026", items:["Fotos do Texto do dia e da noite mais neutras e calmas (céu, mar, névoa, campos, dunas), levemente desfocadas e escurecidas, para o versículo aparecer bem."] },
   { v:"3.46.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite agora aparecem sobre uma foto real de um lugar lindo ou histórico (Jerusalém, Mar da Galileia, Alpes, Alasca, Amazônia, Cataratas do Iguaçu e do Niágara e outras maravilhas do mundo), com o crédito do fotógrafo. Toque na foto para postar no Instagram ou no Facebook, ou para baixar a imagem."] },
@@ -8123,8 +8229,9 @@ function spotifyBox(theme, ps, inner){
     ["Hinário Novo Cântico", sp("Hinário Novo Cântico")]
   ];
   return `<div class="spotify-box${inner?" inner":""}"><p class="sp-t"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Para cantar sobre este texto<strong class="sp-theme">${esc(theme)}</strong></p>
+    <button type="button" class="btn btn-primary btn-sp" data-sptocar style="width:100%;justify-content:center;margin:0 0 8px"><svg class="icon" aria-hidden="true"><use href="#i-playfill"/></svg>Tocar louvor aqui no SOLA</button>
     <div class="br-links">${links.map(([n,u])=>`<a class="btn btn-sm btn-sp" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join("")}</div>
-    <p class="hint">Abre a busca do Spotify (no app, se instalado). O tema é sugerido automaticamente; o app não escolhe faixas nem tem vínculo com o Spotify. Avalie as letras à luz das Escrituras.</p></div>`;
+    <p class="hint">“Tocar aqui” abre o tocador do Spotify dentro do SOLA (Estudos → Ouvir); os outros botões abrem a busca do Spotify. O tema é sugerido automaticamente; o app não escolhe faixas nem tem vínculo com o Spotify. Avalie as letras à luz das Escrituras.</p></div>`;
 }
 
 /* ---------- Ajuda por seção e explicação dos botões ---------- */
@@ -8253,11 +8360,113 @@ $("#cfgImport").addEventListener("change",async e=>{ const f=e.target.files[0]; 
     backupKeys().forEach(k=>localStorage.removeItem(k)); Object.entries(j.data).forEach(([k,v])=>{ if(k.startsWith("cb:")) localStorage.setItem(k,v); });
     toast("Cópia importada. Recarregando…"); setTimeout(()=>location.reload(),900);
   }catch(err){ toast("Este arquivo não é uma cópia de segurança válida do app."); } });
+$("#cfgUso").checked=store.get("usoAnon",true)!==false; $("#cfgUso").addEventListener("change",e=>store.set("usoAnon",e.target.checked));
 $("#cfgWipe").addEventListener("click",()=>{
   if(!confirm("Apagar notas, grifos, comentários salvos, favoritos, perfil e configurações deste aparelho? Isso não pode ser desfeito. Dica: exporte uma cópia antes.")) return;
   try{ Object.keys(localStorage).filter(k=>k.startsWith("cb:")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   location.reload();
 });
+/* =====================================================================
+   SINCRONIZAÇÃO ENTRE APARELHOS (opcional) — sem senha e sem dados pessoais.
+   O aparelho cria um código secreto; quem tiver o código (ou o link de
+   conexão) vê os mesmos dados: notas, favoritos, grifos, comentários salvos,
+   planos, Bíblia em 1 ano, conquistas e sequência de dias.
+   Servidor: rota /sync do Worker (tradutor/worker.js), um cofre por código.
+   ===================================================================== */
+const Sync = {
+  KEYS:["notesV2","notesDel","favorites","hl","hlText","savedCom","honras","planosProg","planosSalvos","bibliaAno","devoFeitos","studyDays"],
+  url(){ return TR_PROXY.replace(/\/$/,"")+"/sync"; },
+  code(){ return store.get("syncCode",""); },
+  mt(){ return store.get("syncMt",{})||{}; },
+  aplicando:false, t:null, rodando:false,
+  novoCodigo(){ const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r=crypto.getRandomValues(new Uint8Array(20)); return [...r].map(x=>A[x%A.length]).join("").replace(/(.{4})(?=.)/g,"$1-"); },
+  limpa(c){ return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/(.{4})(?=.)/g,"$1-"); },
+  link(){ return `${APP_URL}?sync=${encodeURIComponent(this.code())}`; },
+  marca(k){ if(this.aplicando || !this.KEYS.includes(k)) return; const m=this.mt(); m[k]=Date.now(); localStorage.setItem("cb:syncMt",JSON.stringify(m)); if(this.code()) this.agenda(); },
+  agenda(ms=4000){ clearTimeout(this.t); this.t=setTimeout(()=>this.agora(),ms); },
+  snap(){ const data={}, ts={}, m=this.mt(); this.KEYS.forEach(k=>{ const v=store.get(k,undefined); if(v!==undefined){ data[k]=v; ts[k]=m[k]||1; } }); return { data, ts }; },
+  /* notas: junta as dos dois aparelhos (a mais recente de cada uma vence) e respeita as excluídas */
+  juntaNotas(loc, srv, del){ const out=new Map(), apag=new Set(del||[]);
+    [...(srv||[]), ...(loc||[])].forEach(n=>{ if(!n||!n.id||apag.has(n.id)) return; const o=out.get(n.id); if(!o || (n.updatedAt||0)>(o.updatedAt||0)) out.set(n.id,n); });
+    return [...out.values()].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)); },
+  async agora(manual){
+    const code=this.code(); if(!code || this.rodando) return; if(!navigator.onLine){ if(manual) toast("Sem internet agora. Sincronizo quando você se conectar."); return; }
+    this.rodando=true;
+    try{
+      const loc=this.snap();
+      const r=await fetch(this.url(),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ code, ...loc }) });
+      const j=await r.json().catch(()=>null); if(!r.ok || !j || !j.ok) throw new Error(j?.message||"falha");
+      const m=this.mt(); let mudou=false, notas=false;
+      this.aplicando=true;
+      this.KEYS.forEach(k=>{ if(!(k in (j.data||{}))) return; const st=j.ts?.[k]||0;
+        if(k==="notesV2"||k==="notesDel") return;
+        if(st>(m[k]||0)){ store.set(k,j.data[k]); m[k]=st; mudou=true; } });
+      /* notas e exclusões: sempre juntar */
+      const del=[...new Set([...(store.get("notesDel",[])||[]), ...((j.data||{}).notesDel||[])])].slice(-2000);
+      const nn=this.juntaNotas(store.get("notesV2",[]), (j.data||{}).notesV2, del);
+      if(JSON.stringify(nn)!==JSON.stringify(store.get("notesV2",[]))){ store.set("notesV2",nn); notas=true; mudou=true; }
+      store.set("notesDel",del);
+      this.aplicando=false;
+      const precisaEnviar = notas || JSON.stringify(nn)!==JSON.stringify((j.data||{}).notesV2||[]);
+      if(precisaEnviar){ const t=Date.now(); m.notesV2=t; m.notesDel=t; }
+      localStorage.setItem("cb:syncMt",JSON.stringify(m)); store.set("syncUlt",Date.now());
+      if(mudou){ try{ state.favorites=store.get("favorites",[]); renderFavs?.(); }catch(_){} try{ renderHome(); }catch(_){} try{ renderStreak(); }catch(_){} try{ favDiaSync(); }catch(_){}
+        if(manual) toast("Pronto: dados sincronizados com seus outros aparelhos."); }
+      else if(manual) toast("Tudo em dia: nada novo para sincronizar.");
+      if(precisaEnviar){ this.rodando=false; return this.agenda(800); }
+    }catch(e){ this.aplicando=false; if(manual) toast("Não consegui sincronizar agora. Tento de novo depois."); }
+    this.rodando=false; this.pinta();
+  },
+  ligar(code){ store.set("syncCode", code); const m=this.mt(); this.KEYS.forEach(k=>{ if(!m[k] && store.get(k,undefined)!==undefined) m[k]=1; }); localStorage.setItem("cb:syncMt",JSON.stringify(m)); this.pinta(); return this.agora(true); },
+  desligar(){ store.set("syncCode",""); this.pinta(); toast("Sincronização desligada neste aparelho. Seus dados continuam aqui."); },
+  pinta(){ const b=$("#syncBox"); if(!b) return; const c=this.code(), u=store.get("syncUlt",0);
+    b.innerHTML = c ? `<p>Sincronização <strong>ligada</strong>.${u?` Última vez: ${esc(new Date(u).toLocaleString(LOC(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}.`:""}</p>
+      <p class="muted" style="margin:0 0 6px">Seu código (guarde em lugar seguro; quem tiver o código vê suas notas):</p>
+      <p style="font:700 17px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.5px;margin:0 0 10px;word-break:break-all">${esc(c)}</p>
+      <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="agora">Sincronizar agora</button>
+      <button type="button" class="btn btn-sm" data-sync="link">Enviar o link para meu outro aparelho</button>
+      <button type="button" class="btn btn-sm" data-sync="copiar">Copiar o código</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-sync="off">Desligar neste aparelho</button></div>`
+    : `<p class="muted">Opcional. Guarda na nuvem suas notas, favoritos, grifos, comentários salvos, planos e conquistas, para usar o SOLA em mais de um aparelho ou não perder nada ao trocar de celular. Sem senha e sem e-mail: você recebe um código secreto.</p>
+      <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="criar">Ligar a sincronização</button>
+      <button type="button" class="btn btn-sm" data-sync="entrar">Já tenho um código</button></div>`; }
+};
+{ const _set=store.set; store.set=function(k,v){ _set.call(store,k,v); Sync.marca(k); }; }
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-sync]"); if(!b) return; const a=b.dataset.sync;
+  if(a==="criar"){ if(!confirm("Ligar a sincronização? Seus dados (notas, favoritos, grifos, planos) passam a ficar guardados também no servidor do SOLA, protegidos por um código secreto.")) return; return Sync.ligar(Sync.novoCodigo()); }
+  if(a==="entrar"){ const c=Sync.limpa(prompt("Digite o código de sincronização do seu outro aparelho:")||""); if(c.replace(/-/g,"").length<16) return c&&toast("Código incompleto. Confira e tente de novo."); return Sync.ligar(c); }
+  if(a==="agora") return Sync.agora(true);
+  if(a==="copiar") return copyText(Sync.code(),"Código copiado.");
+  if(a==="link"){ const t=`Link para ligar a sincronização do SOLA no meu outro aparelho (não compartilhe com ninguém):\n${Sync.link()}`;
+    if(navigator.share){ try{ await navigator.share({ text:t }); return; }catch(err){ if(err && err.name==="AbortError") return; } } return copyText(t,"Link copiado. Abra no outro aparelho."); }
+  if(a==="off"){ if(confirm("Desligar a sincronização neste aparelho?")) Sync.desligar(); }
+});
+/* Link de conexão: ...?sync=CODIGO liga a sincronização neste aparelho */
+(function syncLink(){ const m=location.search.match(/[?&]sync=([A-Za-z0-9-]{16,40})/); if(!m) return;
+  history.replaceState(null,"",location.pathname+location.hash);
+  setTimeout(()=>{ const c=Sync.limpa(decodeURIComponent(m[1])); if(c===Sync.code()) return;
+    if(confirm("Ligar a sincronização com este código? Os dados deste aparelho serão juntados aos do seu outro aparelho.")) Sync.ligar(c); },1500); })();
+Sync.pinta();
+if(Sync.code()) setTimeout(()=>Sync.agora(),2500);
+document.addEventListener("visibilitychange",()=>{ if(!Sync.code()) return; if(document.visibilityState==="hidden"){ if(Sync.t){ clearTimeout(Sync.t); Sync.agora(); } } else Sync.agenda(1500); });
+
+/* =====================================================================
+   MEDIÇÃO ANÔNIMA DE USO — só contagens (telas abertas, aparelhos por dia,
+   instalado ou navegador). Nada de nome, e-mail, IP guardado ou conteúdo.
+   Resumo em site/uso.html. Desligável em Configurações → Meus dados.
+   ===================================================================== */
+const Uso = {
+  fila:{}, t:null,
+  ok(){ return store.get("usoAnon",true)!==false && /^https:/.test(location.protocol) && !/localhost/.test(location.hostname); },
+  conta(tela){ if(!this.ok() || !tela) return; this.fila[tela]=(this.fila[tela]||0)+1; clearTimeout(this.t); this.t=setTimeout(()=>this.envia(),20000); },
+  envia(){ const f=this.fila; if(!Object.keys(f).length) return; this.fila={};
+    const inst=matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+    const body=JSON.stringify({ dev:store.get("devId",""), inst, telas:f, lang:(document.documentElement.lang||"pt").slice(0,2) });
+    try{ const u=TR_PROXY.replace(/\/$/,"")+"/stat"; if(navigator.sendBeacon && navigator.sendBeacon(u,new Blob([body],{type:"text/plain"}))) return; fetch(u,{ method:"POST", body, keepalive:true }).catch(()=>{}); }catch(_){} }
+};
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") Uso.envia(); });
+
+window.__uso=t=>Uso.conta(t);
 async function checkUpdate(manual){
   const st=$("#cfgUpdState"); if(manual) st.textContent="Procurando…";
   try{
@@ -8548,6 +8757,19 @@ const devoLink = d => `${APP_URL}?devo=${todayKey(d)}#devocional`;
   const off=Math.round((t-today)/864e5); if(off<=0 && off>-400) devoOffset=off;    // só datas já publicadas
   if(!location.hash) history.replaceState(null,"",location.pathname+location.search+"#devocional");
 })();
+/* ---------- Link direto do versículo: ...?v=JHN.15.5-7&t=BLIVRE abre o SOLA já na passagem ---------- */
+const verseLink = (b,c,v1,v2,t) => `${APP_URL}?v=${b}.${c}${v1?"."+v1+(v2&&v2>v1?"-"+v2:""):""}${t?"&t="+encodeURIComponent(t):""}`;
+(function verseDeepLink(){
+  const m=location.search.match(/[?&]v=([1-3]?[A-Z]{2,3})\.(\d{1,3})(?:\.(\d{1,3})(?:-(\d{1,3}))?)?/i); if(!m) return;
+  const b=m[1].toUpperCase(), c=+m[2], v1=m[3]?+m[3]:null; if(!BOOK[b]) return;
+  const tm=location.search.match(/[?&]t=([A-Za-z0-9]+)/), t=tm&&Repo.version(tm[1])?tm[1]:undefined;
+  const sem=location.search.replace(/[?&](v|t)=[^&]*/g,"").replace(/^&/,"?"); history.replaceState(null,"",location.pathname+(sem==="?"?"":sem)+"#inicio");
+  setTimeout(()=>{ openReader({ ...(t?{t}:{}), b, c, hi:v1, asView:false });
+    const inst=matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+    if(!inst){ const mostra=()=>{ const bn=$("#instBanner"); if(bn){ bn.hidden=false; bn.scrollIntoView?.({ block:"nearest" }); } toast("Gostou? Instale o SOLA | Bíblia & Teologia grátis: toque em Instalar.",6000); };
+      if(el.dlg && el.dlg.open) el.dlg.addEventListener("close",mostra,{ once:true }); else setTimeout(mostra,2500); }
+  },700);
+})();
 function canalPost(dv, ps, d){
   const resumo=((dv.reflection||"").match(/[^.!?]+[.!?]+/g)||[dv.reflection||""]).slice(0,2).join(" ").replace(/\s{2,}/g," ").trim();
   return `*SOLA | Devocional Diário 📖*
@@ -8688,7 +8910,7 @@ const navStack=[];   // páginas visitadas, para o botão Voltar
 function showView(name, {push=true}={}){
   if(!VIEWS.includes(name)) name="inicio";
   if(push && name!==currentView){ navStack.push(currentView); if(navStack.length>50) navStack.shift(); }
-  currentView=name;
+  currentView=name; try{ window.__uso&&window.__uso(name); }catch(_){}
   $("#backBar").hidden = name==="inicio";
   $("#backTitle").textContent = VIEW_TITLE[name]||"";
   VIEWS.forEach(v=>{ $("#view-"+v).hidden = v!==name; });
@@ -8910,7 +9132,7 @@ const SUP = n => String(n).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
 function multiText(withNums=true){ const vs=multiVerses(); const ver=Repo.version(rd.t);
   const body = vs.map(x=>withNums && vs.length>1 ? `${SUP(x.v)} ${x.text.trim()}` : x.text.trim()).join("\n");
   return `*${multiRef()}*\n_${ver?ver.name:rd.t}_\n\n${body}`; }
-const multiShare = () => multiText()+`\n\n📖 ${_t("Enviado pelo app *SOLA | Bíblia & Teologia*")}\n${APP_URL}`;
+const multiShare = () => { const vs=multiVerses(); return multiText()+`\n\n📖 ${_t("Enviado pelo app *SOLA | Bíblia & Teologia*")}\n${vs.length?verseLink(rd.b,rd.c,vs[0].v,vs[vs.length-1].v,rd.t):APP_URL}`; };
 function startMulti(firstV){ if(firstV){ Multi.set.add(+firstV); } paintMulti(); }
 function endMulti(){ Multi.set.clear(); paintMulti(); }
 function paintMulti(){

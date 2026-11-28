@@ -88,3 +88,17 @@ Cada mês tem um arquivo `devocionais/AAAA-MM.json` com um devocional por dia (`
 - Traduções centralizadas em `i18n/src/*.tsv` (português ⇥ inglês ⇥ espanhol; linhas `re:` são padrões com partes variáveis). Gere os catálogos com `python3 tools/i18n-build.py` → `i18n/en.json` e `i18n/es.json`. Texto ausente cai no português.
 - `i18n/i18n.js` traduz a interface no próprio DOM e acompanha o que o app desenha depois. No código: `_t("texto em português", {var})` e `LOC()` para datas e números.
 - A Bíblia acompanha o idioma (KJV em inglês, RV1909 em espanhol), mantendo livro e capítulo. Tradução automática de texto bíblico aparece sempre identificada como tal.
+
+## Google Play (app Android a partir do PWA)
+1. Crie a conta de desenvolvedor em https://play.google.com/console (taxa única de US$ 25; conta pessoal pede verificação de identidade e, para contas novas, um teste fechado com 12 testadores por 14 dias antes de publicar).
+2. Em https://www.pwabuilder.com digite `https://solabiblia.net.br` › **Package for stores** › **Android** › Package ID `br.net.solabiblia.app`, nome `SOLA | Bíblia & Teologia`. Baixe o .zip e **guarde o arquivo `signing.keystore` e as senhas** (sem eles não dá para atualizar o app depois).
+3. O .zip traz `assetlinks.json`: copie para `.well-known/assetlinks.json` neste repositório (prova à Google que o site é seu e tira a barra de endereço do app).
+4. No Play Console: criar app › enviar o `.aab` › ficha da loja (ícone 512, imagem de destaque 1024×500, ao menos 2 capturas de tela do celular) › classificação de conteúdo › política de privacidade: https://solabiblia.net.br/site/privacidade.html.
+5. Atualizações do conteúdo não precisam de nova versão na loja: o app Android abre o próprio site.
+
+## Bíblia em 1 ano, link do versículo, sincronização e uso anônimo
+- **Bíblia em 1 ano** (`BA` em index.html): 1.189 capítulos em 365 dias, ordem canônica ou cronológica (`BA.CRONO`). Progresso em `bibliaAno`.
+- **Link do versículo**: `?v=JHN.15.5-7&t=BLIVRE` abre o leitor na passagem e convida a instalar.
+- **Sincronização** (`Sync`): código secreto, rota `POST /sync` no Worker (um Durable Object por código). Sem e-mail e sem senha.
+- **Uso anônimo** (`Uso`): rota `POST /stat` no Worker; resumo em `site/uso.html`.
+- As rotas `/sync` e `/stat` só funcionam depois de publicar o `tradutor/worker.js` atualizado.

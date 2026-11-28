@@ -484,6 +484,18 @@ export class Cota {
   async fetch(request){
     const path = new URL(request.url).pathname.slice(1);
     let b = {}; try { b = await request.json(); } catch {}
+    if (path === "cofre") {                                  // cofre de sincronização: cada chave fica com a versão mais recente
+      this.sql.exec("CREATE TABLE IF NOT EXISTS cofre (k TEXT PRIMARY KEY, j TEXT, ts INTEGER)");
+      const ok = /^[A-Za-z0-9]{1,24}$/;
+      for (const [k, v] of Object.entries(b.data || {})) {
+        if (!ok.test(k)) continue; const ts = Number((b.ts || {})[k]) || 1;
+        const r = [...this.sql.exec("SELECT ts FROM cofre WHERE k = ?", k)][0];
+        if (!r || ts > r.ts) this.sql.exec("INSERT INTO cofre (k, j, ts) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET j = excluded.j, ts = excluded.ts", k, JSON.stringify(v), ts);
+      }
+      const data = {}, ts = {};
+      for (const r of this.sql.exec("SELECT k, j, ts FROM cofre")) { data[r.k] = JSON.parse(r.j); ts[r.k] = r.ts; }
+      return new Response(JSON.stringify({ ok: true, data, ts }), { headers: { "Content-Type": "application/json" } });
+    }
     const dia = brToday(), mes = dia.slice(0, 7), L = limites(this.env);
     const D = this.tot("d:" + dia), M = this.tot("m:" + mes);
     const add = (o, k, v) => { o[k] = (o[k] || 0) + (v || 0); };
@@ -520,7 +532,15 @@ export class Cota {
       if (tipo === "tr") { add(D, "trNovo", -1); add(D, "trChars", -n); add(M, "trChars", -n); }
       else { add(D, "ttsNovo", -1); add(D, "spChars", -n); add(M, "spChars", -n); }
     } else if (path === "conta") {                           // só os contadores acumulados (vêm em b.iso)
+      if (b.sync) add(D, "syncReq", 1);
       if (b.bloqueio) { add(D, "trBloq", 1); if (b.dev) this.soma(dia, "bloq:" + b.dev, 0, 1); }
+    } else if (path === "stat") {                            // uso anônimo do app: telas abertas e aparelhos por dia
+      const A = this.tot("app:" + dia), T = b.telas && typeof b.telas === "object" ? b.telas : {};
+      A.telas = A.telas || {};
+      for (const [k, v] of Object.entries(T).slice(0, 30)) { if (/^[a-z0-9-]{1,24}$/.test(k)) A.telas[k] = (A.telas[k] || 0) + Math.min(50, Math.max(0, Number(v) || 0)); }
+      if (b.dev) { const novo = !this.linha(dia, "vis:" + b.dev).r; this.soma(dia, "vis:" + b.dev, 0, 1);
+        if (novo) { add(A, "aparelhos", 1); if (b.inst) add(A, "instalados", 1); if (b.lang) { A.idiomas = A.idiomas || {}; add(A.idiomas, b.lang, 1); } } }
+      this.setTot("app:" + dia, A);
     } else if (path === "admin") {
       if (b.chat) { const A = this.tot("admin"); A.chat = String(b.chat); this.setTot("admin", A); out = { ok: true }; }
     } else if (path === "uso") {
@@ -552,7 +572,14 @@ export class Cota {
       hoje: { traducoesDoCache: D.trCache || 0, traducoesNovas: D.trNovo || 0, caracteresNovos: D.trChars || 0, vozesNovas: D.ttsNovo || 0,
               aparelhosQueTraduziram: aparelhos, aparelhosNoLimite: bloq, pedidosRecusadosPorLimite: (D.trBloq || 0) + (D.ttsBloq || 0), errosDoAzure: D.azErr || 0, falhasDeGravacaoKV: D.kvErr || 0 },
       limitesPorAparelho: { caracteresPorDia: L.devChars, pedidosPorDia: L.devReq, vozesNovasPorDia: L.ttsDev },
-      alertasHoje: (this.tot("al:" + dia).lista || []), telegramAtivo: !!this.tot("admin").chat };
+      alertasHoje: (this.tot("al:" + dia).lista || []), telegramAtivo: !!this.tot("admin").chat, app: this.usoApp(dia), sincronizacoesHoje: D.syncReq || 0 };
+  }
+  usoApp(dia){
+    const dias = []; const t0 = new Date(dia + "T12:00:00Z");
+    for (let i = 6; i >= 0; i--) { const d = new Date(t0.getTime() - i * 864e5).toISOString().slice(0, 10), A = this.tot("app:" + d);
+      dias.push({ dia: d, aparelhos: A.aparelhos || 0, instalados: A.instalados || 0, telas: A.telas || {}, idiomas: A.idiomas || {} }); }
+    const telas = {}; dias.forEach(x => { for (const [k, v] of Object.entries(x.telas)) telas[k] = (telas[k] || 0) + v; });
+    return { dias: dias.map(({ telas, ...r }) => r), telas7d: Object.entries(telas).sort((a, b) => b[1] - a[1]).slice(0, 20) };
   }
   async alertas(D, M, L, dia){
     const A = this.tot("al:" + dia); A.lista = A.lista || []; const novos = [];
@@ -608,6 +635,21 @@ export default {
         await tg(env, "sendMessage", { chat_id: chat.id, text: "✅ Alertas de uso do SOLA ligados. Vou avisar aqui quando algum limite passar de 70%." });
         return new Response(`Pronto: alertas ligados para ${chat.first_name || "você"} no Telegram.`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       } catch (e) { return new Response("Erro: " + e.message, { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
+    }
+    if (u0.pathname === "/sync" || u0.pathname === "/stat") {   // sincronização opcional entre aparelhos e contagem anônima de uso
+      const h1 = cors(request.headers.get("Origin") || "", env);
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h1 });
+      if (request.method !== "POST") return json({ error: "method" }, 405, h1);
+      const raw = await request.text(); if (raw.length > 1500000) return json({ ok: false, message: "dados grandes demais" }, 413, h1);
+      let b; try { b = JSON.parse(raw); } catch { return json({ ok: false }, 400, h1); }
+      if (!env.COTA) return json({ ok: false, message: "Ligue o Durable Object COTA no Worker." }, 503, h1);
+      if (u0.pathname === "/stat") { ctx.waitUntil(cota(env, "stat", { dev: devOk(b.dev), inst: !!b.inst, telas: b.telas, lang: String(b.lang || "").slice(0, 2) })); return json({ ok: true }, 200, h1); }
+      const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (code.length < 16 || code.length > 40) return json({ ok: false, message: "código inválido" }, 400, h1);
+      const st = env.COTA.get(env.COTA.idFromName("sync:" + await sha("sola-sync:" + code)));
+      const r = await st.fetch("https://cota/cofre", { method: "POST", body: JSON.stringify({ data: b.data || {}, ts: b.ts || {} }) });
+      ctx.waitUntil(cota(env, "conta", { sync: 1 }));
+      return new Response(await r.text(), { status: r.status, headers: { ...h1, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
     if (u0.pathname.startsWith("/push/")) return pushRoute(request, env, cors(request.headers.get("Origin") || "", env));
     if (u0.pathname === "/telegram/teste") {             // teste manual: /telegram/teste?k=<últimos 6 caracteres do TG_TOKEN>
