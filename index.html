@@ -65,6 +65,16 @@
   --shadow:0 1px 2px rgba(22,50,79,.05),0 4px 14px rgba(22,50,79,.07);
   color-scheme:light;
 }
+[data-theme="branco"]{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f4f7; --border:#e3e5ec;
+  --ink:#1a1f33; --ink-2:#40465c; --ink-3:#5c6276; --gold-text:#7a560f;
+  --accent:#2b3a67; --accent-ink:#ffffff; --accent-soft:#e8ecf7;
+  --gold:#e0a93b; --gold-soft:#fbf1d9; --coral:#d9694c; --sage:#5f9a7e; --sage-soft:#e6f2ec;
+  --sky:#4f86c6; --sky-soft:#e8f0fa; --plum:#8a5a9e; --hero-a:#2b3a67; --hero-b:#4a5f9e;
+  --mark:#f8de8f; --mark-ink:#1a1f33;
+  --shadow:0 1px 2px rgba(26,31,51,.06),0 4px 16px rgba(26,31,51,.07);
+  color-scheme:light;
+}
 [data-theme="oliveira"]{
   --bg:#eaf5ee; --surface:#ffffff; --surface-2:#d6ebdd; --border:#c3dfcc;
   --ink:#1d3a2c; --ink-2:#36574a; --ink-3:#4d6b5a; --gold-text:#7a5a12;
@@ -238,6 +248,8 @@ fieldset{border:0;margin:0;padding:0}
 mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:3px}
 .card-actions{display:flex;gap:6px;flex-wrap:wrap}
 .btn.fav[aria-pressed="true"] .icon{fill:currentColor}
+.btn[data-day="fav"][aria-pressed="true"]{color:var(--gold-text);border-color:var(--gold);background:var(--gold-soft)}
+.btn[data-day="fav"][aria-pressed="true"] .icon{fill:var(--gold);stroke:var(--gold-text)}
 
 .more-wrap{text-align:center;margin-top:14px}
 
@@ -3020,7 +3032,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <section class="cfg-card" id="cfgLeitura" aria-labelledby="cfgLeituraT">
       <h3 id="cfgLeituraT"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Leitura e aparência</h3>
       <div class="cfg-form">
-        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option></select></label>
+        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option></select></label>
         <div class="zoom-ctl"><span>Tamanho do texto do app <strong id="cfgZoomV"></strong></span>
           <div class="zoom-btns"><button type="button" class="btn btn-sm" data-zoom="-1" aria-label="Diminuir o texto do app">A−</button>
           <input type="range" id="cfgZoom" min="85" max="145" step="5" aria-label="Tamanho do texto do app">
@@ -3716,11 +3728,12 @@ function updateTranslationHint(){
   el.trHint.textContent = v ? `${v.license} ${v.books} livros · ${v.verses.toLocaleString(LOC())} versículos.` : "";
 }
 /* ---------- Tema ---------- */
-/* quatro aparências em ciclo: Dia (light) → Noite (dark) → Oliveira (verde claro) → Céu (azul claro) → Dia. O botão mostra a próxima. */
+/* cinco aparências em ciclo: Dia (light) → Noite (dark) → Oliveira (verde claro) → Céu (azul claro) → Branco → Dia. O botão mostra a próxima. */
 const TEMAS = { light:{ prox:"dark", ic:"#i-moon", lb:"Noite", tt:"Modo noite (escuro)", cor:"#1c2747" },
                 dark:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#12172a" },
                 oliveira:{ prox:"ceu", ic:"#i-cloud", lb:"Céu", tt:"Modo Céu (azul claro)", cor:"#24603f" },
-                ceu:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#1f5f99" } };
+                ceu:{ prox:"branco", ic:"#i-sun", lb:"Branco", tt:"Modo Branco (fundo branco)", cor:"#1f5f99" },
+                branco:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#ffffff" } };
 function applyTheme(t){
   if(!TEMAS[t]) t="light";
   const T=TEMAS[t];
@@ -4052,11 +4065,16 @@ el.dlgClose.addEventListener("click",()=>{ if(el.dlg.classList.contains("as-view
 
 /* ---------- Favoritos ---------- */
 const isFav = v => state.favorites.some(f=>f.key===favKey(v));
+/* Estrela dos cartões diários (Texto do dia, da noite, Devocional): fica marcada quando o texto está nos favoritos */
+function favDiaSync(){ document.querySelectorAll('[data-day="fav"]').forEach(b=>{ let x=b.parentElement; while(x && !(x._ps && x._p)) x=x.parentElement; if(!x) return;
+  const p=x._p, on=isFav({ t:x._ps.t, b:p.b, c:p.c, v:p.v1 }); b.setAttribute("aria-pressed", on);
+  }); }
+{ let fdq=0; new MutationObserver(()=>{ if(fdq) return; fdq=requestAnimationFrame(()=>{ fdq=0; favDiaSync(); }); }).observe(document.body,{ childList:true, subtree:true }); }
 function toggleFav(v){
   const k=favKey(v);
   if(isFav(v)){ state.favorites=state.favorites.filter(f=>f.key!==k); toast("Removido dos favoritos."); }
   else { state.favorites.unshift({ key:k, t:v.t, b:v.b, c:v.c, v:v.v, text:v.text }); toast("Adicionado aos favoritos."); }
-  store.set("favorites", state.favorites);
+  store.set("favorites", state.favorites); favDiaSync();
   document.querySelectorAll(`.card[data-key="${CSS.escape(k)}"] [data-act="fav"]`).forEach(b=>{
     const on=isFav(v); b.setAttribute("aria-pressed",on);
     b.lastChild.textContent = on?"Favorito":"Favoritar";
@@ -7666,8 +7684,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.46.1";
+const APP_VERSION = "3.47.0";
 const CHANGELOG = [
+  { v:"3.47.0", d:"novembro de 2026", items:["Nova aparência Branco: fundo totalmente branco, limpo e claro. Agora são cinco opções (Dia, Noite, Oliveira, Céu e Branco): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema.","A estrela de favoritos no Texto do dia, Texto da noite e Devocional agora fica marcada (dourada) quando o texto está nos seus favoritos."] },
   { v:"3.46.1", d:"novembro de 2026", items:["Fotos do Texto do dia e da noite mais neutras e calmas (céu, mar, névoa, campos, dunas), levemente desfocadas e escurecidas, para o versículo aparecer bem."] },
   { v:"3.46.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite agora aparecem sobre uma foto real de um lugar lindo ou histórico (Jerusalém, Mar da Galileia, Alpes, Alasca, Amazônia, Cataratas do Iguaçu e do Niágara e outras maravilhas do mundo), com o crédito do fotógrafo. Toque na foto para postar no Instagram ou no Facebook, ou para baixar a imagem."] },
   { v:"3.45.0", d:"novembro de 2026", items:["Nova aparência Céu: um azul claro e sereno, com o dourado do farol. Agora são quatro opções (Dia, Noite, Oliveira e Céu): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema."] },
