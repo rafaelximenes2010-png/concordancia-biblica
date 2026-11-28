@@ -1712,7 +1712,7 @@ body.has-mini{padding-bottom:84px}
 .mp-skip{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f4ead2;font-size:12px;font-weight:700;cursor:pointer}
 .mp-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f4ead2;cursor:pointer}
 /* ---------- Ouvir (Spotify) ---------- */
-.sp-now{position:sticky;top:6px;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin-bottom:14px}
+.sp-now{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin-bottom:14px}
 .sp-now-h{display:flex;align-items:center;gap:8px;margin:0 2px 6px;font-size:13px}
 .sp-now-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-frame{width:100%;border:0;border-radius:12px;display:block;background:var(--surface-2)}
@@ -1733,7 +1733,7 @@ body.has-mini{padding-bottom:84px}
 .sp-app{margin:10px 0 0}
 .sp-lg-ok{background:none;border:0;color:var(--ink-2);font-size:13px;cursor:pointer;justify-self:center}
 .sp-full{font-size:11px;font-weight:700;color:#fff;background:#1f8a4c;border-radius:999px;padding:2px 8px;margin-left:4px}
-.sp-hinos{padding:8px 8px 10px}.sp-arr{display:flex;align-items:center;gap:10px;margin:2px 4px 10px;font-weight:700;font-size:14px;color:var(--ink-2)}.sp-arr select{flex:1;font:600 16px/1.2 var(--font-ui);padding:10px 34px 10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23667%27 stroke-width=%273%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);-webkit-appearance:none;appearance:none}.sp-hl{list-style:none;margin:6px 0 0;padding:0}
+.sp-hinos{padding:8px 8px 10px}.sp-hinos .da-bar{position:relative;top:auto;z-index:1}.sp-arr{display:flex;align-items:center;gap:10px;margin:2px 4px 10px;font-weight:700;font-size:14px;color:var(--ink-2)}.sp-arr select{flex:1;font:600 16px/1.2 var(--font-ui);padding:10px 34px 10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23667%27 stroke-width=%273%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);-webkit-appearance:none;appearance:none}.sp-hl{list-style:none;margin:6px 0 0;padding:0}
 .sp-h{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--border);padding:9px 6px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
 .sp-h .sp-hn{width:22px;text-align:center;color:var(--ink-3);font-size:13px;flex:none}.sp-h .sp-ht{flex:1;min-width:0;display:flex;flex-direction:column}
 .sp-h .sp-ht small{color:var(--ink-2);font-size:12px}.sp-h .icon{color:var(--ink-3);fill:currentColor;stroke:none;width:16px;height:16px}
@@ -7816,8 +7816,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.49.0";
+const APP_VERSION = "3.49.1";
 const CHANGELOG = [
+  { v:"3.49.1", d:"novembro de 2026", items:["Ouvir: o tocador dos hinos e o do Spotify ficam parados no lugar ao rolar a tela, sem um passar por cima do outro."] },
   { v:"3.49.0", d:"novembro de 2026", items:["Hinos do SOLA em quatro arranjos: órgão, coro a capela, órgão e coro, e orquestra. Escolha na seta “Arranjo” em Estudos → Ouvir; são 10 hinos em cada um, todos sobre as harmonizações de J. S. Bach, em domínio público."] },
   { v:"3.48.4", d:"novembro de 2026", items:["Ouvir abre sem a tela pular: os hinos aparecem na hora e o quadro “Adicionar do Spotify” só aparece, já no lugar certo, quando a lista termina de carregar."] },
   { v:"3.48.3", d:"novembro de 2026", items:["Ouvir mais estável: os hinos agora tocam direto do servidor, sem travar, pular ou parar no meio no iPhone."] },
