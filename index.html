@@ -4078,7 +4078,8 @@ const isFav = v => state.favorites.some(f=>f.key===favKey(v));
 function favDiaSync(){ document.querySelectorAll('[data-day="fav"]').forEach(b=>{ let x=b.parentElement; while(x && !(x._ps && x._p)) x=x.parentElement; if(!x) return;
   const p=x._p, on=isFav({ t:x._ps.t, b:p.b, c:p.c, v:p.v1 }); b.setAttribute("aria-pressed", on);
   }); }
-{ let fdq=0; new MutationObserver(()=>{ if(fdq) return; fdq=requestAnimationFrame(()=>{ fdq=0; favDiaSync(); }); }).observe(document.body,{ childList:true, subtree:true }); }
+{ let fdq=0; const tem=n=>n.nodeType===1 && (n.matches('[data-day="fav"]') || n.querySelector('[data-day="fav"]'));
+  new MutationObserver(ms=>{ if(fdq) return; if(!ms.some(m=>[...m.addedNodes].some(tem))) return; fdq=requestAnimationFrame(()=>{ fdq=0; favDiaSync(); }); }).observe(document.body,{ childList:true, subtree:true }); }
 function toggleFav(v){
   const k=favKey(v);
   if(isFav(v)){ state.favorites=state.favorites.filter(f=>f.key!==k); toast("Removido dos favoritos."); }
@@ -7791,8 +7792,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.48.2";
+const APP_VERSION = "3.48.3";
 const CHANGELOG = [
+  { v:"3.48.3", d:"novembro de 2026", items:["Ouvir mais estável: os hinos agora tocam direto do servidor, sem travar, pular ou parar no meio no iPhone."] },
   { v:"3.48.2", d:"novembro de 2026", items:["Os botões do Spotify voltaram a abrir o próprio app do Spotify, com as músicas completas."] },
   { v:"3.48.1", d:"novembro de 2026", items:["Bíblia em 1 ano: botões para trocar entre a ordem canônica e a cronológica quando quiser, guardando o progresso de cada uma."] },
   { v:"3.48.0", d:"novembro de 2026", items:["Novo plano Bíblia em 1 ano (Estudos → Planos): a Bíblia inteira em 365 dias, em ordem canônica ou cronológica, com marcação de cada capítulo e do dia lido e nota de honra ao terminar.","Links que abrem direto no versículo: ao compartilhar um texto, quem recebe abre o SOLA já na passagem, com o convite para instalar.","Sincronização entre aparelhos (opcional) em Configurações: notas, favoritos, grifos, planos e conquistas guardados na nuvem com um código secreto, sem senha e sem e-mail.","Contagem anônima de uso (quais telas são abertas), para decidir as próximas melhorias. Pode ser desligada em Configurações → Meus dados."] },
