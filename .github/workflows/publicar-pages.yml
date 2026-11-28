@@ -13,5 +13,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Teste automático (se falhar, o app não é publicado)
+        run: |
+          pip install -q playwright
+          python3 tests/smoke.py
       - name: Atualizar gh-pages com o conteúdo do main
         run: git push --force origin HEAD:refs/heads/gh-pages

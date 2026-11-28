@@ -102,3 +102,8 @@ Cada mês tem um arquivo `devocionais/AAAA-MM.json` com um devocional por dia (`
 - **Sincronização** (`Sync`): código secreto, rota `POST /sync` no Worker (um Durable Object por código). Sem e-mail e sem senha.
 - **Uso anônimo** (`Uso`): rota `POST /stat` no Worker; resumo em `site/uso.html`.
 - As rotas `/sync` e `/stat` só funcionam depois de publicar o `tradutor/worker.js` atualizado.
+
+## Teste automático antes de publicar
+- A cada envio ao `main`, o GitHub roda `tests/smoke.py`: abre o app num navegador de celular e confere Início, Bíblia, link do versículo, Busca, Planos/Bíblia em 1 ano, Ouvir (hinos e arranjos), Configurações, os 5 temas e as demais telas, além de qualquer erro de JavaScript.
+- **Se algo falhar, o site não é atualizado**: o app no ar continua na versão anterior, que funcionava. O erro aparece em GitHub › Actions › “Publicar app no GitHub Pages”.
+- Para rodar no computador: `pip install playwright` e `python3 tests/smoke.py`.
