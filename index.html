@@ -1567,6 +1567,7 @@ dialog.reader.has-sel .reader-nav{display:none}
 .devo-qs{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1px dashed var(--gold)}
 .devo-qs ol{margin:0;padding-left:22px;font-family:var(--font-text);font-size:17px;line-height:1.65}
 .devo-qs li{margin:0 0 8px}.devo-qs li:last-child{margin:0}
+.ba-ordem{display:flex;gap:6px;margin-top:14px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}.ba-ordem .btn{flex:1;justify-content:center;border:0;background:transparent}.ba-ordem .btn.on{background:var(--accent);color:var(--accent-ink)}
 .ba-card{flex-direction:row!important;align-items:center;gap:0}.ba-card .ba-ic{flex:none;display:grid;place-items:center;width:64px;align-self:stretch;background:var(--accent);color:var(--accent-ink)}.ba-card .ba-ic .icon{width:28px;height:28px}.ba-card .pl-tx{flex:1}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pl-card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;color:inherit;font:inherit}
@@ -5839,7 +5840,9 @@ async function baOpen(){
     <p class="muted" style="margin:0">${f.size} de 365 dias lidos${hj+1-f.size>1?` · hoje é o dia ${hj+1}`:""}</p><span class="pl-bar"><i style="width:${pct}%"></i></span>
     <div class="row-actions" style="margin-top:12px"><button type="button" class="btn btn-primary" data-baday="${nx}">${f.size>=365?"Ler de novo":"Leitura de hoje · dia "+(nx+1)}</button>
     ${f.size>=365?`<button type="button" class="btn btn-sm" data-hnopen="biblia-ano-${v.modo}"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Ver nota de honra</button>`:""}
-    <button type="button" class="btn btn-sm btn-ghost" data-bareset>Recomeçar ou trocar a ordem</button></div></div>
+    </div>
+    <div class="ba-ordem" role="group" aria-label="Ordem de leitura">${Object.entries(BA.MODOS).map(([k,m])=>`<button type="button" class="btn btn-sm${k===v.modo?" on":""}" data-batroca="${k}" aria-pressed="${k===v.modo}">${esc(m.t)}</button>`).join("")}</div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Pode trocar quando quiser: o progresso de cada ordem fica guardado. <button type="button" class="link-btn" data-bareset>Recomeçar do zero</button></p></div>
     ${D.slice(0,mostrar+1).map((chs,i)=>`<button type="button" class="pl-day${f.has(i)?" done":""}" data-baday="${i}"><span class="pl-n">${f.has(i)?'<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>':i+1}</span><span class="pl-dt"><b>Dia ${i+1}${i===hj?" · hoje":""} <small style="font-weight:400">${esc(data(i))}</small></b><small>${esc(BA.rotulo(chs))}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("")}
     ${mostrar<364?`<button type="button" class="btn btn-sm" data-bamais="${mostrar}" style="margin-top:8px">Ver todos os 365 dias</button>`:""}`;
 }
@@ -5862,7 +5865,7 @@ function baMarca(i,on){ const v=BA.st(); if(!v) return; const f=BA.feitos(v); on
     if(f.size>=365 && !v.fim){ v.fim=todayKey(new Date()); BA.set(v); Honra.dar("biblia-ano-"+v.modo); return baOpen(); } }
 }
 $("#plBox").addEventListener("click",e=>{
-  const t=e.target.closest("[data-baopen],[data-bastart],[data-baday],[data-baler],[data-badone],[data-baundo],[data-bareset],[data-bamais]"); if(!t) return;
+  const t=e.target.closest("[data-baopen],[data-bastart],[data-baday],[data-baler],[data-badone],[data-baundo],[data-bareset],[data-bamais],[data-batroca]"); if(!t) return;
   e.stopPropagation();
   if(t.dataset.baopen!=null) return baOpen();
   if(t.dataset.bastart){ BA.set({ modo:t.dataset.bastart, ini:todayKey(new Date()), done:[] }); toast("Plano iniciado. Boa leitura!"); return baDay(0); }
@@ -5876,7 +5879,10 @@ $("#plBox").addEventListener("click",e=>{
   if(t.dataset.badone!=null){ const i=+t.dataset.badone, v=BA.st(); const ja=BA.feitos(v).has(i); if(!ja){ baMarca(i,true); toast("Muito bem! Dia "+(i+1)+" lido."); }
     if(BA.st()?.fim && BA.feitos(BA.st()).size>=365) return; return baDay(Math.min(364, BA.proximo(BA.st()))); }
   if(t.dataset.baundo!=null){ baMarca(+t.dataset.baundo,false); return baDay(+t.dataset.baundo); }
-  if(t.dataset.bareset!=null){ if(!confirm("Recomeçar o plano Bíblia em 1 ano? O progresso atual será apagado.")) return; store.set("bibliaAno",null); return baOpen(); }
+  if(t.dataset.batroca){ const v=BA.st(), novo=t.dataset.batroca; if(!v || v.modo===novo) return;
+    const guard=store.get("bibliaAnoModos",{})||{}; guard[v.modo]=v; const outro=guard[novo]||{ modo:novo, ini:todayKey(new Date()), done:[] }; delete guard[novo];
+    store.set("bibliaAnoModos",guard); BA.set(outro); toast(`Agora em ${BA.MODOS[novo].t.toLowerCase()}.`); return baOpen(); }
+  if(t.dataset.bareset!=null){ if(!confirm("Recomeçar o plano Bíblia em 1 ano do zero? O progresso desta ordem será apagado.")) return; store.set("bibliaAno",null); return baOpen(); }
 }, true);
 
 /* =====================================================================
@@ -7789,8 +7795,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.48.0";
+const APP_VERSION = "3.48.1";
 const CHANGELOG = [
+  { v:"3.48.1", d:"novembro de 2026", items:["Bíblia em 1 ano: botões para trocar entre a ordem canônica e a cronológica quando quiser, guardando o progresso de cada uma."] },
   { v:"3.48.0", d:"novembro de 2026", items:["Novo plano Bíblia em 1 ano (Estudos → Planos): a Bíblia inteira em 365 dias, em ordem canônica ou cronológica, com marcação de cada capítulo e do dia lido e nota de honra ao terminar.","Links que abrem direto no versículo: ao compartilhar um texto, quem recebe abre o SOLA já na passagem, com o convite para instalar.","Sincronização entre aparelhos (opcional) em Configurações: notas, favoritos, grifos, planos e conquistas guardados na nuvem com um código secreto, sem senha e sem e-mail.","Louvor tocando dentro do app: “Tocar louvor aqui no SOLA” abre o tocador do Spotify no próprio SOLA, com playlists de louvor em Estudos → Ouvir.","Contagem anônima de uso (quais telas são abertas), para decidir as próximas melhorias. Pode ser desligada em Configurações → Meus dados."] },
   { v:"3.47.0", d:"novembro de 2026", items:["Nova aparência Branco: fundo totalmente branco, limpo e claro. Agora são cinco opções (Dia, Noite, Oliveira, Céu e Branco): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema.","A estrela de favoritos no Texto do dia, Texto da noite e Devocional agora fica marcada (dourada) quando o texto está nos seus favoritos."] },
   { v:"3.46.1", d:"novembro de 2026", items:["Fotos do Texto do dia e da noite mais neutras e calmas (céu, mar, névoa, campos, dunas), levemente desfocadas e escurecidas, para o versículo aparecer bem."] },
@@ -8374,7 +8381,7 @@ $("#cfgWipe").addEventListener("click",()=>{
    Servidor: rota /sync do Worker (tradutor/worker.js), um cofre por código.
    ===================================================================== */
 const Sync = {
-  KEYS:["notesV2","notesDel","favorites","hl","hlText","savedCom","honras","planosProg","planosSalvos","bibliaAno","devoFeitos","studyDays"],
+  KEYS:["notesV2","notesDel","favorites","hl","hlText","savedCom","honras","planosProg","planosSalvos","bibliaAno","bibliaAnoModos","devoFeitos","studyDays"],
   url(){ return TR_PROXY.replace(/\/$/,"")+"/sync"; },
   code(){ return store.get("syncCode",""); },
   mt(){ return store.get("syncMt",{})||{}; },
