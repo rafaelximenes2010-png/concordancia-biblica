@@ -3,28 +3,7 @@
  "grupos": [
   {
    "titulo": "Louvor",
-   "itens": [
-    {
-     "nome": "Música Cristã Reformada",
-     "desc": "Playlist · Projeto Sola, Ipalpha, Dort, Hélvio Sodré e outros",
-     "url": "https://open.spotify.com/playlist/0CgoygabpFEtMRcyKswyj8"
-    },
-    {
-     "nome": "Louvor e Adoração",
-     "desc": "Playlist · louvores para o devocional",
-     "url": "https://open.spotify.com/playlist/4zAsoMuYnI86Z9kThONwSm"
-    },
-    {
-     "nome": "FÉ | Louvor e Adoração",
-     "desc": "Playlist · sempre atualizada",
-     "url": "https://open.spotify.com/playlist/0DVMWD6VHlcy9G8zhdCr3L"
-    },
-    {
-     "nome": "Cânticos Espirituais",
-     "desc": "Playlist · cânticos e hinos cantados nas igrejas",
-     "url": "https://open.spotify.com/playlist/5molHrcwdEyBwUMwm839N4"
-    }
-   ],
+   "itens": [],
    "icone": "g-louvor",
    "cor": "#1f8a4c"
   },

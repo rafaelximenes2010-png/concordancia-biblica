@@ -7161,10 +7161,6 @@ async function spPlay(k,nome){ const [type,id]=k.split(":"); SP.cur={ k, type, i
   }catch(e){ SP.ctl=null;   // sem a API: tocador simples
     host.innerHTML=`<iframe class="sp-frame" src="https://open.spotify.com/embed/${type}/${id}?utm_source=sola" height="${spHeight(type)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify: ${esc(nome)}"></iframe>`; }
   $("#spNow").scrollIntoView({ behavior:"smooth", block:"start" }); }
-/* "Tocar louvor aqui no SOLA": abre Ouvir e toca a primeira playlist de Louvor (ou a última que a pessoa ouviu) */
-document.addEventListener("click",async e=>{ const b=e.target.closest("[data-sptocar]"); if(!b) return; e.preventDefault();
-  const D=await spLoad(), g=(D.grupos||[]).find(x=>x.titulo==="Louvor"), it=(g&&g.itens||[]).find(x=>spParse(x.url)); if(!it){ toast("Ainda não há playlists de louvor na lista."); return; }
-  const p=spParse(it.url); showView("ouvir"); setTimeout(()=>spPlay(p.type+":"+p.id, it.nome),350); });
 function spPauseAll(){ try{ SP.ctl && SP.ctl.pause(); }catch(e){} }
 function spClose(){ spPauseAll(); try{ SP.ctl && SP.ctl.destroy(); }catch(e){} SP.ctl=null; SP.cur=null; $("#spNow").innerHTML=""; spPaintNow(); document.querySelectorAll(".sp-it.on").forEach(c=>c.classList.remove("on")); }
 // quando qualquer áudio do SOLA começa, o Spotify pausa
@@ -7795,10 +7791,11 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.48.1";
+const APP_VERSION = "3.48.2";
 const CHANGELOG = [
+  { v:"3.48.2", d:"novembro de 2026", items:["Os botões do Spotify voltaram a abrir o próprio app do Spotify, com as músicas completas."] },
   { v:"3.48.1", d:"novembro de 2026", items:["Bíblia em 1 ano: botões para trocar entre a ordem canônica e a cronológica quando quiser, guardando o progresso de cada uma."] },
-  { v:"3.48.0", d:"novembro de 2026", items:["Novo plano Bíblia em 1 ano (Estudos → Planos): a Bíblia inteira em 365 dias, em ordem canônica ou cronológica, com marcação de cada capítulo e do dia lido e nota de honra ao terminar.","Links que abrem direto no versículo: ao compartilhar um texto, quem recebe abre o SOLA já na passagem, com o convite para instalar.","Sincronização entre aparelhos (opcional) em Configurações: notas, favoritos, grifos, planos e conquistas guardados na nuvem com um código secreto, sem senha e sem e-mail.","Louvor tocando dentro do app: “Tocar louvor aqui no SOLA” abre o tocador do Spotify no próprio SOLA, com playlists de louvor em Estudos → Ouvir.","Contagem anônima de uso (quais telas são abertas), para decidir as próximas melhorias. Pode ser desligada em Configurações → Meus dados."] },
+  { v:"3.48.0", d:"novembro de 2026", items:["Novo plano Bíblia em 1 ano (Estudos → Planos): a Bíblia inteira em 365 dias, em ordem canônica ou cronológica, com marcação de cada capítulo e do dia lido e nota de honra ao terminar.","Links que abrem direto no versículo: ao compartilhar um texto, quem recebe abre o SOLA já na passagem, com o convite para instalar.","Sincronização entre aparelhos (opcional) em Configurações: notas, favoritos, grifos, planos e conquistas guardados na nuvem com um código secreto, sem senha e sem e-mail.","Contagem anônima de uso (quais telas são abertas), para decidir as próximas melhorias. Pode ser desligada em Configurações → Meus dados."] },
   { v:"3.47.0", d:"novembro de 2026", items:["Nova aparência Branco: fundo totalmente branco, limpo e claro. Agora são cinco opções (Dia, Noite, Oliveira, Céu e Branco): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema.","A estrela de favoritos no Texto do dia, Texto da noite e Devocional agora fica marcada (dourada) quando o texto está nos seus favoritos."] },
   { v:"3.46.1", d:"novembro de 2026", items:["Fotos do Texto do dia e da noite mais neutras e calmas (céu, mar, névoa, campos, dunas), levemente desfocadas e escurecidas, para o versículo aparecer bem."] },
   { v:"3.46.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite agora aparecem sobre uma foto real de um lugar lindo ou histórico (Jerusalém, Mar da Galileia, Alpes, Alasca, Amazônia, Cataratas do Iguaçu e do Niágara e outras maravilhas do mundo), com o crédito do fotógrafo. Toque na foto para postar no Instagram ou no Facebook, ou para baixar a imagem."] },
@@ -8236,9 +8233,8 @@ function spotifyBox(theme, ps, inner){
     ["Hinário Novo Cântico", sp("Hinário Novo Cântico")]
   ];
   return `<div class="spotify-box${inner?" inner":""}"><p class="sp-t"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Para cantar sobre este texto<strong class="sp-theme">${esc(theme)}</strong></p>
-    <button type="button" class="btn btn-primary btn-sp" data-sptocar style="width:100%;justify-content:center;margin:0 0 8px"><svg class="icon" aria-hidden="true"><use href="#i-playfill"/></svg>Tocar louvor aqui no SOLA</button>
     <div class="br-links">${links.map(([n,u])=>`<a class="btn btn-sm btn-sp" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join("")}</div>
-    <p class="hint">“Tocar aqui” abre o tocador do Spotify dentro do SOLA (Estudos → Ouvir); os outros botões abrem a busca do Spotify. O tema é sugerido automaticamente; o app não escolhe faixas nem tem vínculo com o Spotify. Avalie as letras à luz das Escrituras.</p></div>`;
+    <p class="hint">Abre a busca do Spotify (no app, se instalado). O tema é sugerido automaticamente; o app não escolhe faixas nem tem vínculo com o Spotify. Avalie as letras à luz das Escrituras.</p></div>`;
 }
 
 /* ---------- Ajuda por seção e explicação dos botões ---------- */
