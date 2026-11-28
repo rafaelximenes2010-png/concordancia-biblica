@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /site/uso.html
+Disallow: /site/enviar-aviso.html
+
+Sitemap: https://solabiblia.net.br/sitemap.xml
