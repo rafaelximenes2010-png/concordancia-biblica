@@ -486,13 +486,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .tx-acts .spotify-box .btn-sp{white-space:normal;justify-content:center;text-align:center;min-height:44px;border-radius:10px}
 /* Paisagem do dia: Texto do dia / da noite sobre foto real (estilo cartão de versículo) */
 .pz{position:relative;display:block;width:100%;min-height:300px;border:0;padding:0;margin:0 0 12px;border-radius:18px;overflow:hidden;background:#2b3a4a;color:#fff;text-align:left;cursor:pointer;font:inherit}
-.pz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.pz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;filter:blur(2.5px) saturate(.8);transform:scale(1.06)}
 .pz-img.ok{opacity:1}
-.pz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.10) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.72) 100%)}
+.pz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,30,.50) 0%,rgba(12,18,30,.42) 45%,rgba(12,18,30,.55) 75%,rgba(12,18,30,.80) 100%)}
 .pz-in{position:relative;z-index:1;padding:20px 20px 46px;display:flex;flex-direction:column;gap:4px;min-height:300px;justify-content:center}
 .pz-k{margin:0;font-size:13px;font-weight:600;opacity:.92;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .pz-ref{margin:0;font-size:17px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.pz-v{margin:8px 0 0;font-family:var(--font-text);font-size:24px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.pz-v{margin:8px 0 0;font-family:var(--font-text);font-size:24px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.45)}
 .pz-bar{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 10px}
 .pz-cr{font-size:10.5px;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pz-go{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 11px}
@@ -5334,22 +5334,19 @@ $("#vcFile").addEventListener("change",e=>{ const f=e.target.files&&e.target.fil
 /* ---------- Paisagem do dia: Texto do dia e Texto da noite sobre fotos reais de lugares lindos e históricos.
    Fotos de qualidade do Wikimedia Commons (com crédito do fotógrafo); um lugar por dia, guardado no aparelho. ---------- */
 const Paisagem={
-  DIA:[["Jerusalém","Jerusalem Old City panorama"],["Cataratas do Iguaçu","Iguazu Falls"],["Alpes suíços","Matterhorn"],["Mar da Galileia","Sea of Galilee"],["Alasca","Denali Alaska"],
-       ["Amazônia","Amazon rainforest river"],["Cataratas do Niágara","Niagara Falls"],["Santorini","Santorini Oia"],["Machu Picchu","Machu Picchu"],["Monte das Oliveiras","Mount of Olives Jerusalem"],
-       ["Grand Canyon","Grand Canyon"],["Dolomitas","Dolomites Tre Cime"],["Cristo Redentor","Christ the Redeemer Rio de Janeiro"],["Petra","Petra Jordan Treasury"],["Fiordes da Noruega","Geirangerfjord"],
-       ["Pirâmides de Gizé","Giza pyramids"],["Torres del Paine","Torres del Paine"],["Lençóis Maranhenses","Lençóis Maranhenses"],["Belém","Bethlehem"],["Lago de Bled","Lake Bled"],
-       ["Muralha da China","Great Wall of China"],["Chapada Diamantina","Chapada Diamantina"],["Monte Fuji","Mount Fuji"],["Deserto da Judeia","Judaean Desert"],["Yosemite","Yosemite Valley"],
-       ["Highlands escocesas","Glencoe Scotland"],["Fernando de Noronha","Fernando de Noronha"],["Lago Moraine","Moraine Lake Banff"],["Capadócia","Cappadocia balloons"],["Monte Sinai","Mount Sinai"]],
-  NOITE:[["Jerusalém ao entardecer","Jerusalem sunset"],["Aurora boreal no Alasca","Aurora borealis Alaska"],["Cataratas do Niágara à noite","Niagara Falls night"],["Mar da Galileia ao pôr do sol","Sea of Galilee sunset"],
-       ["Via Láctea sobre as montanhas","Milky Way mountains night"],["Aurora na Islândia","Aurora borealis Iceland"],["Santorini ao entardecer","Santorini sunset"],["Veneza ao entardecer","Venice sunset"],
-       ["Pôr do sol na Amazônia","Amazon river sunset"],["Monte Fuji ao entardecer","Mount Fuji sunset"],["Wadi Rum à noite","Wadi Rum night"],["Praga à noite","Prague night"],
-       ["Rio de Janeiro ao anoitecer","Rio de Janeiro Sugarloaf sunset"],["Ilhas Lofoten","Lofoten aurora"],["Torre de Davi à noite","Tower of David Jerusalem night"],["Grand Canyon ao pôr do sol","Grand Canyon sunset"],
-       ["Alpes ao anoitecer","Alps sunset"],["Paris ao anoitecer","Paris Seine night"]],
+  /* Cenas neutras e calmas (céu, mar, névoa, campos, dunas): pouco detalhe atrás do texto */
+  DIA:[["Céu com nuvens","cumulus clouds blue sky"],["Mar calmo","calm sea horizon"],["Névoa nas montanhas","misty mountains layers"],["Campo de trigo","wheat field sky"],["Dunas do deserto","sand dunes desert"],
+       ["Lago sereno","calm lake reflection mist"],["Lençóis Maranhenses","Lençóis Maranhenses dunes"],["Mar da Galileia","Sea of Galilee calm"],["Horizonte no oceano","ocean horizon"],["Colinas verdes","green rolling hills"],
+       ["Deserto da Judeia","Judaean Desert"],["Nascer do sol nas nuvens","sunrise above clouds"],["Neblina na floresta","foggy forest"],["Praia deserta","empty beach sea"],["Salar de Uyuni","Salar de Uyuni reflection"],
+       ["Campo de lavanda","lavender field"],["Neve nas montanhas","snowy mountains minimal"],["Vale enevoado","misty valley morning"],["Céu do Alasca","Alaska lake mountains calm"],["Mar Morto","Dead Sea shore"]],
+  NOITE:[["Céu estrelado","starry night sky"],["Pôr do sol no mar","sunset over sea"],["Crepúsculo","twilight sky"],["Mar da Galileia ao entardecer","Sea of Galilee sunset"],
+       ["Via Láctea","Milky Way night sky"],["Aurora boreal","aurora borealis sky"],["Lua sobre o mar","moon over sea"],["Entardecer no deserto","desert dunes sunset"],
+       ["Lago ao anoitecer","lake dusk calm"],["Nuvens ao pôr do sol","sunset clouds"],["Horizonte ao anoitecer","dusk horizon ocean"],["Lua cheia","full moon sky"]],
   mem:{}, imgs:{},
   dia(d){ const x=new Date(d); x.setHours(12,0,0,0); return Math.floor(x.getTime()/864e5); },
   chave(d,noite){ const x=new Date(d); return (noite?"n":"d")+x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate(); },
   get(d,noite){ const k=this.chave(d,noite); if(this.mem[k]) return this.mem[k];
-    const salvo=store.get("paisagens",{}); if(salvo[k]) return this.mem[k]=Promise.resolve(salvo[k]);
+    const salvo=store.get("paisagens2",{}); if(salvo[k]) return this.mem[k]=Promise.resolve(salvo[k]);
     const L=noite?this.NOITE:this.DIA, n=this.dia(d), [nome,q]=L[((n*7)%L.length+L.length)%L.length];
     return this.mem[k]=(async()=>{
       const busca=async extra=>{ const j=await Lugares.api(`action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q+extra+" filetype:bitmap")}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&iiextmetadatafilter=Artist|LicenseShortName`);
@@ -5359,7 +5356,7 @@ const Paisagem={
         const pg=c[Math.floor(n/L.length)%c.length], ii=pg.imageinfo[0], md=ii.extmetadata||{};
         const autor=Lugares.limpa(md.Artist&&md.Artist.value).slice(0,40), lic=Lugares.limpa(md.LicenseShortName&&md.LicenseShortName.value);
         const r={ nome, url:ii.thumburl, cred:`${nome} · Foto: ${autor||"Wikimedia Commons"}${lic?` · ${lic}`:""} · Wikimedia Commons` };
-        const sv=store.get("paisagens",{}); sv[k]=r; const ks=Object.keys(sv); ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete sv[x]); store.set("paisagens",sv);
+        const sv=store.get("paisagens2",{}); sv[k]=r; const ks=Object.keys(sv); ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete sv[x]); store.set("paisagens2",sv);
         return r; }catch(e){ delete this.mem[k]; return null; } })(); },
   img(url){ return this.imgs[url] || (this.imgs[url]=new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok(im); im.onerror=()=>{ delete this.imgs[url]; no(); }; im.src=url; })); },
   /* HTML do cartão com foto (o texto aparece na hora; a foto entra assim que carregar) */
@@ -7669,8 +7666,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.46.0";
+const APP_VERSION = "3.46.1";
 const CHANGELOG = [
+  { v:"3.46.1", d:"novembro de 2026", items:["Fotos do Texto do dia e da noite mais neutras e calmas (céu, mar, névoa, campos, dunas), levemente desfocadas e escurecidas, para o versículo aparecer bem."] },
   { v:"3.46.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite agora aparecem sobre uma foto real de um lugar lindo ou histórico (Jerusalém, Mar da Galileia, Alpes, Alasca, Amazônia, Cataratas do Iguaçu e do Niágara e outras maravilhas do mundo), com o crédito do fotógrafo. Toque na foto para postar no Instagram ou no Facebook, ou para baixar a imagem."] },
   { v:"3.45.0", d:"novembro de 2026", items:["Nova aparência Céu: um azul claro e sereno, com o dourado do farol. Agora são quatro opções (Dia, Noite, Oliveira e Céu): toque no botão de tema no topo para alternar, ou escolha em Configurações → Tema."] },
   { v:"3.44.0", d:"novembro de 2026", items:["Nova aparência Oliveira: um verde-menta claro e calmo para leitura longa, além de Dia e Noite. Toque no botão de tema no topo para alternar entre as três, ou escolha em Configurações → Tema."] },
