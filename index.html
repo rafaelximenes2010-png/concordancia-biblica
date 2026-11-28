@@ -154,7 +154,7 @@ html.by-pointer :focus-visible{outline:none}
 .share-opts{display:flex;flex-direction:column;gap:8px}
 /* Compartilhe o SOLA e Meu devocional diário */
 .inv-card{margin:0 0 14px;padding:26px 20px 20px;border-radius:22px;text-align:center;color:#f4ead2;
-  background:radial-gradient(120% 90% at 50% 0%,#22396a 0%,#132447 55%,#0f1b33 100%);box-shadow:0 14px 32px rgba(15,27,51,.28)}
+  background:radial-gradient(120% 90% at 50% 0%,var(--deep-c) 0%,var(--deep-b) 55%,var(--deep-e) 100%);box-shadow:0 14px 32px rgba(15,27,51,.28)}
 .inv-card img{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .inv-brand{margin:10px 0 2px}.inv-brand b{display:block;font:800 30px/1 var(--font-ui);letter-spacing:.24em;color:#fff}
 .inv-brand span{display:block;margin-top:4px;font:700 11px/1 var(--font-ui);letter-spacing:.22em;color:#e1b553}
@@ -175,7 +175,7 @@ html.by-pointer :focus-visible{outline:none}
 .inv-qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .inv-qr img{border-radius:12px;border:1px solid var(--border);background:#fff;padding:6px}
 .md-hero{text-align:center;padding:26px 20px 22px;margin:0 0 14px;border-radius:22px;color:#f4ead2;
-  background:radial-gradient(120% 90% at 50% 0%,#22396a 0%,#132447 55%,#0f1b33 100%)}
+  background:radial-gradient(120% 90% at 50% 0%,var(--deep-c) 0%,var(--deep-b) 55%,var(--deep-e) 100%)}
 .md-hero img{border-radius:16px}
 .md-hero h2{font:600 28px/1.15 var(--font-text);color:#fff;margin:4px 0 8px}
 .md-hero p{color:#d7deeb;margin:0 0 16px}
@@ -574,7 +574,7 @@ dialog.note-dlg{max-width:620px}
 .hc-pv{gap:8px!important}
 .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pv-head h3{margin:0}
 .pv-cfg{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;font-weight:700;font-size:11.5px;cursor:pointer}
-.pv-hero{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,#22396a,#132447);color:#fff}
+.pv-hero{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;cursor:pointer;border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,var(--deep-c),var(--deep-b));color:#fff}
 .pv-hero-t{flex:1;display:flex;flex-direction:column;min-width:0}
 .pv-hero-t small{font-size:11.5px;color:#c9d4ea}
 .pv-hero-t b{font-size:16px}
@@ -894,6 +894,15 @@ details.st-group:not([open])>summary.st-h{background:var(--surface);border:1px s
    ========================================================= */
 :root{ --gold:#b8892f; --gold-soft:#f3e2bb; --coral:#8c2f39; --sage:#4f7a63; --sage-soft:#e6efe9; --sky:#3f6c99; --sky-soft:#e6eef7; --plum:#5e4a72;
        --hero-a:#1c2747; --hero-b:#2b3a67; --radius:12px }
+/* Tons profundos dos cartões escuros (versículo, frase do dia, tocadores): acompanham a aparência */
+:root{ --deep-a:#13213a; --deep-b:#132447; --deep-c:#22396a; --deep-d:#1e3157; --deep-e:#0f1b33 }
+[data-theme="oliveira"]{ --hero-a:#1d4a33; --hero-b:#2f6e4d; --deep-a:#10291c; --deep-b:#143823; --deep-c:#25573b; --deep-d:#1b4630; --deep-e:#0b1f15;
+  --gold:#c9962e; --gold-soft:#f3e7c8; --sage:#3f8f68; --sage-soft:#dcefe3; --sky:#3f7fae; --sky-soft:#e0edf6; --coral:#b8573e; --plum:#7d5a92 }
+[data-theme="ceu"]{ --hero-a:#164b80; --hero-b:#2b6fb0; --deep-a:#0e2540; --deep-b:#113056; --deep-c:#1f5288; --deep-d:#1a426e; --deep-e:#0a1b31;
+  --gold:#d9a13a; --gold-soft:#fbefd2; --sage:#4f9a78; --sage-soft:#e0f0e8; --sky:#2f7cc4; --sky-soft:#dbeaf8; --coral:#c9603f; --plum:#7d5a92 }
+[data-theme="branco"]{ --hero-a:#1c2747; --hero-b:#2f4378; --sky-soft:#eef3fb; --sage-soft:#eef6f1; --gold-soft:#fbf3df }
+[data-theme="branco"] .card,[data-theme="branco"] .home-card,[data-theme="branco"] .pl-card,[data-theme="branco"] .pl-day{box-shadow:0 1px 2px rgba(26,31,51,.05),0 6px 20px rgba(26,31,51,.07)}
+[data-theme="oliveira"] body,[data-theme="ceu"] body{background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.55),transparent 60%);background-attachment:fixed}
 [data-theme="dark"]{ --coral:#d8848c; --gold:#d9b25f; --sage:#8fb8a1; --plum:#b9a3cc; --gold-soft:#3a3420; --sage-soft:#1f3a30; --sky:#7fb0ea; --sky-soft:#1d2d47 }
 .hero h2,.view-head h2,.home-card h3,.day-ref,.brand span,.bp-card h3,.note-card h3{font-family:var(--font-text);font-weight:600;letter-spacing:.1px}
 .hero{border-radius:16px}
@@ -1367,7 +1376,7 @@ dialog.drawer.closing .cd-panel{animation:cdOut .18s ease-in forwards}
 .brand .brand-sub{font:700 10.5px/1.2 system-ui,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text);margin-top:3px}
 [data-theme="dark"] .brand .brand-name{color:#f4f1ea}
 /* Versículo central */
-.sola-verse{margin:0 0 14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#132447,#22396a);color:#f4f1ea;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(19,36,71,.22)}
+.sola-verse{margin:0 0 14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--deep-b),var(--deep-c));color:#f4f1ea;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(19,36,71,.22)}
 .sola-verse::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(255,214,120,.35),transparent 65%)}
 .sola-verse blockquote{margin:0;font:italic 19px/1.5 var(--font-text);position:relative;z-index:1}
 .sola-verse figcaption{margin-top:6px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e1b553;position:relative;z-index:1}
@@ -1576,7 +1585,7 @@ dialog.reader.has-sel .reader-nav{display:none}
 .devo-qs ol{margin:0;padding-left:22px;font-family:var(--font-text);font-size:17px;line-height:1.65}
 .devo-qs li{margin:0 0 8px}.devo-qs li:last-child{margin:0}
 .ba-ordem{display:flex;gap:6px;margin-top:14px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}.ba-ordem .btn{flex:1;justify-content:center;border:0;background:transparent}.ba-ordem .btn.on{background:var(--accent);color:var(--accent-ink)}
-.ba-card{flex-direction:row!important;align-items:center;gap:0}.ba-card .ba-ic{flex:none;display:grid;place-items:center;width:64px;align-self:stretch;background:var(--accent);color:var(--accent-ink)}.ba-card .ba-ic .icon{width:28px;height:28px}.ba-card .pl-tx{flex:1}
+.ba-card .pl-art svg{display:block;width:100%;height:118px}.ba-head .pl-art svg{display:block;width:100%;height:auto;border-radius:14px}.ba-grid{grid-template-columns:1fr}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pl-card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;color:inherit;font:inherit}
 .pl-card .pl-art svg{display:block;width:100%;height:110px}
@@ -1588,7 +1597,7 @@ dialog.reader.has-sel .reader-nav{display:none}
 .pl-day .pl-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--gold-soft);color:var(--gold-text)}
 .pl-day.done .pl-n{background:var(--gold);color:#fff}
 .pl-day span.pl-dt{flex:1;min-width:0}.pl-day small{display:block;color:var(--ink-2)}
-.devo-close{margin:14px 0;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#132447,#22396a);color:#f1ece0}
+.devo-close{margin:14px 0;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--deep-b),var(--deep-c));color:#f1ece0}
 .devo-close h4{margin:0 0 8px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e1b553}
 .devo-close p{margin:0;font:italic 17.5px/1.7 var(--font-text)}
 dialog.car-mode{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));border:0;
@@ -1649,7 +1658,7 @@ dialog.car-mode[open]{display:flex}
 .devo-art{margin:-4px -4px 6px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);line-height:0}
 .devo-art-svg{width:100%;height:auto;display:block}
 .inv-big.md-done{background:#6b7d6e !important}
-.da-bar{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#13213a,#1e3157);color:#f4ead2;position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px rgba(10,20,40,.18)}
+.da-bar{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,var(--deep-a),var(--deep-d));color:#f4ead2;position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px rgba(10,20,40,.18)}
 .da-play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#e1b553;display:grid;place-items:center;cursor:pointer}
 .da-play svg{width:22px;height:22px;fill:#13213a}
 .da-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1676,14 +1685,14 @@ dialog.car-mode[open]{display:flex}
 .art-links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border)}
 .art-links h3{width:100%;margin:0 0 2px;font-size:16px}
 .welcome{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:60;display:flex;align-items:center;gap:12px;
-  padding:12px 18px 12px 12px;border-radius:18px;background:linear-gradient(135deg,#13213a,#1e3157);color:#f4ead2;box-shadow:0 10px 30px rgba(10,20,40,.35);
+  padding:12px 18px 12px 12px;border-radius:18px;background:linear-gradient(135deg,var(--deep-a),var(--deep-d));color:#f4ead2;box-shadow:0 10px 30px rgba(10,20,40,.35);
   width:max-content;max-width:calc(100vw - 28px);transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .4s;opacity:0}
 .welcome.show{transform:translate(-50%,0);opacity:1}
 .welcome img{border-radius:10px;flex:none}
 .welcome div{display:flex;flex-direction:column;gap:2px}
 .welcome b{font-size:16px}.welcome small{font-size:13px;color:#cfd7e6}
 .full-player{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,#1e3157 0%,#13213a 70%);color:#f4ead2;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  background:linear-gradient(180deg,var(--deep-d) 0%,var(--deep-a) 70%);color:#f4ead2;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .full-player.open{transform:translateY(0)}
 .full-player[hidden]{display:none}
 .fp-top{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#cfd7e6}
@@ -1700,7 +1709,7 @@ dialog.car-mode[open]{display:flex}
 .fp-open{margin-bottom:auto;background:rgba(255,255,255,.1)!important;color:#f4ead2!important;border-color:rgba(255,255,255,.2)!important}
 .upd-bar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:65;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:#13213a;color:#f4ead2;box-shadow:0 10px 26px rgba(10,20,40,.35);font-size:14px;max-width:calc(100vw - 20px)}
 .upd-x{border:0;background:none;color:#cfd7e6;font-size:16px;cursor:pointer}
-.mini-player{position:fixed;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:linear-gradient(135deg,#13213a,#1e3157);color:#f4ead2;box-shadow:0 8px 24px rgba(10,20,40,.3);max-width:560px;margin:0 auto}
+.mini-player{position:fixed;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:linear-gradient(135deg,var(--deep-a),var(--deep-d));color:#f4ead2;box-shadow:0 8px 24px rgba(10,20,40,.3);max-width:560px;margin:0 auto}
 .mini-player[hidden]{display:none}
 body.has-mini{padding-bottom:84px}
 @media (max-width:899px){ .mini-player{bottom:calc(74px + env(safe-area-inset-bottom))} }
@@ -1918,7 +1927,7 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
   #appHeader .header-tools>#instTop{flex:1.3 1 0;height:62px!important;border-radius:16px!important;padding:6px 4px!important;font-size:12px!important;flex-direction:column;gap:4px}
 }
 .frase-dia{margin:0 0 14px;padding:22px 20px 18px;border-radius:18px;text-align:center;position:relative;overflow:hidden;color:#f4f1ea;
-  background:radial-gradient(120% 90% at 50% 0%,rgba(225,181,83,.22),transparent 55%),linear-gradient(160deg,#101d3b,#1d3263);box-shadow:0 8px 22px rgba(19,36,71,.28)}
+  background:radial-gradient(120% 90% at 50% 0%,rgba(225,181,83,.22),transparent 55%),linear-gradient(160deg,var(--deep-a),var(--deep-d));box-shadow:0 8px 22px rgba(19,36,71,.28)}
 .frase-dia .fd-eyebrow{margin:0 0 10px;font:800 11.5px/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e1b553}
 .frase-dia blockquote{margin:0 auto;max-width:34ch;font:italic 21px/1.5 var(--font-text);color:#fbf8f1}
 .frase-dia figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -1950,7 +1959,7 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 #view-grego .picker-search input{background:transparent}
 .rdx-op.rdx-v5 .rdx-dot,.rdx-sel.rdx-v5 .rdx-dot{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx-op.rdx-v6 .rdx-dot,.rdx-sel.rdx-v6 .rdx-dot{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
 .rdx.rdx-v5 .rdx-art{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx.rdx-v6 .rdx-art{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
-.hn-n{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#2b3a67,#132447);color:#f4ead2;font:800 15px system-ui,sans-serif}
+.hn-n{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--deep-c),var(--deep-b));color:#f4ead2;font:800 15px system-ui,sans-serif}
 .hn-row summary{display:flex;align-items:center;gap:12px}.hn-st{margin:0 0 14px;font:400 1.05rem/1.6 Georgia,serif}
 #view-hinario .picker-search{background:var(--surface);border:2px solid var(--gold,#c99a3b);box-shadow:0 2px 10px rgba(201,154,59,.18)}
 #view-hinario .picker-search input{background:transparent}
@@ -5727,7 +5736,7 @@ async function renderPlanos(){
   const of=plOfertados(list).filter(pl=>!fazendo.includes(pl));
   const feitos=list.filter(pl=>(pr[pl.id]?.done||[]).length>=tot(pl) && !of.includes(pl));
   const mName=new Date().toLocaleDateString(LOC(),{month:"long"});
-  box.innerHTML=`${conquistasHtml(list)}<h3 class="st-h" style="margin-top:18px">Leitura da Bíblia</h3><div class="pl-grid">${baCardHtml()}</div>${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
+  box.innerHTML=`${conquistasHtml(list)}<h3 class="st-h" style="margin-top:18px">Leitura da Bíblia <small>a Bíblia inteira em um ano</small></h3><div class="pl-grid">${baCardHtml()}</div>${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
     <h3 class="st-h" style="margin-top:18px">Temas de ${esc(mName)} <small>novos temas todo mês</small></h3><div class="pl-grid">${of.map(plCard).join("")}</div>
     ${feitos.length?`<h3 class="st-h" style="margin-top:18px">Planos concluídos</h3><div class="pl-grid">${feitos.map(plCard).join("")}</div>`:""}`;
 }
@@ -5825,19 +5834,48 @@ const BA = {
   feitos(v){ return new Set((v&&v.done)||[]); },
   proximo(v){ const f=this.feitos(v); for(let i=0;i<365;i++) if(!f.has(i)) return i; return 364; }
 };
+/* Arte da Bíblia em 1 ano: Bíblia aberta sob um arco de 12 meses (os meses já lidos acendem em dourado) e o anel de progresso */
+function baArt(pct, grande){
+  pct=Math.max(0,Math.min(100,pct||0)); const id="ba"+Math.random().toString(36).slice(2,7), cx=200, cy=104, R=72;
+  const meses=Array.from({length:12},(_,i)=>{ const a=Math.PI*(1-(i+.5)/12), x=cx+R*Math.cos(a), y=cy-R*Math.sin(a), on=pct>=((i+1)/12)*100-0.01||(pct>0&&i<Math.ceil(pct/100*12));
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?5.2:4}" fill="${on?"#f2c14e":"rgba(255,255,255,.28)"}"${on?` filter="url(#${id}g)"`:""}/>`; }).join("");
+  const arco=pct>0?(()=>{ const a=Math.PI*(1-pct/100), x=cx+R*Math.cos(a), y=cy-R*Math.sin(a); return `<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`; })():"";
+  const raios=Array.from({length:9},(_,i)=>{ const a=Math.PI*(.12+.76*i/8); return `<line x1="${cx}" y1="${cy-6}" x2="${(cx+150*Math.cos(a)).toFixed(1)}" y2="${(cy-6-150*Math.sin(a)).toFixed(1)}" stroke="url(#${id}r)" stroke-width="${i%2?1:1.6}"/>`; }).join("");
+  return `<svg viewBox="0 0 400 ${grande?150:118}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bíblia em 1 ano${pct?`: ${Math.round(pct)}% lido`:""}" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--deep-c)"/><stop offset="1" style="stop-color:var(--deep-e)"/></linearGradient>
+  <radialGradient id="${id}s" cx="50%" cy="92%" r="60%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#e1b553" stop-opacity=".22"/><stop offset="1" stop-color="#e1b553" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}r" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfc6"/></linearGradient>
+  <filter id="${id}g" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="400" height="${grande?150:118}" fill="url(#${id}b)"/>
+  <g opacity=".5">${Array.from({length:22},(_,i)=>`<circle cx="${(i*73)%400}" cy="${(i*37)%60+6}" r="${i%3?0.8:1.2}" fill="#fff"/>`).join("")}</g>
+  <rect width="400" height="${grande?150:118}" fill="url(#${id}s)"/>${raios}
+  <path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2" stroke-dasharray="2 4"/>${arco}${meses}
+  <g transform="translate(${cx} ${cy+2})">
+    <path d="M0 -16 C-14 -24 -40 -26 -58 -18 L-58 12 C-40 4 -14 6 0 14 Z" fill="url(#${id}p)"/>
+    <path d="M0 -16 C14 -24 40 -26 58 -18 L58 12 C40 4 14 6 0 14 Z" fill="url(#${id}p)"/>
+    <path d="M-58 12 C-40 4 -14 6 0 14 C14 6 40 4 58 12 L58 16 C40 8 14 10 0 18 C-14 10 -40 8 -58 16 Z" fill="#b8892f" opacity=".85"/>
+    <path d="M0 -16 L0 14" stroke="#c9b48a" stroke-width="1.2"/>
+    ${[-46,-38,-30,-22].map((x,k)=>`<path d="M${x} ${-14+k*.6} C${x+10} ${-17+k*.6} ${x+22} ${-16+k*.6} ${x+38-k*8} ${-11+k}" stroke="#c9bfa8" stroke-width=".9" fill="none" opacity=".8"/>`).join("")}
+    ${[8,16,24,32].map((x,k)=>`<path d="M${x-2} ${-11+k} C${x+10} ${-16+k*.6} ${x+22} ${-17+k*.6} ${x+38-k*8} ${-14+k*.6}" stroke="#c9bfa8" stroke-width=".9" fill="none" opacity=".8"/>`).join("")}
+    <path d="M2 -14 L2 22 L5 18 L8 22 L8 -15" fill="#8c2f39"/>
+  </g>
+  ${grande?`<text x="${cx}" y="${cy+40}" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#f2c14e">365 DIAS · 1.189 CAPÍTULOS</text>`:""}
+  </svg>`;
+}
 function baCardHtml(){
   const v=BA.st();
-  if(!v) return `<button type="button" class="pl-card ba-card" data-baopen><span class="ba-ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
-    <span class="pl-tx"><b>Bíblia em 1 ano</b><small>A Bíblia inteira em 365 dias, cerca de 3 capítulos por dia, em ordem canônica ou cronológica.</small></span></button>`;
+  if(!v) return `<button type="button" class="pl-card ba-card" data-baopen><span class="pl-art">${baArt(0)}</span>
+    <span class="pl-tx"><b>Bíblia em 1 ano</b><small>A Bíblia inteira em 365 dias: cerca de 3 capítulos por dia, uns 15 minutos.</small><br><small>Ordem canônica ou cronológica · 365 dias</small></span></button>`;
   const n=BA.feitos(v).size, pct=Math.round(n/365*100), hj=BA.hojeN(v), atras=Math.max(0, hj+1-n);
-  return `<button type="button" class="pl-card ba-card" data-baopen><span class="ba-ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+  return `<button type="button" class="pl-card ba-card" data-baopen>${n?`<span class="pl-save"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>${n>=365?"Concluída":"Em andamento"}</span>`:""}<span class="pl-art">${baArt(pct)}</span>
     <span class="pl-tx"><b>Bíblia em 1 ano</b><small>${esc(BA.MODOS[v.modo].t)} · ${n} de 365 dias${n>=365?" · concluída!":atras>1?` · ${atras} dias para pôr em dia`:""}</small>
     <span class="pl-bar"><i style="width:${pct}%"></i></span></span></button>`;
 }
 async function baOpen(){
   PL.at={ ba:1 }; const box=$("#plBox"), v=BA.st(); window.scrollTo({top:0});
   if(!v){ box.innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
-    <div class="pl-head" style="margin-top:12px"><h3 style="font-size:24px;margin:4px 0 2px">Bíblia em 1 ano</h3>
+    <div class="pl-head ba-head" style="margin-top:12px"><figure class="pl-art" style="margin:0">${baArt(0,true)}</figure><h3 style="font-size:24px;margin:12px 0 2px">Bíblia em 1 ano</h3>
     <p style="font-family:var(--font-text);font-size:17px;line-height:1.65">Ler a Bíblia inteira é como conhecer alguém de verdade: não pelos trechos famosos, mas pela história completa. São cerca de 3 capítulos por dia, uns 15 minutos. Escolha como quer ler:</p></div>
     ${Object.entries(BA.MODOS).map(([k,m])=>`<button type="button" class="pl-day" data-bastart="${k}"><span class="pl-n"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="pl-dt"><b>${esc(m.t)}</b><small>${esc(m.s)}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("")}`;
     return; }
@@ -5845,7 +5883,7 @@ async function baOpen(){
   const ini=new Date(v.ini+"T12:00:00"), data=i=>{ const d=new Date(ini); d.setDate(d.getDate()+i); return d.toLocaleDateString(LOC(),{day:"numeric",month:"short"}); };
   const mostrar=Math.min(364, Math.max(hj, nx)+7);
   box.innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
-    <div class="pl-head" style="margin-top:12px"><h3 style="font-size:24px;margin:4px 0 2px">Bíblia em 1 ano</h3><p class="muted" style="margin:0 0 8px">${esc(BA.MODOS[v.modo].t)} · começou em ${esc(ini.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}))}</p>
+    <div class="pl-head ba-head" style="margin-top:12px"><figure class="pl-art" style="margin:0">${baArt(pct,true)}</figure><h3 style="font-size:24px;margin:12px 0 2px">Bíblia em 1 ano</h3><p class="muted" style="margin:0 0 8px">${esc(BA.MODOS[v.modo].t)} · começou em ${esc(ini.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}))}</p>
     <p class="muted" style="margin:0">${f.size} de 365 dias lidos${hj+1-f.size>1?` · hoje é o dia ${hj+1}`:""}</p><span class="pl-bar"><i style="width:${pct}%"></i></span>
     <div class="row-actions" style="margin-top:12px"><button type="button" class="btn btn-primary" data-baday="${nx}">${f.size>=365?"Ler de novo":"Leitura de hoje · dia "+(nx+1)}</button>
     ${f.size>=365?`<button type="button" class="btn btn-sm" data-hnopen="biblia-ano-${v.modo}"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Ver nota de honra</button>`:""}
@@ -5859,7 +5897,7 @@ function baDay(i){
   const v=BA.st(); if(!v) return baOpen(); i=Math.max(0,Math.min(364,+i)); PL.at={ ba:1, i };
   const chs=BA.dias(v.modo)[i], feito=BA.feitos(v).has(i), lidos=new Set((v.caps||{})[i]||[]);
   $("#plBox").innerHTML=`<button type="button" class="btn btn-sm" data-baopen>‹ Bíblia em 1 ano</button>
-    <div class="day-card" style="margin-top:12px"><p class="devo-series"><span>Bíblia em 1 ano · ${esc(BA.MODOS[v.modo].t)}</span><strong>Dia ${i+1} de 365</strong></p>
+    <div class="day-card" style="margin-top:12px"><figure class="pl-art ba-head" style="margin:0 0 12px">${baArt(BA.feitos(v).size/365*100)}</figure><p class="devo-series"><span>Bíblia em 1 ano · ${esc(BA.MODOS[v.modo].t)}</span><strong>Dia ${i+1} de 365</strong></p>
     <h3 style="font-size:22px;margin:10px 0 4px">${esc(BA.rotulo(chs))}</h3><p class="muted" style="margin:0 0 10px">Toque em cada capítulo para ler. Ao voltar, ele fica marcado.</p>
     ${chs.map(([b,c])=>{ const k=b+"."+c, ok=feito||lidos.has(k); return `<button type="button" class="pl-day${ok?" done":""}" data-baler="${k}"><span class="pl-n">${ok?'<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>':'<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>'}</span><span class="pl-dt"><b>${esc(BOOK[b]?.name||b)} ${c}</b></span><span class="chev" aria-hidden="true">›</span></button>`; }).join("")}
     <div class="row-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">
@@ -7820,8 +7858,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.50.0";
+const APP_VERSION = "3.51.0";
 const CHANGELOG = [
+  { v:"3.51.0", d:"novembro de 2026", items:["Aparências Oliveira, Céu e Branco mais caprichadas: o cartão de boas-vindas, o versículo, a frase do dia e os tocadores agora acompanham a cor escolhida (verde-oliva, azul-céu ou azul-marinho), com dourados ajustados para cada uma.","Bíblia em 1 ano com arte própria: a Bíblia aberta sob um arco de 12 meses, que acendem em dourado conforme você avança, também dentro do plano."] },
   { v:"3.50.0", d:"novembro de 2026", items:["Sincronização com cópias semanais: o servidor guarda as 4 últimas semanas e você pode restaurar uma delas em Configurações → Sincronizar entre aparelhos → Cópias semanais.","Se a voz natural estiver indisponível (sem internet ou cota do mês esgotada), artigos, credos e catecismos passam a ser lidos com a voz do próprio aparelho, em vez de parar."] },
   { v:"3.49.2", d:"novembro de 2026", items:["Privacidade: nova política explica a sincronização entre aparelhos e a contagem anônima de uso, e o botão “Apagar meus dados da nuvem” apaga na hora a cópia guardada no servidor."] },
   { v:"3.49.1", d:"novembro de 2026", items:["Ouvir: o tocador dos hinos e o do Spotify ficam parados no lugar ao rolar a tela, sem um passar por cima do outro."] },
