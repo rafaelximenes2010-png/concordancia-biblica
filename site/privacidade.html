@@ -16,9 +16,9 @@
 </div></header>
 <main>
 <h1>Política de privacidade</h1>
-<p class="upd">Última atualização: 21 de novembro de 2026</p>
+<p class="upd">Última atualização: 28 de novembro de 2026</p>
 
-<div class="box"><strong>Em resumo:</strong> o SOLA | Bíblia &amp; Teologia não exige cadastro, não exibe anúncios e não vende dados. Suas notas, grifos, perfil e preferências ficam guardados <strong>no seu próprio aparelho</strong>. Só saem dele quando você usa uma função que depende de um serviço externo, como a tradução automática, ou quando você mesmo compartilha algo.</div>
+<div class="box"><strong>Em resumo:</strong> o SOLA | Bíblia &amp; Teologia não exige cadastro, não exibe anúncios e não vende dados. Suas notas, grifos, perfil e preferências ficam guardados <strong>no seu próprio aparelho</strong>. Só saem dele quando você usa uma função que depende de um serviço externo, como a tradução automática, quando você mesmo compartilha algo ou quando você <strong>liga a sincronização entre aparelhos</strong> (opcional). O app também envia <strong>contagens anônimas de uso</strong>, que você pode desligar.</div>
 
 <h2>1. Quem somos</h2>
 <p>O SOLA | Bíblia &amp; Teologia (“SOLA”, “app”) é um aplicativo gratuito de estudo bíblico de orientação reformada, disponível pelo navegador e instalável na tela inicial de celulares e computadores. Esta política explica quais dados são tratados, para quê e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
@@ -33,26 +33,45 @@
 </ul>
 <p>Para apagar tudo, use <strong>Configurações › Dados e backup</strong> no app, ou limpe os dados do site nas configurações do navegador. Ao desinstalar o app, o sistema também pode apagar esses dados.</p>
 
+<h2 id="sync">2A. Sincronização entre aparelhos (opcional)</h2>
+<p>A sincronização vem <strong>desligada</strong>. Se você a ligar em <strong>Configurações › Sincronizar entre aparelhos</strong>, o app cria um <strong>código secreto</strong> e guarda uma cópia de parte dos seus dados no servidor do SOLA (Cloudflare), para que você use os mesmos dados em outro aparelho ou não os perca ao trocar de celular.</p>
+<ul>
+  <li><strong>O que é guardado:</strong> notas (inclusive o texto que você escreveu nelas), favoritos, grifos, comentários salvos, progresso dos planos e da Bíblia em 1 ano, notas de honra, devocionais concluídos e dias de estudo.</li>
+  <li><strong>O que não é guardado:</strong> nome, foto, e-mail, igreja e demais dados do perfil, preferências do app e endereço de internet (IP).</li>
+  <li><strong>Sem conta e sem senha:</strong> os dados ficam ligados apenas ao código. O servidor guarda uma versão embaralhada do código (hash), não o código em si. Quem tiver o código vê esses dados: não o compartilhe.</li>
+  <li><strong>Por quanto tempo:</strong> enquanto a sincronização estiver em uso. Se nenhum aparelho usar o código por <strong>12 meses</strong>, os dados são apagados automaticamente.</li>
+  <li><strong>Como apagar:</strong> em <strong>Configurações › Sincronizar entre aparelhos › Apagar meus dados da nuvem</strong>. A cópia no servidor é apagada na hora; os dados continuam no seu aparelho. “Desligar neste aparelho” apenas para de sincronizar, sem apagar a cópia.</li>
+</ul>
+
+<h2>2B. Contagem anônima de uso</h2>
+<p>Para decidir as próximas melhorias, o app envia ao servidor do SOLA <strong>contagens</strong> de quais telas foram abertas (por exemplo, “Planos: 3 vezes”), se o app está instalado e o idioma em uso, junto com um <strong>número aleatório do aparelho</strong> criado pelo próprio app (não é nome, e-mail, número de telefone nem identificador de publicidade). Esse número serve só para contar quantos aparelhos diferentes usaram o app no dia.</p>
+<ul>
+  <li>Não enviamos o conteúdo que você lê ou escreve, nem sua localização. O endereço de internet (IP) não é guardado.</li>
+  <li>A ligação entre o número do aparelho e o dia de uso é apagada em até <strong>40 dias</strong>; depois disso ficam só totais (ex.: “120 aparelhos em 1º de dezembro”).</li>
+  <li>Para desligar, desmarque <strong>Configurações › Meus dados › Ajudar a melhorar o SOLA</strong>.</li>
+</ul>
+
 <h2>3. Serviços externos usados em funções específicas</h2>
 <p>Algumas funções precisam se comunicar com outros serviços. Nesses casos, é enviado apenas o necessário para a função funcionar.</p>
 <table>
   <thead><tr><th>Função</th><th>Serviço</th><th>O que é enviado</th></tr></thead>
   <tbody>
     <tr><td>Comentários clássicos</td><td>Free Use Bible API (bible.helloao.org)</td><td>O livro e o capítulo consultados.</td></tr>
-    <tr><td>Tradução automática</td><td>Tradutor do próprio navegador; quando indisponível, MyMemory (Translated) ou o tradutor do SOLA (Microsoft Azure)</td><td>O trecho de texto a traduzir. Se você ativar a opção “usar meu e-mail para mais traduções”, o e-mail do perfil é enviado ao MyMemory para ampliar o limite diário.</td></tr>
+    <tr><td>Tradução automática</td><td>Tradutor do próprio navegador; quando indisponível, MyMemory (Translated) ou o tradutor do SOLA (Microsoft Azure)</td><td>O trecho de texto a traduzir. Para o tradutor do SOLA, também o número aleatório do aparelho (item 2B), usado só para o limite diário de traduções por aparelho; para o mesmo fim, o servidor conta os pedidos por endereço de internet (IP), e essas contagens são apagadas em até 40 dias. Se você ativar a opção “usar meu e-mail para mais traduções”, o e-mail do perfil é enviado ao MyMemory para ampliar o limite diário.</td></tr>
     <tr><td>Voz natural do devocional (quando ativada)</td><td>Tradutor do SOLA com Microsoft Azure Speech</td><td>O texto do devocional a ser lido.</td></tr>
     <tr><td>Notificações no celular (quando ligadas)</td><td>Servidor do SOLA (Cloudflare) e o serviço de notificações do próprio celular (Apple, Google ou Mozilla)</td><td>O endereço técnico de entrega das notificações gerado pelo celular, o horário escolhido para o devocional e os tipos de aviso marcados. Não inclui nome, e-mail nem notas. Ao desligar as notificações, a inscrição é apagada.</td></tr>
     <tr><td>Rádios ao vivo (quando você toca em ▶)</td><td>Emissoras de rádio na internet (por exemplo KCBI, RefNet e Rádio IPB) e o diretório público radio-browser.info</td><td>Seu endereço de internet (IP), como em qualquer áudio ao vivo, para a emissora enviar o som. Não enviamos nome, e-mail nem notas.</td></tr>
     <tr><td>Fotos de lugares e faróis nos cartões de compartilhar</td><td>Wikimedia Commons</td><td>Seu endereço de internet (IP), para baixar a foto escolhida. As imagens dos cartões são montadas no seu aparelho e só saem dele quando você compartilha ou baixa.</td></tr>
     <tr><td>Notícias do mundo cristão e artigos</td><td>Servidor do SOLA (solabiblia.net.br)</td><td>Apenas o pedido normal de carregar a página ou o arquivo.</td></tr>
-    <tr><td>Estatísticas de uso (quando ativadas)</td><td>GoatCounter</td><td>Página visitada, tipo de aparelho e país aproximado, sem cookies e sem identificar a pessoa.</td></tr>
+    <tr><td>Sincronização entre aparelhos (quando ligada)</td><td>Servidor do SOLA (Cloudflare)</td><td>Os dados descritos no item 2A, ligados ao código secreto.</td></tr>
+    <tr><td>Contagem anônima de uso (pode ser desligada)</td><td>Servidor do SOLA (Cloudflare)</td><td>As contagens descritas no item 2B.</td></tr>
   </tbody>
 </table>
 <p>Botões como <em>Perguntar no Perplexity</em>, <em>Perguntar no ChatGPT</em>, <em>YouTube</em>, <em>Spotify</em>, <em>BibleProject</em> e <em>WhatsApp</em> abrem esses serviços em outra janela, levando apenas o texto da pergunta ou da mensagem. A partir daí vale a política de privacidade de cada um deles.</p>
 
 <h2>4. O que não fazemos</h2>
 <ul>
-  <li>Não exigimos conta, senha ou login.</li>
+  <li>Não exigimos conta, senha ou login (nem para a sincronização, que usa só um código).</li>
   <li>Não exibimos anúncios nem usamos rastreadores de publicidade.</li>
   <li>Não vendemos, alugamos ou compartilhamos dados pessoais para fins comerciais.</li>
   <li>Não acessamos sua localização, contatos, câmera ou microfone.</li>
@@ -64,13 +83,13 @@
 <h2>5A. Aplicativo para Android (Google Play)</h2>
 <p>A versão do SOLA na loja Google Play abre o mesmo aplicativo do site solabiblia.net.br, e esta política vale para as duas formas de uso. O aplicativo não pede permissão de localização, contatos, câmera ou microfone. Só pede permissão de notificações se você ligar os lembretes do devocional, e a foto de fundo dos cartões (“Sua foto”) é escolhida por você e fica no aparelho. Ele não contém anúncios e não tem compras dentro do app. O Google Play pode coletar dados de instalação conforme a política do próprio Google.</p>
 <h2>6. Crianças e adolescentes</h2>
-<p>O SOLA pode ser usado por famílias, igrejas e escolas. Como não coletamos dados pessoais em servidores próprios, não mantemos cadastro de menores. Recomendamos que pais e responsáveis acompanhem o uso por crianças.</p>
+<p>O SOLA pode ser usado por famílias, igrejas e escolas. Não mantemos cadastro de pessoas, de nenhuma idade: a sincronização opcional guarda dados ligados apenas a um código, sem nome nem e-mail. Recomendamos que pais e responsáveis acompanhem o uso por crianças.</p>
 
 <h2>7. Segurança</h2>
-<p>O app é servido por conexão segura (HTTPS). Os dados locais ficam protegidos pelos mecanismos do próprio navegador e do sistema do aparelho. Recomendamos manter o aparelho com senha e fazer backup das notas pelo app de tempos em tempos.</p>
+<p>O app é servido por conexão segura (HTTPS). Os dados locais ficam protegidos pelos mecanismos do próprio navegador e do sistema do aparelho. Os dados da sincronização ficam na infraestrutura da Cloudflare, acessíveis só a quem tem o código. Recomendamos manter o aparelho com senha e fazer backup das notas pelo app de tempos em tempos.</p>
 
 <h2>8. Seus direitos</h2>
-<p>Pela LGPD, você pode pedir confirmação de tratamento, acesso, correção, anonimização, portabilidade e eliminação de dados, além de revogar consentimentos. Como seus dados ficam no seu aparelho, a maior parte desses direitos pode ser exercida diretamente no app (editar perfil, exportar backup e apagar dados). Para qualquer outra solicitação, fale conosco pelo canal abaixo.</p>
+<p>Pela LGPD, você pode pedir confirmação de tratamento, acesso, correção, anonimização, portabilidade e eliminação de dados, além de revogar consentimentos. A maior parte desses direitos pode ser exercida diretamente no app: editar o perfil, exportar a cópia de segurança, apagar os dados do aparelho, apagar os dados da nuvem da sincronização e desligar a contagem de uso. Para qualquer outra solicitação, fale conosco pelo canal abaixo.</p>
 
 <h2>9. Alterações</h2>
 <p>Esta política pode ser atualizada quando o app ganhar novas funções. A data no topo indica a versão em vigor, e mudanças relevantes serão avisadas dentro do app.</p>

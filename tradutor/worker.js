@@ -486,6 +486,11 @@ export class Cota {
     let b = {}; try { b = await request.json(); } catch {}
     if (path === "cofre") {                                  // cofre de sincronização: cada chave fica com a versão mais recente
       this.sql.exec("CREATE TABLE IF NOT EXISTS cofre (k TEXT PRIMARY KEY, j TEXT, ts INTEGER)");
+      if (b.apagar) {                                         // "Apagar meus dados da nuvem"
+        this.sql.exec("DELETE FROM cofre"); try { await this.state.storage.deleteAlarm(); } catch {}
+        return new Response(JSON.stringify({ ok: true, apagado: true }), { headers: { "Content-Type": "application/json" } });
+      }
+      try { await this.state.storage.setAlarm(Date.now() + 365 * 864e5); } catch {}   // sem uso por 12 meses: apaga sozinho
       const ok = /^[A-Za-z0-9]{1,24}$/;
       for (const [k, v] of Object.entries(b.data || {})) {
         if (!ok.test(k)) continue; const ts = Number((b.ts || {})[k]) || 1;
@@ -551,7 +556,10 @@ export class Cota {
     await this.alertas(D, M, L, dia);
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
   }
-  medidas(D, M, L){
+  async alarm(){                                              // cofre de sincronização sem uso há 12 meses
+    try { this.sql.exec("DELETE FROM cofre"); } catch {}
+  }
+    medidas(D, M, L){
     const dm = new Date(); const diaMes = Number(brToday().slice(8, 10)), diasMes = new Date(dm.getUTCFullYear(), dm.getUTCMonth() + 1, 0).getDate();
     return [
       ["Tradução (Microsoft) no mês", M.trChars || 0, L.azMes, "caracteres"],
@@ -647,7 +655,7 @@ export default {
       const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (code.length < 16 || code.length > 40) return json({ ok: false, message: "código inválido" }, 400, h1);
       const st = env.COTA.get(env.COTA.idFromName("sync:" + await sha("sola-sync:" + code)));
-      const r = await st.fetch("https://cota/cofre", { method: "POST", body: JSON.stringify({ data: b.data || {}, ts: b.ts || {} }) });
+      const r = await st.fetch("https://cota/cofre", { method: "POST", body: JSON.stringify(b.apagar ? { apagar: true } : { data: b.data || {}, ts: b.ts || {} }) });
       ctx.waitUntil(cota(env, "conta", { sync: 1 }));
       return new Response(await r.text(), { status: r.status, headers: { ...h1, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }

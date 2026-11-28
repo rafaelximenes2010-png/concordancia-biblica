@@ -7816,8 +7816,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.49.1";
+const APP_VERSION = "3.49.2";
 const CHANGELOG = [
+  { v:"3.49.2", d:"novembro de 2026", items:["Privacidade: nova política explica a sincronização entre aparelhos e a contagem anônima de uso, e o botão “Apagar meus dados da nuvem” apaga na hora a cópia guardada no servidor."] },
   { v:"3.49.1", d:"novembro de 2026", items:["Ouvir: o tocador dos hinos e o do Spotify ficam parados no lugar ao rolar a tela, sem um passar por cima do outro."] },
   { v:"3.49.0", d:"novembro de 2026", items:["Hinos do SOLA em quatro arranjos: órgão, coro a capela, órgão e coro, e orquestra. Escolha na seta “Arranjo” em Estudos → Ouvir; são 10 hinos em cada um, todos sobre as harmonizações de J. S. Bach, em domínio público."] },
   { v:"3.48.4", d:"novembro de 2026", items:["Ouvir abre sem a tela pular: os hinos aparecem na hora e o quadro “Adicionar do Spotify” só aparece, já no lugar certo, quando a lista termina de carregar."] },
@@ -8458,8 +8459,10 @@ const Sync = {
       <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="agora">Sincronizar agora</button>
       <button type="button" class="btn btn-sm" data-sync="link">Enviar o link para meu outro aparelho</button>
       <button type="button" class="btn btn-sm" data-sync="copiar">Copiar o código</button>
-      <button type="button" class="btn btn-sm btn-ghost" data-sync="off">Desligar neste aparelho</button></div>`
-    : `<p class="muted">Opcional. Guarda na nuvem suas notas, favoritos, grifos, comentários salvos, planos e conquistas, para usar o SOLA em mais de um aparelho ou não perder nada ao trocar de celular. Sem senha e sem e-mail: você recebe um código secreto.</p>
+      <button type="button" class="btn btn-sm btn-ghost" data-sync="off">Desligar neste aparelho</button>
+      <button type="button" class="btn btn-sm btn-danger" data-sync="apagar">Apagar meus dados da nuvem</button></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">Sem uso por 12 meses, a cópia na nuvem é apagada sozinha. <a href="site/privacidade.html#sync" target="_blank" rel="noopener">Privacidade</a></p>`
+    : `<p class="muted">Opcional (vem desligada). Guarda na nuvem suas notas, favoritos, grifos, comentários salvos, planos e conquistas, para usar o SOLA em mais de um aparelho ou não perder nada ao trocar de celular. Sem senha e sem e-mail: você recebe um código secreto.</p>
       <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="criar">Ligar a sincronização</button>
       <button type="button" class="btn btn-sm" data-sync="entrar">Já tenho um código</button></div>`; }
 };
@@ -8472,6 +8475,10 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("[data-syn
   if(a==="link"){ const t=`Link para ligar a sincronização do SOLA no meu outro aparelho (não compartilhe com ninguém):\n${Sync.link()}`;
     if(navigator.share){ try{ await navigator.share({ text:t }); return; }catch(err){ if(err && err.name==="AbortError") return; } } return copyText(t,"Link copiado. Abra no outro aparelho."); }
   if(a==="off"){ if(confirm("Desligar a sincronização neste aparelho?")) Sync.desligar(); }
+  if(a==="apagar"){ if(!confirm("Apagar a cópia dos seus dados guardada na nuvem do SOLA? Os dados continuam neste aparelho, mas os outros aparelhos deixam de receber atualizações.")) return;
+    try{ const r=await fetch(Sync.url(),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ code:Sync.code(), apagar:true }) }); const j=await r.json().catch(()=>null);
+      if(!r.ok || !j || !j.ok) throw 0; store.set("syncCode",""); store.set("syncUlt",0); Sync.pinta(); toast("Pronto: seus dados foram apagados da nuvem. Neste aparelho, nada mudou."); }
+    catch(_){ toast("Não consegui apagar agora. Verifique a internet e tente de novo."); } }
 });
 /* Link de conexão: ...?sync=CODIGO liga a sincronização neste aparelho */
 (function syncLink(){ const m=location.search.match(/[?&]sync=([A-Za-z0-9-]{16,40})/); if(!m) return;
