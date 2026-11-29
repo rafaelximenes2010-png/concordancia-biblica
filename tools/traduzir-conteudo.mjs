@@ -41,7 +41,11 @@ function fontes() {
   for (const f of fs.readdirSync(path.join(ROOT, "docs"))) if (f.endsWith(".json")) add("docs/" + f);
   for (const f of fs.readdirSync(path.join(ROOT, "salterio"))) if (f.endsWith(".json")) add("salterio/" + f);
   add("noticias/feed.json"); add("ouvir/spotify.json"); add("planos/planos.json");
-  return lista;
+  /* Prioridade quando o limite diário aperta: primeiro o que aparece HOJE no app (notícias e devocionais
+     deste mês e do próximo), depois planos e o resto. O que não couber hoje fica para a próxima execução. */
+  const ym = d => d.toISOString().slice(0, 7), agora = new Date(), prox = new Date(agora.getFullYear(), agora.getMonth() + 1, 15);
+  const peso = f => f === "noticias/feed.json" ? 0 : f === `devocionais/${ym(agora)}.json` ? 1 : f === `devocionais/${ym(prox)}.json` ? 2 : f === "planos/planos.json" ? 3 : 4;
+  return lista.map((f, i) => [f, i]).sort((a, b) => peso(a[0]) - peso(b[0]) || a[1] - b[1]).map(x => x[0]);
 }
 
 /* Campos que nunca se traduzem (identificadores, links, códigos, nomes próprios) */
@@ -153,16 +157,22 @@ function textosDoApp() {
 }
 
 const relatorio = [];
+const MEM = {};
 for (const para of ALVOS) {
   const dirMem = path.join(ROOT, "i18n", "conteudo", para);
   fs.mkdirSync(dirMem, { recursive: true });
   const arqMem = path.join(dirMem, "_memoria.json");
-  const memoria = fs.existsSync(arqMem) ? JSON.parse(fs.readFileSync(arqMem, "utf8")) : {};
+  MEM[para] = { memoria: fs.existsSync(arqMem) ? JSON.parse(fs.readFileSync(arqMem, "utf8")) : {}, arqMem };
+}
+/* Arquivo por arquivo, nos dois idiomas (assim o espanhol não fica esperando o inglês inteiro) */
+for (const rel of fontes()) for (const para of ALVOS) {
+  const { memoria, arqMem } = MEM[para];
+  const r = await traduzirArquivo(rel, para, memoria); fs.writeFileSync(arqMem, JSON.stringify(memoria));
+  relatorio.push(`${para} ${rel}: ${r.achados} textos${r.faltam ? `, ${r.faltam} pendentes` : ""}`);
+}
+for (const para of ALVOS) {
+  const { memoria, arqMem } = MEM[para];
   const salvar = () => fs.writeFileSync(arqMem, JSON.stringify(memoria));
-  for (const rel of fontes()) {
-    const r = await traduzirArquivo(rel, para, memoria); salvar();
-    relatorio.push(`${para} ${rel}: ${r.achados} textos${r.faltam ? `, ${r.faltam} pendentes` : ""}`);
-  }
   /* catálogo de textos de conteúdo do app */
   const manual = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", para + ".json"), "utf8")).strings || {}));
   const textos = textosDoApp().filter(t => !manual.has(t));
