@@ -3861,7 +3861,7 @@ function applyTheme(t){
   el.theme.dataset.label = T.lb; el.theme.title = T.tt;
   try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", T.cor); }catch(e){}
 }
-applyTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+applyTheme(store.get("theme", "preto"));   // padrão para todos: tema Preto (quem já escolheu um tema continua com o seu)
 el.theme.addEventListener("click",()=>{ const t=(TEMAS[THEME_CUR]||TEMAS.light).prox; applyTheme(t); store.set("theme",t); });
 
 /* =====================================================================
@@ -8048,8 +8048,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.57.1";
+const APP_VERSION = "3.58.0";
 const CHANGELOG = [
+  { v:"3.58.0", d:"novembro de 2026", items:["O tema Preto agora é o padrão do SOLA. Quem já tinha escolhido outro tema continua com o seu; para trocar, use o botão de tema no topo ou Configurações › Tema."] },
   { v:"3.57.1", d:"novembro de 2026", items:["Artigo do dia: botão “Ler o artigo” em dourado, mais visível no tema claro."] },
   { v:"3.57.0", d:"novembro de 2026", items:["Pensadores: Artigo do dia em destaque, com um pensador diferente a cada dia sobre sentido da vida, ânimo, fé, família, paz e eternidade, à luz de Filipenses 4:8. Começa com Martyn Lloyd-Jones."] },
   { v:"3.56.1", d:"novembro de 2026", items:["Perfil do administrador: selo “★ Administrador” e atalho para a Administração do SOLA."] },
