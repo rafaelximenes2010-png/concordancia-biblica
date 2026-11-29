@@ -56,3 +56,10 @@ Apresentar a ética sexual e a defesa da vida segundo a fé reformada histórica
 - Os 25 artigos são publicados de uma vez, até o fim de novembro; o app libera um por dia.
 - Percurso sugerido do Advento: promessas do Antigo Testamento (Gn 3:15, Is 7, Is 9, Mq 5), Zacarias e Isabel, Maria, José, o nome Jesus e Emanuel, Belém, os pastores, os anjos, Simeão e Ana, os magos, Herodes e a fuga para o Egito, a encarnação (Jo 1, Fp 2, Hb 2), o Natal na história da igreja e na Reforma, hinos de Natal, o Natal e o sofrimento, o Natal e a família, o Natal e a segunda vinda, e, no dia 25, "Hoje vos nasceu o Salvador" (Lc 2:11).
 - Autores: Lutero (sermões de Natal), Calvino, Spurgeon (sermões de Natal), Agostinho, Atanásio (*A Encarnação do Verbo*), Tim Keller (*Hidden Christmas*, 2016), John Piper (*Good News of Great Joy*, leituras de Advento), Sinclair Ferguson, R. C. Sproul, Nancy Guthrie, além de autores brasileiros. As mesmas regras de originalidade, precisão e pronúncia valem aqui.
+
+## Pensadores · artigo do dia (tema 23)
+- **Um artigo por dia**, cada dia de um pensador diferente, em destaque no topo de **Estudos › Pensadores** (o app mostra o do dia; os anteriores ficam em "Dias anteriores"). Cada item tem `t: 23`, `mes: "AAAA-MM"` e `dia: "AAAA-MM-DD"`.
+- **Temas:** sentido da vida, ânimo, fé, família, paz, eternidade, esperança, propósito, descanso, consolo e afins.
+- **Sempre à luz de Filipenses 4:8:** "tudo o que é verdadeiro, tudo o que é respeitável, tudo o que é justo, tudo o que é puro, tudo o que é amável, tudo o que é de boa fama… seja isso o que ocupe o vosso pensamento". O texto aponta para o que é verdadeiro e belo em Deus e termina com um passo prático para o dia.
+- **Pensadores:** de preferência os da lista de Pensadores do app (Edwards, Kuyper, Bavinck, Schaeffer, Keller, Sproul, Lloyd-Jones, Welch, Powlison, Tripp, Calvino…) e outros autores reformados. Não repetir o mesmo autor em menos de 7 dias.
+- Mesmo formato e regras de conteúdo dos demais artigos (280 a 380 palavras, textos originais do SOLA, um link externo e uma passagem `bib:`). Publicar os artigos da semana seguinte até a quinta-feira anterior.

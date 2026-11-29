@@ -767,6 +767,15 @@ div.home-card.rdx{grid-template-columns:auto 1fr auto;gap:12px;padding:10px 12px
 .rdx-op{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .rdx-op small{font:500 12px/1.2 system-ui,-apple-system,sans-serif;opacity:.6;margin-left:auto}
 .rdx-op[aria-checked="true"]{background:rgba(224,176,74,.16)}
+.pen-hoje{background:linear-gradient(135deg,var(--hero-a,#22396a),var(--hero-b,#132447));color:#fff;border-radius:16px;padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(10,20,45,.2)}
+.pen-hoje .eyebrow{color:#f2c14e;margin:0 0 8px}
+.pen-hoje-top{display:flex;gap:12px;align-items:center}.pen-hoje h3{font-family:var(--font-text);font-size:21px;line-height:1.25;margin:0;color:#fff}
+.pen-hoje-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f2c14e;color:#13213a;font:800 16px/1 var(--font-ui)}
+.pen-hoje-by{margin:4px 0 0;color:#dbe3f3;font-size:13.5px}.pen-hoje-by small{color:#b9c5de}
+.pen-hoje-tx{margin:12px 0;color:#eef2fa;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pen-hoje .btn:not(.btn-primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.pen-hoje-old{margin-top:10px}.pen-hoje-old summary{cursor:pointer;color:#f2c14e;font-weight:700;font-size:13.5px}
+.pen-hoje-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.15);background:none;color:#fff;padding:9px 2px;cursor:pointer;font:inherit}.pen-hoje-row small{color:#b9c5de}
 .pen-fr{margin:10px 0;padding:10px 12px;border-left:3px solid var(--gold,#e0b04a);background:rgba(224,176,74,.08);border-radius:0 10px 10px 0}.pen-fr b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.pen-fr p{margin:.5em 0;font-style:italic;line-height:1.45}.pen-fr-go{display:block;margin-top:6px;font-style:normal}
 .rdx-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(145deg,#e0533f,#8a1f4a)}
 .rdx-sel.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-sel.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-sel.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}.rdx-op.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-op.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-op.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}
@@ -2872,6 +2881,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · cosmovisão reformada</p><h2 id="penTitle">Pensadores</h2>
     <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
+  <div id="penHoje"></div>
   <div class="pen-tools">
     <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Procurar pensador</span><input id="penQ" type="search" placeholder="Procurar por nome, tema ou obra…" autocomplete="off"></label>
     <div class="hl-filter" id="penChips" role="group" aria-label="Área"></div>
@@ -7236,6 +7246,7 @@ const ART_TOPICS = [
 ];
 const ART_ICONS = ["t-graca", "t-soberania", "t-oracao", "t-santif", "t-familia", "t-filhos", "t-ansiedade", "t-sofrimento", "t-igreja", "t-sacram", "t-missoes", "t-escrituras", "t-trindade", "t-cristo", "t-espirito", "t-ultimas", null, "t-pureza", "t-vida", "t-conselhos", "t-natal", "t-missoes", "t-sofrimento"];
 const ART_TCOL = ["#2b3a67", "#3f6c99", "#4f7a63", "#6f8f3a", "#b8862e", "#d9694c", "#2f6b7a", "#7a3550", "#3a4a7a", "#8a5a9e", "#2f6b3a", "#9a6b2e", "#5a4a9e", "#b0463c", "#c46a1f", "#4a5a6a", null, "#3f6c99", "#a8455e", "#b8862e", "#9b2c2c", "#7a1f2b", "#6b2f6b"];
+const ART_PEN = 23;     // Pensadores · artigo do dia: um pensador diferente por dia (campo "dia"), sobre sentido da vida, ânimo, fé, família, paz e eternidade
 const ART_NATAL = 20;   // especial do Advento: um artigo por dia, de 1º a 25 de dezembro (campo "dia")
 const artSearch = (q, sites) => "https://www.google.com/search?q="+encodeURIComponent(`${q} (${sites.map(x=>"site:"+x).join(" OR ")})`);
 const ART_COLORS=["#2b3a67","#3f6c99","#4f7a63","#b8862e","#8a5a9e","#d9694c","#2f6b3a","#7a3550"];
@@ -7287,7 +7298,7 @@ function artAsDoc(x){
 async function openArticle(id){
   const list=await artsLoad().catch(()=>[]); const x=list.find(a=>a.id===id); if(!x) return toast("Artigo não encontrado.");
   const d=artAsDoc(x); DA_REG[d.id]=d; const box=$("#artReader"); $("#artHome").hidden=true; box.hidden=false; window.scrollTo({top:0});
-  const topic=(ART_TOPICS[x.t]||[])[0]||"";
+  const topic=(ART_TOPICS[x.t]||[])[0]||(x.t===ART_PEN?_t("Artigo do dia · Pensadores"):"");
   box.innerHTML=`<button type="button" class="btn btn-sm" data-artback>‹ Todos os artigos</button>
     <article class="art-read da-host" data-docid="${d.id}">
       <p class="eyebrow" style="margin:14px 0 4px">${esc(topic)} · ${x.min} min</p>
@@ -8036,8 +8047,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.56.1";
+const APP_VERSION = "3.57.0";
 const CHANGELOG = [
+  { v:"3.57.0", d:"novembro de 2026", items:["Pensadores: Artigo do dia em destaque, com um pensador diferente a cada dia sobre sentido da vida, ânimo, fé, família, paz e eternidade, à luz de Filipenses 4:8. Começa com Martyn Lloyd-Jones."] },
   { v:"3.56.1", d:"novembro de 2026", items:["Perfil do administrador: selo “★ Administrador” e atalho para a Administração do SOLA."] },
   { v:"3.56.0", d:"novembro de 2026", items:["Novo tema Preto: fundo todo preto, ótimo à noite e em telas OLED (botão de tema no topo ou Configurações › Tema).","Administrador entra sem senha: um código chega no e-mail e o iPhone preenche sozinho; o aparelho fica conectado."] },
   { v:"3.55.1", d:"novembro de 2026", items:["Modo administrador: “Esqueci a senha” envia um código para o e-mail do administrador e permite criar uma senha nova no próprio app."] },
@@ -9652,7 +9664,25 @@ async function renderHinario(){
 }
 let PenFr=null;
 function penFrases(nome){ const a=PenFr&&PenFr[nome]; if(!a||a.length<2) return []; const d=new Date(), m=d.getFullYear()*12+d.getMonth(), k=m%Math.floor(a.length/2); return [a[2*k],a[2*k+1]]; }
+/* Artigo do dia em Pensadores: um pensador diferente a cada dia (artigos t:23 com "dia") */
+async function renderPenHoje(){
+  const box=$("#penHoje"); if(!box) return; let list=[]; try{ list=await artsLoad(); }catch(e){ box.innerHTML=""; return; }
+  const hoje=todayKey(new Date()), dias=list.filter(x=>x.t===ART_PEN && x.dia && x.dia<=hoje).sort((a,b)=>b.dia.localeCompare(a.dia));
+  if(!dias.length){ box.innerHTML=""; return; }
+  const x=dias[0], dt=new Date(x.dia+"T12:00:00"), quando=x.dia===hoje?_t("Hoje"):dt.toLocaleDateString(LOC(),{day:"numeric",month:"long"});
+  const ini=x.author.replace(/^(D\.|St\.|São)\s+/,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(-2).join("");
+  const resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
+  box.innerHTML=`<article class="pen-hoje">
+    <p class="eyebrow">${esc(_t("Artigo do dia"))} · ${esc(quando)}</p>
+    <div class="pen-hoje-top"><span class="pen-hoje-ic" aria-hidden="true">${esc(ini)}</span><div><h3>${esc(x.title)}</h3><p class="pen-hoje-by">${esc(x.author)} · <small>${esc(x.work)}</small></p></div></div>
+    <p class="pen-hoje-tx">${esc(resumo)}</p>
+    <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" data-penart="${esc(x.id)}">${esc(_t("Ler o artigo"))} · ${x.min} min</button><button type="button" class="btn btn-sm" data-penart="${esc(x.id)}">🎧 ${esc(_t("Ouvir"))}</button></div>
+    ${dias.length>1?`<details class="pen-hoje-old"><summary>${esc(_t("Dias anteriores"))} (${dias.length-1})</summary>${dias.slice(1,15).map(a=>`<button type="button" class="pen-hoje-row" data-penart="${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${new Date(a.dia+"T12:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"})}</small></button>`).join("")}</details>`:""}
+  </article>`;
+}
+$("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); await openArticle(b.dataset.penart); });
 function renderPensadores(){
+  renderPenHoje();
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }
   const q=norm($("#penQ").value.trim());
   $("#penChips").innerHTML=`<button type="button" class="chip ${penCat?"":"on"}" data-pc="">Todos</button>`+Object.entries(PEN_CATS).map(([k,[n]])=>`<button type="button" class="chip ${penCat===k?"on":""}" data-pc="${k}">${n}</button>`).join("");
