@@ -774,6 +774,7 @@ div.home-card.rdx{grid-template-columns:auto 1fr auto;gap:12px;padding:10px 12px
 .pen-hoje-by{margin:4px 0 0;color:#dbe3f3;font-size:13.5px}.pen-hoje-by small{color:#b9c5de}
 .pen-hoje-tx{margin:12px 0;color:#eef2fa;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pen-hoje .btn:not(.btn-primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.pen-hoje .btn-primary{background:#f2c14e!important;color:#13213a!important;border-color:#f2c14e!important}
 .pen-hoje-old{margin-top:10px}.pen-hoje-old summary{cursor:pointer;color:#f2c14e;font-weight:700;font-size:13.5px}
 .pen-hoje-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.15);background:none;color:#fff;padding:9px 2px;cursor:pointer;font:inherit}.pen-hoje-row small{color:#b9c5de}
 .pen-fr{margin:10px 0;padding:10px 12px;border-left:3px solid var(--gold,#e0b04a);background:rgba(224,176,74,.08);border-radius:0 10px 10px 0}.pen-fr b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.pen-fr p{margin:.5em 0;font-style:italic;line-height:1.45}.pen-fr-go{display:block;margin-top:6px;font-style:normal}
@@ -8047,8 +8048,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.57.0";
+const APP_VERSION = "3.57.1";
 const CHANGELOG = [
+  { v:"3.57.1", d:"novembro de 2026", items:["Artigo do dia: botão “Ler o artigo” em dourado, mais visível no tema claro."] },
   { v:"3.57.0", d:"novembro de 2026", items:["Pensadores: Artigo do dia em destaque, com um pensador diferente a cada dia sobre sentido da vida, ânimo, fé, família, paz e eternidade, à luz de Filipenses 4:8. Começa com Martyn Lloyd-Jones."] },
   { v:"3.56.1", d:"novembro de 2026", items:["Perfil do administrador: selo “★ Administrador” e atalho para a Administração do SOLA."] },
   { v:"3.56.0", d:"novembro de 2026", items:["Novo tema Preto: fundo todo preto, ótimo à noite e em telas OLED (botão de tema no topo ou Configurações › Tema).","Administrador entra sem senha: um código chega no e-mail e o iPhone preenche sozinho; o aparelho fica conectado."] },
