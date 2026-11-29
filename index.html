@@ -506,7 +506,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .tx-acts .spotify-box .btn-sp{white-space:normal;justify-content:center;text-align:center;min-height:44px;border-radius:10px}
 /* Paisagem do dia: Texto do dia / da noite sobre foto real (estilo cartão de versículo) */
 .pz{position:relative;display:block;width:100%;min-height:300px;border:0;padding:0;margin:0 0 12px;border-radius:18px;overflow:hidden;background:#2b3a4a;color:#fff;text-align:left;cursor:pointer;font:inherit}
-.pz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;filter:blur(1px) saturate(.9);transform:scale(1.03)}
+.pz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;filter:blur(7px) saturate(.85) brightness(.92);transform:scale(1.12)}
 .pz-img.ok{opacity:1}
 .pz[data-pz="dia"]{background:linear-gradient(180deg,#6f9cc4 0%,#a9c6de 50%,#e7cf9f 100%)}
 .pz[data-pz="noite"]{background:linear-gradient(180deg,#1f2f55 0%,#3e5585 55%,#c4875a 100%)}
@@ -5412,10 +5412,54 @@ const Paisagem={
   chave(d,noite){ const x=new Date(d); return (noite?"n":"d")+x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate(); },
   /* 1º: fotos guardadas no próprio site (paisagens/, baixadas toda semana pelo robô) — abrem rápido, offline e vão para a imagem de postar */
   local(){ return this._loc || (this._loc=fetch("paisagens/lista.json?v="+APP_VERSION).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(!j) this._loc=null; return j; })); },
-  async get(d,noite){ const k=this.chave(d,noite); if(this.mem[k]) return this.mem[k];
-    const n=this.dia(d), lj=await this.local(), LL=lj&&(noite?lj.noite:lj.dia);
+  /* Temas: palavras do versículo (pt, en, es; sem acentos) → paisagem que combina com o texto.
+     Em caso de empate vale a ordem abaixo (imagens concretas antes das genéricas). */
+  TEMAS:[
+    ["pastor",/pastor|ovelh|rebanho|cordeir|apascent|pastos|shepherd|sheep|flock|lamb|oveja|rebano|cordero/g],
+    ["galileia",/galileia|discipul|pescador|redes|galilee|disciple|galilea/g],
+    ["jerusalem",/jerusalem|siao|templo|santuario|casa do senhor|cidade santa|zion|temple|sion/g],
+    ["deserto",/desert|\bsede\b|ermo|terra seca|arida|wilderness|thirst|desierto/g],
+    ["rocha",/rocha|fortaleza|refugio|abrigo|escudo|baluarte|abalad|inabal|firme|rock|fortress|refuge|shield|roca|conmovid/g],
+    ["mar",/\bmar\b|mares|ondas|abismo|tempestade|\bsea\b|waves|storm|\bolas\b|tormenta/g],
+    ["rio",/\brios?\b|fonte|ribeir|agua viva|aguas vivas|correntes|manancia|beber|river|stream|fountain|fuente/g],
+    ["colheita",/semente|colheita|seara|trigo|ceif|semea|\bpao\b|harvest|seed|wheat|bread|cosecha|semilla|\bpan\b/g],
+    ["arvore",/arvore|frutos?\b|plantad|raiz|raizes|\bramos?\b|videira|oliveira|folha|\btree|fruit|\bvine|branch|arbol|\bvid\b/g],
+    ["flores",/\bflor|lirio|\berva|campo|ansios|preocup|cuidad|lil(y|ies)|flower|grass|anxious|flores/g],
+    ["caminho",/caminho|carreira|corramos|correr|\brace\b|carrera|vereda|passos|\bpes\b|andar|andai|seguir|segue|guia|conduz|\bpath|\bway\b|steps|\bwalk|camino|sendero|pasos/g],
+    ["neve",/\bneve|\balv[oa]s?\b|branc|purific|lavar|lavou|lava-|pecad|perdo|snow|white|wash|forgiv|nieve|blanc|perdon/g],
+    ["montanhas",/\bmonte|montanh|outeiro|colina|mountain|\bhills?\b|montan/g],
+    ["lua",/\blua\b|vigia|vigilia|guarda|madrugada|\bmoon|\bwatch|\bkeep|\bluna/g],
+    ["estrelas",/estrela|astros|\bnoite|\bstars?\b|\bnight|estrella|noche/g],
+    ["pordosol",/\btarde|entardecer|crepusc|evening|sunset|atardecer/g],
+    ["lago",/cansad|sobrecarreg|fardo|alivi|weary|burden|tranquil|quiet|\bstill\b|descans|repous|sossego|aquiet|calma|quietas|\brest\b|\bpaz\b|\bpeace/g],
+    ["amanhecer",/\bluz\b|\bsol\b|manha|aurora|alva|resplandec|brilh|ressusc|ressurrei|vida eterna|esperan|light|morning|dawn|risen|hope|resucit|manana/g],
+    ["floresta",/graca|presenca|forca|fortalec|consol|conforto|grace|presence|strength|comfort|gracia|presencia|fuerza|consuelo/g],
+    ["ceu",/\bceus?\b|nuvens|firmamento|altissimo|gloria|vento|espirito|heaven|\bsky|clouds|glory|cielo/g],
+    ["aurora",/maravilh|esplendor|majestade|wonder|majesty|maravill|majestad/g]],
+  NOITE_DE:{pastor:"pastor_n",lago:"lago_n",mar:"mar_n",montanhas:"montanha_n",rocha:"montanha_n",neve:"montanha_n",deserto:"deserto_n",jerusalem:"jerusalem_n",galileia:"galileia_n",
+    arvore:"arvore_n",colheita:"pordosol",flores:"pordosol",caminho:"pordosol",ceu:"estrelas",amanhecer:"aurora",rio:"lago_n",floresta:"lua"},
+  DIA_DE:{estrelas:"ceu",lua:"lago",pordosol:"amanhecer",aurora:"ceu"},
+  PADRAO_DIA:["ceu","amanhecer","lago","montanhas","floresta","galileia","flores"], PADRAO_NOITE:["estrelas","pordosol","lago_n","mar_n","lua","montanha_n"],
+  tema(txt, noite, n, temas){ const t=String(txt||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    let best=null, bs=0; for(const [id,re] of this.TEMAS){ const c=(t.match(re)||[]).length; if(c>bs){ bs=c; best=id; } }
+    const ok=id=>id&&temas[id]&&temas[id].fotos&&temas[id].fotos.length;
+    let id=best&&(noite?(this.NOITE_DE[best]||best):(this.DIA_DE[best]||best));
+    if(!ok(id)) id=best&&ok(best)?best:null;
+    if(!id){ const P=(noite?this.PADRAO_NOITE:this.PADRAO_DIA).filter(ok); if(!P.length) return null; id=P[((n%P.length)+P.length)%P.length]; }
+    return id; },
+  async get(d,noite,txt){ const n=this.dia(d), k=this.chave(d,noite)+"|"+String(txt||"").length; if(this.mem[k]) return this.mem[k];
+    const lj=await this.local();
+    if(lj&&lj.temas){ const id=this.tema(txt,noite,n,lj.temas);
+      if(id){ const T=lj.temas[id], F=T.fotos, md=noite?"n":"d", ont=((store.get("pzUlt",{})[md])||{})[n-1];
+        let i=((n%F.length)+F.length)%F.length;
+        /* nunca a mesma foto de ontem (dia ou noite) */
+        if(ont===F[i].arq) i=(i+1)%F.length;
+        if(F.length===1 && ont===F[0].arq){ const P=(noite?this.PADRAO_NOITE:this.PADRAO_DIA).filter(x=>x!==id&&lj.temas[x]); if(P.length){ const T2=lj.temas[P[n%P.length]]; return this.mem[k]=Promise.resolve(this._r(T2,T2.fotos[n%T2.fotos.length],n,md)); } }
+        return this.mem[k]=Promise.resolve(this._r(T,F[i],n,md)); } }
+    const LL=lj&&(noite?lj.noite:lj.dia);
     if(LL&&LL.length){ const x=LL[((n*7)%LL.length+LL.length)%LL.length]; return this.mem[k]=Promise.resolve({ nome:x.nome, url:"paisagens/"+x.arq, cred:x.cred, local:true }); }
-    const salvo=store.get("paisagens3",{}); if(salvo[k]) return this.mem[k]=Promise.resolve(salvo[k]);
+    const k2=this.chave(d,noite);
+    const salvo=store.get("paisagens3",{}); if(salvo[k2]) return this.mem[k]=Promise.resolve(salvo[k2]);
     const L=noite?this.NOITE:this.DIA, [nome,q]=L[((n*7)%L.length+L.length)%L.length];
     return this.mem[k]=(async()=>{
       const busca=async extra=>{ const j=await Lugares.api(`action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q+extra+" filetype:bitmap")}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName`);
@@ -5424,9 +5468,11 @@ const Paisagem={
         if(c.length){ const pg=c[Math.floor(n/L.length)%c.length], ii=pg.imageinfo[0], md=ii.extmetadata||{};
           const autor=Lugares.limpa(md.Artist&&md.Artist.value).slice(0,40), lic=Lugares.limpa(md.LicenseShortName&&md.LicenseShortName.value);
           const r={ nome, url:ii.thumburl, cred:`${nome} · Foto: ${autor||"Wikimedia Commons"}${lic?` · ${lic}`:""} · Wikimedia Commons` };
-          const sv=store.get("paisagens3",{}); sv[k]=r; const ks=Object.keys(sv); ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete sv[x]); store.set("paisagens3",sv);
+          const sv=store.get("paisagens3",{}); sv[k2]=r; const ks=Object.keys(sv); ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete sv[x]); store.set("paisagens3",sv);
           return r; } }catch(e){}
       const r=await this.reserva(n); if(!r) delete this.mem[k]; return r; })(); },
+  _r(T,f,n,md){ const u=store.get("pzUlt",{}), h=u[md]||(u[md]={}); if(!h[n]){ h[n]=f.arq; Object.keys(h).map(Number).sort((a,b)=>b-a).slice(6).forEach(x=>delete h[x]); store.set("pzUlt",u); }
+    return { nome:T.nome, url:"paisagens/"+f.arq, cred:f.cred, local:true }; },
   /* último recurso: uma das fotos de lugares da semana (Stories/Feed) */
   async reserva(n){ try{ const L=await Lugares.load(); if(!L||!L.length) return null; const x=L[((n||0)%L.length+L.length)%L.length]; return { nome:x.nome, url:x.url, cred:`${x.nome} · ${x.cred}` }; }catch(e){ return null; } },
   img(url){ return this.imgs[url] || (this.imgs[url]=new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok(im); im.onerror=()=>{ delete this.imgs[url]; no(); }; im.src=url; })); },
@@ -5437,14 +5483,14 @@ const Paisagem={
       <span class="pz-in"><span class="pz-k">${esc(_t(noite?"Texto da noite":"Texto do dia"))}</span><span class="pz-ref">${esc(ps.label)} ${esc(ps.t)}</span><span class="pz-v">${esc(corta(txt, txt.length>220?200:240))}</span></span>
       <span class="pz-bar"><span class="pz-cr"></span><span class="pz-go"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Postar</span></span></button>`; },
   async preenche(box, d, noite){ const el=box.querySelector(".pz"); if(!el) return; box._pzD=d; box._pzN=noite;
-    const r=await this.get(d,noite); if(!r || !box.contains(el)) return; box._pz=r;
+    const r=await this.get(d,noite,box._ps&&box._ps.text); if(!r || !box.contains(el)) return; box._pz=r;
     const im=el.querySelector(".pz-img"), cr=el.querySelector(".pz-cr"); im.onload=()=>im.classList.add("ok");
     im.onerror=async()=>{ im.onerror=null; const r2=await this.reserva(this.dia(d)+1); if(r2&&box.contains(el)){ box._pz=r2; im.src=r2.url; cr.textContent=r2.cred; } };
     im.src=r.url; cr.textContent=r.cred; },
   /* abre o cartão do farol (Stories/Feed) já com a foto do dia: postar no Instagram, Facebook ou baixar */
   async postar(box){ const ps=box._ps; if(!ps) return; const V=VerseCard;
     const txt=ps.text.replace(/\s+/g," ").trim(), o={ text: txt.length>520?txt.slice(0,500).replace(/\s+\S*$/,"")+"…":txt, ref:ps.label, t:ps.t };
-    const r=box._pz || await this.get(box._pzD||new Date(), !!box._pzN);
+    const r=box._pz || await this.get(box._pzD||new Date(), !!box._pzN, ps.text);
     if(r){ toast("Preparando a imagem…",1500); try{ V.photo=await this.img(r.url); V.bg={ kind:"lugar", url:r.url, cred:r.cred }; V.tab="lugares"; }catch(e){ toast("Não consegui baixar a foto agora. Escolha outro fundo."); } }
     return V.open(o); }
 };
@@ -7911,8 +7957,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.52.4";
+const APP_VERSION = "3.53.0";
 const CHANGELOG = [
+  { v:"3.53.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite: a paisagem agora combina com o versículo (pastor → ovelhas no campo, rocha e refúgio → montanhas, ressurreição e luz → amanhecer, noite → céu estrelado, mar, deserto, Jerusalém, Galileia e muito mais). No cartão a foto fica suave, desfocada atrás do texto; ao tocar em Postar ela aparece inteira. A foto nunca repete a do dia anterior."] },
   { v:"3.52.4", d:"novembro de 2026", items:["Texto do dia e Texto da noite no Início: agora sempre sobre foto real de paisagem (guardada no próprio app, abre rápido e até offline); tocando no cartão ou em “Postar”, a mesma foto vai para a imagem do Instagram, do Facebook ou para baixar."] },
   { v:"3.52.3", d:"novembro de 2026", items:["Cartão do Início: título “Texto do dia” ou “Texto da noite”, com a data completa logo acima."] },
   { v:"3.52.2", d:"novembro de 2026", items:["Devocional: logo depois do texto bíblico vem um parágrafo de introdução; em seguida, a história por trás do texto e, por fim, a meditação “Para o seu dia”."] },
