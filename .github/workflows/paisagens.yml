@@ -1,0 +1,43 @@
+# Paisagens do Texto do dia / Texto da noite: baixa fotos reais e calmas do Wikimedia Commons
+# para paisagens/ (com crédito em paisagens/lista.json) e publica no main e no gh-pages.
+# Roda toda segunda-feira de madrugada, quando o script muda e manualmente.
+name: Paisagens do Texto do dia
+on:
+  schedule:
+    - cron: "40 6 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - tools/paisagens.py
+      - .github/workflows/paisagens.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paisagens
+  cancel-in-progress: false
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar e reduzir as fotos
+        run: |
+          pip install -q pillow
+          python3 tools/paisagens.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name "SOLA Paisagens"
+          git config user.email "contato@solabiblia.net.br"
+          git add -A paisagens
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git commit -m "Paisagens do Texto do dia: atualização automática"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          # O push feito por este robô não dispara o outro workflow; publica direto no gh-pages
+          git push --force origin HEAD:refs/heads/gh-pages
