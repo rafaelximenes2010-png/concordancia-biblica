@@ -8,6 +8,10 @@
    Configuração no painel do Cloudflare (Settings › Variables and Secrets):
      AZURE_KEY     (Secret)  chave do recurso Translator no Azure
      AZURE_REGION  (Text)    região do recurso, ex.: brazilsouth ou eastus
+     AZURE_KEY2    (Secret, opcional) chave de um 2º recurso Translator, PAGO (S1, US$ 10 por milhão).
+                   Só é usado depois que os 2 milhões grátis do mês (AZURE_KEY) acabam.
+     AZURE_REGION2 (Text, opcional)   região do recurso pago (padrão: a mesma do AZURE_REGION)
+     AZ_PAGO_MES   (Text, opcional)   teto mensal do recurso pago, em caracteres (padrão 2000000 = US$ 20/mês)
      ALLOWED       (Text, opcional) origens permitidas, separadas por vírgula
      TG_TOKEN      (Secret)  token do robô do Telegram (do @BotFather)
      TG_CHANNEL    (Text)    canal do Telegram, ex.: @solabiblia
@@ -65,14 +69,14 @@ function chunks(text, size = 9000) {
   return out;
 }
 
-async function azure(texts, from, to, env) {
+async function azure(texts, from, to, env, pago) {
   const url = `https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=${encodeURIComponent(to)}` +
               (from ? `&from=${encodeURIComponent(from)}` : "");
   const r = await fetch(url, {
     method: "POST",
     headers: {
-      "Ocp-Apim-Subscription-Key": env.AZURE_KEY,
-      "Ocp-Apim-Subscription-Region": env.AZURE_REGION || "global",
+      "Ocp-Apim-Subscription-Key": pago ? env.AZURE_KEY2 : env.AZURE_KEY,
+      "Ocp-Apim-Subscription-Region": (pago ? env.AZURE_REGION2 || env.AZURE_REGION : env.AZURE_REGION) || "global",
       "Content-Type": "application/json; charset=UTF-8"
     },
     body: JSON.stringify(texts.map(Text => ({ Text })))
@@ -434,7 +438,8 @@ function limites(env){
   return { devChars: n(env.LIM_DEV_CHARS, 40000), devReq: n(env.LIM_DEV_REQ, 600), ipChars: n(env.LIM_IP_CHARS, 150000),
            ipReq: n(env.LIM_IP_REQ, 3000), ttsDev: n(env.LIM_TTS_DEV, 15), azMes: n(env.AZ_MES, 2000000), spMes: n(env.SPEECH_MES, 500000),
            kvW: 1000, kvR: 100000, kvL: 1000, req: 100000, syncBytes: n(env.LIM_SYNC_BYTES, 1000000000),
-           loteDia: n(env.LIM_LOTE_DIA, 40000) };   // tradução automática do GitHub: até 40 mil caracteres por dia (~1,2 milhão/mês)   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
+           pago: !!env.AZURE_KEY2, pagoMes: env.AZURE_KEY2 ? n(env.AZ_PAGO_MES, 2000000) : 0,
+           loteDia: n(env.LIM_LOTE_DIA, env.AZURE_KEY2 ? 80000 : 40000) };   // com o recurso pago, o lote diário dobra   // tradução automática do GitHub: até 40 mil caracteres por dia (~1,2 milhão/mês)   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
 }
 /* contadores do KV e de pedidos deste isolado, enviados ao COTA junto com a próxima chamada */
 const ISO = { req: 0, kvR: 0, kvW: 0, kvL: 0, kvErr: 0, trCache: 0, azErr: 0, dia: "", porDev: new Map(), porIp: new Map(), ultimo: 0 };
@@ -538,14 +543,17 @@ export class Cota {
       else { const r = [...this.sql.exec("SELECT ate FROM flag WHERE k = ?", String(b.k))][0]; out = { ok: true, v: !!(r && r.ate > now) }; }
       if (Math.random() < 0.02) this.sql.exec("DELETE FROM flag WHERE ate < ?", now);
     } else if (path === "reserva") {                         // antes de chamar o Azure: ainda cabe na cota?
-      const tipo = b.tipo === "tts" ? "tts" : "tr", n = Math.max(0, Number(b.chars) || 0);
+      const tipo = b.tipo === "tts" ? "tts" : "tr", n = Math.max(0, Number(b.chars) || 0); let pago = false;
       const dv = b.dev ? this.linha(dia, tipo + ":d:" + b.dev) : { c: 0, r: 0 }, ip = b.ip ? this.linha(dia, tipo + ":i:" + b.ip) : { c: 0, r: 0 };
       let motivo = "";
       if (tipo === "tr") {
         if (b.lote && (D.loteChars || 0) + n > L.loteDia) motivo = "lote";
         else if (b.dev && dv.c + n > L.devChars) motivo = "aparelho";
         else if (b.ip && ip.c + n > L.ipChars) motivo = "rede";
-        else if ((M.trChars || 0) + n > L.azMes * 0.97) motivo = "mensal";
+        else if ((M.trChars || 0) - (M.trPago || 0) + n > L.azMes * 0.97) {        // acabou o grátis do mês
+          if (L.pago && (M.trPago || 0) + n <= L.pagoMes) pago = true;          // passa para o recurso pago (até o teto)
+          else motivo = "mensal";
+        }
       } else {
         if (b.dev && dv.r + 1 > L.ttsDev) motivo = "aparelho";
         else if (b.ip && ip.r + 1 > L.ttsDev * 10) motivo = "rede";
@@ -554,15 +562,17 @@ export class Cota {
       if (motivo) { add(D, tipo === "tr" ? "trBloq" : "ttsBloq", 1); if (b.dev) this.soma(dia, "bloq:" + b.dev, 0, 1); out = { ok: false, motivo }; }
       else {
         if (b.dev) this.soma(dia, tipo + ":d:" + b.dev, n, 1); if (b.ip) this.soma(dia, tipo + ":i:" + b.ip, n, 1);
-        if (tipo === "tr") { add(D, "trNovo", 1); add(D, "trChars", n); add(M, "trChars", n); if (b.lote) add(D, "loteChars", n); }
+        if (tipo === "tr") { add(D, "trNovo", 1); add(D, "trChars", n); add(M, "trChars", n); if (b.lote) add(D, "loteChars", n); if (pago) add(M, "trPago", n); }
         else { add(D, "ttsNovo", 1); add(D, "spChars", n); add(M, "spChars", n); }
-        out = { ok: true, resta: tipo === "tr" ? Math.max(0, L.devChars - dv.c - n) : Math.max(0, L.ttsDev - dv.r - 1) };
+        out = { ok: true, pago, resta: tipo === "tr" ? Math.max(0, L.devChars - dv.c - n) : Math.max(0, L.ttsDev - dv.r - 1) };
       }
     } else if (path === "estorno") {                        // o Azure falhou: devolve o que foi reservado
       const tipo = b.tipo === "tts" ? "tts" : "tr", n = Math.max(0, Number(b.chars) || 0);
       if (b.dev) this.soma(dia, tipo + ":d:" + b.dev, -n, -1); if (b.ip) this.soma(dia, tipo + ":i:" + b.ip, -n, -1);
-      if (tipo === "tr") { add(D, "trNovo", -1); add(D, "trChars", -n); add(M, "trChars", -n); if (b.lote) add(D, "loteChars", -n); }
+      if (tipo === "tr") { add(D, "trNovo", -1); add(D, "trChars", -n); add(M, "trChars", -n); if (b.lote) add(D, "loteChars", -n); if (b.pago) add(M, "trPago", -n); }
       else { add(D, "ttsNovo", -1); add(D, "spChars", -n); add(M, "spChars", -n); }
+    } else if (path === "pago") {                            // o grátis acabou antes da nossa conta: o trecho foi para o recurso pago
+      const n = Math.max(0, Number(b.chars) || 0); if (L.pago) add(M, "trPago", n);
     } else if (path === "conta") {                           // só os contadores acumulados (vêm em b.iso)
       if (b.sync) add(D, "syncReq", 1);
       if (b.syncId && typeof b.syncBytes === "number") {      // espaço ocupado pela sincronização (soma de todos os cofres)
@@ -597,7 +607,8 @@ export class Cota {
   medidas(D, M, L){
     const dm = new Date(); const diaMes = Number(brToday().slice(8, 10)), diasMes = new Date(dm.getUTCFullYear(), dm.getUTCMonth() + 1, 0).getDate();
     return [
-      ["Tradução (Microsoft) no mês", M.trChars || 0, L.azMes, "caracteres"],
+      ["Tradução (Microsoft) no mês", (M.trChars || 0) - (M.trPago || 0), L.azMes, "caracteres"],
+      ...(L.pago ? [["Tradução paga no mês (≈ US$ " + ((M.trPago || 0) / 1e6 * 10).toFixed(2) + ")", M.trPago || 0, L.pagoMes, "caracteres"]] : []),
       ["Voz natural (Azure Speech) no mês", M.spChars || 0, L.spMes, "caracteres"],
       ["Pedidos ao servidor hoje", D.req || 0, L.req, "pedidos"],
       ["Leituras do KV hoje", D.kvR || 0, L.kvR, "leituras"],
@@ -605,7 +616,7 @@ export class Cota {
       ["Listagens do KV hoje", D.kvL || 0, L.kvL, "listagens"],
       ["Espaço da sincronização (com as cópias semanais)", this.syncTotal() * 5, L.syncBytes, "bytes"],
       ["Tradução automática do GitHub hoje", D.loteChars || 0, L.loteDia, "caracteres"],
-      ["Ritmo da tradução (projeção do mês)", Math.round((M.trChars || 0) / Math.max(1, diaMes) * diasMes), L.azMes, "caracteres"]
+      ["Ritmo da tradução (projeção do mês)", Math.round((M.trChars || 0) / Math.max(1, diaMes) * diasMes), L.azMes + L.pagoMes, "caracteres"]
     ].map(([nome, v, lim, un]) => ({ nome, valor: v, limite: lim, unidade: un, pct: Math.round(v / lim * 100) }));
   }
   resumo(D, M, L, dia){
@@ -736,14 +747,20 @@ export default {
       const parts = chunks(text);
       const out = [];
       for (let i = 0; i < parts.length; i += 20) {           // até 20 blocos por chamada
-        out.push(...await azure(parts.slice(i, i + 20), from, to, env));
+        const blk = parts.slice(i, i + 20);
+        try { out.push(...await azure(blk, from, to, env, res && res.pago)); }
+        catch (e) {                                           // o grátis acabou antes do previsto: tenta no recurso pago
+          if (e.message !== "quota" || !env.AZURE_KEY2 || (res && res.pago)) throw e;
+          out.push(...await azure(blk, from, to, env, true)); if (res) res.pago = true;
+          const p = cota(env, "pago", { chars: text.length }); if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+        }
       }
       const result = out.join("");
       const gp = trcPut(env, key, result); if (ctx && ctx.waitUntil) ctx.waitUntil(gp); else await gp;   // guardado para sempre (no SQLite, não no KV)
       return json({ text: result, cached: false }, 200, h);
     } catch (e) {
       ISO.azErr++;
-      if (res && res.ok) { const p = cota(env, "estorno", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length, lote }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); }
+      if (res && res.ok) { const p = cota(env, "estorno", { tipo: "tr", dev: q.dev, ip: q.ip, chars: text.length, lote, pago: !!res.pago }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); }
       return json({ error: e.message === "quota" ? "quota" : "upstream", detalhe: String(e.message || "").slice(0, 60) }, e.message === "quota" ? 429 : 502, h);
     }
   }
