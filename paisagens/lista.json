@@ -1,385 +1,759 @@
 {
  "gerado": "2026-11-29",
- "dia": [
-  {
-   "arq": "d00-0.jpg",
-   "nome": "Céu com nuvens",
-   "cred": "Céu com nuvens · Foto: Jakec · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AClouds_in_the_sky_in_August_2014.JPG"
+ "temas": {
+  "pastor": {
+   "nome": "Pastagens com ovelhas",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "pastor-0.jpg",
+     "cred": "Pastagens com ovelhas · Foto: Gerda Arendt · CC0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWallrabenstein%2C_flock_of_sheep_on_meadow%2C_close.jpg"
+    },
+    {
+     "arq": "pastor-1.jpg",
+     "cred": "Pastagens com ovelhas · Foto: Tadeáš Bednarz · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALifjell%2C_Telemark_2019_02.jpg"
+    },
+    {
+     "arq": "pastor-2.jpg",
+     "cred": "Pastagens com ovelhas · Foto: Basotxerri · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AEntzia_-_Esqueleto_de_oveja_02.jpg"
+    },
+    {
+     "arq": "pastor-3.jpg",
+     "cred": "Pastagens com ovelhas · Foto: Fabio Pani · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AFlock_of_sheep_in_the_meadows.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d00-1.jpg",
-   "nome": "Céu com nuvens",
-   "cred": "Céu com nuvens · Foto: W.carter · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ACumulus_and_cirrostratus_over_G%C3%A5seberg.jpg"
+  "lago": {
+   "nome": "Águas tranquilas",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "lago-0.jpg",
+     "cred": "Águas tranquilas · Foto: Julyro · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AA_beautiful_view_of_the_calm_lake_water.jpg"
+    },
+    {
+     "arq": "lago-1.jpg",
+     "cred": "Águas tranquilas · Foto: Александр Байдуков · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALake_Seliger._Ostashkov._View_of_Voroniy_Island.jpg"
+    },
+    {
+     "arq": "lago-2.jpg",
+     "cred": "Águas tranquilas · Foto: Original: Yoghya Derivative work: Unpeti · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AGurudongmar_Lake_Sikkim%2C_India_%28edit%29.jpg"
+    },
+    {
+     "arq": "lago-3.jpg",
+     "cred": "Águas tranquilas · Foto: Pseudopanax at English Wikipedia · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ACalm_Lake_Matheson_with_mist_at_sunrise.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d01-0.jpg",
-   "nome": "Mar calmo",
-   "cred": "Mar calmo · Foto: Paul Christian B. Yang-ed · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AHorizon_of_a_calm_Sulu_Sea_%28wide_angle%29_-_Kalmadong_dagat_ng_Sulu.jpg"
+  "mar": {
+   "nome": "Mar",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "mar-0.jpg",
+     "cred": "Mar · Foto: Paul Christian B. Yang-ed · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AHorizon_of_a_calm_Sulu_Sea_%28wide_angle%29_-_Kalmadong_dagat_ng_Sulu.jpg"
+    },
+    {
+     "arq": "mar-1.jpg",
+     "cred": "Mar · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APrincetown_%28AU%29%2C_Port_Campbell_National_Park%2C_Twelve_Apostles_--_2019_--_0969.jpg"
+    },
+    {
+     "arq": "mar-2.jpg",
+     "cred": "Mar · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASydney_%28AU%29%2C_Coast%2C_Australian_Fur_Seals_--_2019_--_3489.jpg"
+    },
+    {
+     "arq": "mar-3.jpg",
+     "cred": "Mar · Foto: PattayaPatrol · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ADSC_8210_Golden_sun_sinking_into_a_calm_sea_painting_the_horizon_with_fiery_orange_and_peaceful_silhouettes.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d01-1.jpg",
-   "nome": "Mar calmo",
-   "cred": "Mar calmo · Foto: PattayaPatrol · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ADSC_8210_Golden_sun_sinking_into_a_calm_sea_painting_the_horizon_with_fiery_orange_and_peaceful_silhouettes.jpg"
+  "montanhas": {
+   "nome": "Montanhas",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "montanhas-0.jpg",
+     "cred": "Montanhas · Foto: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AMountains_in_snow%2C_Mountain_lake%2C_Chola_Valley%2C_Nepal%2C_Himalayas.jpg"
+    },
+    {
+     "arq": "montanhas-1.jpg",
+     "cred": "Montanhas · Foto: Maryliflower · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAlpine_meadows_and_snow-covered_peaks_in_Khan_Tengri_Nature_Park%2C_Tien_Shan.jpg"
+    },
+    {
+     "arq": "montanhas-2.jpg",
+     "cred": "Montanhas · Foto: The Cosmonaut · CC BY-SA 2.5 ca · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AMisty_Icefield_and_Stave_Glacier.jpg"
+    },
+    {
+     "arq": "montanhas-3.jpg",
+     "cred": "Montanhas · Foto: kallerna · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASub-alpine_scrub_Kinabalu_1.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d02-0.jpg",
-   "nome": "Névoa nas montanhas",
-   "cred": "Névoa nas montanhas · Foto: Thaatsanya Kesavan · CC0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AMisty_Mountain_Passage.jpg"
+  "rocha": {
+   "nome": "Rocha firme",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "rocha-0.jpg",
+     "cred": "Rocha firme · Foto: Brocken Inaglory · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASeal_Rock_from_Cliff_House.jpg"
+    },
+    {
+     "arq": "rocha-1.jpg",
+     "cred": "Rocha firme · Foto: W.carter · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AVertical_granite_cliff_at_sunset.jpg"
+    },
+    {
+     "arq": "rocha-2.jpg",
+     "cred": "Rocha firme · Foto: “Jon Zander( digon3 )” · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABryce_Canyon_Hoodoos.jpg"
+    },
+    {
+     "arq": "rocha-3.jpg",
+     "cred": "Rocha firme · Foto: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABalancing_rock%2C_Atsgara_Valley%2C_Mount_Zagedan%2C_Caucasus_Mountains.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d03-0.jpg",
+  "amanhecer": {
+   "nome": "Amanhecer",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "amanhecer-0.jpg",
+     "cred": "Amanhecer · Foto: Pudelek · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunrise_in_Pieniny%2C_Poland_02.jpg"
+    },
+    {
+     "arq": "amanhecer-1.jpg",
+     "cred": "Amanhecer · Foto: Heino Ruiso · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALaanemaa_j%C3%A4rv_Orkj%C3%A4rve_looduskaitsealal.jpg"
+    },
+    {
+     "arq": "amanhecer-2.jpg",
+     "cred": "Amanhecer · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AKarst_peaks_with_sea_of_clouds_at_sunrise%2C_South_view_from_the_top_of_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg"
+    },
+    {
+     "arq": "amanhecer-3.jpg",
+     "cred": "Amanhecer · Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALake_Sylvester_during_the_sunrise%2C_Kahurangi%2C_New_Zealand.jpg"
+    }
+   ]
+  },
+  "ceu": {
+   "nome": "Céu",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "ceu-0.jpg",
+     "cred": "Céu · Foto: Jakec · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AClouds_in_the_sky_in_August_2014.JPG"
+    },
+    {
+     "arq": "ceu-1.jpg",
+     "cred": "Céu · Foto: ADARSHluck · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ACirrus_uncinus_clouds_in_the_morning_sky.jpg"
+    },
+    {
+     "arq": "ceu-2.jpg",
+     "cred": "Céu · Foto: Kreuzschnabel · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3A2013_Kraftwerk_Heilbronn_im_Abendlicht.jpg"
+    },
+    {
+     "arq": "ceu-3.jpg",
+     "cred": "Céu · Foto: W.carter · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ACumulus_and_cirrostratus_over_G%C3%A5seberg.jpg"
+    }
+   ]
+  },
+  "deserto": {
+   "nome": "Deserto",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "deserto-0.jpg",
+     "cred": "Deserto · Foto: Winfried Bruenken ( Amrum ) · CC BY-SA 2.5 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASossusvlei_sand_dunes.jpg"
+    },
+    {
+     "arq": "deserto-1.jpg",
+     "cred": "Deserto · Foto: Godot13 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AIsrael-2013-Aerial_21-Masada.jpg"
+    },
+    {
+     "arq": "deserto-2.jpg",
+     "cred": "Deserto · Foto: Godot13 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AIsrael-2013-Aerial_00-Negev-Makhtesh_Ramon.jpg"
+    },
+    {
+     "arq": "deserto-3.jpg",
+     "cred": "Deserto · Foto: Meshari Alawfi · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASand_Dunes_sa.jpg"
+    }
+   ]
+  },
+  "rio": {
+   "nome": "Rio e fonte",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "rio-0.jpg",
+     "cred": "Rio e fonte · Foto: KennyOMG · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APahalgam_Valley.jpg"
+    },
+    {
+     "arq": "rio-1.jpg",
+     "cred": "Rio e fonte · Foto: Wilfredor · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AMontmorency_waterfall%2C_Qu%C3%A9bec%2C_Qu%C3%A9bec.jpg"
+    },
+    {
+     "arq": "rio-2.jpg",
+     "cred": "Rio e fonte · Foto: Dominicus Johannes Bergsma · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABergtocht_van_S-charl_naar_Alp_Sesvenna._10-09-2019._%28d.j.b%29_25.jpg"
+    },
+    {
+     "arq": "rio-3.jpg",
+     "cred": "Rio e fonte · Foto: Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AZagedan_Ridge%2C_Zagedan_Valley%2C_Caucasus_Mountains%2C_Karachay-Cherkessia.jpg"
+    }
+   ]
+  },
+  "arvore": {
+   "nome": "Árvore plantada",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "arvore-0.jpg",
+     "cred": "Árvore plantada · Foto: Frank Schulenburg · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAlmond_Blossom_in_Butte_County_%282025%29-104A8325.jpg"
+    },
+    {
+     "arq": "arvore-1.jpg",
+     "cred": "Árvore plantada · Foto: Palauenc05 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALun_olive_tree_1600_years.jpg"
+    },
+    {
+     "arq": "arvore-2.jpg",
+     "cred": "Árvore plantada · Foto: Ввласенко · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAir_Olive_1.JPG"
+    },
+    {
+     "arq": "arvore-3.jpg",
+     "cred": "Árvore plantada · Foto: Brian Deegan · CC BY-SA 2.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALone_Tree_in_field_-_geograph.org.uk_-_6153245.jpg"
+    }
+   ]
+  },
+  "caminho": {
+   "nome": "Caminho",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "caminho-0.jpg",
+     "cred": "Caminho · Foto: Rohit Sharma · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABamboo-Lined_Forest_Trail_in_Tadoba_Andhari_National_Park.jpg"
+    },
+    {
+     "arq": "caminho-1.jpg",
+     "cred": "Caminho · Foto: George Chernilevsky · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AForest_road_Slavne_2017_BW_G9.jpg"
+    },
+    {
+     "arq": "caminho-2.jpg",
+     "cred": "Caminho · Foto: The Cosmonaut · CC BY-SA 2.5 ca · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ACheops_Mountain_seen_the_Sir_Donald_Trail.jpg"
+    },
+    {
+     "arq": "caminho-3.jpg",
+     "cred": "Caminho · Foto: Yasumichi Morita (designer) Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AKimono_Forest_at_night%2C_Arashiyama_Station%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg"
+    }
+   ]
+  },
+  "colheita": {
    "nome": "Campo de trigo",
-   "cred": "Campo de trigo · Foto: kallerna · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AVehn%C3%A4pelto_6.jpg"
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "colheita-0.jpg",
+     "cred": "Campo de trigo · Foto: Yann Forget · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWoman_harvesting_wheat%2C_Raisen_district%2C_Madhya_Pradesh%2C_India_ggia_version.jpg"
+    },
+    {
+     "arq": "colheita-1.jpg",
+     "cred": "Campo de trigo · Foto: A S M Jobaer · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWheat_ear_close-up_in_a_field_Bangladesh_02.jpg"
+    },
+    {
+     "arq": "colheita-2.jpg",
+     "cred": "Campo de trigo · Foto: JackyM59 · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALa_moisson_%28The_Harvest%29_par_Charles_Angrand.jpg"
+    },
+    {
+     "arq": "colheita-3.jpg",
+     "cred": "Campo de trigo · Foto: Zeynel Cebeci · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AA_wheat_field_in_Yenik%C3%B6y%2C_Saimbeyli_01.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d03-1.jpg",
-   "nome": "Campo de trigo",
-   "cred": "Campo de trigo · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Getreide_bei_Sonnenaufgang_--_2021_--_8812.jpg"
+  "flores": {
+   "nome": "Campo florido",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "flores-0.jpg",
+     "cred": "Campo florido · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Brachliegendes_Feld_mit_Wildblumen_--_2021_--_9775.jpg"
+    },
+    {
+     "arq": "flores-1.jpg",
+     "cred": "Campo florido · Foto: Rhododendrites · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AMeadow_in_the_Smoky_Mountains_%2841923p%29.jpg"
+    },
+    {
+     "arq": "flores-2.jpg",
+     "cred": "Campo florido · Foto: Radomianin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APoppy_field%2C_Wendfeld.jpg"
+    },
+    {
+     "arq": "flores-3.jpg",
+     "cred": "Campo florido · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Brachliegendes_Feld_mit_Wildblumen_--_2021_--_9756.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d04-0.jpg",
-   "nome": "Dunas do deserto",
-   "cred": "Dunas do deserto · Foto: Winfried Bruenken ( Amrum ) · CC BY-SA 2.5 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASossusvlei_sand_dunes.jpg"
+  "jerusalem": {
+   "nome": "Jerusalém",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "jerusalem-0.jpg",
+     "cred": "Jerusalém · Foto: איתי טיומקין · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AJerusalem_old_city_panorama.jpg"
+    },
+    {
+     "arq": "jerusalem-1.jpg",
+     "cred": "Jerusalém · Foto: Pudelek · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_03.jpg"
+    },
+    {
+     "arq": "jerusalem-2.jpg",
+     "cred": "Jerusalém · Foto: Ralf Roletschek · GFDL 1.2 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3A16-03-30-Jerusalem_Mishkenot_Sha%E2%80%99ananim-RalfR-DSCF7637.jpg"
+    },
+    {
+     "arq": "jerusalem-3.jpg",
+     "cred": "Jerusalém · Foto: Ian Scott · CC BY-SA 2.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AOld_Jerusalem_panorama_b_%286403877461%29.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d04-1.jpg",
-   "nome": "Dunas do deserto",
-   "cred": "Dunas do deserto · Foto: Meshari Alawfi · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASand_Dunes_sa.jpg"
-  },
-  {
-   "arq": "d05-0.jpg",
-   "nome": "Lago sereno",
-   "cred": "Lago sereno · Foto: Pseudopanax at English Wikipedia · Public domain · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ACalm_Lake_Matheson_with_mist_at_sunrise.jpg"
-  },
-  {
-   "arq": "d05-1.jpg",
-   "nome": "Lago sereno",
-   "cred": "Lago sereno · Foto: Amat Misnadi · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3APanorama_danau_jatiluhur_selepas_hujan.jpg"
-  },
-  {
-   "arq": "d06-0.jpg",
-   "nome": "Lençóis Maranhenses",
-   "cred": "Lençóis Maranhenses · Foto: Julius Dadalti · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALen%C3%A7%C3%B3is_Maranhenses_2018.jpg"
-  },
-  {
-   "arq": "d06-1.jpg",
-   "nome": "Lençóis Maranhenses",
-   "cred": "Lençóis Maranhenses · Foto: Rocsilva · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALen%C3%A7%C3%B3is_Maranhenses_Roberto_Silva_20.jpg"
-  },
-  {
-   "arq": "d07-0.jpg",
+  "galileia": {
    "nome": "Mar da Galileia",
-   "cred": "Mar da Galileia · Foto: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASea_of_Galilee_BW_3.jpg"
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "galileia-0.jpg",
+     "cred": "Mar da Galileia · Foto: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASea_of_Galilee_BW_3.jpg"
+    },
+    {
+     "arq": "galileia-1.jpg",
+     "cred": "Mar da Galileia · Foto: Berthold Werner · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ATabgha_BW_8.jpg"
+    },
+    {
+     "arq": "galileia-2.jpg",
+     "cred": "Mar da Galileia · Foto: This Photo was taken by Wolfgang Moroder · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAltare_del_SS_Sacramento_Michelangelo_Grigoletti_Vantini_duomo_nuovo_Brescia.jpg"
+    },
+    {
+     "arq": "galileia-3.jpg",
+     "cred": "Mar da Galileia · Foto: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASea_of_Galilee_BW_2.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d07-1.jpg",
-   "nome": "Mar da Galileia",
-   "cred": "Mar da Galileia · Foto: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASea_of_Galilee_BW_2.jpg"
+  "neve": {
+   "nome": "Neve",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "neve-0.jpg",
+     "cred": "Neve · Foto: This work taken by Bar Harel . If you wa · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AIceland%27s_Mid-Atlantic_Ridge_during_snow.jpg"
+    },
+    {
+     "arq": "neve-1.jpg",
+     "cred": "Neve · Foto: Peter Cooper Jr. · CC0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASnow-covered_swamp_by_Hill_Road%2C_Charlton_MA%2C_2025-01-20.jpg"
+    },
+    {
+     "arq": "neve-2.jpg",
+     "cred": "Neve · Foto: George Chernilevsky · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASnowy_road_Sosonka_2013_G1.jpg"
+    },
+    {
+     "arq": "neve-3.jpg",
+     "cred": "Neve · Foto: kallerna · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AVihren_%26_Kutelo_Pirin_Mountains_Bulgaria_2025.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d08-0.jpg",
-   "nome": "Horizonte no oceano",
-   "cred": "Horizonte no oceano · Foto: Gordon Leggett · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3A2022-08-21_01_HORIZON_ARCTIC_-_IMO_9732838.jpg"
+  "floresta": {
+   "nome": "Luz na floresta",
+   "noite": false,
+   "fotos": [
+    {
+     "arq": "floresta-0.jpg",
+     "cred": "Luz na floresta · Foto: Jim Barton · CC BY-SA 2.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunbeams_in_the_forest%2C_Craig_Hill_-_geograph.org.uk_-_7407437.jpg"
+    },
+    {
+     "arq": "floresta-1.jpg",
+     "cred": "Luz na floresta · Foto: Atef Ouni · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APaysage_Oued_Zen.jpg"
+    },
+    {
+     "arq": "floresta-2.jpg",
+     "cred": "Luz na floresta · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Umland_--_2014_--_7056.jpg"
+    },
+    {
+     "arq": "floresta-3.jpg",
+     "cred": "Luz na floresta · Foto: www.Pixel.la Free Stock Photos · CC0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AForest-ray-of-sunshine-sunbeams_%2823957956609%29.jpg"
+    }
+   ]
   },
-  {
-   "arq": "d08-1.jpg",
-   "nome": "Horizonte no oceano",
-   "cred": "Horizonte no oceano · Foto: Gordon Leggett · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3A2022-08-21_02_HORIZON_ARCTIC_-_IMO_9732838.jpg"
-  },
-  {
-   "arq": "d09-0.jpg",
-   "nome": "Colinas verdes",
-   "cred": "Colinas verdes · Foto: Caleb Riston · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3APalouseFromSteptoeButteMay2023-2.jpg"
-  },
-  {
-   "arq": "d09-1.jpg",
-   "nome": "Colinas verdes",
-   "cred": "Colinas verdes · Foto: Caleb Riston · CC0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3APalouseFromSteptoeButteMay2023-1.jpg"
-  },
-  {
-   "arq": "d10-0.jpg",
-   "nome": "Deserto da Judeia",
-   "cred": "Deserto da Judeia · Foto: Godot13 · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AIsrael-2013-Aerial_21-Masada.jpg"
-  },
-  {
-   "arq": "d10-1.jpg",
-   "nome": "Deserto da Judeia",
-   "cred": "Deserto da Judeia · Foto: Someone35 · CC BY-SA 3.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ACliffs_in_judea_desert%2C_israel.jpg"
-  },
-  {
-   "arq": "d11-0.jpg",
-   "nome": "Nascer do sol nas nuvens",
-   "cred": "Nascer do sol nas nuvens · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AKarst_peaks_with_sea_of_clouds_at_sunrise%2C_South_view_from_the_top_of_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg"
-  },
-  {
-   "arq": "d11-1.jpg",
-   "nome": "Nascer do sol nas nuvens",
-   "cred": "Nascer do sol nas nuvens · Foto: Juliancolton · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ABontecou_Lake_sunrise_clouds.jpg"
-  },
-  {
-   "arq": "d12-0.jpg",
-   "nome": "Neblina na floresta",
-   "cred": "Neblina na floresta · Foto: Ximonic (Simo Räsänen) · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AFoggy_Fanal_forest_in_Seixal%2C_Porto_Moniz%2C_Madeira%2C_2023_May.jpg"
-  },
-  {
-   "arq": "d12-1.jpg",
-   "nome": "Neblina na floresta",
-   "cred": "Neblina na floresta · Foto: [Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ABa_V%C3%AC_National_Park%2C_foggy_road.jpg"
-  },
-  {
-   "arq": "d13-0.jpg",
-   "nome": "Praia deserta",
-   "cred": "Praia deserta · Foto: Moheen Reeyad · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASide_view_of_Patenga_sea_beach_%2813%29.jpg"
-  },
-  {
-   "arq": "d13-1.jpg",
-   "nome": "Praia deserta",
-   "cred": "Praia deserta · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ANorderney%2C_Nordsee_am_Oststrand_--_2016_--_5167_%28bw%29_-_2.jpg"
-  },
-  {
-   "arq": "d14-0.jpg",
-   "nome": "Salar de Uyuni",
-   "cred": "Salar de Uyuni · Foto: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AIsla_del_Pescado%2C_Salar_de_Uyuni%2C_Bolivia%2C_2016-02-04%2C_DD_42.JPG"
-  },
-  {
-   "arq": "d14-1.jpg",
-   "nome": "Salar de Uyuni",
-   "cred": "Salar de Uyuni · Foto: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASalar_de_Uyuni%2C_Bolivia%2C_2016-02-04%2C_DD_16-18_HDR.JPG"
-  },
-  {
-   "arq": "d15-0.jpg",
-   "nome": "Campo de lavanda",
-   "cred": "Campo de lavanda · Foto: Wilfredor · CC0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg"
-  },
-  {
-   "arq": "d15-1.jpg",
-   "nome": "Campo de lavanda",
-   "cred": "Campo de lavanda · Foto: Wilfredor · CC0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_1.jpg"
-  },
-  {
-   "arq": "d16-0.jpg",
-   "nome": "Neve nas montanhas",
-   "cred": "Neve nas montanhas · Foto: This work taken by Bar Harel . If you wa · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AIceland%27s_Mid-Atlantic_Ridge_during_snow.jpg"
-  },
-  {
-   "arq": "d16-1.jpg",
-   "nome": "Neve nas montanhas",
-   "cred": "Neve nas montanhas · Foto: kallerna · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AVihren_%26_Kutelo_Pirin_Mountains_Bulgaria_2025.jpg"
-  },
-  {
-   "arq": "d17-0.jpg",
-   "nome": "Vale enevoado",
-   "cred": "Vale enevoado · Foto: Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AZamglona_dolina_w_Witowie_w_powiecie_proszowickim%2C_20241020_0808_6322.jpg"
-  },
-  {
-   "arq": "d17-1.jpg",
-   "nome": "Vale enevoado",
-   "cred": "Vale enevoado · Foto: Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AZamglona_dolina_w_Witowie_w_powiecie_proszowickim%2C_20241020_0805_6309.jpg"
-  },
-  {
-   "arq": "d18-0.jpg",
-   "nome": "Lago no Alasca",
-   "cred": "Lago no Alasca · Foto: Paxson Woelber · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3APackrafting_in_a_Kokopelli_packraft%2C_on_Moonstone_Lake_in_the_Talkeetna_Mountains_of_Alaska.jpg"
-  },
-  {
-   "arq": "d18-1.jpg",
-   "nome": "Lago no Alasca",
-   "cred": "Lago no Alasca · Foto: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AParque_Eagle_River%2C_Anchorage%2C_Alaska%2C_Estados_Unidos%2C_2017-09-01%2C_DD_02.jpg"
-  },
-  {
-   "arq": "d19-0.jpg",
-   "nome": "Mar Morto",
-   "cred": "Mar Morto · Foto: Godot13 · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ADead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg"
-  },
-  {
-   "arq": "d19-1.jpg",
-   "nome": "Mar Morto",
-   "cred": "Mar Morto · Foto: لا روسا · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ADead_Sea_beach_00.JPG"
-  }
- ],
- "noite": [
-  {
-   "arq": "n00-0.jpg",
+  "estrelas": {
    "nome": "Céu estrelado",
-   "cred": "Céu estrelado · Foto: Kevin Cho · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AStarry_night_at_Old_Uppsala%2C_Sweden.jpg"
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "estrelas-0.jpg",
+     "cred": "Céu estrelado · Foto: Kevin Cho · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AStarry_night_at_Old_Uppsala%2C_Sweden.jpg"
+    },
+    {
+     "arq": "estrelas-1.jpg",
+     "cred": "Céu estrelado · Foto: Anil Öztas · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ARamsau_bei_Berchtesgaden_%28DE%29%2C_Milchstra%C3%9Fe_%C3%BCber_Hochkalter_%26_Hintersee_--_2024_--_1018-50.jpg"
+    },
+    {
+     "arq": "estrelas-2.jpg",
+     "cred": "Céu estrelado · Foto: Navneet Sharma · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AStar_trail_in_Rishikesh.jpg"
+    },
+    {
+     "arq": "estrelas-3.jpg",
+     "cred": "Céu estrelado · Foto: Anil Öztas · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABischofswiesen_%28DE%29%2C_Watzmann_--_2024_--_0048.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n00-1.jpg",
-   "nome": "Céu estrelado",
-   "cred": "Céu estrelado · Foto: Anil Öztas · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ABischofswiesen_%28DE%29%2C_Watzmann_--_2024_--_0048.jpg"
+  "lua": {
+   "nome": "Lua",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "lua-0.jpg",
+     "cred": "Lua · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Dernekamp%2C_Mond_bei_Sonnenaufgang_--_2021_--_6988.jpg"
+    },
+    {
+     "arq": "lua-1.jpg",
+     "cred": "Lua · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AFull_moon_in_the_evening_in_the_dry_paddy_fields_of_Don_Det_Laos.jpg"
+    },
+    {
+     "arq": "lua-2.jpg",
+     "cred": "Lua · Foto: C messier · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3A%CE%9F%CE%AF%CE%B1_1121.jpg"
+    },
+    {
+     "arq": "lua-3.jpg",
+     "cred": "Lua · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Hausd%C3%BClmen%2C_Mond_%C3%BCber_Schmalo_--_2020_--_6307.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n01-0.jpg",
-   "nome": "Pôr do sol no mar",
-   "cred": "Pôr do sol no mar · Foto: Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALe_Grau-du-Roi_-_Sunset_over_the_port%27s_canal_-_01.jpg"
+  "pordosol": {
+   "nome": "Pôr do sol",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "pordosol-0.jpg",
+     "cred": "Pôr do sol · Foto: Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALe_Grau-du-Roi_-_Sunset_over_the_port%27s_canal_-_01.jpg"
+    },
+    {
+     "arq": "pordosol-1.jpg",
+     "cred": "Pôr do sol · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg"
+    },
+    {
+     "arq": "pordosol-2.jpg",
+     "cred": "Pôr do sol · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASquare_plot_of_a_green_paddy_field%2C_hut_and_karst_mountains_under_colorful_clouds_at_sunset%2C_Vang_Vieng%2C_Laos.jpg"
+    },
+    {
+     "arq": "pordosol-3.jpg",
+     "cred": "Pôr do sol · Foto: The Cosmonaut · CC BY-SA 2.5 ca · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_over_La_Gomera.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n01-1.jpg",
-   "nome": "Pôr do sol no mar",
-   "cred": "Pôr do sol no mar · Foto: The Cosmonaut · CC BY-SA 2.5 ca · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_over_La_Gomera.jpg"
-  },
-  {
-   "arq": "n02-0.jpg",
-   "nome": "Crepúsculo",
-   "cred": "Crepúsculo · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALi_Phi_falls_at_dusk_with_colorful_sky_and_clouds_in_Don_Khon_Laos.jpg"
-  },
-  {
-   "arq": "n02-1.jpg",
-   "nome": "Crepúsculo",
-   "cred": "Crepúsculo · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALi_Phi_falls_at_dusk_with_colorful_sky_in_Don_Khon_Laos.jpg"
-  },
-  {
-   "arq": "n03-0.jpg",
-   "nome": "Mar da Galileia ao entardecer",
-   "cred": "Mar da Galileia ao entardecer · Foto: pacman · Public domain · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_-_Sea_of_Galilee_3.JPG"
-  },
-  {
-   "arq": "n03-1.jpg",
-   "nome": "Mar da Galileia ao entardecer",
-   "cred": "Mar da Galileia ao entardecer · Foto: pacman · Public domain · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_-_Sea_of_Galilee_1.JPG"
-  },
-  {
-   "arq": "n04-0.jpg",
-   "nome": "Via Láctea",
-   "cred": "Via Láctea · Foto: Giles Laurent · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3A035_Vertical_panorama_of_the_Milky_Way_during_Perseids_seen_from_Oeschinensee_Photo_by_Giles_Laurent.jpg"
-  },
-  {
-   "arq": "n04-1.jpg",
-   "nome": "Via Láctea",
-   "cred": "Via Láctea · Foto: Matthew T Rader · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ACopper_Breaks_State_Park_with_the_Milky_Way_Galaxy.jpg"
-  },
-  {
-   "arq": "n05-0.jpg",
-   "nome": "Aurora boreal",
-   "cred": "Aurora boreal · Foto: Pavel.shyshkouski · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AAurora_in_Abisko_near_Tornetr%C3%A4sk.jpg"
-  },
-  {
-   "arq": "n05-1.jpg",
-   "nome": "Aurora boreal",
-   "cred": "Aurora boreal · Foto: Stephan Sprinz · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AAurora_and_perseids.jpg"
-  },
-  {
-   "arq": "n06-0.jpg",
-   "nome": "Lua sobre o mar",
-   "cred": "Lua sobre o mar · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Dernekamp%2C_Mond_bei_Sonnenaufgang_--_2021_--_6988.jpg"
-  },
-  {
-   "arq": "n06-1.jpg",
-   "nome": "Lua sobre o mar",
-   "cred": "Lua sobre o mar · Foto: Dietmar Rabich · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AD%C3%BClmen%2C_Hausd%C3%BClmen%2C_Mond_%C3%BCber_Schmalo_--_2020_--_6307.jpg"
-  },
-  {
-   "arq": "n07-0.jpg",
-   "nome": "Entardecer no deserto",
-   "cred": "Entardecer no deserto · Foto: Thomas Fuhrmann · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AErg_Chebbi_sunset.jpg"
-  },
-  {
-   "arq": "n07-1.jpg",
-   "nome": "Entardecer no deserto",
-   "cred": "Entardecer no deserto · Foto: iMahesh · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AA_car_on_Dubai_Dune_bashing.jpg"
-  },
-  {
-   "arq": "n08-0.jpg",
+  "lago_n": {
    "nome": "Lago ao anoitecer",
-   "cred": "Lago ao anoitecer · Foto: Dmitry A. Mottl · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ALake_Geneva_from_Chillon_Castle.jpg"
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "lago_n-0.jpg",
+     "cred": "Lago ao anoitecer · Foto: Dmitry A. Mottl · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALake_Geneva_from_Chillon_Castle.jpg"
+    },
+    {
+     "arq": "lago_n-1.jpg",
+     "cred": "Lago ao anoitecer · Foto: Prosthetic Head · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_Contrail_Lake.jpg"
+    },
+    {
+     "arq": "lago_n-2.jpg",
+     "cred": "Lago ao anoitecer · Foto: Marwenwafi · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AEl_Garia-Metline_lake_during_blue_hour.jpg"
+    },
+    {
+     "arq": "lago_n-3.jpg",
+     "cred": "Lago ao anoitecer · Foto: Trougnouf · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AIsaac_Lake_during_golden_hour%2C_moments_before_a_storm_%28DSCF2631%29.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n08-1.jpg",
-   "nome": "Lago ao anoitecer",
-   "cred": "Lago ao anoitecer · Foto: Trougnouf · CC BY 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AIsaac_Lake_during_golden_hour%2C_moments_before_a_storm_%28DSCF2631%29.jpg"
+  "deserto_n": {
+   "nome": "Deserto ao entardecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "deserto_n-0.jpg",
+     "cred": "Deserto ao entardecer · Foto: Thomas Fuhrmann · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AErg_Chebbi_sunset.jpg"
+    },
+    {
+     "arq": "deserto_n-1.jpg",
+     "cred": "Deserto ao entardecer · Foto: Asdfjrjjj · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABe%27er_Milka_Negev_farm_sunset_Dec_2018.jpg"
+    },
+    {
+     "arq": "deserto_n-2.jpg",
+     "cred": "Deserto ao entardecer · Foto: Dos332 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWadi_Rum_at_Sunset.jpg"
+    },
+    {
+     "arq": "deserto_n-3.jpg",
+     "cred": "Deserto ao entardecer · Foto: iMahesh · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AA_car_on_Dubai_Dune_bashing.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n09-0.jpg",
-   "nome": "Nuvens ao pôr do sol",
-   "cred": "Nuvens ao pôr do sol · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3APirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg"
+  "montanha_n": {
+   "nome": "Montanhas ao entardecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "montanha_n-0.jpg",
+     "cred": "Montanhas ao entardecer · Foto: Norbert Nagel · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALandscape_at_Hergiswil_near_Willisau_-_Lucerne_-_Switzerland_-_03.jpg"
+    },
+    {
+     "arq": "montanha_n-1.jpg",
+     "cred": "Montanhas ao entardecer · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWater_reflection_of_karst_mountains%2C_wooden_hut%2C_trees_and_colorful_clouds_at_sunset_with_green_paddy_fields%2C_Vang_Vieng%2C_Laos.jpg"
+    },
+    {
+     "arq": "montanha_n-2.jpg",
+     "cred": "Montanhas ao entardecer · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunny_mist_in_the_mountains_at_golden_hour%2C_South-West_view_from_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg"
+    },
+    {
+     "arq": "montanha_n-3.jpg",
+     "cred": "Montanhas ao entardecer · Foto: Christian David · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AChaistla_Butte_at_dusk%2C_Navajo_Nation%2C_Arizona.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n09-1.jpg",
-   "nome": "Nuvens ao pôr do sol",
-   "cred": "Nuvens ao pôr do sol · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AWater_reflection_of_sunset_with_gray_and_orange_clouds_and_boats_moored_to_the_bank_in_Pakse_Laos.jpg"
+  "mar_n": {
+   "nome": "Mar ao anoitecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "mar_n-0.jpg",
+     "cred": "Mar ao anoitecer · Foto: Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABabia_G%C3%B3ra%2C_20230304_0651_3162.jpg"
+    },
+    {
+     "arq": "mar_n-1.jpg",
+     "cred": "Mar ao anoitecer · Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ARapanui_Rock_during_sunset%2C_Sumner%2C_Christchurch%2C_New_Zealand.jpg"
+    },
+    {
+     "arq": "mar_n-2.jpg",
+     "cred": "Mar ao anoitecer · Foto: King of Hearts · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ACape_May_Lighthouse_September_2020_002.jpg"
+    },
+    {
+     "arq": "mar_n-3.jpg",
+     "cred": "Mar ao anoitecer · Foto: Milan Bališin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AVihorlat_%28v_zime%29_046.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n10-0.jpg",
-   "nome": "Horizonte ao anoitecer",
-   "cred": "Horizonte ao anoitecer · Foto: PattayaPatrol · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ADSC_9004_Sunset_glow_spilling_over_the_ocean_as_the_sun_dips_behind_the_horizon_beside_a_seaside_deck.jpg"
+  "aurora": {
+   "nome": "Aurora boreal",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "aurora-0.jpg",
+     "cred": "Aurora boreal · Foto: Pavel.shyshkouski · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAurora_in_Abisko_near_Tornetr%C3%A4sk.jpg"
+    },
+    {
+     "arq": "aurora-1.jpg",
+     "cred": "Aurora boreal · Foto: Giles Laurent · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3A039_Northern_lights_over_M%C3%BDvatn_%28Iceland%29_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+     "arq": "aurora-2.jpg",
+     "cred": "Aurora boreal · Foto: Stephan Sprinz · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAurora_and_perseids.jpg"
+    },
+    {
+     "arq": "aurora-3.jpg",
+     "cred": "Aurora boreal · Foto: AstroAnthony · CC BY 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AChurch_of_light.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n10-1.jpg",
-   "nome": "Horizonte ao anoitecer",
-   "cred": "Horizonte ao anoitecer · Foto: Sergei Gussev · CC BY 2.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3ADramatic_coastal_landscape_at_dusk_with_rugged_cliffs_and_Atlantic_Ocean_near_Sagres%2C_Faro%2C_Portugal%2C_February_2025_%2854452102329%29.jpg"
+  "pastor_n": {
+   "nome": "Campo ao entardecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "pastor_n-0.jpg",
+     "cred": "Campo ao entardecer · Foto: This Photo was taken by Timothy A. Gonsa · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3APoplar_Sunset_Douar_Chiker_Morocco_Nov25_A7CR_09360.jpg"
+    },
+    {
+     "arq": "pastor_n-1.jpg",
+     "cred": "Campo ao entardecer · Foto: Alvesgaspar · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_2007-1.jpg"
+    },
+    {
+     "arq": "pastor_n-2.jpg",
+     "cred": "Campo ao entardecer · Foto: Roman Eisele · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ANeckargerach_-_Mittelberg_-_Westhang_an_Oktoberabend.jpg"
+    },
+    {
+     "arq": "pastor_n-3.jpg",
+     "cred": "Campo ao entardecer · Foto: Michael Graham · CC BY-SA 2.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASheep_at_Sunset_-_geograph.org.uk_-_4622263.jpg"
+    }
+   ]
   },
-  {
-   "arq": "n11-0.jpg",
-   "nome": "Lua cheia",
-   "cred": "Lua cheia · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3AFull_moon_in_the_evening_in_the_dry_paddy_fields_of_Don_Det_Laos.jpg"
+  "jerusalem_n": {
+   "nome": "Jerusalém à noite",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "jerusalem_n-0.jpg",
+     "cred": "Jerusalém à noite · Foto: Rhododendrites · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AWestern_Wall_at_night_%2820063%29.jpg"
+    },
+    {
+     "arq": "jerusalem_n-1.jpg",
+     "cred": "Jerusalém à noite · Foto: Chris Yunker from St. Louis, United Stat · CC BY-SA 2.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AJerusalem_Old_City_At_Night_%282113240539%29.jpg"
+    },
+    {
+     "arq": "jerusalem_n-2.jpg",
+     "cred": "Jerusalém à noite · Foto: Godot13 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3A2013-Aerial-Mount_of_Olives.jpg"
+    },
+    {
+     "arq": "jerusalem_n-3.jpg",
+     "cred": "Jerusalém à noite · Foto: Berthold Werner · CC BY-SA 3.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AJerusalem_Dome_of_the_rock_BW_16.JPG"
+    }
+   ]
   },
-  {
-   "arq": "n11-1.jpg",
-   "nome": "Lua cheia",
-   "cred": "Lua cheia · Foto: Giles Laurent · CC BY-SA 4.0 · Wikimedia Commons",
-   "fonte": "https://commons.wikimedia.org/wiki/File%3A042_Full_Moon_rising_behind_Chasseral_during_sunset_Photo_by_Giles_Laurent.jpg"
+  "galileia_n": {
+   "nome": "Galileia ao entardecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "galileia_n-0.jpg",
+     "cred": "Galileia ao entardecer · Foto: pacman · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_-_Sea_of_Galilee_3.JPG"
+    },
+    {
+     "arq": "galileia_n-1.jpg",
+     "cred": "Galileia ao entardecer · Foto: Deror avi · Attribution · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASea_of_Galilee_P5310018.JPG"
+    },
+    {
+     "arq": "galileia_n-2.jpg",
+     "cred": "Galileia ao entardecer · Foto: pacman · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset_-_Sea_of_Galilee_1.JPG"
+    },
+    {
+     "arq": "galileia_n-3.jpg",
+     "cred": "Galileia ao entardecer · Foto: Matson Collection · Public domain · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AAround_the_Sea_of_Galilee._Evening_scene%2C_Bethsaida_%27Home_of_the_Fishermen%27_LOC_matpc.22957.jpg"
+    }
+   ]
+  },
+  "arvore_n": {
+   "nome": "Árvore ao entardecer",
+   "noite": true,
+   "fotos": [
+    {
+     "arq": "arvore_n-0.jpg",
+     "cred": "Árvore ao entardecer · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASilhouette_of_a_fisherman_standing_on_his_pirogue_at_sunset_with_orange_clouds_in_Don_Det_Si_Phan_Don_Laos.jpg"
+    },
+    {
+     "arq": "arvore_n-1.jpg",
+     "cred": "Árvore ao entardecer · Foto: Palauenc05 · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ALun_olive_tree_at_sunset_%282%29.jpg"
+    },
+    {
+     "arq": "arvore_n-2.jpg",
+     "cred": "Árvore ao entardecer · Foto: Basile Morin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASubmerged_Albizia_Saman_in_the_Mekong_at_sunset_%28close-up_view%29.jpg"
+    },
+    {
+     "arq": "arvore_n-3.jpg",
+     "cred": "Árvore ao entardecer · Foto: Juliancolton · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASilhouetted_tree_at_sunset.jpg"
+    }
+   ]
   }
- ]
+ }
 }
