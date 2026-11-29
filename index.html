@@ -3033,6 +3033,13 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <input type="password" id="admPass" autocomplete="current-password" placeholder="Senha de administrador" required>
     <p class="hint" id="admMsg" role="status"></p>
     <div class="row-actions"><button type="button" class="btn" id="admCancel">Cancelar</button><button type="submit" class="btn btn-primary" id="admOk">Entrar</button></div>
+    <p style="margin:10px 0 0"><button type="button" class="linklike" id="admEsqueci">Esqueci a senha</button></p>
+    <div id="admRec" hidden>
+      <p class="hint" id="admRecMsg" role="status">Enviamos um código de 6 números para o e-mail do administrador. Ele vale por 15 minutos.</p>
+      <input type="text" id="admCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Código do e-mail">
+      <input type="password" id="admNova" autocomplete="new-password" placeholder="Nova senha (mínimo 8 caracteres)">
+      <div class="row-actions"><button type="button" class="btn btn-primary" id="admRedef">Criar nova senha</button></div>
+    </div>
   </form></dialog>
   <div class="view-head">
     <div style="flex:1"><p class="eyebrow">Seu aplicativo</p><h2 id="cfgTitle" class="ttl-ico"><img src="icons/mark.svg?v=3" alt="" width="30" height="30">Configurações</h2></div>
@@ -8006,8 +8013,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.55.0";
+const APP_VERSION = "3.55.1";
 const CHANGELOG = [
+  { v:"3.55.1", d:"novembro de 2026", items:["Modo administrador: “Esqueci a senha” envia um código para o e-mail do administrador e permite criar uma senha nova no próprio app."] },
   { v:"3.55.0", d:"novembro de 2026", items:["Modo administrador: com a senha de administrador, o aparelho ganha a área Administração do SOLA em Configurações (painel de uso, envio de avisos e contagem de usuários, post do Canal e devocional para os VIPs). Os controles de administrador somem para os demais usuários."] },
   { v:"3.54.0", d:"novembro de 2026", items:["Minhas conquistas na tela inicial: resumo de dias seguidos, devocionais e conquistas, as medalhas mais recentes e a próxima meta, com atalho para o Quadro de honra."] },
   { v:"3.53.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite: a paisagem agora combina com o versículo (pastor → ovelhas no campo, rocha e refúgio → montanhas, ressurreição e luz → amanhecer, noite → céu estrelado, mar, deserto, Jerusalém, Galileia e muito mais). No cartão a foto fica suave, desfocada atrás do texto; ao tocar em Postar ela aparece inteira. A foto nunca repete a do dia anterior."] },
@@ -8606,6 +8614,19 @@ const Admin = {
     try{ await Admin.entrar(k); $("#admDlg").close(); toast("Modo administrador ativado neste aparelho."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); }
     catch(err){ $("#admMsg").textContent = err.message==="senha"?"Senha incorreta.":err.message==="rede"?"Sem conexão. Tente de novo com internet.":"O servidor não respondeu. Tente de novo em instantes."; }
     finally{ $("#admOk").disabled=false; } });
+  $("#admEsqueci").addEventListener("click",async()=>{ const b=$("#admEsqueci"); b.disabled=true; $("#admMsg").textContent="Enviando o código…";
+    try{ const r=await fetch(TR_PROXY+"/push/recuperar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}); const j=await r.json().catch(()=>({}));
+      if(r.ok){ $("#admRec").hidden=false; $("#admRecMsg").textContent=`Enviamos um código de 6 números para ${j.para||"o e-mail do administrador"}. Ele vale por 15 minutos.`; $("#admMsg").textContent=""; setTimeout(()=>$("#admCod").focus(),50); }
+      else $("#admMsg").textContent = j.error==="espere"?"Um código acabou de ser enviado. Confira o e-mail ou tente de novo em 1 minuto.":j.error==="email-off"?"O envio por e-mail ainda não foi ligado no servidor.":"Não foi possível enviar o e-mail agora. Tente de novo em instantes.";
+    }catch(e){ $("#admMsg").textContent="Sem conexão. Tente de novo com internet."; }
+    finally{ b.disabled=false; } });
+  $("#admRedef").addEventListener("click",async()=>{ const codigo=$("#admCod").value.trim(), nova=$("#admNova").value;
+    if(!/^\d{6}$/.test(codigo)) return $("#admRecMsg").textContent="Digite os 6 números do código.";
+    if(nova.length<8) return $("#admRecMsg").textContent="A nova senha precisa ter pelo menos 8 caracteres.";
+    try{ const r=await fetch(TR_PROXY+"/push/redefinir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo,nova})}); const j=await r.json().catch(()=>({}));
+      if(r.ok){ await Admin.entrar(nova); $("#admRec").hidden=true; $("#admDlg").close(); toast("Nova senha criada e modo administrador ativado."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+      $("#admRecMsg").textContent = j.error==="codigo"?(j.restam?`Código incorreto. Restam ${j.restam} tentativas.`:"Código incorreto. Peça um novo código."):j.error==="expirado"?"O código expirou. Toque em “Esqueci a senha” para receber outro.":"Não foi possível criar a senha agora.";
+    }catch(e){ $("#admRecMsg").textContent="Sem conexão. Tente de novo com internet."; } });
   $("#admSair").addEventListener("click",()=>{ Admin.sair(); toast("Modo administrador desativado neste aparelho."); });
   Admin.aplicar();
 })();

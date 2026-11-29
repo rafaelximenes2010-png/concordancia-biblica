@@ -19,6 +19,8 @@
      = a cada 15 minutos: posta o devocional no Telegram (uma vez, a partir das 5h
        de Brasília), envia as notificações push do devocional no horário escolhido
        por cada pessoa e avisa sobre versões novas do app.
+     EMAIL         (Binding "Send email", opcional) + ADMIN_EMAIL (Text): “Esqueci a senha” do administrador
+                   manda um código para esse e-mail (precisa estar verificado no Email Routing do domínio)
      PUSH_ADMIN    (Secret, opcional) senha da página de envio de avisos
                    (site/enviar-aviso.html). Sem ela, vale a senha do teste do
                    Telegram: os 6 últimos caracteres do TG_TOKEN.
@@ -338,7 +340,28 @@ async function pushTick(env){
   await checkVersion(env, ctx);
 }
 
-function isAdmin(k, env){ return !!k && ((env.PUSH_ADMIN && k === env.PUSH_ADMIN) || (env.TG_TOKEN && k === env.TG_TOKEN.slice(-6))); }
+async function isAdmin(k, env){
+  if (!k) return false;
+  if ((env.PUSH_ADMIN && k === env.PUSH_ADMIN) || (env.TG_TOKEN && k === env.TG_TOKEN.slice(-6))) return true;
+  const h = env.TR_CACHE && await env.TR_CACHE.get("adm:hash");          // senha nova, criada pelo “Esqueci a senha”
+  return !!h && h === await sha("sola-adm:" + k);
+}
+
+/* ---------- Esqueci a senha do administrador: código por e-mail ----------
+   Precisa no Cloudflare: Binding "Send email" com o nome EMAIL (destino = o Gmail do administrador,
+   já verificado no Email Routing) e a variável ADMIN_EMAIL com esse mesmo endereço.
+   O código vale 15 minutos e só pode ser tentado 5 vezes. */
+async function admEmail(env, codigo){
+  const EmailMessage = env._EmailMessage || (await import("cloudflare:email")).EmailMessage;   // _EmailMessage: só nos testes
+  const de = env.ADMIN_FROM || "nao-responda@solabiblia.net.br", para = env.ADMIN_EMAIL;
+  const b64 = t => btoa(unescape(encodeURIComponent(t)));
+  const corpo = `Olá, Rafael.\r\n\r\nSeu código para criar uma nova senha de administrador do SOLA é:\r\n\r\n    ${codigo}\r\n\r\nEle vale por 15 minutos. Se não foi você que pediu, ignore este e-mail: a senha atual continua valendo.\r\n\r\nSOLA | Bíblia & Teologia`;
+  const raw = [`From: SOLA | Biblia & Teologia <${de}>`, `To: <${para}>`, `Subject: =?UTF-8?B?${b64("SOLA · código para nova senha de administrador")}?=`,
+    `Message-ID: <${crypto.randomUUID()}@solabiblia.net.br>`, `Date: ${new Date().toUTCString()}`, "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", b64(corpo).replace(/.{76}/g, "$&\r\n")].join("\r\n");
+  await env.EMAIL.send(new EmailMessage(de, para, raw));
+}
+const mascara = e => String(e || "").replace(/^(.)(.*)(.@.*)$/, (m, a, b, c) => a + "*".repeat(Math.min(6, b.length)) + c);
 
 /* Resumo do contador de instalações (lê só os metadados das chaves st:*) */
 async function statsResumo(env){
@@ -361,17 +384,37 @@ async function pushRoute(request, env, h){
   if (path === "/push/key") return json({ key: (await vapid(env)).pub }, 200, { ...h, "Cache-Control": "public, max-age=3600" });
   if (path === "/push/feed") return json({ items: await env.TR_CACHE.get("push:feed", "json") || [] }, 200, { ...h, "Cache-Control": "public, max-age=300" });
   if (path === "/push/status") {
-    if (!isAdmin(qs.get("k"), env)) return json({ error: "auth" }, 403, h);
+    if (!await isAdmin(qs.get("k"), env)) return json({ error: "auth" }, 403, h);
     const subs = await allSubs(env);
     return json({ inscritos: subs.length, devocional: subs.filter(s => s.t?.devo).length, fila: (await env.TR_CACHE.get("push:queue", "json") || []).length,
                   versao: await env.TR_CACHE.get("push:version") }, 200, h);
   }
   if (path === "/push/stats") {                        // contagem de instalações (só administrador)
-    if (!isAdmin(qs.get("k"), env)) return json({ error: "auth" }, 403, h);
+    if (!await isAdmin(qs.get("k"), env)) return json({ error: "auth" }, 403, h);
     return json(await statsResumo(env), 200, h);
   }
   if (request.method !== "POST") return json({ error: "method" }, 405, h);
   let b; try { b = await request.json(); } catch { return json({ error: "json" }, 400, h); }
+  if (path === "/push/recuperar") {                      // envia um código para o e-mail do administrador
+    if (!env.EMAIL || !env.ADMIN_EMAIL) return json({ error: "email-off" }, 503, h);
+    if (await env.TR_CACHE.get("adm:rc:espera")) return json({ error: "espere" }, 429, h);
+    const codigo = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await env.TR_CACHE.put("adm:code", JSON.stringify({ h: await sha("sola-cod:" + codigo), t: 0 }), { expirationTtl: 900 });
+    await env.TR_CACHE.put("adm:rc:espera", "1", { expirationTtl: 60 });
+    try { await admEmail(env, codigo); } catch (e) { return json({ error: "email", detalhe: String(e.message || e).slice(0, 80) }, 502, h); }
+    return json({ ok: true, para: mascara(env.ADMIN_EMAIL) }, 200, h);
+  }
+  if (path === "/push/redefinir") {                      // código certo + senha nova (mínimo 8 caracteres)
+    const c = await env.TR_CACHE.get("adm:code", "json"); if (!c) return json({ error: "expirado" }, 400, h);
+    const nova = String(b.nova || "");
+    if (nova.length < 8) return json({ error: "curta" }, 400, h);
+    if (c.h !== await sha("sola-cod:" + String(b.codigo || "").trim())) {
+      c.t = (c.t || 0) + 1; if (c.t >= 5) await env.TR_CACHE.delete("adm:code"); else await env.TR_CACHE.put("adm:code", JSON.stringify(c), { expirationTtl: 900 });
+      return json({ error: "codigo", restam: Math.max(0, 5 - c.t) }, 400, h);
+    }
+    await env.TR_CACHE.put("adm:hash", await sha("sola-adm:" + nova)); await env.TR_CACHE.delete("adm:code");
+    return json({ ok: true }, 200, h);
+  }
   if (path === "/push/ping") {                          // contador anônimo: um código aleatório por aparelho, sem dados pessoais
     const id = String(b.id || ""); if (!/^[a-f0-9]{16,32}$/.test(id)) return json({ error: "id" }, 400, h);
     const os = ["ios","android","desktop"].includes(b.os) ? b.os : "outro", inst = b.inst ? 1 : 0, hoje = brToday(), key = "st:" + id;
@@ -397,7 +440,7 @@ async function pushRoute(request, env, h){
   }
   if (path === "/push/unsubscribe") { if (b.endpoint) await env.TR_CACHE.delete(await subKey(String(b.endpoint))); return json({ ok: true }, 200, h); }
   if (path === "/push/send") {
-    if (!isAdmin(b.k, env)) return json({ error: "auth" }, 403, h);
+    if (!await isAdmin(b.k, env)) return json({ error: "auth" }, 403, h);
     const title = String(b.title || "").slice(0, 80).trim(), body = String(b.body || "").slice(0, 240).trim();
     if (!title) return json({ error: "title" }, 400, h);
     const topic = ["aviso", "versao", "devo"].includes(b.topic) ? b.topic : "aviso";
@@ -681,7 +724,7 @@ export default {
     }
     if (u0.pathname === "/telegram/vincular") {           // liga os alertas no Telegram: mande /start ao robô e abra este endereço
       const k = u0.searchParams.get("k");
-      if (!env.TG_TOKEN || !isAdmin(k, env)) return new Response("Não autorizado.", { status: 403 });
+      if (!env.TG_TOKEN || !await isAdmin(k, env)) return new Response("Não autorizado.", { status: 403 });
       try {
         const me = await tg(env, "getMe", {}), up = await tg(env, "getUpdates", { allowed_updates: ["message"] });
         const msgs = (up.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type === "private");
