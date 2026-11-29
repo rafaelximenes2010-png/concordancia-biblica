@@ -182,6 +182,10 @@ html.by-pointer :focus-visible{outline:none}
 .md-hero .inv-big{display:flex;max-width:420px;margin:0 auto}
 .md-note{font-size:13px;margin:10px 0 0!important;color:#aeb9cf!important}
 .md-admin{border-color:var(--gold)!important}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.adm-grid .btn{justify-content:flex-start;text-align:left}
+#cfgAdmin{border-color:var(--gold)!important}
+.adm-entry{text-align:center;margin:18px 0 8px;font-size:12.5px}.adm-entry .linklike{color:var(--ink-3)}
+dialog.adm-dlg{max-width:380px;width:calc(100% - 24px)}dialog.adm-dlg input{width:100%;box-sizing:border-box;margin:6px 0}
 .share-opts .btn{justify-content:center;width:100%;min-height:52px;font-size:16px;font-weight:700;border-radius:14px}
 .share-opts .btn-wa{background:#1fa855!important;border-color:#1fa855!important;color:#fff!important}
 .share-opts .btn-wa .icon{stroke:#fff}
@@ -3020,9 +3024,16 @@ dialog.reader .rd-aa{width:42px;height:44px}
       </div>
     </details>
   </div>
-  <p class="md-adm-toggle"><label><input type="checkbox" id="mdAdmToggle"> Sou administrador do Canal SOLA</label></p>
+  <p class="md-adm-toggle adm-only" hidden><label><input type="checkbox" id="mdAdmToggle"> Sou administrador do Canal SOLA</label></p>
 </section>
 <section class="view" id="view-config" hidden aria-labelledby="cfgTitle">
+  <dialog class="adm-dlg" id="admDlg" aria-labelledby="admDlgT"><form method="dialog" id="admForm">
+    <h3 id="admDlgT">Entrar como administrador</h3>
+    <p class="hint">Use a mesma senha da página de avisos do SOLA. Ela fica guardada só neste aparelho.</p>
+    <input type="password" id="admPass" autocomplete="current-password" placeholder="Senha de administrador" required>
+    <p class="hint" id="admMsg" role="status"></p>
+    <div class="row-actions"><button type="button" class="btn" id="admCancel">Cancelar</button><button type="submit" class="btn btn-primary" id="admOk">Entrar</button></div>
+  </form></dialog>
   <div class="view-head">
     <div style="flex:1"><p class="eyebrow">Seu aplicativo</p><h2 id="cfgTitle" class="ttl-ico"><img src="icons/mark.svg?v=3" alt="" width="30" height="30">Configurações</h2></div>
   </div>
@@ -3127,8 +3138,20 @@ dialog.reader .rd-aa{width:42px;height:44px}
         <label class="radio"><input type="checkbox" id="cfgTips"><span>Explicar cada botão na primeira vez que eu tocar nele</span></label>
         <button type="button" class="btn btn-sm" id="cfgTipsReset">Mostrar as explicações de novo</button>
         <button type="button" class="btn btn-sm" data-view="devocional">Configurar lembrete diário</button>
-        <label class="radio"><input type="checkbox" id="cfgCanalAdmin"><span>Sou administrador do Canal SOLA (mostra o post pronto do dia em “Meu devocional diário”)</span></label>
+        <label class="radio adm-only" hidden><input type="checkbox" id="cfgCanalAdmin"><span>Sou administrador do Canal SOLA (mostra o post pronto do dia em “Meu devocional diário”)</span></label>
       </div>
+    </section>
+
+    <section class="cfg-card adm-only" id="cfgAdmin" hidden aria-labelledby="cfgAdminT">
+      <h3 id="cfgAdminT">Administração do SOLA</h3>
+      <p class="hint" style="margin-top:0">Você está no modo administrador neste aparelho. Só quem tem a senha de administrador vê esta área.</p>
+      <div class="adm-grid">
+        <a class="btn" href="site/uso.html">📊 Painel de uso e cotas</a>
+        <a class="btn" href="site/enviar-aviso.html">🔔 Enviar aviso e ver quantas pessoas usam</a>
+        <button type="button" class="btn" data-view="devocional">📣 Post do dia para o Canal</button>
+        <a class="btn" href="site/whatsapp.html">💬 Devocional para os VIPs no WhatsApp</a>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost" id="admSair" style="margin-top:8px">Sair do modo administrador</button>
     </section>
 
     <section class="cfg-card" id="cfgDados" aria-labelledby="cfgDadosT">
@@ -7983,8 +8006,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.54.0";
+const APP_VERSION = "3.55.0";
 const CHANGELOG = [
+  { v:"3.55.0", d:"novembro de 2026", items:["Modo administrador: com a senha de administrador, o aparelho ganha a área Administração do SOLA em Configurações (painel de uso, envio de avisos e contagem de usuários, post do Canal e devocional para os VIPs). Os controles de administrador somem para os demais usuários."] },
   { v:"3.54.0", d:"novembro de 2026", items:["Minhas conquistas na tela inicial: resumo de dias seguidos, devocionais e conquistas, as medalhas mais recentes e a próxima meta, com atalho para o Quadro de honra."] },
   { v:"3.53.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite: a paisagem agora combina com o versículo (pastor → ovelhas no campo, rocha e refúgio → montanhas, ressurreição e luz → amanhecer, noite → céu estrelado, mar, deserto, Jerusalém, Galileia e muito mais). No cartão a foto fica suave, desfocada atrás do texto; ao tocar em Postar ela aparece inteira. A foto nunca repete a do dia anterior."] },
   { v:"3.52.4", d:"novembro de 2026", items:["Texto do dia e Texto da noite no Início: agora sempre sobre foto real de paisagem (guardada no próprio app, abre rápido e até offline); tocando no cartão ou em “Postar”, a mesma foto vai para a imagem do Instagram, do Facebook ou para baixar."] },
@@ -8556,6 +8580,35 @@ $("#cfgNatTest").addEventListener("click",()=>{ if(natTestAudio && !natTestAudio
 $("#cfgNatName").addEventListener("change",()=>natTest());
 $("#cfgVoiceTest").addEventListener("click",()=>{ if(!("speechSynthesis" in window)) return toast("Este navegador não tem leitura em voz alta.");
   speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(_t("A minha graça te basta, porque o poder se aperfeiçoa na fraqueza.")); u.lang=(window.LOC?LOC():"pt-BR"); const v=ptVoice(); if(v) u.voice=v; u.rate=Speak.rate*0.92; u.pitch=0.95; speechSynthesis.speak(u); });
+
+/* ---------- Modo administrador (só no aparelho de quem tem a senha) ----------
+   A senha é a mesma da página de avisos (PUSH_ADMIN no servidor) e é conferida pelo servidor.
+   Fica em localStorage "sola:pushAdmin", a mesma chave que as páginas de avisos usam. */
+const Admin = {
+  on(){ return store.get("admin",false)===true && !!this.key(); },
+  key(){ try{ return localStorage.getItem("sola:pushAdmin")||""; }catch(e){ return ""; } },
+  aplicar(){ const on=this.on();
+    document.querySelectorAll(".adm-only").forEach(e=>e.hidden=!on);
+    if(on !== store.get("canalAdmin",false)){ store.set("canalAdmin",on); const c=$("#cfgCanalAdmin"); if(c) c.checked=on; }   // post do Canal: só do administrador
+    const l=$("#admLink"); if(l) l.textContent=on?"Modo administrador ativo":"Área do administrador"; document.body.classList.toggle("is-admin",on); },
+  async entrar(k){
+    const r=await fetch(TR_PROXY+"/push/status?k="+encodeURIComponent(k),{cache:"no-store"}).catch(()=>null);
+    if(!r) throw new Error("rede"); if(r.status===403) throw new Error("senha"); if(!r.ok) throw new Error("servidor");
+    try{ localStorage.setItem("sola:pushAdmin",k); }catch(e){} store.set("admin",true); this.aplicar();
+  },
+  sair(){ store.set("admin",false); store.set("canalAdmin",false); try{ localStorage.removeItem("sola:pushAdmin"); }catch(e){} this.aplicar(); }
+};
+(()=>{ const cfg=$("#view-config"); if(!cfg) return;
+  const a=document.createElement("p"); a.className="adm-entry"; a.innerHTML=`<button type="button" class="linklike" id="admLink">Área do administrador</button>`; cfg.appendChild(a);
+  $("#admLink").addEventListener("click",()=>{ if(Admin.on()){ $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); return; } $("#admMsg").textContent=""; $("#admPass").value=""; $("#admDlg").showModal(); setTimeout(()=>$("#admPass").focus(),50); });
+  $("#admCancel").addEventListener("click",()=>$("#admDlg").close());
+  $("#admForm").addEventListener("submit",async e=>{ e.preventDefault(); const k=$("#admPass").value.trim(); if(!k) return; $("#admOk").disabled=true; $("#admMsg").textContent="Conferindo…";
+    try{ await Admin.entrar(k); $("#admDlg").close(); toast("Modo administrador ativado neste aparelho."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); }
+    catch(err){ $("#admMsg").textContent = err.message==="senha"?"Senha incorreta.":err.message==="rede"?"Sem conexão. Tente de novo com internet.":"O servidor não respondeu. Tente de novo em instantes."; }
+    finally{ $("#admOk").disabled=false; } });
+  $("#admSair").addEventListener("click",()=>{ Admin.sair(); toast("Modo administrador desativado neste aparelho."); });
+  Admin.aplicar();
+})();
 $("#cfgCanalAdmin").addEventListener("change",e=>{ store.set("canalAdmin",e.target.checked); toast(e.target.checked?"Modo administrador do Canal ativado.":"Modo administrador desativado."); });
 $("#cfgTipsReset").addEventListener("click",()=>{ store.set("tipsSeen",[]); store.set("tips",true); $("#cfgTips").checked=true; toast("As explicações aparecerão de novo."); });
 function backupKeys(){ const ks=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith("cb:") && k!=="cb:trCache") ks.push(k); } }catch(e){} return ks; }
