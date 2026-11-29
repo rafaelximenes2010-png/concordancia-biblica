@@ -93,6 +93,14 @@
   --shadow:0 1px 2px rgba(29,58,44,.05),0 4px 14px rgba(29,58,44,.07);
   color-scheme:light;
 }
+html.theme-preto[data-theme="dark"]{
+  --bg:#000; --surface:#0d0d0f; --surface-2:#17171b; --border:#26262c;
+  --ink:#f2f2f5; --ink-2:#cfcfd6; --ink-3:#9d9da8; --hero-a:#121218; --hero-b:#1d1d26;
+  --deep-a:#000; --deep-b:#050507; --deep-c:#111116; --deep-d:#0a0a0d; --deep-e:#000;
+  --shadow:none;
+}
+html.theme-preto body{background:#000!important;background-image:none!important}
+html.theme-preto .app-header,html.theme-preto .bottom-nav{background:#000!important;border-color:#1f1f24!important}
 [data-theme="dark"]{
   --bg:#12172a; --surface:#1b2238; --surface-2:#242c46; --border:#323b5a;
   --ink:#eef0f7; --ink-2:#cfd3e2; --ink-3:#a7adc4; --gold-text:#e8c06a;
@@ -185,7 +193,7 @@ html.by-pointer :focus-visible{outline:none}
 .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.adm-grid .btn{justify-content:flex-start;text-align:left}
 #cfgAdmin{border-color:var(--gold)!important}
 .adm-entry{text-align:center;margin:18px 0 8px;font-size:12.5px}.adm-entry .linklike{color:var(--ink-3)}
-dialog.adm-dlg{max-width:380px;width:calc(100% - 24px)}dialog.adm-dlg input{width:100%;box-sizing:border-box;margin:6px 0}
+dialog.adm-dlg{max-width:380px;width:calc(100% - 24px)}.adm-mail{display:flex;flex-direction:column;gap:8px}.adm-mail .btn{justify-content:center}#admMailBox{display:flex;flex-direction:column;gap:6px}#admMailBox[hidden]{display:none}dialog.adm-dlg input{width:100%;box-sizing:border-box;margin:6px 0}
 .share-opts .btn{justify-content:center;width:100%;min-height:52px;font-size:16px;font-weight:700;border-radius:14px}
 .share-opts .btn-wa{background:#1fa855!important;border-color:#1fa855!important;color:#fff!important}
 .share-opts .btn-wa .icon{stroke:#fff}
@@ -3029,8 +3037,16 @@ dialog.reader .rd-aa{width:42px;height:44px}
 <section class="view" id="view-config" hidden aria-labelledby="cfgTitle">
   <dialog class="adm-dlg" id="admDlg" aria-labelledby="admDlgT"><form method="dialog" id="admForm">
     <h3 id="admDlgT">Entrar como administrador</h3>
-    <p class="hint">Use a mesma senha da página de avisos do SOLA. Ela fica guardada só neste aparelho.</p>
-    <input type="password" id="admPass" autocomplete="current-password" placeholder="Senha de administrador" required>
+    <div class="adm-mail">
+      <button type="button" class="btn btn-primary" id="admMailBtn">✉️ Entrar sem senha: receber código no e-mail</button>
+      <div id="admMailBox" hidden>
+        <p class="hint" id="admMailMsg" role="status"></p>
+        <input type="text" id="admMailCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Código de 6 números">
+        <button type="button" class="btn btn-primary" id="admMailOk">Entrar</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">Ou use a senha (a mesma da página de avisos do SOLA). Ela fica guardada só neste aparelho.</p>
+    <input type="password" id="admPass" autocomplete="current-password" placeholder="Senha de administrador">
     <p class="hint" id="admMsg" role="status"></p>
     <div class="row-actions"><button type="button" class="btn" id="admCancel">Cancelar</button><button type="submit" class="btn btn-primary" id="admOk">Entrar</button></div>
     <p style="margin:10px 0 0"><button type="button" class="linklike" id="admEsqueci">Esqueci a senha</button></p>
@@ -3098,7 +3114,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <section class="cfg-card" id="cfgLeitura" aria-labelledby="cfgLeituraT">
       <h3 id="cfgLeituraT"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Leitura e aparência</h3>
       <div class="cfg-form">
-        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option></select></label>
+        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="preto">Preto (fundo todo preto)</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option></select></label>
         <div class="zoom-ctl"><span>Tamanho do texto do app <strong id="cfgZoomV"></strong></span>
           <div class="zoom-btns"><button type="button" class="btn btn-sm" data-zoom="-1" aria-label="Diminuir o texto do app">A−</button>
           <input type="range" id="cfgZoom" min="85" max="145" step="5" aria-label="Tamanho do texto do app">
@@ -3814,21 +3830,24 @@ function updateTranslationHint(){
 /* ---------- Tema ---------- */
 /* cinco aparências em ciclo: Dia (light) → Noite (dark) → Oliveira (verde claro) → Céu (azul claro) → Branco → Dia. O botão mostra a próxima. */
 const TEMAS = { light:{ prox:"dark", ic:"#i-moon", lb:"Noite", tt:"Modo noite (escuro)", cor:"#1c2747" },
-                dark:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#12172a" },
+                dark:{ prox:"preto", ic:"#i-moon", lb:"Preto", tt:"Modo preto (fundo todo preto)", cor:"#12172a" },
+                preto:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#000000" },
                 oliveira:{ prox:"ceu", ic:"#i-cloud", lb:"Céu", tt:"Modo Céu (azul claro)", cor:"#24603f" },
                 ceu:{ prox:"branco", ic:"#i-sun", lb:"Branco", tt:"Modo Branco (fundo branco)", cor:"#1f5f99" },
                 branco:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#ffffff" } };
+let THEME_CUR="light";
 function applyTheme(t){
   if(!TEMAS[t]) t="light";
   const T=TEMAS[t];
-  document.documentElement.dataset.theme=t;
+  document.documentElement.dataset.theme = t==="preto" ? "dark" : t;   // preto = tema escuro com fundo preto puro (bom para telas OLED e à noite)
+  document.documentElement.classList.toggle("theme-preto", t==="preto"); THEME_CUR=t;
   el.themeIcon.setAttribute("href", T.ic);
   el.theme.setAttribute("aria-label", "Alternar para o " + T.tt.toLowerCase());
   el.theme.dataset.label = T.lb; el.theme.title = T.tt;
   try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", T.cor); }catch(e){}
 }
 applyTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-el.theme.addEventListener("click",()=>{ const t=(TEMAS[document.documentElement.dataset.theme]||TEMAS.light).prox; applyTheme(t); store.set("theme",t); });
+el.theme.addEventListener("click",()=>{ const t=(TEMAS[THEME_CUR]||TEMAS.light).prox; applyTheme(t); store.set("theme",t); });
 
 /* =====================================================================
    FLUXO DE BUSCA
@@ -8013,8 +8032,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.55.1";
+const APP_VERSION = "3.56.0";
 const CHANGELOG = [
+  { v:"3.56.0", d:"novembro de 2026", items:["Novo tema Preto: fundo todo preto, ótimo à noite e em telas OLED (botão de tema no topo ou Configurações › Tema).","Administrador entra sem senha: um código chega no e-mail e o iPhone preenche sozinho; o aparelho fica conectado."] },
   { v:"3.55.1", d:"novembro de 2026", items:["Modo administrador: “Esqueci a senha” envia um código para o e-mail do administrador e permite criar uma senha nova no próprio app."] },
   { v:"3.55.0", d:"novembro de 2026", items:["Modo administrador: com a senha de administrador, o aparelho ganha a área Administração do SOLA em Configurações (painel de uso, envio de avisos e contagem de usuários, post do Canal e devocional para os VIPs). Os controles de administrador somem para os demais usuários."] },
   { v:"3.54.0", d:"novembro de 2026", items:["Minhas conquistas na tela inicial: resumo de dias seguidos, devocionais e conquistas, as medalhas mais recentes e a próxima meta, com atalho para o Quadro de honra."] },
@@ -8521,7 +8541,7 @@ function renderConfig(){
   const p=Profile.get(); paintAvatar();
   try{ const n=Honra.list().length, sq=Streak.count(); $("#pfHonraN").textContent=_t(n===1?"1 nota de honra · {d} dias seguidos":"{n} notas de honra · {d} dias seguidos",{n,d:sq}); }catch(_){}
   $("#pfName").value=p.name||""; $("#pfChurch").value=p.church||""; $("#pfEmail").value=p.email||""; $("#pfNews").checked=!!p.news;
-  $("#cfgTheme").value=document.documentElement.dataset.theme||"light";
+  $("#cfgTheme").value=THEME_CUR||"light";
   $("#cfgSize").value=rd.size; $("#cfgSizeV").textContent=rd.size+" px";
   fillVersionSelect($("#cfgVersion"), store.get("version",DEFAULT_VERSION));
   $("#cfgBr").innerHTML=REFORMED.brazil.map(c=>`<option ${c.name===brDefault()?"selected":""}>${esc(c.name)}</option>`).join("");
@@ -8614,6 +8634,19 @@ const Admin = {
     try{ await Admin.entrar(k); $("#admDlg").close(); toast("Modo administrador ativado neste aparelho."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); }
     catch(err){ $("#admMsg").textContent = err.message==="senha"?"Senha incorreta.":err.message==="rede"?"Sem conexão. Tente de novo com internet.":"O servidor não respondeu. Tente de novo em instantes."; }
     finally{ $("#admOk").disabled=false; } });
+  $("#admMailBtn").addEventListener("click",async()=>{ const b=$("#admMailBtn"); b.disabled=true; $("#admMailBox").hidden=false; $("#admMailMsg").textContent="Enviando o código…";
+    try{ const r=await fetch(TR_PROXY+"/push/recuperar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}); const j=await r.json().catch(()=>({}));
+      $("#admMailMsg").textContent = r.ok ? `Código enviado para ${j.para||"o e-mail do administrador"}. No iPhone, ele aparece em cima do teclado: é só tocar.`
+        : j.error==="espere"?"Um código acabou de ser enviado. Confira o e-mail.":j.error==="email-off"?"O envio por e-mail ainda não foi ligado no servidor (Cloudflare).":"Não foi possível enviar o e-mail agora.";
+      if(r.ok) setTimeout(()=>$("#admMailCod").focus(),50);
+    }catch(e){ $("#admMailMsg").textContent="Sem conexão. Tente de novo com internet."; } finally{ b.disabled=false; } });
+  const admMailEntrar=async()=>{ const codigo=$("#admMailCod").value.trim(); if(!/^\d{6}$/.test(codigo)) return $("#admMailMsg").textContent="Digite os 6 números do código.";
+    try{ const r=await fetch(TR_PROXY+"/push/entrar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo})}); const j=await r.json().catch(()=>({}));
+      if(r.ok && j.chave){ await Admin.entrar(j.chave); $("#admDlg").close(); toast("Modo administrador ativado neste aparelho. Não precisa entrar de novo."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+      $("#admMailMsg").textContent = j.error==="codigo"?(j.restam?`Código incorreto. Restam ${j.restam} tentativas.`:"Código incorreto. Peça um novo."):j.error==="expirado"?"O código expirou. Peça outro.":"Não foi possível entrar agora.";
+    }catch(e){ $("#admMailMsg").textContent="Sem conexão. Tente de novo com internet."; } };
+  $("#admMailOk").addEventListener("click",admMailEntrar);
+  $("#admMailCod").addEventListener("input",e=>{ if(/^\d{6}$/.test(e.target.value.trim())) admMailEntrar(); });   // entra sozinho quando o iPhone preenche o código
   $("#admEsqueci").addEventListener("click",async()=>{ const b=$("#admEsqueci"); b.disabled=true; $("#admMsg").textContent="Enviando o código…";
     try{ const r=await fetch(TR_PROXY+"/push/recuperar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}); const j=await r.json().catch(()=>({}));
       if(r.ok){ $("#admRec").hidden=false; $("#admRecMsg").textContent=`Enviamos um código de 6 números para ${j.para||"o e-mail do administrador"}. Ele vale por 15 minutos.`; $("#admMsg").textContent=""; setTimeout(()=>$("#admCod").focus(),50); }

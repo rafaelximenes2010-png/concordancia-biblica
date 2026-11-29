@@ -343,8 +343,10 @@ async function pushTick(env){
 async function isAdmin(k, env){
   if (!k) return false;
   if ((env.PUSH_ADMIN && k === env.PUSH_ADMIN) || (env.TG_TOKEN && k === env.TG_TOKEN.slice(-6))) return true;
-  const h = env.TR_CACHE && await env.TR_CACHE.get("adm:hash");          // senha nova, criada pelo “Esqueci a senha”
-  return !!h && h === await sha("sola-adm:" + k);
+  if (!env.TR_CACHE) return false;
+  const h = await env.TR_CACHE.get("adm:hash");                         // senha nova, criada pelo “Esqueci a senha”
+  if (h && h === await sha("sola-adm:" + k)) return true;
+  return /^[a-f0-9]{48}$/.test(k) && !!(await env.TR_CACHE.get("adm:tok:" + await sha("sola-tok:" + k)));   // aparelho que entrou pelo código do e-mail
 }
 
 /* ---------- Esqueci a senha do administrador: código por e-mail ----------
@@ -403,6 +405,16 @@ async function pushRoute(request, env, h){
     await env.TR_CACHE.put("adm:rc:espera", "1", { expirationTtl: 60 });
     try { await admEmail(env, codigo); } catch (e) { return json({ error: "email", detalhe: String(e.message || e).slice(0, 80) }, 502, h); }
     return json({ ok: true, para: mascara(env.ADMIN_EMAIL) }, 200, h);
+  }
+  if (path === "/push/entrar") {                         // entrar sem senha: código do e-mail → chave própria deste aparelho
+    const c = await env.TR_CACHE.get("adm:code", "json"); if (!c) return json({ error: "expirado" }, 400, h);
+    if (c.h !== await sha("sola-cod:" + String(b.codigo || "").trim())) {
+      c.t = (c.t || 0) + 1; if (c.t >= 5) await env.TR_CACHE.delete("adm:code"); else await env.TR_CACHE.put("adm:code", JSON.stringify(c), { expirationTtl: 900 });
+      return json({ error: "codigo", restam: Math.max(0, 5 - c.t) }, 400, h);
+    }
+    const tok = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, "0")).join("");
+    await env.TR_CACHE.put("adm:tok:" + await sha("sola-tok:" + tok), JSON.stringify({ em: brToday() })); await env.TR_CACHE.delete("adm:code");
+    return json({ ok: true, chave: tok }, 200, h);
   }
   if (path === "/push/redefinir") {                      // código certo + senha nova (mínimo 8 caracteres)
     const c = await env.TR_CACHE.get("adm:code", "json"); if (!c) return json({ error: "expirado" }, 400, h);
