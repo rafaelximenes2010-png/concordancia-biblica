@@ -1571,6 +1571,13 @@ dialog.reader.has-sel .reader-nav{display:none}
 .cq-stats div{padding:10px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--border);text-align:center}
 .cq-stats b{display:block;font-size:22px}.cq-stats small{font-size:11.5px;color:var(--ink-2)}
 .cq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.hh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.hh-top h3{margin:0}
+.hh-all{border:0;background:none;color:var(--gold);font-weight:800;font-size:13.5px;cursor:pointer;padding:6px 0}
+.cq-stats.hh-stats{grid-template-columns:repeat(3,1fr)!important;margin:10px 0}
+.hh-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hh-strip::-webkit-scrollbar{display:none}
+.hh-strip .cq-b{flex:none;width:96px}
+.hh-next{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--ink-2)}.hh-next b{color:var(--ink)}
+.hh-pb{flex:1;height:6px;border-radius:9px;background:var(--border);overflow:hidden}.hh-pb i{display:block;height:100%;background:var(--gold)}
 .cq-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font:inherit;color:inherit;cursor:pointer;text-align:center}
 .cq-b .m{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d6a335 70%)}
 .cq-b small{font-size:11.5px;line-height:1.25}
@@ -2320,6 +2327,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <article class="home-card hc-noite" id="homeNoite" hidden></article>
     <article class="home-card hc-texto" id="homeTexto"><p class="muted">Carregando o texto do dia…</p></article>
     <article class="home-card hc-devo" id="homeDevo"></article>
+    <article class="home-card hc-honra" id="homeHonra"></article>
     <article class="home-card hc-estudo" id="homeEstudo"></article>
     <article class="home-card hc-pv" id="homePV"></article>
     <article class="home-card hc-busca">
@@ -6046,6 +6054,7 @@ const Honra = {
     const v=this.list(); v.push({ id, titulo:inf.titulo, data:todayKey(new Date()) }); store.set("honras",v);
     if(id.startsWith("plano-")) HONRA_PLANOS.forEach(([n])=>{ if(this.planosFeitos()>=n) this.dar("planos-"+n,true); });
     if(!quieto) this.show(id,true);
+    try{ renderHomeHonra(); }catch(_){}
   },
   check(quieto){
     const best=Math.max(Streak.best(),Streak.count()), dv=this.devos().length;
@@ -6072,6 +6081,23 @@ $("#hnClose").addEventListener("click",()=>$("#honraDlg").close());
 $("#honraDlg").addEventListener("click",e=>{ if(e.target.id==="honraDlg") e.target.close(); });
 $("#hnShare").addEventListener("click",()=>{ const id=$("#honraDlg")._id, inf=Honra.info(id); if(!inf) return;
   shareText(_t("Nota de honra"), `🏅 *${_t(inf.titulo)}*\n${inf.desc}\n\n${_t("Conquistado no SOLA | Bíblia & Teologia")}\n${APP_URL}#planos`); });
+/* Conquistas na tela inicial: resumo, últimas conquistadas e a próxima meta (mesmo visual do Quadro de honra) */
+function renderHomeHonra(){
+  const box=$("#homeHonra"); if(!box) return;
+  const hs=Honra.list().slice().reverse(), seq=Streak.count(), dv=Honra.devos().length, pf=Honra.planosFeitos();
+  const metas=[...HONRA_SEQ.map(([n,t])=>({id:"seq-"+n,t,n,v:Math.max(Streak.best(),seq),u:"dias"})),...HONRA_DEVO.map(([n,t])=>({id:"devo-"+n,t,n,v:dv,u:"devocionais"})),
+    ...HONRA_PLANOS.map(([n,t])=>({id:"planos-"+n,t,n,v:pf,u:"planos"}))].filter(m=>!Honra.tem(m.id)).sort((a,b)=>(b.v/b.n)-(a.v/a.n));
+  const prox=metas[0];
+  const badge=h=>{ const inf=Honra.info(h.id); if(!inf) return ""; return `<button type="button" class="cq-b" data-hnopen="${esc(h.id)}" title="${esc(_t(inf.titulo))}"><span class="m" aria-hidden="true"><svg class="icon"><use href="#${inf.icone}"/></svg></span><small>${esc(_t(inf.titulo))}</small></button>`; };
+  box.innerHTML=`<div class="hh-top"><h3><svg class="badge-ill" aria-hidden="true"><use href="#i-medal"/></svg>${esc(_t("Minhas conquistas"))}</h3><button type="button" class="hh-all" data-hhall>${esc(_t("Ver todas"))} ›</button></div>
+    <div class="cq-stats hh-stats"><div><b>${seq}</b><small>${esc(_t("dias seguidos"))}</small></div><div><b>${dv}</b><small>${esc(_t("devocionais"))}</small></div><div><b>${hs.length}</b><small>${esc(_t("conquistas"))}</small></div></div>
+    ${hs.length?`<div class="hh-strip">${hs.slice(0,8).map(badge).join("")}</div>`:`<p class="muted" style="margin:0 0 8px">${esc(_t("Faça o devocional de hoje para ganhar sua primeira conquista."))}</p>`}
+    ${prox?`<div class="hh-next"><span>${esc(_t("Próxima"))}: <b>${esc(_t(prox.t))}</b></span><div class="hh-pb"><i style="width:${Math.min(100,Math.round(prox.v/prox.n*100))}%"></i></div><small>${Math.min(prox.v,prox.n)}/${prox.n}</small></div>`:""}`;
+}
+$("#homeHonra")?.addEventListener("click",e=>{
+  const b=e.target.closest("[data-hnopen]"); if(b) return Honra.show(b.dataset.hnopen);
+  if(e.target.closest("[data-hhall]")) $("#pfHonra").click();
+});
 function conquistasHtml(list){
   const hs=Honra.list(), tem=id=>hs.some(h=>h.id===id);
   const all=[...HONRA_SEQ.map(([n,t,i])=>["seq-"+n,t,i]),...HONRA_DEVO.map(([n,t,i])=>["devo-"+n,t,i]),...HONRA_PLANOS.map(([n,t,i])=>["planos-"+n,t,i]),
@@ -6260,7 +6286,7 @@ async function renderHome(){
   $("#homeLer").innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-open-book"/></svg>Ler a Bíblia</h3>
     <p style="margin:0">${last?`Continue de onde parou: <strong>${esc(BOOK[last.b]?.name||"")} ${last.c}</strong> (${esc(last.t)}).`:"Leia por livro e capítulo e compare versões."}</p>
     <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-read>${last?"Continuar leitura":"Começar a ler"}</button></div>`;
-  Perso.renderHome();
+  Perso.renderHome(); try{ renderHomeHonra(); }catch(_){}
 }
 $("#view-inicio").addEventListener("click",e=>{
   const g=e.target.closest("[data-go]"); if(g) return showView(g.dataset.go);
@@ -7957,8 +7983,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.53.0";
+const APP_VERSION = "3.54.0";
 const CHANGELOG = [
+  { v:"3.54.0", d:"novembro de 2026", items:["Minhas conquistas na tela inicial: resumo de dias seguidos, devocionais e conquistas, as medalhas mais recentes e a próxima meta, com atalho para o Quadro de honra."] },
   { v:"3.53.0", d:"novembro de 2026", items:["Texto do dia e Texto da noite: a paisagem agora combina com o versículo (pastor → ovelhas no campo, rocha e refúgio → montanhas, ressurreição e luz → amanhecer, noite → céu estrelado, mar, deserto, Jerusalém, Galileia e muito mais). No cartão a foto fica suave, desfocada atrás do texto; ao tocar em Postar ela aparece inteira. A foto nunca repete a do dia anterior."] },
   { v:"3.52.4", d:"novembro de 2026", items:["Texto do dia e Texto da noite no Início: agora sempre sobre foto real de paisagem (guardada no próprio app, abre rápido e até offline); tocando no cartão ou em “Postar”, a mesma foto vai para a imagem do Instagram, do Facebook ou para baixar."] },
   { v:"3.52.3", d:"novembro de 2026", items:["Cartão do Início: título “Texto do dia” ou “Texto da noite”, com a data completa logo acima."] },
