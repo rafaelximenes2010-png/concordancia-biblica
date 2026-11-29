@@ -192,6 +192,8 @@ html.by-pointer :focus-visible{outline:none}
 .md-admin{border-color:var(--gold)!important}
 .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.adm-grid .btn{justify-content:flex-start;text-align:left}
 #cfgAdmin{border-color:var(--gold)!important}
+.adm-badge{margin-left:8px;font:800 11px/1 var(--font-ui);letter-spacing:.04em;color:#13213a;background:var(--gold);border-radius:999px;padding:5px 9px;vertical-align:middle}
+.pf-adm{border-color:var(--gold);background:transparent}
 .adm-entry{text-align:center;margin:18px 0 8px;font-size:12.5px}.adm-entry .linklike{color:var(--ink-3)}
 dialog.adm-dlg{max-width:380px;width:calc(100% - 24px)}.adm-mail{display:flex;flex-direction:column;gap:8px}.adm-mail .btn{justify-content:center}#admMailBox{display:flex;flex-direction:column;gap:6px}#admMailBox[hidden]{display:none}dialog.adm-dlg input{width:100%;box-sizing:border-box;margin:6px 0}
 .share-opts .btn{justify-content:center;width:100%;min-height:52px;font-size:16px;font-weight:700;border-radius:14px}
@@ -3077,7 +3079,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
   <button type="button" class="cfg-top" id="cfgTop" hidden><span aria-hidden="true">↑</span> Configurações</button>
   <div class="cfg-grid">
     <section class="cfg-card" id="cfgPerfil" aria-labelledby="cfgPerfilT">
-      <h3 id="cfgPerfilT"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Meu perfil</h3>
+      <h3 id="cfgPerfilT"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Meu perfil <span class="adm-badge adm-only" hidden>★ Administrador</span></h3>
       <div class="profile-row">
         <div class="avatar-big" id="pfAvatar" aria-hidden="true"></div>
         <div class="profile-photo-btns">
@@ -3085,6 +3087,8 @@ dialog.reader .rd-aa{width:42px;height:44px}
           <button type="button" class="btn btn-sm btn-ghost" id="pfPhotoDel">Remover foto</button>
         </div>
       </div>
+      <button type="button" class="pf-honra pf-adm adm-only" hidden id="pfAdm"><span class="pf-hm" aria-hidden="true">🛠️</span>
+        <span class="pf-ht"><b>Administração do SOLA</b><small>Painel de uso, avisos, contagem de usuários, Canal e VIPs</small></span><span class="chev" aria-hidden="true">›</span></button>
       <button type="button" class="pf-honra" id="pfHonra"><span class="pf-hm" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
         <span class="pf-ht"><b>Quadro de honra</b><small id="pfHonraN">Suas notas de honra e conquistas</small></span><span class="chev" aria-hidden="true">›</span></button>
       <form id="pfForm" class="cfg-form" autocomplete="on">
@@ -8032,8 +8036,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.56.0";
+const APP_VERSION = "3.56.1";
 const CHANGELOG = [
+  { v:"3.56.1", d:"novembro de 2026", items:["Perfil do administrador: selo “★ Administrador” e atalho para a Administração do SOLA."] },
   { v:"3.56.0", d:"novembro de 2026", items:["Novo tema Preto: fundo todo preto, ótimo à noite e em telas OLED (botão de tema no topo ou Configurações › Tema).","Administrador entra sem senha: um código chega no e-mail e o iPhone preenche sozinho; o aparelho fica conectado."] },
   { v:"3.55.1", d:"novembro de 2026", items:["Modo administrador: “Esqueci a senha” envia um código para o e-mail do administrador e permite criar uma senha nova no próprio app."] },
   { v:"3.55.0", d:"novembro de 2026", items:["Modo administrador: com a senha de administrador, o aparelho ganha a área Administração do SOLA em Configurações (painel de uso, envio de avisos e contagem de usuários, post do Canal e devocional para os VIPs). Os controles de administrador somem para os demais usuários."] },
@@ -8660,6 +8665,7 @@ const Admin = {
       if(r.ok){ await Admin.entrar(nova); $("#admRec").hidden=true; $("#admDlg").close(); toast("Nova senha criada e modo administrador ativado."); $("#cfgAdmin").scrollIntoView({behavior:"smooth",block:"start"}); return; }
       $("#admRecMsg").textContent = j.error==="codigo"?(j.restam?`Código incorreto. Restam ${j.restam} tentativas.`:"Código incorreto. Peça um novo código."):j.error==="expirado"?"O código expirou. Toque em “Esqueci a senha” para receber outro.":"Não foi possível criar a senha agora.";
     }catch(e){ $("#admRecMsg").textContent="Sem conexão. Tente de novo com internet."; } });
+  $("#pfAdm").addEventListener("click",()=>{ const c=$("#cfgAdmin"); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); } });
   $("#admSair").addEventListener("click",()=>{ Admin.sair(); toast("Modo administrador desativado neste aparelho."); });
   Admin.aplicar();
 })();
