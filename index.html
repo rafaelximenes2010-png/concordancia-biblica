@@ -3050,7 +3050,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
       </div>
     </details>
   </div>
-  <p class="md-adm-toggle adm-only" hidden><label><input type="checkbox" id="mdAdmToggle"> Sou administrador do Canal SOLA</label></p>
+  <p class="md-adm-toggle"><label><input type="checkbox" id="mdAdmToggle"> Sou administrador do Canal SOLA</label></p>
 </section>
 <section class="view" id="view-config" hidden aria-labelledby="cfgTitle">
   <dialog class="adm-dlg" id="admDlg" aria-labelledby="admDlgT"><form method="dialog" id="admForm">
@@ -3181,7 +3181,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
         <label class="radio"><input type="checkbox" id="cfgTips"><span>Explicar cada botão na primeira vez que eu tocar nele</span></label>
         <button type="button" class="btn btn-sm" id="cfgTipsReset">Mostrar as explicações de novo</button>
         <button type="button" class="btn btn-sm" data-view="devocional">Configurar lembrete diário</button>
-        <label class="radio adm-only" hidden><input type="checkbox" id="cfgCanalAdmin"><span>Sou administrador do Canal SOLA (mostra o post pronto do dia em “Meu devocional diário”)</span></label>
+        <label class="radio"><input type="checkbox" id="cfgCanalAdmin"><span>Sou administrador do Canal SOLA (mostra o post pronto do dia em “Meu devocional diário”)</span></label>
       </div>
     </section>
 
@@ -8053,8 +8053,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.2";
+const APP_VERSION = "3.58.3";
 const CHANGELOG = [
+  { v:"3.58.3", d:"novembro de 2026", items:["Voltou a opção “Sou administrador do Canal SOLA” em Meu devocional e em Configurações, como era antes."] },
   { v:"3.58.2", d:"novembro de 2026", items:["O post do dia para o Canal do WhatsApp não é mais desligado sozinho; ao entrar como administrador ele volta a aparecer."] },
   { v:"3.58.1", d:"novembro de 2026", items:["Abas de Estudos estáveis: ao trocar de aba, a barra fica no mesmo lugar, com a aba escolhida à vista, e as pontas esmaecidas mostram que há mais abas para o lado."] },
   { v:"3.58.0", d:"novembro de 2026", items:["O tema Preto agora é o padrão do SOLA. Quem já tinha escolhido outro tema continua com o seu; para trocar, use o botão de tema no topo ou Configurações › Tema."] },
