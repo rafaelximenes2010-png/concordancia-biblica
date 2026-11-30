@@ -8053,8 +8053,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.1";
+const APP_VERSION = "3.58.2";
 const CHANGELOG = [
+  { v:"3.58.2", d:"novembro de 2026", items:["O post do dia para o Canal do WhatsApp não é mais desligado sozinho; ao entrar como administrador ele volta a aparecer."] },
   { v:"3.58.1", d:"novembro de 2026", items:["Abas de Estudos estáveis: ao trocar de aba, a barra fica no mesmo lugar, com a aba escolhida à vista, e as pontas esmaecidas mostram que há mais abas para o lado."] },
   { v:"3.58.0", d:"novembro de 2026", items:["O tema Preto agora é o padrão do SOLA. Quem já tinha escolhido outro tema continua com o seu; para trocar, use o botão de tema no topo ou Configurações › Tema."] },
   { v:"3.57.1", d:"novembro de 2026", items:["Artigo do dia: botão “Ler o artigo” em dourado, mais visível no tema claro."] },
@@ -8643,7 +8644,7 @@ const Admin = {
   key(){ try{ return localStorage.getItem("sola:pushAdmin")||""; }catch(e){ return ""; } },
   aplicar(){ const on=this.on();
     document.querySelectorAll(".adm-only").forEach(e=>e.hidden=!on);
-    if(on !== store.get("canalAdmin",false)){ store.set("canalAdmin",on); const c=$("#cfgCanalAdmin"); if(c) c.checked=on; }   // post do Canal: só do administrador
+    if(on && !store.get("canalAdmin",false)){ store.set("canalAdmin",true); const c=$("#cfgCanalAdmin"); if(c) c.checked=true; }   // entrar como administrador liga o post do Canal (nunca desliga sozinho)
     const l=$("#admLink"); if(l) l.textContent=on?"Modo administrador ativo":"Área do administrador"; document.body.classList.toggle("is-admin",on); },
   async entrar(k){
     const r=await fetch(TR_PROXY+"/push/status?k="+encodeURIComponent(k),{cache:"no-store"}).catch(()=>null);
