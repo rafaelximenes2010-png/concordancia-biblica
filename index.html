@@ -1042,7 +1042,12 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 /* =========================================================
    12. ESTUDOS (sub-abas), ARTIGOS, CREDOS E CATECISMOS
    ========================================================= */
-.sub-tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--border);overflow-x:auto}
+.sub-tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto}
+.sub-tabs::-webkit-scrollbar{display:none}
+/* sombras nas pontas avisam que há mais abas para o lado */
+.sub-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.sub-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.sub-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .sub-tab{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap}
 .sub-tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--gold)}
 .art-card h3{font-family:var(--font-text)}
@@ -8048,8 +8053,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.0";
+const APP_VERSION = "3.58.1";
 const CHANGELOG = [
+  { v:"3.58.1", d:"novembro de 2026", items:["Abas de Estudos estáveis: ao trocar de aba, a barra fica no mesmo lugar, com a aba escolhida à vista, e as pontas esmaecidas mostram que há mais abas para o lado."] },
   { v:"3.58.0", d:"novembro de 2026", items:["O tema Preto agora é o padrão do SOLA. Quem já tinha escolhido outro tema continua com o seu; para trocar, use o botão de tema no topo ou Configurações › Tema."] },
   { v:"3.57.1", d:"novembro de 2026", items:["Artigo do dia: botão “Ler o artigo” em dourado, mais visível no tema claro."] },
   { v:"3.57.0", d:"novembro de 2026", items:["Pensadores: Artigo do dia em destaque, com um pensador diferente a cada dia sobre sentido da vida, ânimo, fé, família, paz e eternidade, à luz de Filipenses 4:8. Começa com Martyn Lloyd-Jones."] },
@@ -9268,6 +9274,19 @@ document.addEventListener("click",e=>{
 const VIEW_TITLE={ hinario:"Credos · Hinário", noticias:"Estudos · Notícias", ouvir:"Estudos · Ouvir", mapas:"Estudos · Mapas e Jornadas", inicio:"Início", biblia:"Bíblia", busca:"Pesquisa", texto:"Texto do dia", devocional:"Estudos · Devocional", planos:"Estudos · Planos",
   estudos:"Estudos · Vídeos", artigos:"Estudos · Artigos", pensadores:"Estudos · Pensadores", grego:"Estudos · Dicionário de grego", catecismos:"Cânticos, Credos e Catecismos", notas:"Minhas notas", config:"Configurações", compartilhe:"Compartilhe o SOLA", meudevocional:"Meu devocional diário" };
 const navStack=[];   // páginas visitadas, para o botão Voltar
+/* Barra de abas de Estudos: cada tela tem a sua cópia da barra. Ao trocar de tela, a barra nova abre
+   na mesma posição em que a anterior estava (sem pular para o começo) e garante que a aba ativa fique à vista. */
+let SUBTAB_X = 0;
+function subTabsSync(name){
+  const nav=document.querySelector(`#view-${name} .sub-tabs`); if(!nav) return;
+  nav.scrollLeft = SUBTAB_X;
+  const a=nav.querySelector('.sub-tab[aria-current="page"]');
+  if(a){ const nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+    if(ar.left < nr.left+8 || ar.right > nr.right-8) nav.scrollLeft += (ar.left+ar.width/2) - (nr.left+nr.width/2); }
+  SUBTAB_X = nav.scrollLeft; subTabsFade(nav);
+}
+function subTabsFade(nav){ nav.classList.toggle("fade-l", nav.scrollLeft>4); nav.classList.toggle("fade-r", nav.scrollLeft+nav.clientWidth < nav.scrollWidth-4); }
+document.addEventListener("scroll",e=>{ const n=e.target; if(n && n.classList && n.classList.contains("sub-tabs")){ SUBTAB_X=n.scrollLeft; subTabsFade(n); } },true);
 function showView(name, {push=true}={}){
   if(!VIEWS.includes(name)) name="inicio";
   if(push && name!==currentView){ navStack.push(currentView); if(navStack.length>50) navStack.shift(); }
@@ -9278,6 +9297,7 @@ function showView(name, {push=true}={}){
   document.querySelectorAll(".nav-btn[data-view], .sub-tab[data-view]").forEach(b=>{
     const on = b.dataset.view===name || (b.dataset.group && b.dataset.group===VIEW_GROUP[name]);
     if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  subTabsSync(name);
   if(push && location.hash.slice(1)!==name){ try{ history.pushState({ v:name },"","#"+name); }catch(e){ location.hash=name; } }
   window.scrollTo({top:0});
   if(name==="inicio") renderHome();
