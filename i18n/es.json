@@ -2628,7 +2628,13 @@
 "1 João": "1 Juan",
 "2 João": "2 Juan",
 "3 João": "3 Juan",
-"Apocalipse": "Apocalipsis"
+"Apocalipse": "Apocalipsis",
+"Receba todo dia no Canal SOLA:": "Recíbelo cada día en el Canal SOLA:",
+"Escolha o WhatsApp: vai a imagem, um resumo e o link para ler o devocional completo no SOLA.": "Elige WhatsApp: se envía la imagen, un resumen y el enlace al devocional completo en SOLA.",
+"Copiar tudo": "Copiar todo",
+"Texto completo e imagem copiados. No WhatsApp, toque e segure › Colar.": "Texto completo e imagen copiados. En WhatsApp, mantén pulsado › Pegar.",
+"Postar o devocional no Canal": "Publicar el devocional en el Canal",
+"Leia o devocional completo no SOLA:": "Lee el devocional completo en SOLA:"
 },
 "patterns": [
 [
