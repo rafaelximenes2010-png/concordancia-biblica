@@ -2975,6 +2975,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <p class="inv-url" id="invUrl"></p>
   </figure>
   <div class="inv-actions">
+    <button type="button" class="btn inv-big" data-canalpost><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Postar o devocional no Canal</button>
     <a class="btn inv-big inv-wa" id="invWA"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Compartilhar pelo WhatsApp</a>
     <div class="inv-row">
       <button type="button" class="btn" id="invCopy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar convite</button>
@@ -3087,6 +3088,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <a href="#config" data-cfg="cfgSync"><span class="ci" style="background:#3f80bd"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></span><b>Sincronizar entre aparelhos</b><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgAtual"><span class="ci" style="background:#2f6b3a"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><b>Atualizações</b><small id="ciVer"></small><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-opensh><span class="ci" style="background:#1fa855"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><b>Enviar o SOLA para alguém</b><small>WhatsApp</small><span class="chev" aria-hidden="true">›</span></a>
+    <a href="#config" data-canalpost><span class="ci" style="background:#1fa855"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><b>Postar o devocional no Canal</b><small>WhatsApp</small><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-view="meudevocional"><span class="ci" style="background:#b8862e"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg></span><b>Meu devocional diário</b><small>Canal no WhatsApp</small><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgSugestoes"><span class="ci" style="background:#d9694c"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Sugestões</b><span class="chev" aria-hidden="true">›</span></a>
     <a href="#config" data-cfg="cfgPriv"><span class="ci" style="background:#132447"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></span><b>Privacidade e termos</b><span class="chev" aria-hidden="true">›</span></a>
@@ -5830,6 +5832,7 @@ async function renderDevo(){
         <button type="button" class="btn btn-sm" data-day="fav"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Favoritar passagem</button>
         <button type="button" class="btn btn-sm btn-wa" data-day="wa"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp com imagem</button>
         <button type="button" class="btn btn-sm" data-day="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Compartilhar</button>
+        <button type="button" class="btn btn-sm" data-day="copyall"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar tudo</button>
         <button type="button" class="btn btn-sm" data-day="note"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Salvar nas notas</button>
         <button type="button" class="btn btn-sm" data-day="hl"><svg class="icon" aria-hidden="true"><use href="#i-marker"/></svg>Grifar</button>
       </div>
@@ -6212,7 +6215,7 @@ async function dayAction(act, box){
     const txt=dayShareText(ps,dv,box._animo);
     try{ await navigator.clipboard.writeText(txt); }catch(e){}
     if(navigator.share){ try{ const blob=await devoArtPng(dv); const f=new File([blob],"devocional-SOLA.jpg",{type:"image/jpeg"});
-        if(navigator.canShare && navigator.canShare({ files:[f] })){ toast("Escolha o WhatsApp. O texto completo também foi copiado: se não aparecer junto, cole na legenda.",5000); await navigator.share({ files:[f], text:txt }); return; } }catch(e){ if(e && e.name==="AbortError") return; } }
+        if(navigator.canShare && navigator.canShare({ files:[f] })){ toast("Escolha o WhatsApp (o texto vai junto). Para copiar o texto completo, use o botão “Copiar tudo”.",5000); await navigator.share({ files:[f], text:txt }); return; } }catch(e){ if(e && e.name==="AbortError") return; } }
     (IS_MOBILE?location.assign(waUrl(txt)):window.open(waUrl(txt),"_blank","noopener")); return;
   }
   if(act==="share"){
@@ -6220,6 +6223,18 @@ async function dayAction(act, box){
     if(dv && navigator.share){ try{ const blob=await devoArtPng(dv); const f=new File([blob],"devocional-SOLA.jpg",{type:"image/jpeg"});
         if(navigator.canShare && navigator.canShare({ files:[f] })){ await navigator.share({ files:[f], text:txt, title:dv.title }); return; } }catch(e){ if(e && e.name==="AbortError") return; } }
     return shareText(dv?`${dv.title} — ${ps.label}`:`${ps.label} (${ps.t})`, txt);
+  }
+  if(act==="copyall"){                       // texto completo + imagem do dia na área de transferência (em um toque)
+    const txt=dayShareText(ps,dv,box._animo);
+    try{
+      if(dv && window.ClipboardItem && navigator.clipboard?.write){
+        const png=devoArtPng(dv).then(b=>b.type==="image/png"?b:createImageBitmap(b).then(bm=>{ const c=document.createElement("canvas"); c.width=bm.width; c.height=bm.height; c.getContext("2d").drawImage(bm,0,0); return new Promise(ok=>c.toBlob(ok,"image/png")); }));
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([txt],{type:"text/plain"}), "image/png": png })]);
+        toast("Texto completo e imagem copiados. No WhatsApp, toque e segure › Colar.",5000); return;
+      }
+    }catch(e){}
+    try{ await navigator.clipboard.writeText(txt); toast("Texto completo copiado."); }catch(e){ toast("Não foi possível copiar."); }
+    return;
   }
   if(act==="copy") return navigator.clipboard?.writeText(dayShareText(ps,dv,box._animo)).then(()=>toast("Texto copiado."),()=>toast("Não foi possível copiar."));
   if(act==="note") return openNoteEditor({ type:"estudo", title: dv?`Devocional: ${dv.title}`:`${box.id==="noiteBody"||box.id==="homeNoite"?_t("Texto da noite"):_t("Texto do dia")}: ${ps.label}`, ref:ps.label,
@@ -8053,8 +8068,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.3";
+const APP_VERSION = "3.58.4";
 const CHANGELOG = [
+  { v:"3.58.4", d:"dezembro de 2026", items:["Devocional: novo botão “Copiar tudo” (texto completo e imagem).","“Postar o devocional no Canal” voltou para Configurações e para a tela Enviar, sem precisar marcar nada."] },
   { v:"3.58.3", d:"novembro de 2026", items:["Voltou a opção “Sou administrador do Canal SOLA” em Meu devocional e em Configurações, como era antes."] },
   { v:"3.58.2", d:"novembro de 2026", items:["O post do dia para o Canal do WhatsApp não é mais desligado sozinho; ao entrar como administrador ele volta a aparecer."] },
   { v:"3.58.1", d:"novembro de 2026", items:["Abas de Estudos estáveis: ao trocar de aba, a barra fica no mesmo lugar, com a aba escolhida à vista, e as pontas esmaecidas mostram que há mais abas para o lado."] },
@@ -9179,6 +9195,10 @@ $("#mdAdmToggle").addEventListener("change",e=>{ store.set("canalAdmin",e.target
 function mdMarkPosted(){ store.set("canalPosted",todayKey(new Date())); mdPostState(); }
 function mdPostState(){ const b=$("#mdPostNow"); if(!b) return; const done=store.get("canalPosted","")===todayKey(new Date());
   b.classList.toggle("md-done",done); b.lastChild.textContent=done?"✓ Já postado hoje":"Postar no Canal agora"; }
+/* Atalho “Postar o devocional no Canal” (Configurações e tela Enviar): abre o cartão do Canal já ligado */
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-canalpost]"); if(!b) return; e.preventDefault();
+  store.set("canalAdmin",true); const c=$("#cfgCanalAdmin"); if(c) c.checked=true;
+  showView("meudevocional"); setTimeout(()=>{ const k=$("#mdAdmin"); if(k){ k.hidden=false; k.scrollIntoView({behavior:"smooth",block:"start"}); } },350); });
 $("#mdPostNow").addEventListener("click",()=>{
   const btn=$("#mdPostNow"), txt=$("#mdPost")._t||"";
   if(store.get("canalPosted","")===todayKey(new Date()) && !confirm("O devocional de hoje já foi postado. Postar de novo?")) return;
