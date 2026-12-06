@@ -8256,8 +8256,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.3";
+const APP_VERSION = "3.59.4";
 const CHANGELOG = [
+  { v:"3.59.4", d:"dezembro de 2026", items:["Pensadores: o medalhão mostra as iniciais sempre que o retrato não carrega (antes ficava vazio, como no de Jonathan Edwards)."] },
   { v:"3.59.3", d:"dezembro de 2026", items:["Pensadores: cada autor ganhou uma frase de “Ânimo para a vida”, com base na soberania de Deus, que também pode ser postada ou baixada como imagem."] },
   { v:"3.59.2", d:"dezembro de 2026", items:["Imagem do pensador: saiu a opção “Sem pintura”. Agora dá para escolher entre 25 quadros icônicos dos grandes museus, em domínio público: Rembrandt, Leonardo, Michelangelo, Caravaggio, Vermeer, Van Gogh, Monet e outros."] },
   { v:"3.59.1", d:"dezembro de 2026", items:["Ícone do SOLA maior na tela do celular: farol e nome ocupam todo o ícone. Se o ícone antigo continuar, remova o app da tela inicial e adicione de novo."] },
@@ -9930,7 +9931,11 @@ function renderPensadores(){
   const byCat=Object.keys(PEN_CATS).map(k=>[k,list.filter(p=>p.cat===k)]).filter(([,a])=>a.length);
   $("#penList").innerHTML = byCat.length ? byCat.map(([k,arr])=>`<div class="st-group"><h3 class="st-h">${PEN_CATS[k][0]} <small>${arr.length}</small></h3><div class="st-list">${arr.map(p=>penCard(p,PEN_CATS[k][1])).join("")}</div></div>`).join("")
     : `<p class="muted">Nenhum pensador encontrado.</p>`;
-  document.querySelectorAll("#penList [data-pint]").forEach(t=>PenArte.info(t.dataset.pint).then(a=>{ if(a&&a.kind==="retrato"){ t.style.backgroundImage=`url("${a.thumb}")`; t.classList.add("has-pint"); } }));
+  /* retrato no medalhão só depois de a imagem carregar de fato; se falhar, ficam as iniciais */
+  document.querySelectorAll("#penList [data-pint]").forEach(t=>PenArte.info(t.dataset.pint).then(a=>{ if(!a||a.kind!=="retrato") return;
+    const tenta=(urls)=>{ const u=urls.shift(); if(!u) return; const im=new Image();
+      im.onload=()=>{ if(im.naturalWidth>20){ t.style.backgroundImage=`url("${u}")`; t.classList.add("has-pint"); } else tenta(urls); }; im.onerror=()=>tenta(urls); im.src=u; };
+    tenta([a.thumb, a.url].filter((u,i,l)=>u && l.indexOf(u)===i)); }));
 }
 function penCard(p, color){
   const nm=p.name.replace(/ \(política\)$/,"");
