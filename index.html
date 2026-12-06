@@ -8310,8 +8310,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.8";
+const APP_VERSION = "3.59.9";
 const CHANGELOG = [
+  { v:"3.59.9", d:"dezembro de 2026", items:["Pensadores: o medalhão de todos os autores mostra só as iniciais, no mesmo padrão (Jonathan Edwards não aparece mais com o retrato)."] },
   { v:"3.59.8", d:"dezembro de 2026", items:["Pensadores: já estão prontas as frases de janeiro de 2027 (2 ideias e 1 frase de ânimo novas para cada autor), que aparecem no dia 1º."] },
   { v:"3.59.7", d:"dezembro de 2026", items:["Pensadores: entrou o puritano Ezekiel Hopkins, com ideias do mês e frase de ânimo."] },
   { v:"3.59.6", d:"dezembro de 2026", items:["Pensadores: as ideias do mês e a frase de ânimo passam a ser renovadas todo mês.","Imagem para postar: a cada mês entram 24 quadros diferentes de um acervo de mais de 60 obras dos grandes museus, e a pintura de fundo dos autores modernos também muda."] },
@@ -9998,11 +9999,7 @@ function renderPensadores(){
   const byCat=Object.keys(PEN_CATS).map(k=>[k,list.filter(p=>p.cat===k)]).filter(([,a])=>a.length);
   $("#penList").innerHTML = byCat.length ? byCat.map(([k,arr])=>`<div class="st-group"><h3 class="st-h">${PEN_CATS[k][0]} <small>${arr.length}</small></h3><div class="st-list">${arr.map(p=>penCard(p,PEN_CATS[k][1])).join("")}</div></div>`).join("")
     : `<p class="muted">Nenhum pensador encontrado.</p>`;
-  /* retrato no medalhão só depois de a imagem carregar de fato; se falhar, ficam as iniciais */
-  document.querySelectorAll("#penList [data-pint]").forEach(t=>PenArte.info(t.dataset.pint).then(a=>{ if(!a||a.kind!=="retrato") return;
-    const tenta=(urls)=>{ const u=urls.shift(); if(!u) return; const im=new Image();
-      im.onload=()=>{ if(im.naturalWidth>20){ t.style.backgroundImage=`url("${u}")`; t.classList.add("has-pint"); } else tenta(urls); }; im.onerror=()=>tenta(urls); im.src=u; };
-    tenta([a.thumb, a.url].filter((u,i,l)=>u && l.indexOf(u)===i)); }));
+  /* medalhão sempre com as iniciais, no mesmo padrão para todos os autores (o retrato fica só na imagem para postar) */
 }
 function penCard(p, color){
   const nm=p.name.replace(/ \(política\)$/,"");
