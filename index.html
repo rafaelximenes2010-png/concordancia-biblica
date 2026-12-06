@@ -5424,7 +5424,9 @@ const PenArte={
     "John Wesley":"John Wesley","Matthew Henry":"Matthew Henry","Isaac Watts":"Isaac Watts","Augustus Toplady":"Augustus Toplady","William Perkins":"William Perkins (theologian)","Thomas Goodwin":"Thomas Goodwin",
     "Ezekiel Hopkins":"Ezekiel Hopkins","Thomas Watson":"Thomas Watson (Puritan)","Stephen Charnock":"Stephen Charnock","Richard Sibbes":"Richard Sibbes","Thomas Brooks":"Thomas Brooks","Jeremiah Burroughs":"Jeremiah Burroughs" },
   CENAS:["Rembrandt Philosopher in Meditation","Vermeer The Geographer","Vermeer The Astronomer","Gerrit Dou Old Woman Reading","Rembrandt Apostle Paul in Prison","Rembrandt Saint Paul at his Writing Desk",
-    "Caravaggio Saint Jerome Writing","Rembrandt Prophetess Anna","Rembrandt Scholar in his Study","Gerrit Dou Astronomer by Candlelight","Rembrandt Storm on the Sea of Galilee","Caspar David Friedrich Monk by the Sea"],
+    "Caravaggio Saint Jerome Writing","Rembrandt Prophetess Anna","Rembrandt Scholar in his Study","Gerrit Dou Astronomer by Candlelight","Rembrandt Storm on the Sea of Galilee","Caspar David Friedrich Monk by the Sea",
+    "Rembrandt Jeremiah Lamenting the Destruction of Jerusalem","Georges de La Tour Joseph the Carpenter Louvre","Vermeer Woman in Blue Reading a Letter","Rembrandt Simeon in the Temple Mauritshuis",
+    "Millet The Angelus Orsay","Caspar David Friedrich Abbey among Oak Trees","Rembrandt Return of the Prodigal Son Hermitage","Caravaggio Supper at Emmaus National Gallery London"],
   /* Galeria de quadros icônicos dos grandes museus (todos em domínio público): o usuário escolhe o fundo do cartão */
   GAL:[
     ["prodigo","O Retorno do Filho Pródigo","Rembrandt","Hermitage, São Petersburgo","Rembrandt Return of the Prodigal Son Hermitage"],
@@ -5451,9 +5453,59 @@ const PenArte={
     ["estrelas","A Noite Estrelada","Van Gogh","MoMA, Nova York","Van Gogh Starry Night Google Art Project"],
     ["semeador","O Semeador","Van Gogh","Museu Kröller-Müller","Van Gogh The Sower with Setting Sun Kroller-Muller"],
     ["impressao","Impressão, Sol Nascente","Claude Monet","Museu Marmottan Monet, Paris","Claude Monet Impression soleil levant"],
-    ["onda","A Grande Onda de Kanagawa","Hokusai","Metropolitan Museum, Nova York","Tsunami by hokusai 19th century"]
+    ["onda","A Grande Onda de Kanagawa","Hokusai","Metropolitan Museum, Nova York","Tsunami by hokusai 19th century"],
+    ["jeremias","Jeremias Lamentando a Destruição de Jerusalém","Rembrandt","Rijksmuseum, Amsterdã","Rembrandt Jeremiah Lamenting the Destruction of Jerusalem"],
+    ["simeao","Simeão no Templo","Rembrandt","Mauritshuis, Haia","Rembrandt Simeon in the Temple Mauritshuis 1631"],
+    ["paulo","Autorretrato como o Apóstolo Paulo","Rembrandt","Rijksmuseum, Amsterdã","Rembrandt Self-portrait as the Apostle Paul Rijksmuseum"],
+    ["tome","A Incredulidade de São Tomé","Caravaggio","Palácio de Sanssouci, Potsdam","Caravaggio The Incredulity of Saint Thomas"],
+    ["damasco","A Conversão de São Paulo","Caravaggio","Santa Maria del Popolo, Roma","Caravaggio Conversion on the Way to Damascus Cerasi"],
+    ["descida","A Descida da Cruz","Rubens","Catedral de Antuérpia","Rubens The Descent from the Cross Antwerp Cathedral"],
+    ["giotto","A Lamentação","Giotto","Capela Scrovegni, Pádua","Giotto Lamentation Scrovegni Chapel"],
+    ["juizo","O Juízo Final","Michelangelo","Capela Sistina, Vaticano","Michelangelo Last Judgment Sistine Chapel"],
+    ["transfig","A Transfiguração","Rafael","Pinacoteca Vaticana","Raphael Transfiguration Vatican"],
+    ["maos","Mãos em Oração","Albrecht Dürer","Albertina, Viena","Albrecht Dürer Praying Hands Albertina"],
+    ["embaixadores","Os Embaixadores","Hans Holbein","National Gallery, Londres","Hans Holbein the Younger The Ambassadors National Gallery"],
+    ["wittenberg","Altar da Reforma","Lucas Cranach","Igreja de Santa Maria, Wittenberg","Cranach Wittenberg Altarpiece Reformation"],
+    ["leigraca","A Lei e a Graça","Lucas Cranach","Museu de Gotha","Lucas Cranach Law and Grace Gotha"],
+    ["babel","A Torre de Babel","Pieter Bruegel","Kunsthistorisches Museum, Viena","Pieter Bruegel the Elder Tower of Babel Vienna"],
+    ["ceifeiros","Os Ceifeiros","Pieter Bruegel","Metropolitan Museum, Nova York","Pieter Bruegel the Elder The Harvesters Metropolitan"],
+    ["toledo","Vista de Toledo","El Greco","Metropolitan Museum, Nova York","El Greco View of Toledo Metropolitan"],
+    ["cristocruz","Cristo Crucificado","Velázquez","Museu do Prado, Madri","Velazquez Christ Crucified Prado"],
+    ["agnus","Agnus Dei","Zurbarán","Museu do Prado, Madri","Zurbaran Agnus Dei Prado"],
+    ["carpinteiro","José, o Carpinteiro","Georges de La Tour","Museu do Louvre","Georges de La Tour Joseph the Carpenter Louvre"],
+    ["carta","Mulher de Azul Lendo uma Carta","Vermeer","Rijksmuseum, Amsterdã","Vermeer Woman in Blue Reading a Letter Rijksmuseum"],
+    ["ruela","A Ruela","Vermeer","Rijksmuseum, Amsterdã","Vermeer The Little Street Rijksmuseum"],
+    ["moinho","O Moinho de Wijk","Jacob van Ruisdael","Rijksmuseum, Amsterdã","Ruisdael The Windmill at Wijk bij Duurstede"],
+    ["alameda","A Alameda de Middelharnis","Meindert Hobbema","National Gallery, Londres","Hobbema The Avenue at Middelharnis"],
+    ["patio","Pátio de uma Casa em Delft","Pieter de Hooch","National Gallery, Londres","Pieter de Hooch The Courtyard of a House in Delft"],
+    ["saba","Porto com o Embarque da Rainha de Sabá","Claude Lorrain","National Gallery, Londres","Claude Lorrain Seaport with the Embarkation of the Queen of Sheba"],
+    ["feno","A Carroça de Feno","John Constable","National Gallery, Londres","Constable The Hay Wain National Gallery"],
+    ["chuva","Chuva, Vapor e Velocidade","J. M. W. Turner","National Gallery, Londres","Turner Rain Steam and Speed"],
+    ["abadia","Abadia no Carvalhal","Caspar David Friedrich","Alte Nationalgalerie, Berlim","Caspar David Friedrich Abbey among Oak Trees"],
+    ["monge","O Monge à Beira-Mar","Caspar David Friedrich","Alte Nationalgalerie, Berlim","Caspar David Friedrich Monk by the Sea"],
+    ["respigadeiras","As Respigadeiras","Jean-François Millet","Museu d'Orsay, Paris","Millet The Gleaners Orsay"],
+    ["cafe","Terraço do Café à Noite","Van Gogh","Museu Kröller-Müller","Van Gogh Cafe Terrace at Night Kroller-Muller"],
+    ["ciprestes","Campo de Trigo com Ciprestes","Van Gogh","National Gallery, Londres","Van Gogh A Wheatfield with Cypresses National Gallery"],
+    ["amendoeira","Amendoeira em Flor","Van Gogh","Museu Van Gogh, Amsterdã","Van Gogh Almond Blossoms Van Gogh Museum"],
+    ["papoulas","Papoulas em Argenteuil","Claude Monet","Museu d'Orsay, Paris","Claude Monet Poppy Field Argenteuil Orsay"],
+    ["anunc-leo","A Anunciação","Leonardo da Vinci","Galeria Uffizi, Florença","Leonardo da Vinci Annunciation Uffizi"],
+    ["bemaventurancas","O Sermão das Bem-Aventuranças","James Tissot","Brooklyn Museum, Nova York","James Tissot The Sermon of the Beatitudes Brooklyn Museum"],
+    ["tanner","A Anunciação","Henry Ossawa Tanner","Philadelphia Museum of Art","Henry Ossawa Tanner The Annunciation 1898"],
+    ["sepulcro","Pedro e João Correndo ao Sepulcro","Eugène Burnand","Museu d'Orsay, Paris","Eugène Burnand disciples Peter and John running to the sepulchre"],
+    ["oxbow","O Oxbow","Thomas Cole","Metropolitan Museum, Nova York","Thomas Cole The Oxbow Metropolitan"],
+    ["sierra","Entre a Sierra Nevada","Albert Bierstadt","Smithsonian American Art Museum","Albert Bierstadt Among the Sierra Nevada California"],
+    ["nonaonda","A Nona Onda","Ivan Aivazovsky","Museu Russo, São Petersburgo","Aivazovsky The Ninth Wave"],
+    ["fuji","Fuji Vermelho","Hokusai","Metropolitan Museum, Nova York","Hokusai Fine Wind Clear Morning Red Fuji"]
   ].map(([id,t,a,mu,q])=>({id,t,a,mu,q})),
   galGet(id){ return this.GAL.find(g=>g.id===id); },
+  POR_MES:24,
+  mes(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); },
+  /* quadros do mês: 24 do acervo, sorteados de novo a cada mês (sempre os mesmos para todos no mesmo mês) */
+  galMes(){ const m=this.mes(); if(this._gmes&&this._gmes.m===m) return this._gmes.l;
+    const r=CardArt.rng(CardArt.hash("galeria:"+m)), a=this.GAL.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const l=a.slice(0,this.POR_MES); this._gmes={ m, l }; return l; },
+  /* cache do fundo do autor: o retrato é fixo; a cena (autores modernos) muda a cada mês */
+  cached(nome){ const e=(store.get("penArte",{})||{})[this.limpa(nome)]; return e && (e.kind!=="cena" || e.mes===this.mes()) ? e : null; },
   galCache(){ return store.get("penGal",{})||{}; },
   async galBusca(id){ const g=this.galGet(id); if(!g) return null; const ck=this.galCache(); if(ck[id]) return ck[id];
     let r=null; try{ r=await this.ii("generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(g.q+" filetype:bitmap")); }catch(e){ r=null; }
@@ -5464,19 +5516,19 @@ const PenArte={
     const p=this.galInfo(id).then(a=>!a?null:new Promise(ok=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok({ im, ...a }); im.onerror=()=>ok(null); im.src=a.url; }));
     this._im.set(k,p); p.then(v=>{ if(!v) this._im.delete(k); }); return p; },
   /* carrega as miniaturas da galeria aos poucos (4 de cada vez) e avisa a cada uma que chega */
-  galCarregar(cb){ if(this._gl) return; this._gl=true; const fila=this.GAL.filter(g=>!this.galCache()[g.id]).map(g=>g.id);
+  galCarregar(cb){ if(this._gl) return; this._gl=true; const fila=this.galMes().filter(g=>!this.galCache()[g.id]).map(g=>g.id);
     const w=async()=>{ while(fila.length){ const id=fila.shift(); const r=await this.galInfo(id); if(r) cb&&cb(); } };
-    Promise.all([w(),w(),w(),w()]).finally(()=>{ this._gl=false; }); },
+    Promise.all([w(),w(),w(),w()]).finally(()=>{ this._gl=false; this._gfeito=this.mes(); cb&&cb(); }); },
   _m:new Map(), _im:new Map(),
   limpa(n){ return String(n||"").replace(/\s*\(política\)$/,"").replace(/^(D\.|St\.|São|Santo)\s+/,"").trim(); },
   async ii(q){ const j=await Lugares.api("action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName&"+q);
     for(const pg of (j.query&&j.query.pages||[]).sort((a,b)=>(a.index||0)-(b.index||0))){ const x=pg.imageinfo&&pg.imageinfo[0]; if(!x||!x.thumburl||!/jpeg|png/.test(x.mime||"")||x.width<500) continue;
       const md=x.extmetadata||{}, lic=Lugares.limpa(md.LicenseShortName&&md.LicenseShortName.value); if(!/public domain|domínio público|^PD/i.test(lic)) continue;
       const art=Lugares.limpa(md.Artist&&md.Artist.value).slice(0,40); return { url:x.thumburl, thumb:x.thumburl.replace(/\/1280px-/,"/240px-"), cred:`Pintura: ${art||"autor desconhecido"} · domínio público · Wikimedia Commons` }; } return null; },
-  async busca(nome){ const n=this.limpa(nome), ck=store.get("penArte",{}); if(ck[n]) return ck[n]; let r=null;
+  async busca(nome){ const n=this.limpa(nome), ck0=this.cached(n); if(ck0) return ck0; let r=null;
     try{ const t=this.TIT[n]; if(t){ const j=await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=name&titles="+encodeURIComponent(t)).then(x=>x.json());
         const f=j.query&&j.query.pages&&j.query.pages[0]&&j.query.pages[0].pageimage; if(f) r=await this.ii("titles="+encodeURIComponent("File:"+f)); if(r) r.kind="retrato"; }
-      if(!r){ const q=this.CENAS[CardArt.hash(n)%this.CENAS.length]; r=await this.ii("generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")); if(r) r.kind="cena"; }
+      if(!r){ const m=this.mes(), q=this.CENAS[CardArt.hash(n+"|"+m)%this.CENAS.length]; r=await this.ii("generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")); if(r){ r.kind="cena"; r.mes=m; } }
     }catch(e){ r=null; }
     if(r){ const c=store.get("penArte",{}); c[n]=r; store.set("penArte",c); } return r; },
   info(nome){ const n=this.limpa(nome); if(!this._m.has(n)) this._m.set(n,this.busca(n)); return this._m.get(n); },
@@ -5598,19 +5650,19 @@ const VerseCard = {
     else if(this.tab==="faroisr"){ const L=Farois.cache; strip = !L ? `<p class="vc-mes" style="align-self:center">Buscando faróis famosos…</p>` : !L.length ? `<p class="vc-mes" style="align-self:center">Sem conexão para buscar os faróis agora. Tente de novo mais tarde.</p>`
       : L.map((x,i)=>`<button type="button" class="vc-th${this.bg.kind==="lugar"&&this.bg.url===x.url?" on":""}" data-vcfr="${i}" aria-label="${esc(x.nome)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(x.nome)}</small></button>`).join("");
       if(!L) Farois.load().then(()=>{ if(this.tab==="faroisr") this.paintPicker(); }); }
-    else if(this.tab==="pen"){ const nm=this.cur.ref, ck=(store.get("penArte",{})||{})[PenArte.limpa(nm)];
+    else if(this.tab==="pen"){ const nm=this.cur.ref, ck=PenArte.cached(nm);
       const gc=PenArte.galCache();
       strip=`<button type="button" class="vc-th${this.bg.kind==="pint"&&!this.bg.g?" on":""}" data-vcpint>${ck?`<img src="${esc(ck.thumb)}" alt="" crossorigin="anonymous">`:`<span class="vc-pen-ph">…</span>`}<small>${ck&&ck.kind==="retrato"?"Retrato":"Pintura"}</small></button>`
-        + PenArte.GAL.filter(g=>gc[g.id]).map(g=>`<button type="button" class="vc-th${this.bg.kind==="pint"&&this.bg.g===g.id?" on":""}" data-vcgal="${g.id}" aria-label="${esc(g.t+", "+g.a+" ("+g.mu+")")}" title="${esc(g.t+" · "+g.a+" · "+g.mu)}"><img src="${esc(gc[g.id].thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(g.t)}</small></button>`).join("")
-        + (PenArte.GAL.some(g=>!gc[g.id]) && navigator.onLine!==false ? `<p class="vc-mes" style="align-self:center">Carregando quadros dos museus…</p>` : "");
-      if(PenArte.GAL.some(g=>!gc[g.id])) PenArte.galCarregar(()=>{ clearTimeout(this._galT); this._galT=setTimeout(()=>{ if(this.tab==="pen") this.paintPicker(); },250); });
+        + PenArte.galMes().filter(g=>gc[g.id]).map(g=>`<button type="button" class="vc-th${this.bg.kind==="pint"&&this.bg.g===g.id?" on":""}" data-vcgal="${g.id}" aria-label="${esc(g.t+", "+g.a+" ("+g.mu+")")}" title="${esc(g.t+" · "+g.a+" · "+g.mu)}"><img src="${esc(gc[g.id].thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(g.t)}</small></button>`).join("")
+        + (PenArte._gl ? `<p class="vc-mes" style="align-self:center">Carregando quadros dos museus…</p>` : "");
+      if(!PenArte._gl && PenArte._gfeito!==PenArte.mes() && PenArte.galMes().some(g=>!gc[g.id])) PenArte.galCarregar(()=>{ clearTimeout(this._galT); this._galT=setTimeout(()=>{ if(this.tab==="pen") this.paintPicker(); },250); });
       if(!ck) PenArte.info(nm).then(a=>{ if(a && this.tab==="pen" && this.cur && this.cur.ref===nm) this.paintPicker(); }); }
     else if(this.tab==="farol") strip=`<button type="button" class="vc-th${this.bg.kind==="farol"?" on":""}" data-vcfarol><img src="icons/farol-card.jpg" alt="Farol ao sol"><small>Ao sol</small></button>`;
     else if(this.tab==="foto") strip=`<button type="button" class="vc-th vc-up${this.bg.kind==="foto"?" on":""}" data-vcup>${this.photo?`<img src="${this.photoUrl}" alt="Sua foto">`:"<span>＋<br>Escolher foto</span>"}</button><p class="vc-mes" style="align-self:center">Use uma foto sua. Ela fica só neste aparelho e não é enviada a lugar nenhum.</p>`;
     else { const list = this.tab==="mes" ? col : col.filter(b=>b.tema===this.tab);
       strip=list.map((b,i)=>`<button type="button" class="vc-th${same(b)?" on":""}" data-vcgen="${col.indexOf(b)}" aria-label="${esc(CA_THEMES.find(t=>t.id===b.tema).t)} ${i+1}"><img src="${CardArt.thumb(b)}" alt=""><small>${esc(CA_THEMES.find(t=>t.id===b.tema).t)}</small></button>`).join(""); }
     $("#vcStrip").innerHTML=strip;
-    $("#vcMes").textContent = this.tab==="pen" ? (b=>b&&b.kind==="pint"&&b.g&&PenArte.galGet(b.g)?(g=>`${g.t} · ${g.a} · ${g.mu}. `)(PenArte.galGet(b.g)):"")(this.bg)+"Quadros icônicos dos grandes museus, em domínio público (Wikimedia Commons). Autores antigos aparecem no próprio retrato." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
+    $("#vcMes").textContent = this.tab==="pen" ? (b=>b&&b.kind==="pint"&&b.g&&PenArte.galGet(b.g)?(g=>`${g.t} · ${g.a} · ${g.mu}. `)(PenArte.galGet(b.g)):"")(this.bg)+"Quadros icônicos dos grandes museus, em domínio público (Wikimedia Commons), renovados todo mês. Autores antigos aparecem no próprio retrato." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
     const th=CA_THEMES.find(t=>t.id===this.tab);
     $("#vcVs").innerHTML = th ? `<span class="vc-lbl">Versículos sobre ${esc(th.t.toLowerCase())}:</span>`+caVersos(th).map(k=>{ const [b,c,v]=k.split("."); return `<button type="button" class="vc-v" data-vcv="${k}">${esc(BOOK[b].name)} ${c}:${v}</button>`; }).join("") : "";
   },
@@ -8257,8 +8309,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.5";
+const APP_VERSION = "3.59.6";
 const CHANGELOG = [
+  { v:"3.59.6", d:"dezembro de 2026", items:["Pensadores: as ideias do mês e a frase de ânimo passam a ser renovadas todo mês.","Imagem para postar: a cada mês entram 24 quadros diferentes de um acervo de mais de 60 obras dos grandes museus, e a pintura de fundo dos autores modernos também muda."] },
   { v:"3.59.5", d:"dezembro de 2026", items:["Pensadores: entrou Abraham Joshua Heschel (filosofia da religião), com ideias do mês e frase de ânimo, em leitura reformada crítica."] },
   { v:"3.59.4", d:"dezembro de 2026", items:["Pensadores: o medalhão mostra as iniciais sempre que o retrato não carrega (antes ficava vazio, como no de Jonathan Edwards)."] },
   { v:"3.59.3", d:"dezembro de 2026", items:["Pensadores: cada autor ganhou uma frase de “Ânimo para a vida”, com base na soberania de Deus, que também pode ser postada ou baixada como imagem."] },
@@ -9906,8 +9959,12 @@ async function renderHinario(){
       `<button type="button" class="btn btn-sm" data-hn="${h.n}" data-st="0">Postar ou baixar</button></div></details>`; }
   box.innerHTML=html;
 }
-let PenFr=null, PenAn=null;   // PenAn: frase fixa de ânimo de cada pensador (soberania de Deus)
-function penFrases(nome){ const a=PenFr&&PenFr[nome]; if(!a||a.length<2) return []; const d=new Date(), m=d.getFullYear()*12+d.getMonth(), k=m%Math.floor(a.length/2); return [a[2*k],a[2*k+1]]; }
+let PenFr=null, PenAn=null, PenMes=null;   // PenAn: frase de ânimo de cada pensador (soberania de Deus); PenMes: frases novas de cada mês
+const penMesAtual=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); };
+const penDoMes=nome=>(PenMes&&PenMes[penMesAtual()]||{})[nome]||null;
+function penAnimo(nome){ const m=penDoMes(nome); return (m&&m.an) || (PenAn&&PenAn[nome]) || ""; }
+function penFrases(nome){ const pm=penDoMes(nome); if(pm&&Array.isArray(pm.fr)&&pm.fr.length>=2) return pm.fr.slice(0,2);
+  const a=PenFr&&PenFr[nome]; if(!a||a.length<2) return []; const d=new Date(), m=d.getFullYear()*12+d.getMonth(), k=m%Math.floor(a.length/2); return [a[2*k],a[2*k+1]]; }
 /* Artigo do dia em Pensadores: um pensador diferente a cada dia (artigos t:23 com "dia") */
 async function renderPenHoje(){
   const box=$("#penHoje"); if(!box) return; let list=[]; try{ list=await artsLoad(); }catch(e){ box.innerHTML=""; return; }
@@ -9927,6 +9984,7 @@ async function renderPenHoje(){
 $("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); await openArticle(b.dataset.penart); });
 function renderPensadores(){
   renderPenHoje();
+  if(PenMes===null){ PenMes=false; fetch("estudos/pensadores-mes.json").then(r=>r.ok?r.json():{}).then(j=>{ PenMes=j; renderPensadores(); }).catch(()=>{}); }
   if(PenAn===null){ PenAn=false; fetch("estudos/pensadores-animo.json").then(r=>r.ok?r.json():{}).then(j=>{ PenAn=j; renderPensadores(); }).catch(()=>{}); }
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }
   const q=norm($("#penQ").value.trim());
@@ -9951,7 +10009,7 @@ function penCard(p, color){
     <p class="pen-meta">${esc(p.where||"")} · ${authorBtn(nm, p.area, "Ver quem é")}</p>
     <p class="pen-idea">${esc(p.idea)}</p>
     ${penFrases(p.name).length?`<div class="pen-fr"><b>Ideias do mês</b>${penFrases(p.name).map(f=>`<figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure>`).join("")}</div>`:""}
-    ${PenAn&&PenAn[p.name]?(f=>`<div class="pen-fr pen-an"><b>Ânimo para a vida</b><figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure></div>`)(PenAn[p.name]):""}
+    ${penAnimo(p.name)?(f=>`<div class="pen-fr pen-an"><b>Ânimo para a vida</b><figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure></div>`)(penAnimo(p.name)):""}
     ${p.works?`<p class="pen-works"><span>Obras:</span> ${esc(p.works)}</p>`:""}
     <div class="br-links">
       <a class="btn btn-sm btn-pplx" href="${esc("https://www.perplexity.ai/search?q="+encodeURIComponent(q))}" target="_blank" rel="noopener noreferrer">Perplexity ↗</a>
