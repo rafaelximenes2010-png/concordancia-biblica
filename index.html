@@ -1110,14 +1110,17 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 /* =========================================================
    12. ESTUDOS (sub-abas), ARTIGOS, CREDOS E CATECISMOS
    ========================================================= */
-.sub-tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto}
+.sub-tabs{display:flex;gap:8px;margin:0 -16px 16px;padding:4px 16px 12px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.sub-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.sub-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+.sub-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.sub-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 14px/1 var(--font-ui);letter-spacing:.01em;white-space:nowrap;cursor:pointer;scroll-snap-align:start;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .15s,color .15s,border-color .15s}
+.sub-tab .icon{width:17px;height:17px;flex:0 0 auto;opacity:.75}
+.sub-tab:active{transform:scale(.97)}
+.sub-tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 3px 10px rgba(0,0,0,.14),inset 0 -2px 0 var(--gold)}
+.sub-tab[aria-current="page"] .icon{opacity:1}
 .sub-tabs::-webkit-scrollbar{display:none}
 /* sombras nas pontas avisam que há mais abas para o lado */
-.sub-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-.sub-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
-.sub-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.sub-tab{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap}
-.sub-tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--gold)}
 .art-card h3{font-family:var(--font-text)}
 .salt{max-width:none}
 .salt-list{display:flex;flex-direction:column}
@@ -2985,6 +2988,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
   <div id="artHome">
   <div class="view-head"><div><p class="eyebrow">Estudos · ler e ouvir</p><h2 id="artTitle">Artigos</h2>
     <p>Artigos do SOLA para ler ou ouvir no carro, apresentando o pensamento de John Piper, Paul Tripp, J. I. Packer, Tim Keller, R. C. Sproul e outros, além de buscas em sites reformados.</p></div></div>
+  <div id="artDestaque"></div>
   <form class="quick-search" id="artForm" role="search" style="margin-bottom:12px">
     <label class="sr-only" for="artQ">Buscar artigos sobre</label>
     <input id="artQ" type="search" placeholder="Buscar artigos sobre… (ex.: perdão, Romanos 8, oração)">
@@ -7617,6 +7621,17 @@ async function renderArticles(){
   const natalHtml = natal.length ? `<div class="st-group art-natal"><h3 class="st-h">🎄 Especial de Natal <small>dia ${+natal[0].dia.slice(8)} de 25 · um artigo novo por dia</small></h3>
     <div class="st-list"><div class="st-body" style="display:block">${artRow(natal[0]).replace('class="art-row"','class="art-row art-today"')}${natal.length>1?`<details class="art-old"><summary>Dias anteriores (${natal.length-1})</summary>${natal.slice(1).map(artRow).join("")}</details>`:""}</div></div></div>` : "";
   $("#artList").innerHTML = natalHtml + `<div class="st-group"><h3 class="st-h">Temas <small>${ART_TOPICS.filter((t,i)=>t && i!==ART_NATAL).length} · novos artigos todo mês</small></h3><div class="st-list">${ART_TOPICS.map((tp,i)=>tp?{ tp, i }:null).filter(Boolean).sort((a,b)=>a.tp[0].localeCompare(b.tp[0],"pt")).map(({tp,i},k)=>{ const [t,q]=tp; const its=vis.filter(x=>x.t===i); return (i===ART_NATAL && !its.length) ? "" : artCard(t,q,k,its); }).join("")}</div></div>`;
+  /* Artigo em destaque: sempre um, trocando a cada dia (prefere os artigos novos do mês) */
+  { const pool0=vis.filter(x=>x.t!==ART_NATAL && x.t!==ART_PEN && x.body), novos=pool0.filter(x=>x.mes===mk), pool=novos.length>=7?novos:pool0;
+    const dd=Math.floor((Date.parse(hoje+"T12:00:00")-Date.parse(hoje.slice(0,4)+"-01-01T12:00:00"))/864e5);
+    const x=pool.length?pool[(dd*7+3)%pool.length]:null, box=$("#artDestaque");
+    if(box) box.innerHTML = x ? (()=>{ const tema=(ART_TOPICS[x.t]||[])[0]||"";
+      const ini=x.author.replace(/^(D\.|St\.|São)\s+/,"").split(" (")[0].split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(-2).join("");
+      const resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
+      return `<article class="pen-hoje art-dest"><p class="eyebrow">${esc(_t("Artigo em destaque"))}${tema?` · ${esc(tema)}`:""}</p>
+        <div class="pen-hoje-top"><span class="pen-hoje-ic" aria-hidden="true">${esc(ini)}</span><div><h3>${esc(x.title)}</h3><p class="pen-hoje-by">${esc(x.author)} · <small>${esc(x.work)}</small></p></div></div>
+        <p class="pen-hoje-tx">${esc(resumo)}</p>
+        <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" data-artdest="${esc(x.id)}">${esc(_t("Ler o artigo"))} · ${x.min} min</button><button type="button" class="btn btn-sm" data-artdest="${esc(x.id)}">🎧 ${esc(_t("Ouvir"))}</button></div></article>`; })() : ""; }
   const dv=devoFor(new Date()); const ref=passageLabel(dv.p);
   $("#artToday").innerHTML = `<div class="bp-note" style="background:var(--gold-soft);border-style:solid;border-color:var(--gold)">
     <strong>Ligado ao devocional de hoje:</strong> ${esc(dv.title)} (${esc(ref)}) —
@@ -7661,6 +7676,7 @@ $("#artReader").addEventListener("click",e=>{
   const dd=e.target.closest("[data-artdoc]"); if(dd){ showView("catecismos"); setTimeout(()=>openDoc(dd.dataset.artdoc),150); }
 });
 (function artDeepLink(){ const id=new URLSearchParams(location.search).get("artigo"); if(id) setTimeout(()=>{ showView("artigos"); setTimeout(()=>openArticle(id),300); },600); })();
+$("#artDestaque").addEventListener("click",e=>{ const b=e.target.closest("[data-artdest]"); if(b){ artLastId=b.dataset.artdest; openArticle(b.dataset.artdest); } });
 $("#artForm").addEventListener("submit",e=>{ e.preventDefault(); const q=$("#artQ").value.trim(); if(!q){ toast("Digite um tema ou uma referência."); return; }
   window.open(artSearch(q,ART_SITES_PT),"_blank","noopener") || (location.href=artSearch(q,ART_SITES_PT)); });
 
@@ -8385,8 +8401,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.60.2";
+const APP_VERSION = "3.61.0";
 const CHANGELOG = [
+  { v:"3.61.0", d:"dezembro de 2026", items:["Artigos: sempre um artigo em destaque no topo, trocando a cada dia.","Estudos: barra de abas redesenhada, com botões arredondados e a aba atual destacada na cor do tema, com filete dourado."] },
   { v:"3.60.2", d:"dezembro de 2026", items:["Botão de cores no topo: nomes das igrejas abreviados (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para caber dentro do botão."] },
   { v:"3.60.1", d:"dezembro de 2026", items:["Cores do app agora aparecem como bolinhas para tocar no Meu perfil e em Leitura e aparência, incluindo as cinco igrejas da Reforma; o botão de tema no topo também passa por elas."] },
   { v:"3.60.0", d:"dezembro de 2026", items:["Cinco novas aparências inspiradas nas igrejas históricas da Reforma, em Configurações → Tema: Grote Kerk (âmbar e madeira), Grossmünster (ardósia e arenito), St. Giles (urze escocesa), Saint-Pierre (verde-cobre de Genebra) e Westminster (carmesim e ouro)."] },

@@ -3844,5 +3844,6 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 of $2 honor certificates"
 ]
-]
+],
+"Artigo em destaque": "Featured article"
 }

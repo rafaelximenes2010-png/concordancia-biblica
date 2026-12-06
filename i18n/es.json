@@ -3645,5 +3645,6 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 de $2 notas de honor"
 ]
-]
+],
+"Artigo em destaque": "Artículo destacado"
 }
