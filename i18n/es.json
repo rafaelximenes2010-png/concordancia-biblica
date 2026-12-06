@@ -3440,6 +3440,10 @@
 "Modo Saint-Pierre (verde-cobre de Genebra)": "Modo Saint-Pierre (verde cobre de Ginèbra)",
 "Botão de cores no topo: nomes das igrejas abreviados (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para caber dentro do botão.": "Botón de colores en la parte superior: nombres abreviados de iglesias (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para que encajen dentro del botón.",
 "G. Kerk": "G. Kerk",
+"pen-hoje art-dest": "Pen-today art-dest",
+"Estudos: barra de abas redesenhada, com botões arredondados e a aba atual destacada na cor do tema, com filete dourado.": "Estudios: barra de solapa rediseñada con botones redondeados y la solapa actual resaltada en el color del tema, con un rifle dorado.",
+"Artigo em destaque": "Artículo destacado",
+"Artigos: sempre um artigo em destaque no topo, trocando a cada dia.": "Artículos: siempre un artículo destacado en la parte superior, cambiando cada día.",
 "Gênesis": "Génesis",
 "Êxodo": "Éxodo",
 "1 Reis": "1 Reyes",
@@ -3645,6 +3649,5 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 de $2 notas de honor"
 ]
-],
-"Artigo em destaque": "Artículo destacado"
+]
 }

@@ -3627,6 +3627,10 @@
 "St. Giles": "St. Giles",
 "G. Kerk": "G. Kerk",
 "Botão de cores no topo: nomes das igrejas abreviados (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para caber dentro do botão.": "Colored button at the top: abbreviated church names (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) to fit inside the button.",
+"Estudos: barra de abas redesenhada, com botões arredondados e a aba atual destacada na cor do tema, com filete dourado.": "Studies: redesigned flap bar with rounded buttons and the current flap highlighted in the theme color, with a gold trim.",
+"Artigo em destaque": "Featured article",
+"pen-hoje art-dest": "Pen-today art-dest",
+"Artigos: sempre um artigo em destaque no topo, trocando a cada dia.": "Articles: always a featured article at the top, changing every day.",
 "Gênesis": "Genesis",
 "Êxodo": "Exodus",
 "1 Reis": "1 Kings",
@@ -3844,6 +3848,5 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 of $2 honor certificates"
 ]
-],
-"Artigo em destaque": "Featured article"
+]
 }
