@@ -5425,6 +5425,48 @@ const PenArte={
     "Ezekiel Hopkins":"Ezekiel Hopkins","Thomas Watson":"Thomas Watson (Puritan)","Stephen Charnock":"Stephen Charnock","Richard Sibbes":"Richard Sibbes","Thomas Brooks":"Thomas Brooks","Jeremiah Burroughs":"Jeremiah Burroughs" },
   CENAS:["Rembrandt Philosopher in Meditation","Vermeer The Geographer","Vermeer The Astronomer","Gerrit Dou Old Woman Reading","Rembrandt Apostle Paul in Prison","Rembrandt Saint Paul at his Writing Desk",
     "Caravaggio Saint Jerome Writing","Rembrandt Prophetess Anna","Rembrandt Scholar in his Study","Gerrit Dou Astronomer by Candlelight","Rembrandt Storm on the Sea of Galilee","Caspar David Friedrich Monk by the Sea"],
+  /* Galeria de quadros icônicos dos grandes museus (todos em domínio público): o usuário escolhe o fundo do cartão */
+  GAL:[
+    ["prodigo","O Retorno do Filho Pródigo","Rembrandt","Hermitage, São Petersburgo","Rembrandt Return of the Prodigal Son Hermitage"],
+    ["tempestade","Tempestade no Mar da Galileia","Rembrandt","Museu Isabella Stewart Gardner","Rembrandt Storm on the Sea of Galilee"],
+    ["ronda","A Ronda Noturna","Rembrandt","Rijksmuseum, Amsterdã","Rembrandt The Night Watch Rijksmuseum"],
+    ["filosofo","Filósofo em Meditação","Rembrandt","Museu do Louvre","Rembrandt Philosopher in Meditation"],
+    ["ceia","A Última Ceia","Leonardo da Vinci","Santa Maria delle Grazie, Milão","Leonardo da Vinci The Last Supper restored"],
+    ["monalisa","Mona Lisa","Leonardo da Vinci","Museu do Louvre","Mona Lisa by Leonardo da Vinci from C2RMF retouched"],
+    ["adao","A Criação de Adão","Michelangelo","Capela Sistina, Vaticano","Michelangelo Creation of Adam Sistine Chapel"],
+    ["atenas","A Escola de Atenas","Rafael","Museus Vaticanos","Raphael School of Athens"],
+    ["mateus","A Vocação de São Mateus","Caravaggio","San Luigi dei Francesi, Roma","Caravaggio The Calling of Saint Matthew"],
+    ["emaus","A Ceia em Emaús","Caravaggio","National Gallery, Londres","Caravaggio Supper at Emmaus National Gallery London"],
+    ["anunciacao","A Anunciação","Fra Angelico","Convento de San Marco, Florença","Fra Angelico Annunciation San Marco Florence"],
+    ["cordeiro","A Adoração do Cordeiro Místico","Jan van Eyck","Catedral de São Bavão, Gante","Ghent Altarpiece Adoration of the Mystic Lamb"],
+    ["luz","A Luz do Mundo","William Holman Hunt","Keble College, Oxford","William Holman Hunt The Light of the World Keble"],
+    ["leiteira","A Leiteira","Vermeer","Rijksmuseum, Amsterdã","Johannes Vermeer The Milkmaid Rijksmuseum"],
+    ["perola","Moça com Brinco de Pérola","Vermeer","Mauritshuis, Haia","Meisje met de parel Vermeer Mauritshuis"],
+    ["delft","Vista de Delft","Vermeer","Mauritshuis, Haia","Vermeer View of Delft Mauritshuis"],
+    ["meninas","As Meninas","Velázquez","Museu do Prado, Madri","Las Meninas Velazquez Prado"],
+    ["cacadores","Caçadores na Neve","Pieter Bruegel","Kunsthistorisches Museum, Viena","Pieter Bruegel the Elder Hunters in the Snow"],
+    ["angelus","O Ângelus","Jean-François Millet","Museu d'Orsay, Paris","Millet The Angelus Orsay"],
+    ["viajante","Viajante sobre o Mar de Névoa","Caspar David Friedrich","Kunsthalle de Hamburgo","Caspar David Friedrich Wanderer above the Sea of Fog"],
+    ["temeraire","O Temerário","J. M. W. Turner","National Gallery, Londres","Turner The Fighting Temeraire National Gallery"],
+    ["estrelas","A Noite Estrelada","Van Gogh","MoMA, Nova York","Van Gogh Starry Night Google Art Project"],
+    ["semeador","O Semeador","Van Gogh","Museu Kröller-Müller","Van Gogh The Sower with Setting Sun Kroller-Muller"],
+    ["impressao","Impressão, Sol Nascente","Claude Monet","Museu Marmottan Monet, Paris","Claude Monet Impression soleil levant"],
+    ["onda","A Grande Onda de Kanagawa","Hokusai","Metropolitan Museum, Nova York","Tsunami by hokusai 19th century"]
+  ].map(([id,t,a,mu,q])=>({id,t,a,mu,q})),
+  galGet(id){ return this.GAL.find(g=>g.id===id); },
+  galCache(){ return store.get("penGal",{})||{}; },
+  async galBusca(id){ const g=this.galGet(id); if(!g) return null; const ck=this.galCache(); if(ck[id]) return ck[id];
+    let r=null; try{ r=await this.ii("generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(g.q+" filetype:bitmap")); }catch(e){ r=null; }
+    if(r){ r.cred=`${g.a}, ${g.t} · ${g.mu} · domínio público`; const c=this.galCache(); c[id]=r; store.set("penGal",c); } return r; },
+  _gm:new Map(),
+  galInfo(id){ if(!this._gm.has(id)){ const p=this.galBusca(id); this._gm.set(id,p); p.then(v=>{ if(!v) this._gm.delete(id); }); } return this._gm.get(id); },
+  galImg(id){ const k="gal:"+id; if(this._im.has(k)) return this._im.get(k);
+    const p=this.galInfo(id).then(a=>!a?null:new Promise(ok=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok({ im, ...a }); im.onerror=()=>ok(null); im.src=a.url; }));
+    this._im.set(k,p); p.then(v=>{ if(!v) this._im.delete(k); }); return p; },
+  /* carrega as miniaturas da galeria aos poucos (4 de cada vez) e avisa a cada uma que chega */
+  galCarregar(cb){ if(this._gl) return; this._gl=true; const fila=this.GAL.filter(g=>!this.galCache()[g.id]).map(g=>g.id);
+    const w=async()=>{ while(fila.length){ const id=fila.shift(); const r=await this.galInfo(id); if(r) cb&&cb(); } };
+    Promise.all([w(),w(),w(),w()]).finally(()=>{ this._gl=false; }); },
   _m:new Map(), _im:new Map(),
   limpa(n){ return String(n||"").replace(/\s*\(política\)$/,"").replace(/^(D\.|St\.|São|Santo)\s+/,"").trim(); },
   async ii(q){ const j=await Lugares.api("action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName&"+q);
@@ -5460,7 +5502,7 @@ const VerseCard = {
     if((bg.kind==="foto"||bg.kind==="lugar") && this.photo){ const im=this.photo, sc=Math.max(W/im.width,H*0.78/im.height);
       ctx.fillStyle=deep; ctx.fillRect(0,0,W,H); ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,im.height*sc); }
     else if(bg.kind==="gen"){ CardArt.pinta(ctx,W,H,bg); }
-    else { const pt=bg.kind==="pint"?await PenArte.img(nome):null;
+    else { const pt=bg.kind==="pint"?await (bg.g?PenArte.galImg(bg.g):PenArte.img(nome)):null;
       if(pt){ const im=pt.im, sc=Math.max(W/im.width,H*0.72/im.height); ctx.fillStyle=deep; ctx.fillRect(0,0,W,H); ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,im.height*sc);
         const vg=ctx.createRadialGradient(W/2,H*.3,W*.3,W/2,H*.3,W*.95); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.35)"); ctx.fillStyle=vg; ctx.fillRect(0,0,W,H*.72); bg={kind:"lugar",cred:pt.cred}; }
       else this.penLuz(ctx,W,H,pal,nome); }
@@ -5557,14 +5599,18 @@ const VerseCard = {
       : L.map((x,i)=>`<button type="button" class="vc-th${this.bg.kind==="lugar"&&this.bg.url===x.url?" on":""}" data-vcfr="${i}" aria-label="${esc(x.nome)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(x.nome)}</small></button>`).join("");
       if(!L) Farois.load().then(()=>{ if(this.tab==="faroisr") this.paintPicker(); }); }
     else if(this.tab==="pen"){ const nm=this.cur.ref, ck=(store.get("penArte",{})||{})[PenArte.limpa(nm)];
-      strip=`<button type="button" class="vc-th${this.bg.kind==="pint"?" on":""}" data-vcpint>${ck?`<img src="${esc(ck.thumb)}" alt="" crossorigin="anonymous">`:`<span class="vc-pen-ph">…</span>`}<small>${ck&&ck.kind==="retrato"?"Retrato":"Pintura"}</small></button><button type="button" class="vc-th vc-pen${this.bg.kind==="luz"?" on":""}" data-vcluz><span>“ ”</span><small>Sem pintura</small></button>`;
+      const gc=PenArte.galCache();
+      strip=`<button type="button" class="vc-th${this.bg.kind==="pint"&&!this.bg.g?" on":""}" data-vcpint>${ck?`<img src="${esc(ck.thumb)}" alt="" crossorigin="anonymous">`:`<span class="vc-pen-ph">…</span>`}<small>${ck&&ck.kind==="retrato"?"Retrato":"Pintura"}</small></button>`
+        + PenArte.GAL.filter(g=>gc[g.id]).map(g=>`<button type="button" class="vc-th${this.bg.kind==="pint"&&this.bg.g===g.id?" on":""}" data-vcgal="${g.id}" aria-label="${esc(g.t+", "+g.a+" ("+g.mu+")")}" title="${esc(g.t+" · "+g.a+" · "+g.mu)}"><img src="${esc(gc[g.id].thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(g.t)}</small></button>`).join("")
+        + (PenArte.GAL.some(g=>!gc[g.id]) && navigator.onLine!==false ? `<p class="vc-mes" style="align-self:center">Carregando quadros dos museus…</p>` : "");
+      if(PenArte.GAL.some(g=>!gc[g.id])) PenArte.galCarregar(()=>{ clearTimeout(this._galT); this._galT=setTimeout(()=>{ if(this.tab==="pen") this.paintPicker(); },250); });
       if(!ck) PenArte.info(nm).then(a=>{ if(a && this.tab==="pen" && this.cur && this.cur.ref===nm) this.paintPicker(); }); }
     else if(this.tab==="farol") strip=`<button type="button" class="vc-th${this.bg.kind==="farol"?" on":""}" data-vcfarol><img src="icons/farol-card.jpg" alt="Farol ao sol"><small>Ao sol</small></button>`;
     else if(this.tab==="foto") strip=`<button type="button" class="vc-th vc-up${this.bg.kind==="foto"?" on":""}" data-vcup>${this.photo?`<img src="${this.photoUrl}" alt="Sua foto">`:"<span>＋<br>Escolher foto</span>"}</button><p class="vc-mes" style="align-self:center">Use uma foto sua. Ela fica só neste aparelho e não é enviada a lugar nenhum.</p>`;
     else { const list = this.tab==="mes" ? col : col.filter(b=>b.tema===this.tab);
       strip=list.map((b,i)=>`<button type="button" class="vc-th${same(b)?" on":""}" data-vcgen="${col.indexOf(b)}" aria-label="${esc(CA_THEMES.find(t=>t.id===b.tema).t)} ${i+1}"><img src="${CardArt.thumb(b)}" alt=""><small>${esc(CA_THEMES.find(t=>t.id===b.tema).t)}</small></button>`).join(""); }
     $("#vcStrip").innerHTML=strip;
-    $("#vcMes").textContent = this.tab==="pen" ? "Pinturas clássicas em domínio público (Wikimedia Commons). Autores antigos aparecem no próprio retrato." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
+    $("#vcMes").textContent = this.tab==="pen" ? (b=>b&&b.kind==="pint"&&b.g&&PenArte.galGet(b.g)?(g=>`${g.t} · ${g.a} · ${g.mu}. `)(PenArte.galGet(b.g)):"")(this.bg)+"Quadros icônicos dos grandes museus, em domínio público (Wikimedia Commons). Autores antigos aparecem no próprio retrato." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
     const th=CA_THEMES.find(t=>t.id===this.tab);
     $("#vcVs").innerHTML = th ? `<span class="vc-lbl">Versículos sobre ${esc(th.t.toLowerCase())}:</span>`+caVersos(th).map(k=>{ const [b,c,v]=k.split("."); return `<button type="button" class="vc-v" data-vcv="${k}">${esc(BOOK[b].name)} ${c}:${v}</button>`; }).join("") : "";
   },
@@ -5602,7 +5648,7 @@ $("#cardDlg").addEventListener("click",e=>{ const V=VerseCard;
   const lg=e.target.closest("[data-vclugar]"); if(lg){ const x=Lugares.cache[+lg.dataset.vclugar]; toast("Carregando a foto…",1500);
     const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{ V.photo=im; V.bg={kind:"lugar",url:x.url,cred:x.cred}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui baixar essa foto. Tente outra."); im.src=x.url; return; }
   if(e.target.closest("[data-vcpint]")){ V.bg={kind:"pint"}; V.paintPicker(); return V.render(); }
-  if(e.target.closest("[data-vcluz]")){ V.bg={kind:"luz"}; V.paintPicker(); return V.render(); }
+  const gl=e.target.closest("[data-vcgal]"); if(gl){ V.bg={kind:"pint",g:gl.dataset.vcgal}; V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcfarol]")){ V.bg={kind:"farol"}; store.set("cardBg",V.bg); V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcup]")){ if(V.photo && V.bg.kind!=="foto"){ V.bg={kind:"foto"}; V.paintPicker(); return V.render(); } return $("#vcFile").click(); }
   const v=e.target.closest("[data-vcv]"); if(v) return V.setVerse(v.dataset.vcv); });
@@ -8210,8 +8256,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.1";
+const APP_VERSION = "3.59.2";
 const CHANGELOG = [
+  { v:"3.59.2", d:"dezembro de 2026", items:["Imagem do pensador: saiu a opção “Sem pintura”. Agora dá para escolher entre 25 quadros icônicos dos grandes museus, em domínio público: Rembrandt, Leonardo, Michelangelo, Caravaggio, Vermeer, Van Gogh, Monet e outros."] },
   { v:"3.59.1", d:"dezembro de 2026", items:["Ícone do SOLA maior na tela do celular: farol e nome ocupam todo o ícone. Se o ícone antigo continuar, remova o app da tela inicial e adicione de novo."] },
   { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem sobre uma pintura clássica em domínio público: o retrato do próprio autor, quando é antigo, ou uma obra de Rembrandt, Vermeer e outros mestres."] },
   { v:"3.58.6", d:"dezembro de 2026", items:["Bíblia: ao sair e voltar, a leitura reabre exatamente onde você parou, no mesmo capítulo e no mesmo versículo (também depois de fechar o app)."] },
