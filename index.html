@@ -509,7 +509,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .nav-btn[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
 .bottom-nav{display:none}
 #views{max-width:1500px;margin:0 auto}
-.view{padding:16px 16px 40px;animation:viewIn .25s ease}
+.view{padding:16px 16px 40px}
+.view>:not(.sub-tabs){animation:viewIn .25s ease}   /* a barra de abas não se mexe ao trocar de tela */
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .view-head{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
 .view-head svg.ill{width:72px;height:72px;flex:none}
@@ -1110,13 +1111,12 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 /* =========================================================
    12. ESTUDOS (sub-abas), ARTIGOS, CREDOS E CATECISMOS
    ========================================================= */
-.sub-tabs{display:flex;gap:8px;margin:0 -16px 16px;padding:4px 16px 12px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.sub-tabs{display:flex;gap:8px;margin:0 -16px 16px;padding:4px 16px 12px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto}
 .sub-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .sub-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
 .sub-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.sub-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 14px/1 var(--font-ui);letter-spacing:.01em;white-space:nowrap;cursor:pointer;scroll-snap-align:start;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .15s,color .15s,border-color .15s}
+.sub-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 14px/1 var(--font-ui);letter-spacing:.01em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .15s,color .15s,border-color .15s}
 .sub-tab .icon{width:17px;height:17px;flex:0 0 auto;opacity:.75}
-.sub-tab:active{transform:scale(.97)}
 .sub-tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 3px 10px rgba(0,0,0,.14),inset 0 -2px 0 var(--gold)}
 .sub-tab[aria-current="page"] .icon{opacity:1}
 .sub-tabs::-webkit-scrollbar{display:none}
@@ -1318,11 +1318,11 @@ dialog.note-dlg[open]::before,dialog.drawer[open]::before,dialog.picker[open]::b
 .help-zoom{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:14px}
 @keyframes vInR{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes vInL{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
-.view.v-in-r{animation:vInR .22s cubic-bezier(.2,.8,.2,1)}
-.view.v-in-l{animation:vInL .22s cubic-bezier(.2,.8,.2,1)}
+.view.v-in-r>:not(.sub-tabs){animation:vInR .22s cubic-bezier(.2,.8,.2,1)}
+.view.v-in-l>:not(.sub-tabs){animation:vInL .22s cubic-bezier(.2,.8,.2,1)}
 .edge-hint{position:fixed;left:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,rgba(184,137,47,.5),transparent);z-index:60;opacity:0;transition:opacity .15s;pointer-events:none}
 .edge-hint.on{opacity:1}
-@media (prefers-reduced-motion: reduce){ .view.v-in-r,.view.v-in-l{animation:none} }
+@media (prefers-reduced-motion: reduce){ .view.v-in-r>*,.view.v-in-l>*{animation:none} }
 
 /* ===== Comentários organizados (acordeão + padrões) ===== */
 body{overflow-x:clip} #views{overflow-x:clip}
@@ -7626,7 +7626,7 @@ async function renderArticles(){
     const dd=Math.floor((Date.parse(hoje+"T12:00:00")-Date.parse(hoje.slice(0,4)+"-01-01T12:00:00"))/864e5);
     const x=pool.length?pool[(dd*7+3)%pool.length]:null, box=$("#artDestaque");
     if(box) box.innerHTML = x ? (()=>{ const tema=(ART_TOPICS[x.t]||[])[0]||"";
-      const ini=x.author.replace(/^(D\.|St\.|São)\s+/,"").split(" (")[0].split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(-2).join("");
+      const ini=(w=>w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"S")[0])(x.author.replace(/^(D\.|St\.|São)\s+/,"").split(" (")[0].split(/\s+/).filter(w=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(w)));
       const resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
       return `<article class="pen-hoje art-dest"><p class="eyebrow">${esc(_t("Artigo em destaque"))}${tema?` · ${esc(tema)}`:""}</p>
         <div class="pen-hoje-top"><span class="pen-hoje-ic" aria-hidden="true">${esc(ini)}</span><div><h3>${esc(x.title)}</h3><p class="pen-hoje-by">${esc(x.author)} · <small>${esc(x.work)}</small></p></div></div>
@@ -8401,8 +8401,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.61.0";
+const APP_VERSION = "3.61.1";
 const CHANGELOG = [
+  { v:"3.61.1", d:"dezembro de 2026", items:["Estudos: a barra de abas fica parada ao trocar de tela (só o conteúdo desliza).","Artigo do dia: iniciais do autor corrigidas (ex.: CS para Charles H. Spurgeon)."] },
   { v:"3.61.0", d:"dezembro de 2026", items:["Artigos: sempre um artigo em destaque no topo, trocando a cada dia.","Estudos: barra de abas redesenhada, com botões arredondados e a aba atual destacada na cor do tema, com filete dourado."] },
   { v:"3.60.2", d:"dezembro de 2026", items:["Botão de cores no topo: nomes das igrejas abreviados (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para caber dentro do botão."] },
   { v:"3.60.1", d:"dezembro de 2026", items:["Cores do app agora aparecem como bolinhas para tocar no Meu perfil e em Leitura e aparência, incluindo as cinco igrejas da Reforma; o botão de tema no topo também passa por elas."] },
@@ -10072,7 +10073,7 @@ async function renderPenHoje(){
   const hoje=todayKey(new Date()), dias=list.filter(x=>x.t===ART_PEN && x.dia && x.dia<=hoje).sort((a,b)=>b.dia.localeCompare(a.dia));
   if(!dias.length){ box.innerHTML=""; return; }
   const x=dias[0], dt=new Date(x.dia+"T12:00:00"), quando=x.dia===hoje?_t("Hoje"):dt.toLocaleDateString(LOC(),{day:"numeric",month:"long"});
-  const ini=x.author.replace(/^(D\.|St\.|São)\s+/,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(-2).join("");
+  const ini=(w=>w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"S")[0])(x.author.replace(/^(D\.|St\.|São)\s+/,"").split(" (")[0].split(/\s+/).filter(w=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(w)));
   const resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
   box.innerHTML=`<article class="pen-hoje">
     <p class="eyebrow">${esc(_t("Artigo do dia"))} · ${esc(quando)}</p>
