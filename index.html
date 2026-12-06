@@ -8176,6 +8176,7 @@ const PRONUNCIA = [
   [/\bJ\. ?C\. Ryle\b/g,"Djêi Ci Ráil"],[/\bRyle\b/g,"Ráil"],
   [/\bJohn Owen\b/g,"Djón Ôuen"],[/\bOwen\b/g,"Ôuen"],[/\bJohn Bunyan\b/g,"Djón Bânian"],[/\bBunyan\b/g,"Bânian"],
   [/\bAbraham Joshua Heschel\b/g,"Abraão Djôxua Héxel"],[/\bHeschel\b/g,"Héxel"],
+  [/\bEzekiel Hopkins\b/g,"Izíquiel Hópkins"],[/\bHopkins\b/g,"Hópkins"],
   [/\bJonathan Edwards\b/g,"Djônatan Éduards"],[/\bEdwards\b/g,"Éduards"],
   [/\bThomas Watson\b/g,"Tômas Uótson"],[/\bWatson\b/g,"Uótson"],[/\bThomas Goodwin\b/g,"Tômas Gúduin"],[/\bGoodwin\b/g,"Gúduin"],
   [/\bRichard Sibbes\b/g,"Rítchard Síbs"],[/\bSibbes\b/g,"Síbs"],
@@ -8309,8 +8310,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.6";
+const APP_VERSION = "3.59.7";
 const CHANGELOG = [
+  { v:"3.59.7", d:"dezembro de 2026", items:["Pensadores: entrou o puritano Ezekiel Hopkins, com ideias do mês e frase de ânimo."] },
   { v:"3.59.6", d:"dezembro de 2026", items:["Pensadores: as ideias do mês e a frase de ânimo passam a ser renovadas todo mês.","Imagem para postar: a cada mês entram 24 quadros diferentes de um acervo de mais de 60 obras dos grandes museus, e a pintura de fundo dos autores modernos também muda."] },
   { v:"3.59.5", d:"dezembro de 2026", items:["Pensadores: entrou Abraham Joshua Heschel (filosofia da religião), com ideias do mês e frase de ânimo, em leitura reformada crítica."] },
   { v:"3.59.4", d:"dezembro de 2026", items:["Pensadores: o medalhão mostra as iniciais sempre que o retrato não carrega (antes ficava vazio, como no de Jonathan Edwards)."] },
@@ -9866,6 +9868,8 @@ const PENSADORES = [
     idea:"Pastor e teólogo brasileiro ligado ao L’Abri no Brasil; escreve sobre cosmovisão cristã e cultura.", works:"" },
   { cat:"fil", name:"Abraham Joshua Heschel", ini:"AH", years:"1907–1972", where:"Polônia / EUA", area:"Filosofia da religião (judaísmo)",
     idea:"Rabino e filósofo judeu: o espanto diante da criação abre a alma para Deus, que vem em busca do homem; o sábado é um santuário no tempo. Leitura reformada crítica: valoriza seu senso do sagrado e dos profetas, mas confessa Jesus como o Messias que ele não reconheceu.", works:"O Sábado (The Sabbath, 1951); Deus em Busca do Homem (God in Search of Man, 1955); Os Profetas (The Prophets, 1962)" },
+  { cat:"fil", name:"Ezekiel Hopkins", years:"1634–1690", where:"Inglaterra / Irlanda", area:"Teologia pastoral (puritano)",
+    idea:"Bispo anglicano de Derry, de teologia calvinista e estilo claro e caloroso; pregou sobre a lei de Deus, a aliança da graça, a regeneração e a vida santa diante de Deus.", works:"Exposição dos Dez Mandamentos; A Doutrina das Duas Alianças" },
 
   { cat:"psi", name:"D. Martyn Lloyd-Jones", years:"1899–1981", where:"País de Gales / Londres", area:"Medicina e cuidado pastoral",
     idea:"Médico que se tornou pastor; tratou o abatimento da alma unindo diagnóstico cuidadoso e verdade bíblica.", works:"Depressão Espiritual" },
