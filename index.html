@@ -8256,8 +8256,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.2";
+const APP_VERSION = "3.59.3";
 const CHANGELOG = [
+  { v:"3.59.3", d:"dezembro de 2026", items:["Pensadores: cada autor ganhou uma frase de “Ânimo para a vida”, com base na soberania de Deus, que também pode ser postada ou baixada como imagem."] },
   { v:"3.59.2", d:"dezembro de 2026", items:["Imagem do pensador: saiu a opção “Sem pintura”. Agora dá para escolher entre 25 quadros icônicos dos grandes museus, em domínio público: Rembrandt, Leonardo, Michelangelo, Caravaggio, Vermeer, Van Gogh, Monet e outros."] },
   { v:"3.59.1", d:"dezembro de 2026", items:["Ícone do SOLA maior na tela do celular: farol e nome ocupam todo o ícone. Se o ícone antigo continuar, remova o app da tela inicial e adicione de novo."] },
   { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem sobre uma pintura clássica em domínio público: o retrato do próprio autor, quando é antigo, ou uma obra de Rembrandt, Vermeer e outros mestres."] },
@@ -9900,7 +9901,7 @@ async function renderHinario(){
       `<button type="button" class="btn btn-sm" data-hn="${h.n}" data-st="0">Postar ou baixar</button></div></details>`; }
   box.innerHTML=html;
 }
-let PenFr=null;
+let PenFr=null, PenAn=null;   // PenAn: frase fixa de ânimo de cada pensador (soberania de Deus)
 function penFrases(nome){ const a=PenFr&&PenFr[nome]; if(!a||a.length<2) return []; const d=new Date(), m=d.getFullYear()*12+d.getMonth(), k=m%Math.floor(a.length/2); return [a[2*k],a[2*k+1]]; }
 /* Artigo do dia em Pensadores: um pensador diferente a cada dia (artigos t:23 com "dia") */
 async function renderPenHoje(){
@@ -9921,6 +9922,7 @@ async function renderPenHoje(){
 $("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); await openArticle(b.dataset.penart); });
 function renderPensadores(){
   renderPenHoje();
+  if(PenAn===null){ PenAn=false; fetch("estudos/pensadores-animo.json").then(r=>r.ok?r.json():{}).then(j=>{ PenAn=j; renderPensadores(); }).catch(()=>{}); }
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }
   const q=norm($("#penQ").value.trim());
   $("#penChips").innerHTML=`<button type="button" class="chip ${penCat?"":"on"}" data-pc="">Todos</button>`+Object.entries(PEN_CATS).map(([k,[n]])=>`<button type="button" class="chip ${penCat===k?"on":""}" data-pc="${k}">${n}</button>`).join("");
@@ -9940,6 +9942,7 @@ function penCard(p, color){
     <p class="pen-meta">${esc(p.where||"")} · ${authorBtn(nm, p.area, "Ver quem é")}</p>
     <p class="pen-idea">${esc(p.idea)}</p>
     ${penFrases(p.name).length?`<div class="pen-fr"><b>Ideias do mês</b>${penFrases(p.name).map(f=>`<figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure>`).join("")}</div>`:""}
+    ${PenAn&&PenAn[p.name]?(f=>`<div class="pen-fr pen-an"><b>Ânimo para a vida</b><figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure></div>`)(PenAn[p.name]):""}
     ${p.works?`<p class="pen-works"><span>Obras:</span> ${esc(p.works)}</p>`:""}
     <div class="br-links">
       <a class="btn btn-sm btn-pplx" href="${esc("https://www.perplexity.ai/search?q="+encodeURIComponent(q))}" target="_blank" rel="noopener noreferrer">Perplexity ↗</a>
