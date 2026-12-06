@@ -93,6 +93,57 @@
   --shadow:0 1px 2px rgba(29,58,44,.05),0 4px 14px rgba(29,58,44,.07);
   color-scheme:light;
 }
+/* Igrejas históricas da Reforma: uma cor para cada (aparências claras) */
+[data-theme="grotekerk"]{
+  --bg:#f8f1e3; --surface:#ffffff; --surface-2:#efe3cc; --border:#e2d1b0;
+  --ink:#3a2a14; --ink-2:#5a462a; --ink-3:#74603f; --gold-text:#7a4f0c;
+  --accent:#8a5a1c; --accent-ink:#ffffff; --accent-soft:#f3e6cc;
+  --gold:#c9962e; --gold-soft:#f6ecd2; --coral:#cf6a4c; --sage:#4f8f6e; --sage-soft:#e0efe6;
+  --sky:#3f7fae; --sky-soft:#e0edf6; --plum:#7d5a92; --hero-a:#6e4614; --hero-b:#a0702a;
+  --mark:#f3dd8c; --mark-ink:#3a2a14;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.07);
+  color-scheme:light;
+}
+[data-theme="grossmunster"]{
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#dfe5ec; --border:#cbd4de;
+  --ink:#1f2a36; --ink-2:#3c4a59; --ink-3:#566474; --gold-text:#7a560f;
+  --accent:#3f5872; --accent-ink:#ffffff; --accent-soft:#e1e8f0;
+  --gold:#c9962e; --gold-soft:#f6ecd2; --coral:#cf6a4c; --sage:#4f8f6e; --sage-soft:#e0efe6;
+  --sky:#3f7fae; --sky-soft:#e0edf6; --plum:#7d5a92; --hero-a:#34495f; --hero-b:#5a7590;
+  --mark:#f3dd8c; --mark-ink:#1f2a36;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.07);
+  color-scheme:light;
+}
+[data-theme="stgiles"]{
+  --bg:#f2edf6; --surface:#ffffff; --surface-2:#e4dbee; --border:#d5c8e3;
+  --ink:#2a1f38; --ink-2:#483b5a; --ink-3:#635676; --gold-text:#7a560f;
+  --accent:#5b3f7a; --accent-ink:#ffffff; --accent-soft:#ebe2f4;
+  --gold:#c9962e; --gold-soft:#f6ecd2; --coral:#cf6a4c; --sage:#4f8f6e; --sage-soft:#e0efe6;
+  --sky:#3f7fae; --sky-soft:#e0edf6; --plum:#7d5a92; --hero-a:#4a2f68; --hero-b:#755596;
+  --mark:#f3dd8c; --mark-ink:#2a1f38;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.07);
+  color-scheme:light;
+}
+[data-theme="saintpierre"]{
+  --bg:#e7f3f1; --surface:#ffffff; --surface-2:#d3e9e5; --border:#bddcd6;
+  --ink:#163633; --ink-2:#2f524e; --ink-3:#486b66; --gold-text:#7a560f;
+  --accent:#1f6f6b; --accent-ink:#ffffff; --accent-soft:#d8edea;
+  --gold:#c9962e; --gold-soft:#f6ecd2; --coral:#cf6a4c; --sage:#4f8f6e; --sage-soft:#e0efe6;
+  --sky:#3f7fae; --sky-soft:#e0edf6; --plum:#7d5a92; --hero-a:#175955; --hero-b:#2e8680;
+  --mark:#f3dd8c; --mark-ink:#163633;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.07);
+  color-scheme:light;
+}
+[data-theme="westminster"]{
+  --bg:#f8eded; --surface:#ffffff; --surface-2:#efdcdc; --border:#e3c8c9;
+  --ink:#3a1a1f; --ink-2:#5a3a3f; --ink-3:#75575b; --gold-text:#7a4a0c;
+  --accent:#7d1f2e; --accent-ink:#ffffff; --accent-soft:#f4e1e3;
+  --gold:#c9962e; --gold-soft:#f6ecd2; --coral:#cf6a4c; --sage:#4f8f6e; --sage-soft:#e0efe6;
+  --sky:#3f7fae; --sky-soft:#e0edf6; --plum:#7d5a92; --hero-a:#6a1826; --hero-b:#9a3242;
+  --mark:#f3dd8c; --mark-ink:#3a1a1f;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.07);
+  color-scheme:light;
+}
 html.theme-preto[data-theme="dark"]{
   --bg:#000; --surface:#0d0d0f; --surface-2:#17171b; --border:#26262c;
   --ink:#f2f2f5; --ink-2:#cfcfd6; --ink-3:#9d9da8; --hero-a:#121218; --hero-b:#1d1d26;
@@ -946,9 +997,14 @@ details.st-group:not([open])>summary.st-h{background:var(--surface);border:1px s
   --gold:#c9962e; --gold-soft:#f3e7c8; --sage:#3f8f68; --sage-soft:#dcefe3; --sky:#3f7fae; --sky-soft:#e0edf6; --coral:#b8573e; --plum:#7d5a92 }
 [data-theme="ceu"]{ --hero-a:#164b80; --hero-b:#2b6fb0; --deep-a:#0e2540; --deep-b:#113056; --deep-c:#1f5288; --deep-d:#1a426e; --deep-e:#0a1b31;
   --gold:#d9a13a; --gold-soft:#fbefd2; --sage:#4f9a78; --sage-soft:#e0f0e8; --sky:#2f7cc4; --sky-soft:#dbeaf8; --coral:#c9603f; --plum:#7d5a92 }
+[data-theme="grotekerk"]{ --hero-a:#6e4614; --hero-b:#a0702a; --deep-a:#2a1a08; --deep-b:#33210b; --deep-c:#5a3d16; --deep-d:#47300f; --deep-e:#1f1305; --gold:#c9962e; --gold-soft:#f3e7c8 }
+[data-theme="grossmunster"]{ --hero-a:#34495f; --hero-b:#5a7590; --deep-a:#141d27; --deep-b:#18232f; --deep-c:#2e4258; --deep-d:#243548; --deep-e:#0e151d; --gold:#c9962e; --gold-soft:#f3e7c8 }
+[data-theme="stgiles"]{ --hero-a:#4a2f68; --hero-b:#755596; --deep-a:#1c1229; --deep-b:#231632; --deep-c:#43305e; --deep-d:#35254b; --deep-e:#140c1e; --gold:#c9962e; --gold-soft:#f3e7c8 }
+[data-theme="saintpierre"]{ --hero-a:#175955; --hero-b:#2e8680; --deep-a:#0b2422; --deep-b:#0e2d2a; --deep-c:#1d5450; --deep-d:#174440; --deep-e:#071a18; --gold:#c9962e; --gold-soft:#f3e7c8 }
+[data-theme="westminster"]{ --hero-a:#6a1826; --hero-b:#9a3242; --deep-a:#2a0b11; --deep-b:#340e16; --deep-c:#5e1e2b; --deep-d:#4a1622; --deep-e:#1f070c; --gold:#c9962e; --gold-soft:#f3e7c8 }
 [data-theme="branco"]{ --hero-a:#1c2747; --hero-b:#2f4378; --sky-soft:#eef3fb; --sage-soft:#eef6f1; --gold-soft:#fbf3df }
 [data-theme="branco"] .card,[data-theme="branco"] .home-card,[data-theme="branco"] .pl-card,[data-theme="branco"] .pl-day{box-shadow:0 1px 2px rgba(26,31,51,.05),0 6px 20px rgba(26,31,51,.07)}
-[data-theme="oliveira"] body,[data-theme="ceu"] body{background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.55),transparent 60%);background-attachment:fixed}
+[data-theme="oliveira"] body,[data-theme="ceu"] body,[data-theme="grotekerk"] body,[data-theme="grossmunster"] body,[data-theme="stgiles"] body,[data-theme="saintpierre"] body,[data-theme="westminster"] body{background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.55),transparent 60%);background-attachment:fixed}
 [data-theme="dark"]{ --coral:#d8848c; --gold:#d9b25f; --sage:#8fb8a1; --plum:#b9a3cc; --gold-soft:#3a3420; --sage-soft:#1f3a30; --sky:#7fb0ea; --sky-soft:#1d2d47 }
 .hero h2,.view-head h2,.home-card h3,.day-ref,.brand span,.bp-card h3,.note-card h3{font-family:var(--font-text);font-weight:600;letter-spacing:.1px}
 .hero{border-radius:16px}
@@ -3148,7 +3204,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <section class="cfg-card" id="cfgLeitura" aria-labelledby="cfgLeituraT">
       <h3 id="cfgLeituraT"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Leitura e aparência</h3>
       <div class="cfg-form">
-        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="preto">Preto (fundo todo preto)</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option></select></label>
+        <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="preto">Preto (fundo todo preto)</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option><optgroup label="Igrejas da Reforma"><option value="grotekerk">Grote Kerk (âmbar e madeira)</option><option value="grossmunster">Grossmünster (ardósia e arenito)</option><option value="stgiles">St. Giles (urze escocesa)</option><option value="saintpierre">Saint-Pierre (verde-cobre de Genebra)</option><option value="westminster">Westminster (carmesim e ouro)</option></optgroup></select></label>
         <div class="zoom-ctl"><span>Tamanho do texto do app <strong id="cfgZoomV"></strong></span>
           <div class="zoom-btns"><button type="button" class="btn btn-sm" data-zoom="-1" aria-label="Diminuir o texto do app">A−</button>
           <input type="range" id="cfgZoom" min="85" max="145" step="5" aria-label="Tamanho do texto do app">
@@ -3862,13 +3918,19 @@ function updateTranslationHint(){
   el.trHint.textContent = v ? `${v.license} ${v.books} livros · ${v.verses.toLocaleString(LOC())} versículos.` : "";
 }
 /* ---------- Tema ---------- */
+/* Igrejas da Reforma (Grote Kerk, Grossmünster, St. Giles, Saint-Pierre, Westminster): escolhidas em Configurações → Tema; o botão do topo volta ao Dia. */
 /* cinco aparências em ciclo: Dia (light) → Noite (dark) → Oliveira (verde claro) → Céu (azul claro) → Branco → Dia. O botão mostra a próxima. */
 const TEMAS = { light:{ prox:"dark", ic:"#i-moon", lb:"Noite", tt:"Modo noite (escuro)", cor:"#1c2747" },
                 dark:{ prox:"preto", ic:"#i-moon", lb:"Preto", tt:"Modo preto (fundo todo preto)", cor:"#12172a" },
                 preto:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#000000" },
                 oliveira:{ prox:"ceu", ic:"#i-cloud", lb:"Céu", tt:"Modo Céu (azul claro)", cor:"#24603f" },
                 ceu:{ prox:"branco", ic:"#i-sun", lb:"Branco", tt:"Modo Branco (fundo branco)", cor:"#1f5f99" },
-                branco:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#ffffff" } };
+                branco:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#ffffff" },
+                grotekerk:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#6e4614" },
+                grossmunster:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#34495f" },
+                stgiles:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#4a2f68" },
+                saintpierre:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#175955" },
+                westminster:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#6a1826" } };
 let THEME_CUR="light";
 function applyTheme(t){
   if(!TEMAS[t]) t="light";
@@ -8310,8 +8372,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.9";
+const APP_VERSION = "3.60.0";
 const CHANGELOG = [
+  { v:"3.60.0", d:"dezembro de 2026", items:["Cinco novas aparências inspiradas nas igrejas históricas da Reforma, em Configurações → Tema: Grote Kerk (âmbar e madeira), Grossmünster (ardósia e arenito), St. Giles (urze escocesa), Saint-Pierre (verde-cobre de Genebra) e Westminster (carmesim e ouro)."] },
   { v:"3.59.9", d:"dezembro de 2026", items:["Pensadores: o medalhão de todos os autores mostra só as iniciais, no mesmo padrão (Jonathan Edwards não aparece mais com o retrato)."] },
   { v:"3.59.8", d:"dezembro de 2026", items:["Pensadores: já estão prontas as frases de janeiro de 2027 (2 ideias e 1 frase de ânimo novas para cada autor), que aparecem no dia 1º."] },
   { v:"3.59.7", d:"dezembro de 2026", items:["Pensadores: entrou o puritano Ezekiel Hopkins, com ideias do mês e frase de ânimo."] },

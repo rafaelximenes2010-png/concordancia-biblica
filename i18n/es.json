@@ -3629,5 +3629,11 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 de $2 notas de honor"
 ]
-]
+],
+"Igrejas da Reforma": "Iglesias de la Reforma",
+"Grote Kerk (âmbar e madeira)": "Grote Kerk (ámbar y madera)",
+"Grossmünster (ardósia e arenito)": "Grossmünster (pizarra y arenisca)",
+"St. Giles (urze escocesa)": "St. Giles (brezo escocés)",
+"Saint-Pierre (verde-cobre de Genebra)": "Saint-Pierre (verde cobre de Ginebra)",
+"Westminster (carmesim e ouro)": "Westminster (carmesí y oro)"
 }
