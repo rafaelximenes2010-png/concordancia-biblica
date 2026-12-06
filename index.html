@@ -1260,7 +1260,7 @@ a.link-btn.btn-gpt{border:0;text-decoration:underline}
   background:#1c2747!important;border:2px solid var(--gold)!important;color:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .avatar-btn .icon{stroke:#fff}
 #themeBtn{border-color:transparent!important;background:transparent!important;box-shadow:none!important;opacity:.85}
-#themeBtn::after{content:attr(data-label);font-size:10px;display:block;line-height:1;margin-top:2px;color:var(--ink-2)}
+#themeBtn::after{max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;content:attr(data-label);font-size:10px;display:block;line-height:1;margin-top:2px;color:var(--ink-2)}
 #themeBtn{display:inline-flex;flex-direction:column;align-items:center}
 .avatar-btn #cfgAvatar{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
 .cfg-gear{position:absolute;right:-5px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
@@ -2041,6 +2041,7 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
   #appHeader .header-tools>.btn-icon .icon{width:23px!important;height:23px!important;stroke:currentColor}
   #appHeader .header-tools>.btn-icon[data-label]::after{content:attr(data-label)!important;display:block!important;font:600 11px/1 system-ui,sans-serif!important;letter-spacing:.02em;color:var(--ink-2)!important;margin:0!important}
   #appHeader .header-tools>.farol-top{background:#24345f!important;border-color:#24345f!important;color:#fff!important}
+  #appHeader .header-tools>#themeBtn[data-label]::after{max-width:calc(100% - 2px)!important;overflow:hidden!important;white-space:nowrap!important;text-align:center;letter-spacing:-.01em!important;font-size:10.5px!important}
   #appHeader .header-tools>.farol-top[data-label]::after{color:#e8dcc0!important}
   [data-theme="dark"] #appHeader .header-tools>.farol-top{background:#2c3e6e!important;border-color:#3b4f84!important}
   #appHeader .header-tools>.btn-icon[hidden]{display:none!important}
@@ -3932,11 +3933,11 @@ const TEMAS = { light:{ prox:"dark", ic:"#i-moon", lb:"Noite", tt:"Modo noite (e
                 preto:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#000000" },
                 oliveira:{ prox:"ceu", ic:"#i-cloud", lb:"Céu", tt:"Modo Céu (azul claro)", cor:"#24603f" },
                 ceu:{ prox:"branco", ic:"#i-sun", lb:"Branco", tt:"Modo Branco (fundo branco)", cor:"#1f5f99" },
-                branco:{ prox:"grotekerk", ic:"#i-sun", lb:"Grote Kerk", tt:"Modo Grote Kerk (âmbar e madeira)", cor:"#ffffff" },
-                grotekerk:{ prox:"grossmunster", ic:"#i-sun", lb:"Grossmünster", tt:"Modo Grossmünster (ardósia e arenito)", cor:"#6e4614" },
+                branco:{ prox:"grotekerk", ic:"#i-sun", lb:"G. Kerk", tt:"Modo Grote Kerk (âmbar e madeira)", cor:"#ffffff" },
+                grotekerk:{ prox:"grossmunster", ic:"#i-sun", lb:"Münster", tt:"Modo Grossmünster (ardósia e arenito)", cor:"#6e4614" },
                 grossmunster:{ prox:"stgiles", ic:"#i-sun", lb:"St. Giles", tt:"Modo St. Giles (urze escocesa)", cor:"#34495f" },
-                stgiles:{ prox:"saintpierre", ic:"#i-sun", lb:"Saint-Pierre", tt:"Modo Saint-Pierre (verde-cobre de Genebra)", cor:"#4a2f68" },
-                saintpierre:{ prox:"westminster", ic:"#i-sun", lb:"Westminster", tt:"Modo Westminster (carmesim e ouro)", cor:"#175955" },
+                stgiles:{ prox:"saintpierre", ic:"#i-sun", lb:"St-Pierre", tt:"Modo Saint-Pierre (verde-cobre de Genebra)", cor:"#4a2f68" },
+                saintpierre:{ prox:"westminster", ic:"#i-sun", lb:"Westmin.", tt:"Modo Westminster (carmesim e ouro)", cor:"#175955" },
                 westminster:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#6a1826" } };
 let THEME_CUR="light";
 function applyTheme(t){
@@ -8384,8 +8385,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.60.1";
+const APP_VERSION = "3.60.2";
 const CHANGELOG = [
+  { v:"3.60.2", d:"dezembro de 2026", items:["Botão de cores no topo: nomes das igrejas abreviados (G. Kerk, Münster, St. Giles, St-Pierre, Westmin.) para caber dentro do botão."] },
   { v:"3.60.1", d:"dezembro de 2026", items:["Cores do app agora aparecem como bolinhas para tocar no Meu perfil e em Leitura e aparência, incluindo as cinco igrejas da Reforma; o botão de tema no topo também passa por elas."] },
   { v:"3.60.0", d:"dezembro de 2026", items:["Cinco novas aparências inspiradas nas igrejas históricas da Reforma, em Configurações → Tema: Grote Kerk (âmbar e madeira), Grossmünster (ardósia e arenito), St. Giles (urze escocesa), Saint-Pierre (verde-cobre de Genebra) e Westminster (carmesim e ouro)."] },
   { v:"3.59.9", d:"dezembro de 2026", items:["Pensadores: o medalhão de todos os autores mostra só as iniciais, no mesmo padrão (Jonathan Edwards não aparece mais com o retrato)."] },
