@@ -13,11 +13,11 @@
 <meta name="application-name" content="SOLA | Bíblia &amp; Teologia">
 <meta name="msapplication-TileColor" content="#132447">
 <meta name="msapplication-TileImage" content="icons/icon-mac-192.png?v=3">
-<link rel="apple-touch-icon" href="icons/apple-touch-180.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-180.png?v=3">
-<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-167.png?v=3">
-<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-152.png?v=3">
-<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-120.png?v=3">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-180.png?v=4">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-167.png?v=4">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-152.png?v=4">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-120.png?v=4">
 <link rel="mask-icon" href="icons/mark.svg?v=3" color="#132447">
 <meta name="description" content="SOLA | Bíblia &amp; Teologia — Bíblia, comentários bíblicos reformados, concordância, devocional, credos e catecismos. Gratuito.">
 <meta property="og:type" content="website">
@@ -2327,7 +2327,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     </div>
   </figure>
   <div class="inst-banner" id="instBanner" hidden>
-    <img src="icons/apple-touch-180.png?v=3" alt="" width="56" height="56">
+    <img src="icons/apple-touch-180.png?v=4" alt="" width="56" height="56">
     <div class="ib-txt"><strong>Instale o SOLA | Bíblia &amp; Teologia</strong><span>Ícone na tela de início, tela cheia e leitura sem internet.</span></div>
     <button type="button" class="btn btn-primary" id="instBannerBtn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Instalar</button>
     <button type="button" class="ib-x" id="instBannerX" aria-label="Agora não">✕</button>
@@ -3330,7 +3330,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
 </dialog>
 <dialog id="installDialog" class="note-dlg inst-dlg" aria-labelledby="instTitle">
   <div class="dlg-head">
-    <h2 id="instTitle"><img src="icons/apple-touch-180.png?v=3" alt="" width="34" height="34">Instalar o SOLA | Bíblia &amp; Teologia</h2>
+    <h2 id="instTitle"><img src="icons/apple-touch-180.png?v=4" alt="" width="34" height="34">Instalar o SOLA | Bíblia &amp; Teologia</h2>
     <button type="button" class="btn btn-icon btn-ghost" id="instClose" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="dlg-body" id="instBody"></div>
@@ -3349,7 +3349,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
 </dialog>
 <dialog id="shareDialog" class="note-dlg share-dlg" aria-labelledby="shareTitle">
   <div class="dlg-head">
-    <h2 id="shareTitle"><img src="icons/apple-touch-180.png?v=3" alt="" width="34" height="34">Compartilhar o app</h2>
+    <h2 id="shareTitle"><img src="icons/apple-touch-180.png?v=4" alt="" width="34" height="34">Compartilhar o app</h2>
     <button type="button" class="btn btn-icon btn-ghost" id="shareClose" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="dlg-body">
@@ -6760,8 +6760,8 @@ const Reminders = {
     const r=this.get(); if(r.lastFired===todayKey()) return; r.lastFired=todayKey(); this.set(r);
     if(Streak.isDone()) return;
     const body=_t("Texto do dia: {ref} · Devocional: {titulo}",{ref:passageLabel(votdFor(new Date())),titulo:devoFor(new Date()).title});
-    try{ const reg=await navigator.serviceWorker?.getRegistration(); if(reg) return reg.showNotification(_t("Hora do seu tempo com a Palavra"),{ body, icon:"icons/apple-touch-180.png?v=3", badge:"icons/badge-96.png?v=3", tag:"diario" }); }catch(e){}
-    try{ new Notification(_t("Hora do seu tempo com a Palavra"),{ body, icon:"icons/apple-touch-180.png?v=3" }); }catch(e){}
+    try{ const reg=await navigator.serviceWorker?.getRegistration(); if(reg) return reg.showNotification(_t("Hora do seu tempo com a Palavra"),{ body, icon:"icons/apple-touch-180.png?v=4", badge:"icons/badge-96.png?v=3", tag:"diario" }); }catch(e){}
+    try{ new Notification(_t("Hora do seu tempo com a Palavra"),{ body, icon:"icons/apple-touch-180.png?v=4" }); }catch(e){}
   }
 };
 function reminderCardHtml(){
@@ -7008,7 +7008,7 @@ async function radioToggle(k){
   for(const u of await radioUrls(st)){
     if(Radio.pedido!==pedido) return;
     try{ Radio.audio.src=u; await Radio.audio.play(); if(Radio.pedido!==pedido){ try{ Radio.audio.pause(); }catch(e){} return; } Radio.on=k; radioUi(k,"play");
-      if("mediaSession" in navigator){ navigator.mediaSession.metadata=new MediaMetadata({ title:`${st.nome} — ao vivo`, artist:st.artista, album:"SOLA | Bíblia & Teologia", artwork:[{ src:"icons/apple-touch-180.png?v=3", sizes:"180x180", type:"image/png" }] });
+      if("mediaSession" in navigator){ navigator.mediaSession.metadata=new MediaMetadata({ title:`${st.nome} — ao vivo`, artist:st.artista, album:"SOLA | Bíblia & Teologia", artwork:[{ src:"icons/apple-touch-180.png?v=4", sizes:"180x180", type:"image/png" }] });
         navigator.mediaSession.setActionHandler("pause",()=>radioStop()); navigator.mediaSession.setActionHandler("play",()=>Radio.audio.play()); }
       return;
     }catch(e){}
@@ -8210,8 +8210,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.59.0";
+const APP_VERSION = "3.59.1";
 const CHANGELOG = [
+  { v:"3.59.1", d:"dezembro de 2026", items:["Ícone do SOLA maior na tela do celular: farol e nome ocupam todo o ícone. Se o ícone antigo continuar, remova o app da tela inicial e adicione de novo."] },
   { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem sobre uma pintura clássica em domínio público: o retrato do próprio autor, quando é antigo, ou uma obra de Rembrandt, Vermeer e outros mestres."] },
   { v:"3.58.6", d:"dezembro de 2026", items:["Bíblia: ao sair e voltar, a leitura reabre exatamente onde você parou, no mesmo capítulo e no mesmo versículo (também depois de fechar o app)."] },
   { v:"3.58.5", d:"dezembro de 2026", items:["Encaminhar o devocional: vai um resumo curto com o link que abre o devocional completo no SOLA (o WhatsApp não corta mais o texto). “Copiar tudo” continua copiando o devocional inteiro."] },
@@ -10121,7 +10122,7 @@ function openCarMode(kind){
   if(narrAvailable()){ $("#carMode").showModal(); keepAwake(true); if(Narr.kind!==kind) narrPlay(kind); paintCar(); return; }
   if(!(Speak.on && Speak.kind===kind)){ stopSpeak(); Speak.kind=kind; Speak.parts=speakTextFor(kind); Speak.i=0; Speak.on=true; speakNext(); }
   $("#carMode").showModal(); keepAwake(true); paintCar();
-  if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({ title:$("#carTitle").textContent, artist:"SOLA | Bíblia & Teologia", artwork:[{ src:"icons/apple-touch-180.png?v=3", sizes:"180x180", type:"image/png" }] }); }catch(e){} }
+  if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({ title:$("#carTitle").textContent, artist:"SOLA | Bíblia & Teologia", artwork:[{ src:"icons/apple-touch-180.png?v=4", sizes:"180x180", type:"image/png" }] }); }catch(e){} }
 }
 $("#carClose").addEventListener("click",()=>{ $("#carMode").close(); keepAwake(false); });
 $("#carMode").addEventListener("click",e=>{
@@ -10190,7 +10191,7 @@ async function narrPlay(kind){
     a.addEventListener("ended",()=>{ narrStop(); });
     if("mediaSession" in navigator){
       try{ navigator.mediaSession.metadata=new MediaMetadata({ title: box._dv?box._dv.title:(box._ps?.label||"Texto do dia"), artist:"SOLA | Bíblia & Teologia", album: box._dv?"Devocional":"Texto do dia",
-        artwork:[{ src:new URL("icons/apple-touch-180.png?v=3",location.href).href, sizes:"180x180", type:"image/png" },{ src:new URL("icons/icon-512.png?v=3",location.href).href, sizes:"512x512", type:"image/png" }] });
+        artwork:[{ src:new URL("icons/apple-touch-180.png?v=4",location.href).href, sizes:"180x180", type:"image/png" },{ src:new URL("icons/icon-512.png?v=3",location.href).href, sizes:"512x512", type:"image/png" }] });
         navigator.mediaSession.setActionHandler("play",()=>a.play()); navigator.mediaSession.setActionHandler("pause",()=>a.pause());
         try{ navigator.mediaSession.setActionHandler("seekto",ev=>{ if(isFinite(ev.seekTime)) a.currentTime=ev.seekTime; }); }catch(e){}
         a.addEventListener("loadedmetadata",()=>{ try{ navigator.mediaSession.setPositionState({ duration:a.duration, playbackRate:1, position:0 }); }catch(e){} },{once:true});
