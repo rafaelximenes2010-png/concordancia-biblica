@@ -787,6 +787,8 @@ div.home-card.rdx{grid-template-columns:auto 1fr auto;gap:12px;padding:10px 12px
 .pen-q figcaption::before{content:"";width:26px;height:2px;background:#d6a93e;flex:none}
 .pen-q .pen-fr-go{display:inline-flex;margin:12px 0 0 14px;background:transparent;color:#f0cf7d;border:1px solid rgba(214,169,62,.7)}
 .st-thumb.pen-mono{background:radial-gradient(circle at 30% 20%,rgba(255,226,160,.22),transparent 60%),linear-gradient(160deg,var(--pq1),var(--pq3));color:#e2b85a;font:400 19px/1 var(--font-text);letter-spacing:.04em;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(214,169,62,.8),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(214,169,62,.35)}
+.vc-th .vc-pen-ph{display:grid;place-items:center;height:100%;color:#d6a93e;font-size:22px}
+.st-thumb.pen-mono.has-pint{background-size:cover;background-position:center 20%;color:transparent}
 .vc-th.vc-pen span{display:grid;place-items:center;height:100%;background:linear-gradient(160deg,#1c5550,#0b2422);color:#d6a93e;font:700 30px/1 var(--font-text);border-radius:8px}
 .rdx-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(145deg,#e0533f,#8a1f4a)}
 .rdx-sel.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-sel.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-sel.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}.rdx-op.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-op.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-op.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}
@@ -5411,6 +5413,35 @@ const Lugares={
     }catch(e){ this.cache=[]; } this._p=null; return this.cache; })(); }
 };
 
+/* ---------- Pinturas clássicas dos Pensadores (domínio público, Wikimedia Commons) ----------
+   Autores antigos (antes da fotografia): o retrato pintado que abre o verbete da Wikipédia, só se for domínio público.
+   Autores modernos: uma pintura clássica de estudo e meditação (Rembrandt, Vermeer, Dou…), sempre a mesma para cada autor. */
+const PenArte={
+  TIT:{ "Agostinho de Hipona":"Augustine of Hippo","Agostinho":"Augustine of Hippo","Martinho Lutero":"Martin Luther","Lutero":"Martin Luther","João Calvino":"John Calvin","Calvino":"John Calvin",
+    "Jonathan Edwards":"Jonathan Edwards (theologian)","John Owen":"John Owen (theologian)","John Bunyan":"John Bunyan","Blaise Pascal":"Blaise Pascal","Anselmo de Cantuária":"Anselm of Canterbury",
+    "Atanásio":"Athanasius of Alexandria","Atanásio de Alexandria":"Athanasius of Alexandria","Johannes Althusius":"Johannes Althusius","Samuel Rutherford":"Samuel Rutherford","Richard Baxter":"Richard Baxter",
+    "Ulrico Zuínglio":"Huldrych Zwingli","Zuínglio":"Huldrych Zwingli","John Knox":"John Knox","Teodoro de Beza":"Theodore Beza","William Tyndale":"William Tyndale","George Whitefield":"George Whitefield",
+    "John Wesley":"John Wesley","Matthew Henry":"Matthew Henry","Isaac Watts":"Isaac Watts","Augustus Toplady":"Augustus Toplady","William Perkins":"William Perkins (theologian)","Thomas Goodwin":"Thomas Goodwin",
+    "Ezekiel Hopkins":"Ezekiel Hopkins","Thomas Watson":"Thomas Watson (Puritan)","Stephen Charnock":"Stephen Charnock","Richard Sibbes":"Richard Sibbes","Thomas Brooks":"Thomas Brooks","Jeremiah Burroughs":"Jeremiah Burroughs" },
+  CENAS:["Rembrandt Philosopher in Meditation","Vermeer The Geographer","Vermeer The Astronomer","Gerrit Dou Old Woman Reading","Rembrandt Apostle Paul in Prison","Rembrandt Saint Paul at his Writing Desk",
+    "Caravaggio Saint Jerome Writing","Rembrandt Prophetess Anna","Rembrandt Scholar in his Study","Gerrit Dou Astronomer by Candlelight","Rembrandt Storm on the Sea of Galilee","Caspar David Friedrich Monk by the Sea"],
+  _m:new Map(), _im:new Map(),
+  limpa(n){ return String(n||"").replace(/\s*\(política\)$/,"").replace(/^(D\.|St\.|São|Santo)\s+/,"").trim(); },
+  async ii(q){ const j=await Lugares.api("action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName&"+q);
+    for(const pg of (j.query&&j.query.pages||[]).sort((a,b)=>(a.index||0)-(b.index||0))){ const x=pg.imageinfo&&pg.imageinfo[0]; if(!x||!x.thumburl||!/jpeg|png/.test(x.mime||"")||x.width<500) continue;
+      const md=x.extmetadata||{}, lic=Lugares.limpa(md.LicenseShortName&&md.LicenseShortName.value); if(!/public domain|domínio público|^PD/i.test(lic)) continue;
+      const art=Lugares.limpa(md.Artist&&md.Artist.value).slice(0,40); return { url:x.thumburl, thumb:x.thumburl.replace(/\/1280px-/,"/240px-"), cred:`Pintura: ${art||"autor desconhecido"} · domínio público · Wikimedia Commons` }; } return null; },
+  async busca(nome){ const n=this.limpa(nome), ck=store.get("penArte",{}); if(ck[n]) return ck[n]; let r=null;
+    try{ const t=this.TIT[n]; if(t){ const j=await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=name&titles="+encodeURIComponent(t)).then(x=>x.json());
+        const f=j.query&&j.query.pages&&j.query.pages[0]&&j.query.pages[0].pageimage; if(f) r=await this.ii("titles="+encodeURIComponent("File:"+f)); if(r) r.kind="retrato"; }
+      if(!r){ const q=this.CENAS[CardArt.hash(n)%this.CENAS.length]; r=await this.ii("generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")); if(r) r.kind="cena"; }
+    }catch(e){ r=null; }
+    if(r){ const c=store.get("penArte",{}); c[n]=r; store.set("penArte",c); } return r; },
+  info(nome){ const n=this.limpa(nome); if(!this._m.has(n)) this._m.set(n,this.busca(n)); return this._m.get(n); },
+  async img(nome){ const n=this.limpa(nome); if(this._im.has(n)) return this._im.get(n);
+    const p=this.info(n).then(a=>!a?null:new Promise(ok=>{ const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>ok({ im, ...a }); im.onerror=()=>ok(null); im.src=a.url; }));
+    this._im.set(n,p); p.then(v=>{ if(!v) this._im.delete(n); }); return p; }
+};
 /* ---------- Cartão do farol (Stories 9:16 e Feed 4:5) ----------
    Só o texto bíblico escolhido entra na imagem (nunca anotações). */
 const VerseCard = {
@@ -5425,11 +5456,14 @@ const VerseCard = {
     const [W,H]=this.SIZES[fmt]; const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
     const pal=this.PEN_PAL[o.pen.cat]||this.PEN_PAL.fil, deep=pal[0], GOLD="#d6a93e", CREAM="#f4ead2", m=Math.round(W*0.09);
     const serif='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif';
-    const bg=this.bg||{kind:"luz"}, nome=String(o.ref||"").trim();
+    let bg=this.bg||{kind:"pint"}; const nome=String(o.ref||"").trim();
     if((bg.kind==="foto"||bg.kind==="lugar") && this.photo){ const im=this.photo, sc=Math.max(W/im.width,H*0.78/im.height);
       ctx.fillStyle=deep; ctx.fillRect(0,0,W,H); ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,im.height*sc); }
     else if(bg.kind==="gen"){ CardArt.pinta(ctx,W,H,bg); }
-    else this.penLuz(ctx,W,H,pal,nome);
+    else { const pt=bg.kind==="pint"?await PenArte.img(nome):null;
+      if(pt){ const im=pt.im, sc=Math.max(W/im.width,H*0.72/im.height); ctx.fillStyle=deep; ctx.fillRect(0,0,W,H); ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,im.height*sc);
+        const vg=ctx.createRadialGradient(W/2,H*.3,W*.3,W/2,H*.3,W*.95); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.35)"); ctx.fillStyle=vg; ctx.fillRect(0,0,W,H*.72); bg={kind:"lugar",cred:pt.cred}; }
+      else this.penLuz(ctx,W,H,pal,nome); }
     /* véu: a parte de baixo vira a cor do pensador para o texto respirar */
     const v=ctx.createLinearGradient(0,H*0.30,0,H*0.66); v.addColorStop(0,deep+"00"); v.addColorStop(.55,deep+"d9"); v.addColorStop(1,deep); ctx.fillStyle=v; ctx.fillRect(0,H*0.30,W,H*0.70);
     ctx.fillStyle=deep; ctx.fillRect(0,H*0.66,W,H*0.34);
@@ -5512,7 +5546,7 @@ const VerseCard = {
   bg: (b=>b&&b.kind!=="foto"&&b.kind!=="lugar"?b:{kind:"farol"})(store.get("cardBg",null)), photo:null, tab:null,
   paintPicker(){
     const col=CardArt.colecao(), m=CardArt.mes(); if(!this.tab) this.tab = this.bg.kind==="gen" ? this.bg.tema : this.bg.kind==="foto" ? "foto" : this.bg.kind==="lugar" ? "lugares" : "lugares";
-    const tabs=[...(this.cur&&this.cur.pen?[["pen","🕯️ Clássico"]]:[]),["lugares","🌍 Lugares"],["faroisr","🌊 Faróis reais"],["mes","✨ Este mês"],...CA_THEMES.map(t=>[t.id,t.t]),["foto","📷 Sua foto"]];
+    const tabs=[...(this.cur&&this.cur.pen?[["pen","🖼️ Pintura clássica"]]:[]),["lugares","🌍 Lugares"],["faroisr","🌊 Faróis reais"],["mes","✨ Este mês"],...CA_THEMES.map(t=>[t.id,t.t]),["foto","📷 Sua foto"]];
     $("#vcTabs").innerHTML=tabs.map(([k,l])=>`<button type="button" class="vc-tab${k===this.tab?" on":""}" data-vctab="${k}">${l}</button>`).join("");
     const same=b=>this.bg.kind==="gen" && b.seed===this.bg.seed && b.tema===this.bg.tema;
     let strip="";
@@ -5522,13 +5556,15 @@ const VerseCard = {
     else if(this.tab==="faroisr"){ const L=Farois.cache; strip = !L ? `<p class="vc-mes" style="align-self:center">Buscando faróis famosos…</p>` : !L.length ? `<p class="vc-mes" style="align-self:center">Sem conexão para buscar os faróis agora. Tente de novo mais tarde.</p>`
       : L.map((x,i)=>`<button type="button" class="vc-th${this.bg.kind==="lugar"&&this.bg.url===x.url?" on":""}" data-vcfr="${i}" aria-label="${esc(x.nome)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(x.nome)}</small></button>`).join("");
       if(!L) Farois.load().then(()=>{ if(this.tab==="faroisr") this.paintPicker(); }); }
-    else if(this.tab==="pen") strip=`<button type="button" class="vc-th vc-pen${this.bg.kind==="luz"?" on":""}" data-vcluz><span>“ ”</span><small>Luz de janela</small></button>`;
+    else if(this.tab==="pen"){ const nm=this.cur.ref, ck=(store.get("penArte",{})||{})[PenArte.limpa(nm)];
+      strip=`<button type="button" class="vc-th${this.bg.kind==="pint"?" on":""}" data-vcpint>${ck?`<img src="${esc(ck.thumb)}" alt="" crossorigin="anonymous">`:`<span class="vc-pen-ph">…</span>`}<small>${ck&&ck.kind==="retrato"?"Retrato":"Pintura"}</small></button><button type="button" class="vc-th vc-pen${this.bg.kind==="luz"?" on":""}" data-vcluz><span>“ ”</span><small>Sem pintura</small></button>`;
+      if(!ck) PenArte.info(nm).then(a=>{ if(a && this.tab==="pen" && this.cur && this.cur.ref===nm) this.paintPicker(); }); }
     else if(this.tab==="farol") strip=`<button type="button" class="vc-th${this.bg.kind==="farol"?" on":""}" data-vcfarol><img src="icons/farol-card.jpg" alt="Farol ao sol"><small>Ao sol</small></button>`;
     else if(this.tab==="foto") strip=`<button type="button" class="vc-th vc-up${this.bg.kind==="foto"?" on":""}" data-vcup>${this.photo?`<img src="${this.photoUrl}" alt="Sua foto">`:"<span>＋<br>Escolher foto</span>"}</button><p class="vc-mes" style="align-self:center">Use uma foto sua. Ela fica só neste aparelho e não é enviada a lugar nenhum.</p>`;
     else { const list = this.tab==="mes" ? col : col.filter(b=>b.tema===this.tab);
       strip=list.map((b,i)=>`<button type="button" class="vc-th${same(b)?" on":""}" data-vcgen="${col.indexOf(b)}" aria-label="${esc(CA_THEMES.find(t=>t.id===b.tema).t)} ${i+1}"><img src="${CardArt.thumb(b)}" alt=""><small>${esc(CA_THEMES.find(t=>t.id===b.tema).t)}</small></button>`).join(""); }
     $("#vcStrip").innerHTML=strip;
-    $("#vcMes").textContent = this.tab==="pen" ? "Estilo clássico dos Pensadores. Para usar um retrato, toque em “📷 Sua foto”." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
+    $("#vcMes").textContent = this.tab==="pen" ? "Pinturas clássicas em domínio público (Wikimedia Commons). Autores antigos aparecem no próprio retrato." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
     const th=CA_THEMES.find(t=>t.id===this.tab);
     $("#vcVs").innerHTML = th ? `<span class="vc-lbl">Versículos sobre ${esc(th.t.toLowerCase())}:</span>`+caVersos(th).map(k=>{ const [b,c,v]=k.split("."); return `<button type="button" class="vc-v" data-vcv="${k}">${esc(BOOK[b].name)} ${c}:${v}</button>`; }).join("") : "";
   },
@@ -5544,7 +5580,7 @@ const VerseCard = {
     catch(e){ toast("Não foi possível montar a imagem. Conecte-se uma vez para baixar a arte do farol."); }
   },
   fileName(){ return `SOLA-${String(this.cur.ref).replace(/[^\wÀ-ú]+/g,"-")}-${this.fmt==="story"?"stories":"feed"}.jpg`; },
-  async open(o){ this.cur=o; if(o.pen){ this.tab="pen"; this.bg={kind:"luz"}; } else if(this.bg.kind==="luz"){ const b=store.get("cardBg",null); this.bg=b&&b.kind!=="foto"&&b.kind!=="lugar"?b:{kind:"farol"}; } const nt=document.querySelector("#cardDlg .vc-note"); if(nt) nt.textContent = o.t==="" ? "A frase e o autor vão na imagem, com a assinatura do SOLA." : "Só o texto bíblico selecionado vai na imagem. Suas anotações continuam privadas."; const d=$("#cardDlg"); if(!d.open) d.showModal(); this.paintPicker(); await this.render(); },
+  async open(o){ this.cur=o; if(o.pen){ this.tab="pen"; this.bg={kind:"pint"}; } else if(this.bg.kind==="luz"||this.bg.kind==="pint"){ const b=store.get("cardBg",null); this.bg=b&&b.kind!=="foto"&&b.kind!=="lugar"?b:{kind:"farol"}; } const nt=document.querySelector("#cardDlg .vc-note"); if(nt) nt.textContent = o.t==="" ? "A frase e o autor vão na imagem, com a assinatura do SOLA." : "Só o texto bíblico selecionado vai na imagem. Suas anotações continuam privadas."; const d=$("#cardDlg"); if(!d.open) d.showModal(); this.paintPicker(); await this.render(); },
   download(){ if(!this.blob) return; const a=document.createElement("a"); a.href=URL.createObjectURL(this.blob); a.download=this.fileName(); document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); toast("Imagem salva. No Instagram ou Facebook, escolha-a na galeria."); },
   async share(){
     if(!this.blob) return; const f=new File([this.blob], this.fileName(), { type:"image/jpeg" });
@@ -5565,6 +5601,7 @@ $("#cardDlg").addEventListener("click",e=>{ const V=VerseCard;
     const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{ V.photo=im; V.bg={kind:"lugar",url:x.url,cred:x.cred}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui baixar essa foto. Tente outra."); im.src=x.url; return; }
   const lg=e.target.closest("[data-vclugar]"); if(lg){ const x=Lugares.cache[+lg.dataset.vclugar]; toast("Carregando a foto…",1500);
     const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{ V.photo=im; V.bg={kind:"lugar",url:x.url,cred:x.cred}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui baixar essa foto. Tente outra."); im.src=x.url; return; }
+  if(e.target.closest("[data-vcpint]")){ V.bg={kind:"pint"}; V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcluz]")){ V.bg={kind:"luz"}; V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcfarol]")){ V.bg={kind:"farol"}; store.set("cardBg",V.bg); V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcup]")){ if(V.photo && V.bg.kind!=="foto"){ V.bg={kind:"foto"}; V.paintPicker(); return V.render(); } return $("#vcFile").click(); }
@@ -8175,7 +8212,7 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
    ===================================================================== */
 const APP_VERSION = "3.59.0";
 const CHANGELOG = [
-  { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem no estilo clássico (luz de janela e medalhão) ou sobre um retrato seu, com a assinatura do SOLA."] },
+  { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem sobre uma pintura clássica em domínio público: o retrato do próprio autor, quando é antigo, ou uma obra de Rembrandt, Vermeer e outros mestres."] },
   { v:"3.58.6", d:"dezembro de 2026", items:["Bíblia: ao sair e voltar, a leitura reabre exatamente onde você parou, no mesmo capítulo e no mesmo versículo (também depois de fechar o app)."] },
   { v:"3.58.5", d:"dezembro de 2026", items:["Encaminhar o devocional: vai um resumo curto com o link que abre o devocional completo no SOLA (o WhatsApp não corta mais o texto). “Copiar tudo” continua copiando o devocional inteiro."] },
   { v:"3.58.4", d:"dezembro de 2026", items:["Devocional: novo botão “Copiar tudo” (texto completo e imagem).","“Postar o devocional no Canal” voltou para Configurações e para a tela Enviar, sem precisar marcar nada."] },
@@ -9843,12 +9880,13 @@ function renderPensadores(){
   const byCat=Object.keys(PEN_CATS).map(k=>[k,list.filter(p=>p.cat===k)]).filter(([,a])=>a.length);
   $("#penList").innerHTML = byCat.length ? byCat.map(([k,arr])=>`<div class="st-group"><h3 class="st-h">${PEN_CATS[k][0]} <small>${arr.length}</small></h3><div class="st-list">${arr.map(p=>penCard(p,PEN_CATS[k][1])).join("")}</div></div>`).join("")
     : `<p class="muted">Nenhum pensador encontrado.</p>`;
+  document.querySelectorAll("#penList [data-pint]").forEach(t=>PenArte.info(t.dataset.pint).then(a=>{ if(a&&a.kind==="retrato"){ t.style.backgroundImage=`url("${a.thumb}")`; t.classList.add("has-pint"); } }));
 }
 function penCard(p, color){
   const nm=p.name.replace(/ \(política\)$/,"");
   const ini=nm.replace(/^(St\.|São|Santo)\s+/,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("")||nm[0];
   const q=iaQ(_t(p.cat==="pol"?"Quem foi {nome} e quais são suas principais ideias sobre política e sociedade, na perspectiva da fé reformada? Responda em português, com fontes.":p.cat==="psi"?"Quem foi {nome} e quais são suas principais ideias sobre psicologia, aconselhamento e saúde da alma, na perspectiva da fé reformada? Responda em português, com fontes.":"Quem foi {nome} e quais são suas principais ideias filosóficas e teológicas, na perspectiva da fé reformada? Responda em português, com fontes.",{nome:nm}));
-  return `<details class="st-row"><summary><span class="st-thumb pen-mono pen-q-${p.cat}" aria-hidden="true">${esc(ini)}</span>
+  return `<details class="st-row"><summary><span class="st-thumb pen-mono pen-q-${p.cat}"${PenArte.TIT[PenArte.limpa(nm)]?` data-pint="${esc(nm)}"`:""} aria-hidden="true">${esc(ini)}</span>
     <span class="st-tx"><b>${esc(nm)}</b><small>${esc([p.years,p.area].filter(Boolean).join(" · "))}</small></span><span class="chev" aria-hidden="true">›</span></summary>
     <div class="st-body">
     <p class="pen-meta">${esc(p.where||"")} · ${authorBtn(nm, p.area, "Ver quem é")}</p>
