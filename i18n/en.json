@@ -3611,6 +3611,12 @@
 "Inglaterra / Irlanda": "England / Ireland",
 "Pensadores: já estão prontas as frases de janeiro de 2027 (2 ideias e 1 frase de ânimo novas para cada autor), que aparecem no dia 1º.": "Thinkers: the January 2027 quotes are already ready (2 new ideas and 1 new phrase of encouragement for each author), which will appear on the 1st.",
 "Pensadores: o medalhão de todos os autores mostra só as iniciais, no mesmo padrão (Jonathan Edwards não aparece mais com o retrato).": "Thinkers: the medallion of all authors shows only the initials, in the same pattern (Jonathan Edwards no longer appears with the portrait).",
+"St. Giles (urze escocesa)": "St. Giles (Scottish heather)",
+"Grossmünster (ardósia e arenito)": "Grossmünster (slate and sandstone)",
+"Grote Kerk (âmbar e madeira)": "Grote Kerk (amber and wood)",
+"Westminster (carmesim e ouro)": "Westminster (crimson and gold)",
+"Saint-Pierre (verde-cobre de Genebra)": "Saint Pierre (Geneva copper green)",
+"Cinco novas aparências inspiradas nas igrejas históricas da Reforma, em Configurações → Tema: Grote Kerk (âmbar e madeira), Grossmünster (ardósia e arenito), St. Giles (urze escocesa), Saint-Pierre (verde-cobre de Genebra) e Westminster (carmesim e ouro).": "Five new looks inspired by historic Reformation churches, in Settings → Theme: Grote Kerk (amber and wood), Grossmünster (slate and sandstone), St. Giles (Scottish heather), Saint-Pierre (Geneva copper green), and Westminster (crimson and gold).",
 "Gênesis": "Genesis",
 "Êxodo": "Exodus",
 "1 Reis": "1 Kings",
@@ -3828,11 +3834,5 @@
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 of $2 honor certificates"
 ]
-],
-"Igrejas da Reforma": "Reformation churches",
-"Grote Kerk (âmbar e madeira)": "Grote Kerk (amber and wood)",
-"Grossmünster (ardósia e arenito)": "Grossmünster (slate and sandstone)",
-"St. Giles (urze escocesa)": "St. Giles (Scottish heather)",
-"Saint-Pierre (verde-cobre de Genebra)": "Saint-Pierre (Geneva copper green)",
-"Westminster (carmesim e ouro)": "Westminster (crimson and gold)"
+]
 }
