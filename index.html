@@ -4087,7 +4087,8 @@ const rdEl = { v:$("#rdVersion"), b:$("#rdBook"), c:$("#rdChap"), cmp:$("#rdCmp"
 })();
 function openDialog(d){ if(typeof d.showModal==="function"){ if(!d.open) d.showModal(); } else d.setAttribute("open",""); }
 async function openReader(opts={}){
-  const last=store.get("reader",{});
+  if(typeof rdPosSave==="function"){ clearTimeout(rdPosT); rdPosSave(); rdPosHold=true; }   // guarda onde estava antes de trocar de modo/capítulo
+  const last=(opts.asView && store.get("readerTab",null)) || store.get("reader",{});
   Object.assign(rd, { t:last.t||el.tr.value||DEFAULT_VERSION, b:last.b||"JHN", c:last.c||1, cmp:last.cmp||"" }, opts);
   rd.sel=null;
   const asView=!!opts.asView;
@@ -4097,11 +4098,33 @@ async function openReader(opts={}){
   if(!el.dlg.open){ if(asView) el.dlg.show(); else openDialog(el.dlg); }
   await renderReader();
 }
-function closeReader(){ if(el.dlg.open) el.dlg.close(); el.dlg.classList.remove("as-view"); el.dlg.style.removeProperty("top"); document.body.classList.remove("reading"); }
+/* Posição de leitura: guarda o versículo no topo da tela (e o deslocamento) para voltar exatamente ao mesmo ponto */
+let rdPosHold=true, rdPosT=0, rdPosCur=null;   // rdPosCur: capítulo que está desenhado na tela
+const rdPosKey=()=>el.dlg.classList.contains("as-view")?"readerPos":"readerPosPop";   // aba Bíblia e janela aberta por links ficam separadas
+function rdPosSave(){
+  if(rdPosHold || !el.dlg.open || !rdPosCur) return;
+  const body=el.dlgBody, top=body.getBoundingClientRect().top;
+  const vs=body.querySelectorAll(".rd-verse"); if(!vs.length) return;
+  let v=null, off=0;
+  if(body.scrollTop>4){ for(const p of vs){ const r=p.getBoundingClientRect(); if(r.bottom>top+2){ v=+p.dataset.v; off=Math.round(r.top-top); break; } } }
+  store.set(rdPosKey(), { b:rdPosCur.b, c:rdPosCur.c, v, off });
+}
+function rdPosRestore(){
+  const body=el.dlgBody, pos=store.get(rdPosKey(),null);
+  const p=pos && pos.v && pos.b===rd.b && pos.c===rd.c ? body.querySelector(`.rd-verse[data-v="${pos.v}"]`) : null;
+  if(!p){ body.scrollTop=0; return false; }
+  const go=()=>{ body.scrollTop += p.getBoundingClientRect().top - body.getBoundingClientRect().top - (pos.off||0); };
+  go(); requestAnimationFrame(go); return true;
+}
+el.dlgBody.addEventListener("scroll",()=>{ clearTimeout(rdPosT); rdPosT=setTimeout(rdPosSave,150); },{ passive:true });
+addEventListener("pagehide",()=>{ clearTimeout(rdPosT); rdPosSave(); });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ clearTimeout(rdPosT); rdPosSave(); } });
+function closeReader(){ clearTimeout(rdPosT); rdPosSave(); rdPosHold=true; if(el.dlg.open) el.dlg.close(); el.dlg.classList.remove("as-view"); el.dlg.style.removeProperty("top"); document.body.classList.remove("reading"); }
 function openContext(v){ setFocus(v); openReader({ t:v.t, b:v.b, c:v.c, hi:v.v, asView:false }); }
 
 async function renderReader(){
   document.documentElement.style.setProperty("--rd-size", rd.size+"px");
+  clearTimeout(rdPosT); rdPosSave(); rdPosHold=true;
   el.dlgBody.innerHTML = `<div class="skeleton" style="height:120px"></div>`;
   try{
     await Repo.load(rd.t);
@@ -4112,6 +4135,7 @@ async function renderReader(){
     el.dlgBody.innerHTML = `<div class="notice error">Não foi possível carregar esta versão. ${navigator.onLine?"Tente novamente.":"Conecte-se à internet para baixá-la na primeira vez."}</div>`; return;
   }
   store.set("reader", { t:rd.t, b:rd.b, c:rd.c, cmp:rd.cmp }); Perso.logRead(rd.b, rd.c);
+  if(el.dlg.classList.contains("as-view")) store.set("readerTab", { t:rd.t, b:rd.b, c:rd.c, cmp:rd.cmp });
   fillVersionSelect(rdEl.v, rd.t, false, true); fillVersionSelect(rdEl.cmp, rd.cmp, true);
   $("#rdVerLbl").textContent = rd.t; $("#rdSizeVal").textContent = rd.size;
   $("#rdExt").innerHTML = `<span class="rd-plbl">Abrir em outras versões</span> ` + EXT_PT.map(x=>`<a href="${esc(extUrl(x,rd.b,rd.c))}" target="_blank" rel="noopener noreferrer" title="${esc(x.name)} — ${esc(x.holder)} (abre ${x.url?x.site:"no YouVersion"})">${x.code}</a>`).join("");
@@ -4132,7 +4156,8 @@ async function renderReader(){
   rdEl.actions.hidden=true; rd.sel=null; $("#rdCom").hidden=true; if(typeof Multi!=="undefined" && Multi.set.size) endMulti();
   { const ui=(window.SOLA_I18N||{}).lang||"pt";   // versão em outro idioma que o do app: barra de tradução automática (identificada como tal)
     if(ver.lang!==ui){ el.dlgBody.insertAdjacentHTML("afterbegin", readerTranslateBar(ver)); rdTrJob++; if(Tr.auto && (TR_PROXY || ("Translator" in self))) translateReaderChapter(ui, true); } }
-  const cur=el.dlgBody.querySelector(".current"); if(cur) cur.scrollIntoView({block:"center"}); else el.dlgBody.scrollTop=0;
+  const cur=el.dlgBody.querySelector(".current"); if(cur) cur.scrollIntoView({block:"center"}); else rdPosRestore();
+  rdPosCur={ b:rd.b, c:rd.c }; setTimeout(()=>{ if(rdPosCur && rdPosCur.b===rd.b && rdPosCur.c===rd.c){ rdPosHold=false; rdPosSave(); } },300);
   paintNoteIcons();
   rdEl.prev.disabled = !neighbor(-1); rdEl.next.disabled = !neighbor(1);
   $("#rdYV").href = `https://www.bible.com/bible/compare/${rd.b}.${rd.c}.1-${verses.length||1}`;
@@ -6366,7 +6391,7 @@ async function renderHome(){
   $("#homeNotas").innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-notebook"/></svg>Minhas notas</h3>
     <p style="margin:0">${notes.length?`${notes.length} ${notes.length===1?"nota salva":"notas salvas"}. Última: <strong>${esc(notes.slice().sort((a,b)=>b.updatedAt-a.updatedAt)[0].title)}</strong>`:"Registre aqui suas anotações de cultos e estudos."}</p>
     <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-newnote>Nova nota</button><button type="button" class="btn btn-sm" data-go="notas">Abrir notas</button></div>`;
-  const last=store.get("reader",null);
+  const last=store.get("readerTab",null)||store.get("reader",null);
   $("#homeLer").innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-open-book"/></svg>Ler a Bíblia</h3>
     <p style="margin:0">${last?`Continue de onde parou: <strong>${esc(BOOK[last.b]?.name||"")} ${last.c}</strong> (${esc(last.t)}).`:"Leia por livro e capítulo e compare versões."}</p>
     <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-read>${last?"Continuar leitura":"Começar a ler"}</button></div>`;
@@ -8076,8 +8101,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.5";
+const APP_VERSION = "3.58.6";
 const CHANGELOG = [
+  { v:"3.58.6", d:"dezembro de 2026", items:["Bíblia: ao sair e voltar, a leitura reabre exatamente onde você parou, no mesmo capítulo e no mesmo versículo (também depois de fechar o app)."] },
   { v:"3.58.5", d:"dezembro de 2026", items:["Encaminhar o devocional: vai um resumo curto com o link que abre o devocional completo no SOLA (o WhatsApp não corta mais o texto). “Copiar tudo” continua copiando o devocional inteiro."] },
   { v:"3.58.4", d:"dezembro de 2026", items:["Devocional: novo botão “Copiar tudo” (texto completo e imagem).","“Postar o devocional no Canal” voltou para Configurações e para a tela Enviar, sem precisar marcar nada."] },
   { v:"3.58.3", d:"novembro de 2026", items:["Voltou a opção “Sou administrador do Canal SOLA” em Meu devocional e em Configurações, como era antes."] },
@@ -10270,7 +10296,7 @@ async function bibliaDoIdioma(lang, avisar){
             || (Bible.list.find(v=>v.lang===lang)||{}).code;
   if(!alvo){ toast(_t("Ainda não há uma versão autorizada da Bíblia neste idioma. Continuamos com {versao}; você pode escolher outra em Bíblia › versão.",{versao:atual})); return; }
   store.set("version",alvo); el.tr.value=alvo; trQuick.value=alvo; updateTranslationHint(); fillBookSelect();
-  const r=store.get("reader",null); if(r){ r.t=alvo; store.set("reader",r); } rd.t=alvo;
+  for(const k of ["reader","readerTab"]){ const r=store.get(k,null); if(r){ r.t=alvo; store.set(k,r); } } rd.t=alvo;
   Repo.load(alvo).then(()=>{ fillBookSelect(); if(el.dlg.open) renderReader(); }).catch(()=>{});
   if(avisar) toast(_t("Bíblia: {versao}. Para trocar, toque na sigla da versão.",{versao:alvo+" — "+(Repo.version(alvo).name||"")}));
 }
