@@ -1683,6 +1683,11 @@ dialog.reader.has-sel .reader-nav{display:none}
 .pl-card{position:relative}
 @media (max-width:420px){.cq-stats{grid-template-columns:repeat(2,1fr)}}
 .sp-nova{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold);color:#fff;font:700 10.5px/1.6 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.tema-pick{margin:14px 0 6px}.tema-pick-t{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.tema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tema-op{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.2;text-align:center;cursor:pointer}
+.tema-op i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(214,169,62,.85),0 1px 3px rgba(0,0,0,.25)}
+.tema-op.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .pf-honra{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--gold);background:var(--gold-soft);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .pf-honra .pf-hm{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d6a335 70%)}
 .pf-honra .pf-hm .icon{width:24px;height:24px;stroke:#5a3d08}
@@ -3177,6 +3182,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
         <span class="pf-ht"><b>Administração do SOLA</b><small>Painel de uso, avisos, contagem de usuários, Canal e VIPs</small></span><span class="chev" aria-hidden="true">›</span></button>
       <button type="button" class="pf-honra" id="pfHonra"><span class="pf-hm" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
         <span class="pf-ht"><b>Quadro de honra</b><small id="pfHonraN">Suas notas de honra e conquistas</small></span><span class="chev" aria-hidden="true">›</span></button>
+      <div class="tema-pick"><b class="tema-pick-t">Cores do app</b><div class="tema-grid" data-temagrid></div></div>
       <form id="pfForm" class="cfg-form" autocomplete="on">
         <label>Nome<input id="pfName" name="name" autocomplete="name" placeholder="Como quer ser chamado"></label>
         <label>Igreja (opcional)<input id="pfChurch" placeholder="Ex.: Igreja Presbiteriana de…"></label>
@@ -3204,6 +3210,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
     <section class="cfg-card" id="cfgLeitura" aria-labelledby="cfgLeituraT">
       <h3 id="cfgLeituraT"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Leitura e aparência</h3>
       <div class="cfg-form">
+        <div class="tema-pick"><b class="tema-pick-t">Cores do app</b><div class="tema-grid" data-temagrid></div></div>
         <label>Tema<select id="cfgTheme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="preto">Preto (fundo todo preto)</option><option value="oliveira">Oliveira (verde claro)</option><option value="ceu">Céu (azul claro)</option><option value="branco">Branco</option><optgroup label="Igrejas da Reforma"><option value="grotekerk">Grote Kerk (âmbar e madeira)</option><option value="grossmunster">Grossmünster (ardósia e arenito)</option><option value="stgiles">St. Giles (urze escocesa)</option><option value="saintpierre">Saint-Pierre (verde-cobre de Genebra)</option><option value="westminster">Westminster (carmesim e ouro)</option></optgroup></select></label>
         <div class="zoom-ctl"><span>Tamanho do texto do app <strong id="cfgZoomV"></strong></span>
           <div class="zoom-btns"><button type="button" class="btn btn-sm" data-zoom="-1" aria-label="Diminuir o texto do app">A−</button>
@@ -3925,11 +3932,11 @@ const TEMAS = { light:{ prox:"dark", ic:"#i-moon", lb:"Noite", tt:"Modo noite (e
                 preto:{ prox:"oliveira", ic:"#i-leaf", lb:"Oliveira", tt:"Modo Oliveira (verde claro)", cor:"#000000" },
                 oliveira:{ prox:"ceu", ic:"#i-cloud", lb:"Céu", tt:"Modo Céu (azul claro)", cor:"#24603f" },
                 ceu:{ prox:"branco", ic:"#i-sun", lb:"Branco", tt:"Modo Branco (fundo branco)", cor:"#1f5f99" },
-                branco:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#ffffff" },
-                grotekerk:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#6e4614" },
-                grossmunster:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#34495f" },
-                stgiles:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#4a2f68" },
-                saintpierre:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#175955" },
+                branco:{ prox:"grotekerk", ic:"#i-sun", lb:"Grote Kerk", tt:"Modo Grote Kerk (âmbar e madeira)", cor:"#ffffff" },
+                grotekerk:{ prox:"grossmunster", ic:"#i-sun", lb:"Grossmünster", tt:"Modo Grossmünster (ardósia e arenito)", cor:"#6e4614" },
+                grossmunster:{ prox:"stgiles", ic:"#i-sun", lb:"St. Giles", tt:"Modo St. Giles (urze escocesa)", cor:"#34495f" },
+                stgiles:{ prox:"saintpierre", ic:"#i-sun", lb:"Saint-Pierre", tt:"Modo Saint-Pierre (verde-cobre de Genebra)", cor:"#4a2f68" },
+                saintpierre:{ prox:"westminster", ic:"#i-sun", lb:"Westminster", tt:"Modo Westminster (carmesim e ouro)", cor:"#175955" },
                 westminster:{ prox:"light", ic:"#i-sun", lb:"Dia", tt:"Modo dia (claro)", cor:"#6a1826" } };
 let THEME_CUR="light";
 function applyTheme(t){
@@ -3941,7 +3948,12 @@ function applyTheme(t){
   el.theme.setAttribute("aria-label", "Alternar para o " + T.tt.toLowerCase());
   el.theme.dataset.label = T.lb; el.theme.title = T.tt;
   try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", T.cor); }catch(e){}
+  try{ renderTemaGrids(); const cs=document.getElementById("cfgTheme"); if(cs) cs.value=t; }catch(e){}
 }
+const TEMA_OPS=[["light","Dia","#fbf7f0","#2b3a67"],["dark","Noite","#12172a","#2b3a67"],["preto","Preto","#000000","#1d1d26"],["oliveira","Oliveira","#eaf5ee","#2e7d57"],["ceu","Céu","#e8f2fb","#1f5f99"],["branco","Branco","#ffffff","#2b3a67"],
+  ["grotekerk","Grote Kerk","#f8f1e3","#8a5a1c"],["grossmunster","Grossmünster","#eef1f4","#3f5872"],["stgiles","St. Giles","#f2edf6","#5b3f7a"],["saintpierre","Saint-Pierre","#e7f3f1","#1f6f6b"],["westminster","Westminster","#f8eded","#7d1f2e"]];
+function renderTemaGrids(){ document.querySelectorAll("[data-temagrid]").forEach(g=>{ g.innerHTML=TEMA_OPS.map(([id,n,a,b])=>`<button type="button" class="tema-op${THEME_CUR===id?" on":""}" data-tema="${id}" aria-pressed="${THEME_CUR===id}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join(""); }); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-tema]"); if(!b) return; applyTheme(b.dataset.tema); store.set("theme",b.dataset.tema); });
 applyTheme(store.get("theme", "preto"));   // padrão para todos: tema Preto (quem já escolheu um tema continua com o seu)
 el.theme.addEventListener("click",()=>{ const t=(TEMAS[THEME_CUR]||TEMAS.light).prox; applyTheme(t); store.set("theme",t); });
 
@@ -8372,8 +8384,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.60.0";
+const APP_VERSION = "3.60.1";
 const CHANGELOG = [
+  { v:"3.60.1", d:"dezembro de 2026", items:["Cores do app agora aparecem como bolinhas para tocar no Meu perfil e em Leitura e aparência, incluindo as cinco igrejas da Reforma; o botão de tema no topo também passa por elas."] },
   { v:"3.60.0", d:"dezembro de 2026", items:["Cinco novas aparências inspiradas nas igrejas históricas da Reforma, em Configurações → Tema: Grote Kerk (âmbar e madeira), Grossmünster (ardósia e arenito), St. Giles (urze escocesa), Saint-Pierre (verde-cobre de Genebra) e Westminster (carmesim e ouro)."] },
   { v:"3.59.9", d:"dezembro de 2026", items:["Pensadores: o medalhão de todos os autores mostra só as iniciais, no mesmo padrão (Jonathan Edwards não aparece mais com o retrato)."] },
   { v:"3.59.8", d:"dezembro de 2026", items:["Pensadores: já estão prontas as frases de janeiro de 2027 (2 ideias e 1 frase de ânimo novas para cada autor), que aparecem no dia 1º."] },
