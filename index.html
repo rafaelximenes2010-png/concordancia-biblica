@@ -767,17 +767,27 @@ div.home-card.rdx{grid-template-columns:auto 1fr auto;gap:12px;padding:10px 12px
 .rdx-op{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .rdx-op small{font:500 12px/1.2 system-ui,-apple-system,sans-serif;opacity:.6;margin-left:auto}
 .rdx-op[aria-checked="true"]{background:rgba(224,176,74,.16)}
-.pen-hoje{background:linear-gradient(135deg,var(--hero-a,#22396a),var(--hero-b,#132447));color:#fff;border-radius:16px;padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(10,20,45,.2)}
-.pen-hoje .eyebrow{color:#f2c14e;margin:0 0 8px}
+.pen-hoje{background:radial-gradient(120% 70% at 10% 0%,rgba(255,226,160,.16),transparent 55%),linear-gradient(160deg,#1c5550,#14403c 55%,#0b2422);color:#fff;border-radius:16px;padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 8px 22px rgba(10,20,45,.2)}
+.pen-hoje .eyebrow{color:#d6a93e;margin:0 0 8px}
 .pen-hoje-top{display:flex;gap:12px;align-items:center}.pen-hoje h3{font-family:var(--font-text);font-size:21px;line-height:1.25;margin:0;color:#fff}
-.pen-hoje-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f2c14e;color:#13213a;font:800 16px/1 var(--font-ui)}
-.pen-hoje-by{margin:4px 0 0;color:#dbe3f3;font-size:13.5px}.pen-hoje-by small{color:#b9c5de}
-.pen-hoje-tx{margin:12px 0;color:#eef2fa;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pen-hoje-ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.2);color:#e2b85a;font:400 18px/1 var(--font-text);box-shadow:inset 0 0 0 2px rgba(214,169,62,.85)}
+.pen-hoje-by{margin:4px 0 0;color:#f4ead2;font:italic 14.5px/1.3 var(--font-text)}.pen-hoje-by small{color:#cdbf9f}
+.pen-hoje-tx{margin:12px 0;color:#f4ead2;font-family:var(--font-text);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pen-hoje .btn:not(.btn-primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
 .pen-hoje .btn-primary{background:#f2c14e!important;color:#13213a!important;border-color:#f2c14e!important}
 .pen-hoje-old{margin-top:10px}.pen-hoje-old summary{cursor:pointer;color:#f2c14e;font-weight:700;font-size:13.5px}
 .pen-hoje-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.15);background:none;color:#fff;padding:9px 2px;cursor:pointer;font:inherit}.pen-hoje-row small{color:#b9c5de}
-.pen-fr{margin:10px 0;padding:10px 12px;border-left:3px solid var(--gold,#e0b04a);background:rgba(224,176,74,.08);border-radius:0 10px 10px 0}.pen-fr b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.pen-fr p{margin:.5em 0;font-style:italic;line-height:1.45}.pen-fr-go{display:block;margin-top:6px;font-style:normal}
+/* Identidade visual dos Pensadores: fundo escuro (esmeralda, sépia ou vinho), serifa creme e detalhes dourados */
+.pen-q-fil{--pq1:#1c5550;--pq2:#14403c;--pq3:#0b2422}.pen-q-psi{--pq1:#4a3218;--pq2:#33220f;--pq3:#170f09}.pen-q-pol{--pq1:#4f2129;--pq2:#38171d;--pq3:#1a0d10}
+.pen-fr{margin:12px 0}.pen-fr > b{display:block;font:700 11px/1.2 var(--font-ui,system-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text,#a77a26);margin:0 0 8px}
+.pen-q{position:relative;margin:0 0 10px;padding:30px 18px 14px 22px;border-radius:14px;color:#f4ead2;background:radial-gradient(120% 80% at 15% 0%,rgba(255,226,160,.16),transparent 55%),linear-gradient(160deg,var(--pq1),var(--pq2) 55%,var(--pq3));box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.pen-q::before{content:"“";position:absolute;left:16px;top:-2px;font:700 54px/1 var(--font-text);color:#d6a93e}
+.pen-q blockquote{margin:0;padding-left:14px;border-left:3px solid #d6a93e;font:400 19px/1.35 var(--font-text);color:#f4ead2}
+.pen-q figcaption{margin:12px 0 0 14px;font:italic 400 15.5px/1.3 var(--font-text);color:#f4ead2;display:flex;align-items:center;gap:10px}
+.pen-q figcaption::before{content:"";width:26px;height:2px;background:#d6a93e;flex:none}
+.pen-q .pen-fr-go{display:inline-flex;margin:12px 0 0 14px;background:transparent;color:#f0cf7d;border:1px solid rgba(214,169,62,.7)}
+.st-thumb.pen-mono{background:radial-gradient(circle at 30% 20%,rgba(255,226,160,.22),transparent 60%),linear-gradient(160deg,var(--pq1),var(--pq3));color:#e2b85a;font:400 19px/1 var(--font-text);letter-spacing:.04em;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(214,169,62,.8),inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(214,169,62,.35)}
+.vc-th.vc-pen span{display:grid;place-items:center;height:100%;background:linear-gradient(160deg,#1c5550,#0b2422);color:#d6a93e;font:700 30px/1 var(--font-text);border-radius:8px}
 .rdx-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(145deg,#e0533f,#8a1f4a)}
 .rdx-sel.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-sel.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-sel.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}.rdx-op.rdx-v2 .rdx-dot{background:linear-gradient(145deg,#3b7dd8,#1d2f6b)}.rdx-op.rdx-v3 .rdx-dot{background:linear-gradient(145deg,#2f9e6e,#14503f)}.rdx-op.rdx-v4 .rdx-dot{background:linear-gradient(145deg,#e0a526,#8a4a14)}
 .rdx-live{min-width:0}.rdx-livetxt{white-space:nowrap}.rdx-sub{min-width:0}
@@ -5408,7 +5418,67 @@ const VerseCard = {
   SIZES: { story:[1080,1920], feed:[1080,1350] },
   art(){ return this._img || (this._img = new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src="icons/farol-card.jpg"; })); },
   wrap(ctx, text, maxW){ const out=[]; let line=""; for(const w of text.split(/\s+/)){ const t=line?line+" "+w:w; if(ctx.measureText(t).width>maxW && line){ out.push(line); line=w; } else line=t; } if(line) out.push(line); return out; },
+  /* ---------- Cartão do pensador (identidade editorial): fundo escuro com luz de janela ou foto,
+     citação em serifa creme, aspas e filete dourados, autor em itálico e assinatura do SOLA ---------- */
+  PEN_PAL: { fil:["#0b2422","#14403c","#1c5550"], psi:["#170f09","#33220f","#4a3218"], pol:["#1a0d10","#38171d","#4f2129"] },
+  async drawPen(o, fmt){
+    const [W,H]=this.SIZES[fmt]; const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
+    const pal=this.PEN_PAL[o.pen.cat]||this.PEN_PAL.fil, deep=pal[0], GOLD="#d6a93e", CREAM="#f4ead2", m=Math.round(W*0.09);
+    const serif='"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif';
+    const bg=this.bg||{kind:"luz"}, nome=String(o.ref||"").trim();
+    if((bg.kind==="foto"||bg.kind==="lugar") && this.photo){ const im=this.photo, sc=Math.max(W/im.width,H*0.78/im.height);
+      ctx.fillStyle=deep; ctx.fillRect(0,0,W,H); ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,im.height*sc); }
+    else if(bg.kind==="gen"){ CardArt.pinta(ctx,W,H,bg); }
+    else this.penLuz(ctx,W,H,pal,nome);
+    /* véu: a parte de baixo vira a cor do pensador para o texto respirar */
+    const v=ctx.createLinearGradient(0,H*0.30,0,H*0.66); v.addColorStop(0,deep+"00"); v.addColorStop(.55,deep+"d9"); v.addColorStop(1,deep); ctx.fillStyle=v; ctx.fillRect(0,H*0.30,W,H*0.70);
+    ctx.fillStyle=deep; ctx.fillRect(0,H*0.66,W,H*0.34);
+    /* citação com as últimas palavras em negrito */
+    const words=String(o.text).replace(/[“”"]/g,"").replace(/\s+/g," ").trim().split(" "), nb=words.length>=8?Math.min(3,Math.ceil(words.length/5)):0;
+    const toks=words.map((w,i)=>({ w, b:i>=words.length-nb }));
+    const tw=W-2*m-Math.round(W*0.03), bottom=Math.round(H*(fmt==="story"?0.86:0.86)), topMin=Math.round(H*(fmt==="story"?0.50:0.40));
+    let fs, lines, lh, afs, block;
+    const font=(b,s)=>`${b?700:400} ${s}px ${serif}`;
+    for(fs=fmt==="story"?78:66; fs>=26; fs-=2){ lh=fs*1.2; afs=Math.round(fs*0.58); lines=[]; let L=[], w0=0; ctx.font=font(false,fs); const sp=ctx.measureText(" ").width;
+      for(const t of toks){ ctx.font=font(t.b,fs); const ww=ctx.measureText(t.w).width; if(L.length && w0+sp+ww>tw){ lines.push(L); L=[]; w0=0; } t.ww=ww; w0+=(L.length?sp:0)+ww; L.push({...t}); }
+      if(L.length) lines.push(L); block=fs*1.05+lines.length*lh+afs*2.6+(o.src?afs*2:0); if(bottom-block>=topMin) break; }
+    const qx=m+Math.round(W*0.03); let y=bottom-block;
+    ctx.fillStyle=GOLD; ctx.font=`700 ${Math.round(fs*1.7)}px ${serif}`; ctx.textBaseline="alphabetic"; ctx.fillText("“",qx-fs*0.08,y+fs*1.15); y+=fs*1.05;
+    ctx.fillRect(m,y+fs*0.12,Math.max(3,Math.round(W*0.004)),lines.length*lh);
+    ctx.fillStyle=CREAM; ctx.shadowColor="rgba(0,0,0,.35)"; ctx.shadowBlur=10; let endX=qx, endY=y;
+    lines.forEach((L,i)=>{ let x=qx; const by=y+fs+i*lh; ctx.font=font(false,fs); const sp=ctx.measureText(" ").width;
+      L.forEach((t,k)=>{ ctx.font=font(t.b,fs); ctx.fillText(t.w,x,by); x+=t.ww+(k<L.length-1?sp:0); }); endX=x; endY=by; });
+    ctx.shadowBlur=0; ctx.fillStyle=GOLD; ctx.font=`700 ${Math.round(fs*1.5)}px ${serif}`;
+    ctx.fillText("”",Math.min(endX+fs*0.12,W-m*0.55-fs*0.5),endY+fs*0.55);
+    y+=lines.length*lh+afs*1.9;
+    ctx.fillRect(qx-W*0.005,y-afs*0.32,W*0.07,Math.max(2,Math.round(W*0.0025)));
+    ctx.fillStyle=CREAM; ctx.font=`italic 400 ${afs}px ${serif}`; ctx.fillText(nome,qx+W*0.09,y);
+    if(o.src){ ctx.font=`400 ${Math.round(afs*0.72)}px ${serif}`; ctx.fillStyle="rgba(244,234,210,.78)"; ctx.fillText(o.src,qx+W*0.09,y+afs*1.4); }
+    const sg=Math.round(W*0.03); ctx.font=`400 ${sg}px ${serif}`; ctx.fillStyle="rgba(244,234,210,.92)";
+    ctx.fillText("SOLA | Bíblia & Teologia",m,H-Math.round(H*0.045));
+    ctx.textAlign="right"; ctx.fillStyle=GOLD; ctx.font=`400 ${Math.round(sg*0.8)}px ${serif}`; ctx.fillText("solabiblia.net.br",W-m,H-Math.round(H*0.045)); ctx.textAlign="left";
+    if(bg.kind==="lugar" && bg.cred){ const cf=Math.round(W*0.016); ctx.font=`500 ${cf}px ${serif}`; ctx.fillStyle="rgba(244,234,210,.6)"; let c=bg.cred; while(ctx.measureText(c).width>W-2*m && c.length>12) c=c.slice(0,-2); ctx.fillText(c,m,H-Math.round(H*0.018)); }
+    this.lastFit={ fs, lines:lines.length, fits: bottom-block>=topMin, bg:"pen:"+bg.kind };
+    return new Promise(ok=>cv.toBlob(ok,"image/jpeg",0.92));
+  },
+  /* fundo clássico: luz de janela entrando num ambiente escuro, poeira dourada e medalhão com as iniciais */
+  penLuz(ctx,W,H,pal,nome){
+    const r=CardArt.rng(CardArt.hash("pen:"+nome)), g=ctx.createLinearGradient(0,0,W*.4,H); g.addColorStop(0,pal[2]); g.addColorStop(.55,pal[1]); g.addColorStop(1,pal[0]); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    const wx=W*(.1+r()*.12), wy=H*.06, ww=W*.17, wh=H*.17;
+    ctx.save(); ctx.fillStyle="rgba(255,236,190,.55)"; ctx.shadowColor="rgba(255,220,150,.9)"; ctx.shadowBlur=W*.06; ctx.beginPath(); ctx.moveTo(wx,wy+wh); ctx.lineTo(wx,wy+ww/2); ctx.arc(wx+ww/2,wy+ww/2,ww/2,Math.PI,0); ctx.lineTo(wx+ww,wy+wh); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle="rgba(60,40,20,.35)"; ctx.lineWidth=W*.004; for(let i=1;i<3;i++){ ctx.beginPath(); ctx.moveTo(wx+ww*i/3,wy+ww*.15); ctx.lineTo(wx+ww*i/3,wy+wh); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(wx,wy+wh*.62); ctx.lineTo(wx+ww,wy+wh*.62); ctx.stroke();
+    ctx.save(); ctx.globalCompositeOperation="lighter"; const fx=wx+ww/2, fy=wy+wh*.6;
+    for(let i=0;i<5;i++){ const a=.55+i*.09, L=H*.9, s=.035+r()*.03; const gr=ctx.createLinearGradient(fx,fy,fx+Math.cos(a)*L,fy+Math.sin(a)*L); gr.addColorStop(0,"rgba(255,226,160,.16)"); gr.addColorStop(1,"rgba(255,226,160,0)"); ctx.fillStyle=gr;
+      ctx.beginPath(); ctx.moveTo(fx-ww*.3,fy); ctx.lineTo(fx+Math.cos(a-s)*L,fy+Math.sin(a-s)*L); ctx.lineTo(fx+Math.cos(a+s)*L,fy+Math.sin(a+s)*L); ctx.lineTo(fx+ww*.3,fy); ctx.fill(); }
+    for(let i=0;i<220;i++){ const t=r(), a=.55+r()*.4, d=H*.85*Math.pow(t,.8); const x=fx+Math.cos(a)*d+(r()-.5)*W*.12, y=fy+Math.sin(a)*d; ctx.fillStyle=`rgba(255,225,160,${.15+r()*.5})`; ctx.beginPath(); ctx.arc(x,y,W*(.0008+r()*.0022),0,7); ctx.fill(); }
+    ctx.restore();
+    const ini=nome.replace(/^(D\.|St\.|São|Santo|Sto\.)\s+/,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]); const mono=(ini.length>1?ini[0]+ini[ini.length-1]:ini[0]||"S");
+    const cx=W*.6, cy=H*.27, R=W*.2; ctx.save(); const rg=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.1); rg.addColorStop(0,"rgba(0,0,0,.05)"); rg.addColorStop(1,"rgba(0,0,0,.35)"); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill();
+    ctx.strokeStyle="rgba(214,169,62,.85)"; ctx.lineWidth=W*.005; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.lineWidth=W*.0018; ctx.beginPath(); ctx.arc(cx,cy,R*.9,0,7); ctx.stroke();
+    ctx.fillStyle="rgba(214,169,62,.95)"; ctx.font=`400 ${Math.round(R*.78)}px "Iowan Old Style",Palatino,Georgia,serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(mono,cx,cy+R*.04); ctx.restore(); ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  },
   async draw(o, fmt){
+    if(o&&o.pen) return this.drawPen(o,fmt);
     const [W,H]=this.SIZES[fmt]; const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
     const bg=this.bg||{kind:"farol"}, m=Math.round(W*0.05);
     let bx=m, bw=W-2*m, top, maxBottom, lhLeft=Infinity, center=false;
@@ -5442,7 +5512,7 @@ const VerseCard = {
   bg: (b=>b&&b.kind!=="foto"&&b.kind!=="lugar"?b:{kind:"farol"})(store.get("cardBg",null)), photo:null, tab:null,
   paintPicker(){
     const col=CardArt.colecao(), m=CardArt.mes(); if(!this.tab) this.tab = this.bg.kind==="gen" ? this.bg.tema : this.bg.kind==="foto" ? "foto" : this.bg.kind==="lugar" ? "lugares" : "lugares";
-    const tabs=[["lugares","🌍 Lugares"],["faroisr","🌊 Faróis reais"],["mes","✨ Este mês"],...CA_THEMES.map(t=>[t.id,t.t]),["foto","📷 Sua foto"]];
+    const tabs=[...(this.cur&&this.cur.pen?[["pen","🕯️ Clássico"]]:[]),["lugares","🌍 Lugares"],["faroisr","🌊 Faróis reais"],["mes","✨ Este mês"],...CA_THEMES.map(t=>[t.id,t.t]),["foto","📷 Sua foto"]];
     $("#vcTabs").innerHTML=tabs.map(([k,l])=>`<button type="button" class="vc-tab${k===this.tab?" on":""}" data-vctab="${k}">${l}</button>`).join("");
     const same=b=>this.bg.kind==="gen" && b.seed===this.bg.seed && b.tema===this.bg.tema;
     let strip="";
@@ -5452,12 +5522,13 @@ const VerseCard = {
     else if(this.tab==="faroisr"){ const L=Farois.cache; strip = !L ? `<p class="vc-mes" style="align-self:center">Buscando faróis famosos…</p>` : !L.length ? `<p class="vc-mes" style="align-self:center">Sem conexão para buscar os faróis agora. Tente de novo mais tarde.</p>`
       : L.map((x,i)=>`<button type="button" class="vc-th${this.bg.kind==="lugar"&&this.bg.url===x.url?" on":""}" data-vcfr="${i}" aria-label="${esc(x.nome)}"><img src="${esc(x.thumb)}" alt="" loading="lazy" crossorigin="anonymous"><small>${esc(x.nome)}</small></button>`).join("");
       if(!L) Farois.load().then(()=>{ if(this.tab==="faroisr") this.paintPicker(); }); }
+    else if(this.tab==="pen") strip=`<button type="button" class="vc-th vc-pen${this.bg.kind==="luz"?" on":""}" data-vcluz><span>“ ”</span><small>Luz de janela</small></button>`;
     else if(this.tab==="farol") strip=`<button type="button" class="vc-th${this.bg.kind==="farol"?" on":""}" data-vcfarol><img src="icons/farol-card.jpg" alt="Farol ao sol"><small>Ao sol</small></button>`;
     else if(this.tab==="foto") strip=`<button type="button" class="vc-th vc-up${this.bg.kind==="foto"?" on":""}" data-vcup>${this.photo?`<img src="${this.photoUrl}" alt="Sua foto">`:"<span>＋<br>Escolher foto</span>"}</button><p class="vc-mes" style="align-self:center">Use uma foto sua. Ela fica só neste aparelho e não é enviada a lugar nenhum.</p>`;
     else { const list = this.tab==="mes" ? col : col.filter(b=>b.tema===this.tab);
       strip=list.map((b,i)=>`<button type="button" class="vc-th${same(b)?" on":""}" data-vcgen="${col.indexOf(b)}" aria-label="${esc(CA_THEMES.find(t=>t.id===b.tema).t)} ${i+1}"><img src="${CardArt.thumb(b)}" alt=""><small>${esc(CA_THEMES.find(t=>t.id===b.tema).t)}</small></button>`).join(""); }
     $("#vcStrip").innerHTML=strip;
-    $("#vcMes").textContent = this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
+    $("#vcMes").textContent = this.tab==="pen" ? "Estilo clássico dos Pensadores. Para usar um retrato, toque em “📷 Sua foto”." : this.tab==="lugares" ? (Lugares.cache&&Lugares.cache.length?`${Lugares.cache.length} lugares reais desta semana · fotos premiadas do Wikimedia Commons · renova toda segunda`:"") : this.tab==="farol"||this.tab==="foto" ? "" : `Coleção de ${CardArt.mesNome(m)} · ${col.length} imagens originais do SOLA · renova todo mês`;
     const th=CA_THEMES.find(t=>t.id===this.tab);
     $("#vcVs").innerHTML = th ? `<span class="vc-lbl">Versículos sobre ${esc(th.t.toLowerCase())}:</span>`+caVersos(th).map(k=>{ const [b,c,v]=k.split("."); return `<button type="button" class="vc-v" data-vcv="${k}">${esc(BOOK[b].name)} ${c}:${v}</button>`; }).join("") : "";
   },
@@ -5473,7 +5544,7 @@ const VerseCard = {
     catch(e){ toast("Não foi possível montar a imagem. Conecte-se uma vez para baixar a arte do farol."); }
   },
   fileName(){ return `SOLA-${String(this.cur.ref).replace(/[^\wÀ-ú]+/g,"-")}-${this.fmt==="story"?"stories":"feed"}.jpg`; },
-  async open(o){ this.cur=o; const nt=document.querySelector("#cardDlg .vc-note"); if(nt) nt.textContent = o.t==="" ? "A frase e o autor vão na imagem, com a assinatura do SOLA." : "Só o texto bíblico selecionado vai na imagem. Suas anotações continuam privadas."; const d=$("#cardDlg"); if(!d.open) d.showModal(); this.paintPicker(); await this.render(); },
+  async open(o){ this.cur=o; if(o.pen){ this.tab="pen"; this.bg={kind:"luz"}; } else if(this.bg.kind==="luz"){ const b=store.get("cardBg",null); this.bg=b&&b.kind!=="foto"&&b.kind!=="lugar"?b:{kind:"farol"}; } const nt=document.querySelector("#cardDlg .vc-note"); if(nt) nt.textContent = o.t==="" ? "A frase e o autor vão na imagem, com a assinatura do SOLA." : "Só o texto bíblico selecionado vai na imagem. Suas anotações continuam privadas."; const d=$("#cardDlg"); if(!d.open) d.showModal(); this.paintPicker(); await this.render(); },
   download(){ if(!this.blob) return; const a=document.createElement("a"); a.href=URL.createObjectURL(this.blob); a.download=this.fileName(); document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); toast("Imagem salva. No Instagram ou Facebook, escolha-a na galeria."); },
   async share(){
     if(!this.blob) return; const f=new File([this.blob], this.fileName(), { type:"image/jpeg" });
@@ -5494,6 +5565,7 @@ $("#cardDlg").addEventListener("click",e=>{ const V=VerseCard;
     const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{ V.photo=im; V.bg={kind:"lugar",url:x.url,cred:x.cred}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui baixar essa foto. Tente outra."); im.src=x.url; return; }
   const lg=e.target.closest("[data-vclugar]"); if(lg){ const x=Lugares.cache[+lg.dataset.vclugar]; toast("Carregando a foto…",1500);
     const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{ V.photo=im; V.bg={kind:"lugar",url:x.url,cred:x.cred}; V.paintPicker(); V.render(); }; im.onerror=()=>toast("Não consegui baixar essa foto. Tente outra."); im.src=x.url; return; }
+  if(e.target.closest("[data-vcluz]")){ V.bg={kind:"luz"}; V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcfarol]")){ V.bg={kind:"farol"}; store.set("cardBg",V.bg); V.paintPicker(); return V.render(); }
   if(e.target.closest("[data-vcup]")){ if(V.photo && V.bg.kind!=="foto"){ V.bg={kind:"foto"}; V.paintPicker(); return V.render(); } return $("#vcFile").click(); }
   const v=e.target.closest("[data-vcv]"); if(v) return V.setVerse(v.dataset.vcv); });
@@ -8101,8 +8173,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.58.6";
+const APP_VERSION = "3.59.0";
 const CHANGELOG = [
+  { v:"3.59.0", d:"dezembro de 2026", items:["Pensadores com nova identidade visual: ideias do mês em cartões escuros com aspas e filete dourados, autor em itálico e iniciais em medalhão.","Postar ou baixar uma ideia de pensador gera a imagem no estilo clássico (luz de janela e medalhão) ou sobre um retrato seu, com a assinatura do SOLA."] },
   { v:"3.58.6", d:"dezembro de 2026", items:["Bíblia: ao sair e voltar, a leitura reabre exatamente onde você parou, no mesmo capítulo e no mesmo versículo (também depois de fechar o app)."] },
   { v:"3.58.5", d:"dezembro de 2026", items:["Encaminhar o devocional: vai um resumo curto com o link que abre o devocional completo no SOLA (o WhatsApp não corta mais o texto). “Copiar tudo” continua copiando o devocional inteiro."] },
   { v:"3.58.4", d:"dezembro de 2026", items:["Devocional: novo botão “Copiar tudo” (texto completo e imagem).","“Postar o devocional no Canal” voltou para Configurações e para a tela Enviar, sem precisar marcar nada."] },
@@ -9775,12 +9848,12 @@ function penCard(p, color){
   const nm=p.name.replace(/ \(política\)$/,"");
   const ini=nm.replace(/^(St\.|São|Santo)\s+/,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("")||nm[0];
   const q=iaQ(_t(p.cat==="pol"?"Quem foi {nome} e quais são suas principais ideias sobre política e sociedade, na perspectiva da fé reformada? Responda em português, com fontes.":p.cat==="psi"?"Quem foi {nome} e quais são suas principais ideias sobre psicologia, aconselhamento e saúde da alma, na perspectiva da fé reformada? Responda em português, com fontes.":"Quem foi {nome} e quais são suas principais ideias filosóficas e teológicas, na perspectiva da fé reformada? Responda em português, com fontes.",{nome:nm}));
-  return `<details class="st-row"><summary><span class="st-thumb" style="--c:${color||"#2b3a67"}" aria-hidden="true">${esc(ini)}</span>
+  return `<details class="st-row"><summary><span class="st-thumb pen-mono pen-q-${p.cat}" aria-hidden="true">${esc(ini)}</span>
     <span class="st-tx"><b>${esc(nm)}</b><small>${esc([p.years,p.area].filter(Boolean).join(" · "))}</small></span><span class="chev" aria-hidden="true">›</span></summary>
     <div class="st-body">
     <p class="pen-meta">${esc(p.where||"")} · ${authorBtn(nm, p.area, "Ver quem é")}</p>
     <p class="pen-idea">${esc(p.idea)}</p>
-    ${penFrases(p.name).length?`<div class="pen-fr"><b>Ideias do mês</b>${penFrases(p.name).map(f=>`<p>${esc(f)}<button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}">Postar ou baixar</button></p>`).join("")}</div>`:""}${p.works?`<p class="pen-works"><span>Obras:</span> ${esc(p.works)}</p>`:""}
+    ${penFrases(p.name).length?`<div class="pen-fr"><b>Ideias do mês</b>${penFrases(p.name).map(f=>`<figure class="pen-q pen-q-${p.cat}"><blockquote>${esc(f)}</blockquote><figcaption>${esc(nm)}</figcaption><button type="button" class="btn btn-sm pen-fr-go" data-penfr="${esc(f)}" data-penau="${esc(nm)}" data-pencat="${p.cat}">Postar ou baixar</button></figure>`).join("")}</div>`:""}
     ${p.works?`<p class="pen-works"><span>Obras:</span> ${esc(p.works)}</p>`:""}
     <div class="br-links">
       <a class="btn btn-sm btn-pplx" href="${esc("https://www.perplexity.ai/search?q="+encodeURIComponent(q))}" target="_blank" rel="noopener noreferrer">Perplexity ↗</a>
@@ -9790,7 +9863,7 @@ function penCard(p, color){
     </div></div></details>`;
 }
 $("#penQ").addEventListener("input",renderPensadores);
-$("#penList").addEventListener("click",e=>{ const b=e.target.closest(".pen-fr-go"); if(!b) return; e.preventDefault(); VerseCard.fmt="story"; VerseCard.tab="lugares"; VerseCard.open({ text:b.dataset.penfr, ref:b.dataset.penau, t:"" }); });
+$("#penList").addEventListener("click",e=>{ const b=e.target.closest(".pen-fr-go"); if(!b) return; e.preventDefault(); VerseCard.fmt="story"; VerseCard.open({ text:b.dataset.penfr, ref:b.dataset.penau, t:"", pen:{ cat:b.dataset.pencat||"fil" } }); });
 $("#penChips").addEventListener("click",e=>{ const b=e.target.closest("[data-pc]"); if(b){ penCat=b.dataset.pc; renderPensadores(); } });
 
 /* =====================================================================
