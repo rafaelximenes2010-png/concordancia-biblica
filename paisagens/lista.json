@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-30",
+ "gerado": "2026-12-07",
  "temas": {
   "pastor": {
    "nome": "Pastagens com ovelhas",
@@ -220,7 +220,7 @@
     },
     {
      "arq": "rio-1.jpg",
-     "cred": "Rio e fonte · Foto: Wilfredor · CC BY-SA 4.0 · Wikimedia Commons",
+     "cred": "Rio e fonte · Foto: Wilfredo Rodríguez (Wilfredor) · CC BY-SA 4.0 · Wikimedia Commons",
      "fonte": "https://commons.wikimedia.org/wiki/File%3AMontmorency_waterfall%2C_Qu%C3%A9bec%2C_Qu%C3%A9bec.jpg"
     },
     {
@@ -605,13 +605,13 @@
    "fotos": [
     {
      "arq": "mar_n-0.jpg",
-     "cred": "Mar ao anoitecer · Foto: Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons",
-     "fonte": "https://commons.wikimedia.org/wiki/File%3ABabia_G%C3%B3ra%2C_20230304_0651_3162.jpg"
+     "cred": "Mar ao anoitecer · Foto: Milan Bališin · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3AVihorlat_%28v_zime%29_046.jpg"
     },
     {
      "arq": "mar_n-1.jpg",
-     "cred": "Mar ao anoitecer · Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
-     "fonte": "https://commons.wikimedia.org/wiki/File%3ARapanui_Rock_during_sunset%2C_Sumner%2C_Christchurch%2C_New_Zealand.jpg"
+     "cred": "Mar ao anoitecer · Foto: Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ASunset%2C_Kuta%2C_Bali%2C_Indonesia%2C_20220825_1755_0879.jpg"
     },
     {
      "arq": "mar_n-2.jpg",
@@ -620,8 +620,8 @@
     },
     {
      "arq": "mar_n-3.jpg",
-     "cred": "Mar ao anoitecer · Foto: Milan Bališin · CC BY-SA 4.0 · Wikimedia Commons",
-     "fonte": "https://commons.wikimedia.org/wiki/File%3AVihorlat_%28v_zime%29_046.jpg"
+     "cred": "Mar ao anoitecer · Foto: Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons",
+     "fonte": "https://commons.wikimedia.org/wiki/File%3ABabia_G%C3%B3ra%2C_20230304_0651_3162.jpg"
     }
    ]
   },
