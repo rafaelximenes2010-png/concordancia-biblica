@@ -32,17 +32,44 @@
              { "label": "Romanos 8 na Bíblia do SOLA", "url": "bib:ROM.8" } ] }
 ```
 - `id` deve ser único, em letras minúsculas e com hífens.
-- `body` tem de 280 a 380 palavras: uma introdução, 3 ou 4 seções `## ` e um fechamento prático.
+- `body`: a extensão e a estrutura variam conforme o tema (ver "Diversidade literária" abaixo). Subtítulos usam `## ` e são opcionais. O validador aceita de 100 a 5.000 palavras.
 - `links`: um link externo (site oficial do autor ou ministério, CCEL só para obras em domínio público, ou uma busca do Google) e uma passagem bíblica `bib:LIVRO.CAP`, com os códigos usados no app (GEN, PSA, ROM, 1CO…). Para documentos do app, use `doc:heidelberg`, `doc:calcedonia` e similares.
-- `min` = palavras ÷ 170, arredondado, no mínimo 2.
+- `min` = palavras ÷ 170, arredondado, no mínimo 1.
 
 ## Regras de conteúdo
-1. **Português do Brasil**, tom pastoral, claro e caloroso.
+1. **Português do Brasil**, com tom que varia conforme o texto (ver "Diversidade literária"), sempre claro e pastoral no cuidado com o leitor.
 2. **Textos originais do SOLA.** Nunca copiar nem traduzir artigos protegidos. Apresentar as ideias do autor com palavras próprias. Citações diretas só de obras em domínio público, com no máximo uma frase curta.
-3. **Precisão.** Só citar obras, datas e fatos de que se tenha certeza. Na dúvida, falar do tema do autor sem citar um título.
+3. **Precisão.** Só citar obras, datas e fatos de que se tenha certeza. Na dúvida, falar do tema do autor sem citar um título. Nunca atribuir a um pensador uma frase ou texto escrito pelo SOLA: deixar claro o que é citação (só domínio público), tradução, paráfrase, síntese ou comentário editorial do SOLA.
 4. **Variedade.** Não repetir no mesmo tema uma obra já usada. Alternar autores contemporâneos (Piper, Tripp, Packer, Keller, Sproul, DeYoung, Ferguson, Reeves, Ortlund, Horton, Augustus Nicodemus, Hernandes Dias Lopes, Franklin Ferreira e outros), clássicos em domínio público (Calvino, Lutero, Agostinho, puritanos, Spurgeon, Ryle, Edwards, Bavinck, Kuyper) e, com leitura reformada crítica, vozes fora da tradição, como Jordan Peterson e C. S. Lewis.
 5. **Fidelidade confessional:** de acordo com os Padrões de Westminster, as Três Formas de Unidade e a Confissão Batista de 1689, respeitando as diferenças entre elas.
 6. Validar antes de publicar: `python3 tools/validar-artigos.py`.
+
+## Diversidade literária, extensão e humanização
+A unidade do SOLA está na verdade proclamada, não na uniformidade da escrita. O SOLA deve ter a riqueza literária de uma biblioteca, e não a previsibilidade de uma linha de produção. Vale para artigos, estudos bíblicos, textos de pensadores e devocionais.
+
+**1. Extensão.** Não há tamanho uniforme: cada assunto determina a extensão necessária. Não prolongar artificialmente um texto breve nem cortar uma reflexão que pede profundidade. Referências flexíveis (nunca metas):
+
+| Formato | Extensão sugerida |
+|---|---|
+| Breve meditação | 100–250 palavras |
+| Reflexão contemplativa | 250–600 palavras |
+| Devocional | 150–900 palavras |
+| Texto de pensador cristão | variável |
+| Artigo teológico | 600–2.500 palavras |
+| Ensaio teológico e filosófico | 1.500–4.000 palavras |
+| Estudo bíblico aprofundado | 800–5.000 palavras |
+
+Em cada lote mensal ou semanal, alternar extensões: reflexões breves e densas, textos curtos de impacto, artigos intermediários, ensaios aprofundados, estudos expositivos e doutrinários, reflexões filosóficas e existenciais, textos históricos, apologéticos e confessionais.
+
+**2. Estrutura.** Evitar que todos os textos tenham a mesma arquitetura. Uns começam por uma passagem bíblica; outros por uma inquietação humana, uma pergunta teológica, uma narrativa histórica, uma cena do cotidiano ou uma citação de domínio público. Alternar prosa contínua, ensaio argumentativo, meditação contemplativa, exposição bíblica, narrativa histórica, reflexão na primeira pessoa do plural, textos com ou sem subtítulos e textos construídos em torno de uma única verdade. Introdução, seções, aplicação prática, conclusão e oração não são obrigatórias em todos.
+
+**3. Humanidade.** Cada texto deve soar como fruto de reflexão genuína diante das Escrituras e da condição humana. Variar a atmosfera: reverência, assombro, consolo, melancolia, esperança, confrontação, solenidade, contemplação, inquietação intelectual, alegria. Alternar frases breves e contundentes com frases mais longas e meditativas. Nem todo texto precisa dar respostas: alguns devem deixar o leitor diante do mistério e da grandeza de Deus. Nunca inventar experiências pessoais, testemunhos ou memórias para simular humanidade.
+
+**4. Voz dos pensadores.** Preservar as particularidades de cada autor (época, estilo, vocabulário, tradição, ênfase): Agostinho não soa como Calvino, nem Edwards como Spurgeon, Bavinck, Kuyper ou C. S. Lewis. Distinguir claramente citação, tradução, adaptação, paráfrase e comentário do SOLA. Nunca atribuir ao pensador um texto produzido pelo SOLA. As frases dos Pensadores (ideias do mês e ânimo) são sínteses do SOLA e aparecem identificadas assim no app e nas imagens.
+
+**5. Sem fórmulas.** Evitar aberturas e fechamentos repetidos, conclusões previsíveis, excesso de tópicos, perguntas retóricas em série, frases motivacionais genéricas e o mesmo esqueleto em textos vizinhos. Antes de publicar um lote, reler os textos lado a lado e mudar os que se parecem demais.
+
+**6. Alcance.** Vale para os conteúdos novos e para a revisão do acervo, sempre respeitando a integridade das obras originais e das referências bibliográficas.
 
 ## Pronúncia na voz
 Nomes estrangeiros são reescritos só no áudio pela lista `PRONUNCIA` em `index.html` (por exemplo, John Piper vira "Djón Páiper"). Ao incluir um autor novo com nome estrangeiro, acrescente a forma falada a essa lista.
@@ -60,6 +87,6 @@ Apresentar a ética sexual e a defesa da vida segundo a fé reformada histórica
 ## Pensadores · artigo do dia (tema 23)
 - **Um artigo por dia**, cada dia de um pensador diferente, em destaque no topo de **Estudos › Pensadores** (o app mostra o do dia; os anteriores ficam em "Dias anteriores"). Cada item tem `t: 23`, `mes: "AAAA-MM"` e `dia: "AAAA-MM-DD"`.
 - **Temas:** sentido da vida, ânimo, fé, família, paz, eternidade, esperança, propósito, descanso, consolo e afins.
-- **Sempre à luz de Filipenses 4:8:** "tudo o que é verdadeiro, tudo o que é respeitável, tudo o que é justo, tudo o que é puro, tudo o que é amável, tudo o que é de boa fama… seja isso o que ocupe o vosso pensamento". O texto aponta para o que é verdadeiro e belo em Deus e termina com um passo prático para o dia.
+- **Sempre à luz de Filipenses 4:8:** "tudo o que é verdadeiro, tudo o que é respeitável, tudo o que é justo, tudo o que é puro, tudo o que é amável, tudo o que é de boa fama… seja isso o que ocupe o vosso pensamento". O texto aponta para o que é verdadeiro e belo em Deus. Pode terminar com um passo prático para o dia, uma pergunta para levar, uma oração ou simplesmente uma verdade para contemplar, variando de um dia para o outro.
 - **Pensadores:** de preferência os da lista de Pensadores do app (Edwards, Kuyper, Bavinck, Schaeffer, Keller, Sproul, Lloyd-Jones, Welch, Powlison, Tripp, Calvino…) e outros autores reformados. Não repetir o mesmo autor em menos de 7 dias.
-- Mesmo formato e regras de conteúdo dos demais artigos (280 a 380 palavras, textos originais do SOLA, um link externo e uma passagem `bib:`). Publicar os artigos da semana seguinte até a quinta-feira anterior.
+- Mesmas regras de conteúdo dos demais artigos (textos originais do SOLA, extensão e estrutura variadas conforme "Diversidade literária", um link externo e uma passagem `bib:`). Na semana, alternar meditações breves, reflexões médias e pelo menos um texto mais longo, e respeitar a voz própria de cada pensador. Publicar os artigos da semana seguinte até a quinta-feira anterior.
