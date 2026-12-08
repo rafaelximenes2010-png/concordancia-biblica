@@ -8402,8 +8402,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.61.2";
+const APP_VERSION = "3.61.3";
 const CHANGELOG = [
+  { v:"3.61.3", d:"dezembro de 2026", items:["Devocionais de 9 a 31 de dezembro reescritos: cada dia traz, dentro do próprio texto, a história real de um personagem marcante da fé (Händel, Lutero, Tyndale, Bach, Eric Liddell, Atanásio, Bunyan e outros), e “A história por trás do texto” ganhou mais contexto e o sentido de uma palavra em hebraico ou grego.","O áudio do devocional agora lê exatamente o que aparece na tela."] },
   { v:"3.61.2", d:"dezembro de 2026", items:["Nova diretriz editorial: artigos, estudos, textos de pensadores e devocionais passam a variar em extensão, estrutura e tom, com a unidade na verdade proclamada e não na uniformidade da escrita.","Pensadores: as ideias do mês e as frases de ânimo agora aparecem identificadas como síntese do SOLA, também na imagem para postar."] },
   { v:"3.61.1", d:"dezembro de 2026", items:["Estudos: a barra de abas fica parada ao trocar de tela (só o conteúdo desliza).","Artigo do dia: iniciais do autor corrigidas (ex.: CS para Charles H. Spurgeon)."] },
   { v:"3.61.0", d:"dezembro de 2026", items:["Artigos: sempre um artigo em destaque no topo, trocando a cada dia.","Estudos: barra de abas redesenhada, com botões arredondados e a aba atual destacada na cor do tema, com filete dourado."] },
@@ -10306,7 +10307,12 @@ function speakTextFor(kind){
   if(dv) parts.push(dv.title+".");
   parts.push(falaRefs(ps.label)+".");
   parts.push(ps.text);
-  if(dv){ parts.push("Em poucas palavras. "+dv.reflection); (dv.story||[]).forEach(t=>parts.push(t)); if(dv.close) parts.push("Para pensar. "+dv.close); parts.push("Aplicação prática. "+dv.application); parts.push("Para terminar, que tal ouvir um louvor sobre este tema?"); }
+  if(dv && dv.texto?.length){   /* lê na mesma ordem do que aparece na tela */
+    if(dv.reflection) parts.push(dv.reflection);
+    if(dv.story?.length){ parts.push("A história por trás do texto."); dv.story.forEach(t=>parts.push(t)); }
+    parts.push("Para o seu dia."); dv.texto.forEach(t=>parts.push(String(t).replace(/\*/g,"")));
+    parts.push("Para terminar, que tal ouvir um louvor sobre este tema?"); }
+  else if(dv){ parts.push("Em poucas palavras. "+dv.reflection); (dv.story||[]).forEach(t=>parts.push(t)); if(dv.close) parts.push("Para pensar. "+dv.close); parts.push("Aplicação prática. "+dv.application); parts.push("Para terminar, que tal ouvir um louvor sobre este tema?"); }
   // divide em frases curtas (o iPhone corta textos longos)
   return parts.flatMap(t=>t.match(/[^.!?…]+[.!?…”"]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean);
 }
