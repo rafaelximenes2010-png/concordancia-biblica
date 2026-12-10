@@ -8326,8 +8326,12 @@ const DA = { doc:null, i:0, el:null, playing:false, loading:false, urls:{},
     const p=(async()=>{ const text=await this.text(d,i); const voice=store.get("ttsVoiceNat","pt-BR-MacerioMultilingualNeural");
       const ck="/__doc/"+encodeURIComponent(d.id+":"+i+":"+voice+":"+Tr.key(text)); const cache=await caches.open("sola-audio-v1").catch(()=>null);
       let blob=null; const hit=cache && await cache.match(ck); if(hit) blob=await hit.blob();
-      if(!blob){ const r=await fetch(TR_PROXY.replace(/\/$/,"")+"/tts",{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text, voice, dev:store.get("devId","") }) });
-        if(!r.ok) throw new Error("tts "+r.status); blob=await r.blob(); try{ cache && await cache.put(ck,new Response(blob,{ headers:{ "Content-Type":"audio/mpeg" } })); }catch(e){} }
+      if(!blob){ let r=null;
+        for(let t=0;t<2;t++){   // uma nova tentativa em falha de rede ou do servidor (não em limite de uso)
+          try{ r=await fetch(TR_PROXY.replace(/\/$/,"")+"/tts",{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text, voice, dev:store.get("devId","") }) }); }catch(err){ r=null; }
+          if(r && (r.ok || r.status===429 || r.status===400)) break; if(t===0) await new Promise(ok=>setTimeout(ok,1200)); }
+        if(!r || !r.ok){ let m=""; try{ const j=await r.json(); m=(j && j.message)||(j && j.error==="quota"?"A cota de vozes naturais do SOLA acabou por agora.":""); }catch(_){} const er=new Error("tts "+(r?r.status:0)); er.msg=m; throw er; }
+        blob=await r.blob(); try{ cache && await cache.put(ck,new Response(blob,{ headers:{ "Content-Type":"audio/mpeg" } })); }catch(e){} }
       return URL.createObjectURL(blob); })();
     this.urls[k]=p; p.catch(()=>{ delete this.urls[k]; }); return p; },
   player(){ if(this.el) return this.el; const a=document.createElement("audio"); a.setAttribute("playsinline",""); a.setAttribute("x-webkit-airplay","allow"); a.style.display="none"; document.body.appendChild(a);
@@ -8365,10 +8369,11 @@ const DA = { doc:null, i:0, el:null, playing:false, loading:false, urls:{},
       if(i+1<d.items.length) this.url(d,i+1).catch(()=>{}); }
     catch(e){ this.loading=false; if(e && (e.name==="AbortError" || e.name==="NotAllowedError")){ this.playing=!(this.el&&this.el.paused); daPaint(); return; }   // pausa durante o início não é erro
       if(d.kind!=="hino" && !(e && e.message==="tr") && "speechSynthesis" in window){   // sem a voz natural (cota, internet, servidor): lê com a voz do aparelho
-        try{ const tx=await this.text(d,i); if(this.i!==i || this.doc!==d) return; this.playing=false; daPaint();
-          toast("Voz natural indisponível agora; lendo com a voz do aparelho.",3500);
-          Speak.kind="doc"; Speak.parts=(tx.match(/[^.!?…]+[.!?…”"]*\s*/g)||[tx]).map(x=>x.trim()).filter(Boolean); Speak.i=0; Speak.on=true; speakNext(); return; }catch(_){} }
-      this.playing=false; daPaint(); toast(e && e.message==="tr" ? "A tradução deste trecho não ficou pronta. Toque em ▶ de novo em instantes." : "Não foi possível carregar a voz agora. Verifique a internet.",3500); } },
+        try{ const tx=await this.text(d,i); if(this.i!==i || this.doc!==d) return; this.playing=false; this.doc=null;
+          toast((e && e.msg ? e.msg+" " : "Voz natural indisponível agora; ")+"Lendo com a voz do aparelho.",4500);
+          try{ speechSynthesis.cancel(); }catch(_){} Speak.tok=(Speak.tok||0)+1; Speak.paused=false;
+          Speak.kind=(d.kind==="devo"||d.kind==="votd")?d.kind:"doc"; Speak.docId=d.id; Speak.parts=(tx.match(/[^.!?…]+[.!?…”"]*\s*/g)||[tx]).map(x=>x.trim()).filter(Boolean); Speak.i=0; Speak.on=true; speakNext(); return; }catch(_){} }
+      this.playing=false; daPaint(); toast(e && e.msg ? e.msg : e && e.message==="tr" ? "A tradução deste trecho não ficou pronta. Toque em ▶ de novo em instantes." : "Não foi possível carregar a voz agora. Verifique a internet.",3500); } },
   toggle(){ const a=this.player(); if(this.loading) return; if(a.paused){ if(a.src) a.play(); else this.go(this.i); } else a.pause(); },
   stop(){ if(this.el){ this.el.pause(); } this.playing=false; this.loading=false; this.doc=null; daPaint(); }
 };
@@ -8383,6 +8388,11 @@ function daPaint(){ if(typeof paintMini==="function") setTimeout(paintMini,30); 
     else if(on || pos>0){ bar.querySelector(".da-t").textContent = (on && (DA.playing||DA.loading) ? "Ouvindo · " : pos>0 ? "Continuar · " : "") + DA.label(d,pos);
       bar.querySelector(".da-s").textContent = d.kind==="credo" ? d.title : isTrack(d) ? (on && DA.el && DA.el.duration ? `${fmtT(DA.eff(DA.el.currentTime))} de ${fmtT(DA.eff(DA.el.duration))}${d.kind==="artigo"?" · "+d.author:""}` : (d.kind==="artigo"?`${d.author} · voz natural`:"Voz natural · toca no carro e com a tela bloqueada")) : `${pos+1} de ${d.items.length} · ${d.title}`; }
     if(isTrack(d) && on) bar.querySelector(".da-t").textContent = DA.loading ? "Preparando o áudio…" : DA.playing ? (d.kind==="artigo"?"Ouvindo o artigo":d.kind==="devo"?"Ouvindo o devocional":"Ouvindo o texto do dia") : "Pausado";
+    if(typeof Speak!=="undefined" && Speak.on && Speak.docId===d.id){   // lendo com a voz do aparelho: um só tocador, com o estado real
+      bar.classList.add("on"); pb.innerHTML = Speak.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+      pb.setAttribute("aria-label", Speak.paused ? "Continuar" : "Pausar");
+      bar.querySelector(".da-t").textContent = Speak.paused ? "Pausado" : d.kind==="artigo"?"Ouvindo o artigo":d.kind==="devo"?"Ouvindo o devocional":d.kind==="votd"?"Ouvindo o texto do dia":"Ouvindo";
+      bar.querySelector(".da-s").textContent = `Voz do aparelho · ${Math.min(Speak.i+1,Speak.parts.length)} de ${Speak.parts.length}`; }
     const host=bar.closest(".da-host"); if(host) host.querySelectorAll(".doc-item[data-i]").forEach(x=>x.classList.toggle("da-now", on && +x.dataset.i===DA.i && (DA.playing||DA.loading)));
   });
 }
@@ -8392,6 +8402,11 @@ function daFocus(){ if(!DA.doc) return;
   const el=host.querySelector(`.doc-item[data-i="${DA.i}"]`); if(el) el.scrollIntoView({ behavior:"smooth", block:"center" }); }
 document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); if(!da) return; const host=da.closest(".da-host"); const d=host && DA_REG[host.dataset.docid]; if(!d) return;
   e.stopPropagation(); const k=da.dataset.da, cur=DA.doc&&DA.doc.id===d.id, pos=store.get("daPos:"+d.id,0);
+  if(typeof Speak!=="undefined" && Speak.on && Speak.docId===d.id){
+    if(k==="play") return speakToggle();
+    if(k==="back15"||k==="prev") return speakSeek(-2);
+    if(k==="fwd15"||k==="next") return speakSeek(2);
+    if(k==="from") return; }
   if(k==="play") return cur ? DA.toggle() : DA.start(d,pos);
   if(k==="from") return DA.start(d,+da.dataset.i);
   if(k==="back15"||k==="fwd15"){ if(!cur || !DA.el) return; const a=DA.el; a.currentTime = k==="back15" ? Math.max(0,a.currentTime-15) : Math.min((a.duration||0)-0.5,a.currentTime+15); return; }
@@ -8402,8 +8417,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.61.3";
+const APP_VERSION = "3.61.4";
 const CHANGELOG = [
+  { v:"3.61.4", d:"dezembro de 2026", items:["Ouvir: quando a voz natural não está disponível e o SOLA lê com a voz do aparelho, aparece um tocador só, com o estado certo (tocando ou pausado), e os botões ▶, -15 e +15 passam a controlar essa leitura.","O aviso agora diz o motivo quando a voz natural não carrega (por exemplo, limite do dia), e o app tenta de novo uma vez antes de trocar de voz."] },
   { v:"3.61.3", d:"dezembro de 2026", items:["Devocionais de 9 a 31 de dezembro reescritos: cada dia traz, dentro do próprio texto, a história real de um personagem marcante da fé (Händel, Lutero, Tyndale, Bach, Eric Liddell, Atanásio, Bunyan e outros), e “A história por trás do texto” ganhou mais contexto e o sentido de uma palavra em hebraico ou grego.","O áudio do devocional agora lê exatamente o que aparece na tela."] },
   { v:"3.61.2", d:"dezembro de 2026", items:["Nova diretriz editorial: artigos, estudos, textos de pensadores e devocionais passam a variar em extensão, estrutura e tom, com a unidade na verdade proclamada e não na uniformidade da escrita.","Pensadores: as ideias do mês e as frases de ânimo agora aparecem identificadas como síntese do SOLA, também na imagem para postar."] },
   { v:"3.61.1", d:"dezembro de 2026", items:["Estudos: a barra de abas fica parada ao trocar de tela (só o conteúdo desliza).","Artigo do dia: iniciais do autor corrigidas (ex.: CS para Charles H. Spurgeon)."] },
@@ -9272,7 +9288,7 @@ function audioNow(){
   if(typeof DA!=="undefined" && DA.doc && DA.el && (DA.el.src || DA.loading) && (DA.playing || DA.loading || (DA.el.currentTime>0 && !DA.el.ended)))
     return { kind:"da", playing:DA.playing||DA.loading, t:DA.label(DA.doc,DA.i), s: isTrack(DA.doc) ? (DA.el && DA.el.duration ? `${fmtT(DA.eff(DA.el.currentTime))} de ${fmtT(DA.eff(DA.el.duration))} · ${DA.doc.kind==="artigo"?DA.doc.author:DA.doc.kind==="devo"?"Devocional":"Texto do dia"}` : DA.doc.author) : DA.doc.kind==="credo" ? "Credo · voz natural" : `${DA.i+1} de ${DA.doc.items.length} · ${DA.doc.title}`, home: DA.doc.kind==="artigo"?"artigos":DA.doc.kind==="devo"?"devocional":DA.doc.kind==="votd"?"texto":"catecismos" };
   if(typeof Narr!=="undefined" && Narr.audio) return { kind:"narr", playing:!Narr.audio.paused, t: Narr.kind==="devo"?"Devocional de hoje":"Texto do dia", s:"SOLA | Bíblia & Teologia", home: Narr.kind==="devo"?"devocional":"texto" };
-  if(typeof Speak!=="undefined" && Speak.on) return { kind:"speak", playing:!Speak.paused, t: Speak.kind==="devo"?"Devocional de hoje":"Leitura em voz alta", s:"Voz do aparelho", home: Speak.kind==="devo"?"devocional":"texto" };
+  if(typeof Speak!=="undefined" && Speak.on) return { kind:"speak", playing:!Speak.paused, t: Speak.docId && DA_REG[Speak.docId] ? DA_REG[Speak.docId].title : Speak.kind==="devo"?"Devocional de hoje":"Leitura em voz alta", s:"Voz do aparelho", home: Speak.kind==="devo"?"devocional":"texto" };
   return null;
 }
 function audioBusy(){ const a=audioNow(); return !!(a && a.playing); }
@@ -9280,7 +9296,7 @@ function paintMini(){
   const mp=$("#miniPlayer"); if(!mp) return; const a=audioNow();
   const nt=$("#nowTop"); if(nt){ nt.hidden=!a; if(a) nt.classList.toggle("paused",!a.playing); }
   const barOnScreen = el => { if(!el || el.offsetParent===null) return false; const r=el.getBoundingClientRect(); return r.bottom>60 && r.top<innerHeight-90; };
-  const onSource = a && ((a.kind==="da" && barOnScreen(document.querySelector(`.da-host[data-docid="${DA.doc.id}"] .da-bar`))) || (a.kind!=="da" && currentView===a.home && barOnScreen(document.querySelector(".listen-bar"))));
+  const onSource = a && ((a.kind==="da" && barOnScreen(document.querySelector(`.da-host[data-docid="${DA.doc.id}"] .da-bar`))) || (a.kind==="speak" && Speak.docId && barOnScreen(document.querySelector(`.da-host[data-docid="${Speak.docId}"] .da-bar`))) || (a.kind!=="da" && currentView===a.home && barOnScreen(document.querySelector(".listen-bar"))));
   mp.hidden = !a || !!onSource || !$("#fullPlayer").hidden; document.body.classList.toggle("has-mini",!mp.hidden); if(mp.hidden) return;
   $("#mpPlay").innerHTML = a.playing ? PAUSE_SVG : PLAY_SVG; $("#mpPlay").setAttribute("aria-label", a.playing?"Pausar":"Continuar");
   $("#mpT").textContent=a.t; $("#mpS").textContent=a.s; mp._a=a;
@@ -9288,9 +9304,10 @@ function paintMini(){
 $("#mpPlay").addEventListener("click",()=>{ const a=$("#miniPlayer")._a; if(!a) return;
   if(a.kind==="da") DA.toggle();
   else if(a.kind==="narr"){ Narr.audio.paused ? Narr.audio.play() : Narr.audio.pause(); paintListen(); }
-  else { if(Speak.paused){ Speak.paused=false; speechSynthesis.resume(); } else { Speak.paused=true; speechSynthesis.pause(); } paintListen(); }
+  else speakToggle();
   setTimeout(paintMini,60); });
 $("#mpBack").addEventListener("click",()=>{ const a=$("#miniPlayer")._a; if(!a) return;
+  if(a.kind==="speak"){ speakSeek(-2); return; }
   const el = a.kind==="da" ? DA.el : a.kind==="narr" ? Narr.audio : null; if(el){ el.currentTime=Math.max(0,el.currentTime-15); setTimeout(paintMini,60); } });
 $("#mpStop").addEventListener("click",()=>{ try{ DA.stop(); }catch(e){} try{ narrStop(); }catch(e){} try{ stopSpeak(); }catch(e){} $("#miniPlayer").hidden=true; applyPendingReload(); });
 function fpEl(){ const a=audioNow(); return !a ? null : a.kind==="da" ? DA.el : a.kind==="narr" ? Narr.audio : null; }
@@ -10433,8 +10450,11 @@ async function narrPlay(kind){
 }
 function narrStop(){ if(Narr.audio){ Narr.audio.pause(); Narr.audio.remove?.(); Narr.audio=null; } if(Narr.url){ URL.revokeObjectURL(Narr.url); Narr.url=null; } Narr.kind=null; Narr.loading=false; paintListen(); }
 const fmtT = t => isFinite(t) ? `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}` : "–";
-function stopSpeak(){ Speak.on=false; Speak.paused=false; try{ speechSynthesis.cancel(); }catch(e){} paintListen(); }
+function stopSpeak(){ Speak.on=false; Speak.paused=false; Speak.docId=null; Speak.tok=(Speak.tok||0)+1; try{ speechSynthesis.cancel(); }catch(e){} paintListen(); }
+function speakToggle(){ if(!Speak.on) return; if(Speak.paused){ Speak.paused=false; try{ speechSynthesis.resume(); }catch(e){} if(!speechSynthesis.speaking){ Speak.tok=(Speak.tok||0)+1; speakNext(); } } else { Speak.paused=true; try{ speechSynthesis.pause(); }catch(e){} } paintListen(); }
+function speakSeek(n){ if(!Speak.on) return; Speak.i=Math.max(0,Math.min(Speak.parts.length-1,Speak.i+n)); Speak.paused=false; Speak.tok=(Speak.tok||0)+1; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(speakNext,80); paintListen(); }
 function paintListen(){
+  if(typeof daPaint==="function") daPaint();
   if(typeof paintCar==="function") paintCar(); if(typeof paintMini==="function") setTimeout(paintMini,30);
   document.querySelectorAll(".listen-bar").forEach(bar=>{
     if(typeof Narr!=="undefined" && Narr.kind===bar.dataset.listen){
