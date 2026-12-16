@@ -8419,8 +8419,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.61.5";
+const APP_VERSION = "3.61.6";
 const CHANGELOG = [
+  { v:"3.61.6", d:"dezembro de 2026", items:["Voz do aparelho mais humana: o SOLA escolhe a voz aprimorada do celular, com ritmo e tom naturais."] },
   { v:"3.61.5", d:"dezembro de 2026", items:["Ouvir o devocional: quando a voz natural estiver fora do ar, a leitura passa na hora para a voz do aparelho (inclusive no iPhone), sem ficar muda."] },
   { v:"3.61.4", d:"dezembro de 2026", items:["Ouvir: quando a voz natural não está disponível e o SOLA lê com a voz do aparelho, aparece um tocador só, com o estado certo (tocando ou pausado), e os botões ▶, -15 e +15 passam a controlar essa leitura.","O aviso agora diz o motivo quando a voz natural não carrega (por exemplo, limite do dia), e o app tenta de novo uma vez antes de trocar de voz."] },
   { v:"3.61.3", d:"dezembro de 2026", items:["Devocionais de 9 a 31 de dezembro reescritos: cada dia traz, dentro do próprio texto, a história real de um personagem marcante da fé (Händel, Lutero, Tyndale, Bach, Eric Liddell, Atanásio, Bunyan e outros), e “A história por trás do texto” ganhou mais contexto e o sentido de uma palavra em hebraico ou grego.","O áudio do devocional agora lê exatamente o que aparece na tela."] },
@@ -10314,7 +10315,7 @@ const MALE_PT = /felipe|antonio|ant[oô]nio|daniel|thiago|fabio|f[aá]bio|humber
 const NICE = /natural|neural|premium|aprimorad|enhanced|online/i;
 const vozLang = () => ((window.SOLA_I18N||{}).lang||"pt");
 function ptVoices(){ const l=vozLang(); return speechSynthesis.getVoices().filter(v=>new RegExp("^"+l,"i").test(v.lang)); }
-function voiceScore(v){ let s=0; const loc=(window.LOC?LOC():"pt-BR").replace("_","-").toLowerCase(); if(v.lang.replace("_","-").toLowerCase()===loc || (vozLang()==="pt" && /pt[-_]BR/i.test(v.lang))) s+=4; if(MALE_PT.test(v.name)) s+=5; if(NICE.test(v.name)) s+=3; if(v.localService) s+=1; return s; }
+function voiceScore(v){ let s=0; const loc=(window.LOC?LOC():"pt-BR").replace("_","-").toLowerCase(); if(v.lang.replace("_","-").toLowerCase()===loc || (vozLang()==="pt" && /pt[-_]BR/i.test(v.lang))) s+=4; if(MALE_PT.test(v.name)) s+=5; if(NICE.test(v.name) || /\b(premium|enhanced|aprimorada)\b/i.test(v.voiceURI||"")) s+=8; if(v.localService) s+=1; return s; }
 function ptVoice(){
   const vs=ptVoices(); const saved=store.get("ttsVoice","");
   return vs.find(v=>v.name===saved) || vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
@@ -10340,7 +10341,7 @@ function speakNext(){
   if(!Speak.on) return;
   if(Speak.i>=Speak.parts.length){ stopSpeak(); return; }
   const u=new SpeechSynthesisUtterance(Speak.parts[Speak.i]); u.lang=(window.LOC?LOC():"pt-BR"); const v=ptVoice(); if(v) u.voice=v;
-  u.rate=Speak.rate*0.92; u.pitch=0.95; u.volume=1;   // um pouco mais lento e grave: leitura mais suave
+  u.rate=Speak.rate*0.96; u.pitch=1; u.volume=1;   // ritmo e tom naturais: soa menos robótico
   const tok=Speak.tok=(Speak.tok||0)+1;
   u.onend=()=>{ if(tok!==Speak.tok) return; Speak.i++; const endPar=/[.!?…”]\s*$/.test(Speak.parts[Speak.i-1]||""); setTimeout(()=>{ if(tok===Speak.tok) speakNext(); }, endPar?450:200); }; u.onerror=()=>{ if(tok!==Speak.tok) return; Speak.i++; speakNext(); };
   speechSynthesis.speak(u); paintListen();
