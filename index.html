@@ -8326,11 +8326,11 @@ const DA = { doc:null, i:0, el:null, playing:false, loading:false, urls:{},
     const p=(async()=>{ const text=await this.text(d,i); const voice=store.get("ttsVoiceNat","pt-BR-MacerioMultilingualNeural");
       const ck="/__doc/"+encodeURIComponent(d.id+":"+i+":"+voice+":"+Tr.key(text)); const cache=await caches.open("sola-audio-v1").catch(()=>null);
       let blob=null; const hit=cache && await cache.match(ck); if(hit) blob=await hit.blob();
-      if(!blob){ let r=null;
+      if(!blob){ let r=null; if(Date.now()-(DA.vozFora||0)<9e5){ const er=new Error("tts off"); throw er; }
         for(let t=0;t<2;t++){   // uma nova tentativa em falha de rede ou do servidor (não em limite de uso)
           try{ r=await fetch(TR_PROXY.replace(/\/$/,"")+"/tts",{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text, voice, dev:store.get("devId","") }) }); }catch(err){ r=null; }
           if(r && (r.ok || r.status===429 || r.status===400)) break; if(t===0) await new Promise(ok=>setTimeout(ok,1200)); }
-        if(!r || !r.ok){ let m=""; try{ const j=await r.json(); m=(j && j.message)||(j && j.error==="quota"?"A cota de vozes naturais do SOLA acabou por agora.":""); }catch(_){} const er=new Error("tts "+(r?r.status:0)); er.msg=m; throw er; }
+        if(!r || !r.ok){ let m=""; try{ const j=await r.json(); m=(j && j.message)||(j && j.error==="quota"?"A cota de vozes naturais do SOLA acabou por agora.":""); }catch(_){} const er=new Error("tts "+(r?r.status:0)); er.msg=m; if(!r || r.status>=500 || r.status===401 || r.status===403) DA.vozFora=Date.now(); throw er; }
         blob=await r.blob(); try{ cache && await cache.put(ck,new Response(blob,{ headers:{ "Content-Type":"audio/mpeg" } })); }catch(e){} }
       return URL.createObjectURL(blob); })();
     this.urls[k]=p; p.catch(()=>{ delete this.urls[k]; }); return p; },
@@ -8360,7 +8360,9 @@ const DA = { doc:null, i:0, el:null, playing:false, loading:false, urls:{},
   pos(){ try{ const a=this.el; if(a && "mediaSession" in navigator && navigator.mediaSession.setPositionState && isFinite(a.duration) && a.duration>0)
       navigator.mediaSession.setPositionState({ duration:a.duration, playbackRate:a.playbackRate||1, position:Math.min(a.currentTime,a.duration) }); }catch(e){} },
   eff(t){ return t/((this.el&&this.el.playbackRate)||1); },
-  start(d,i){ try{ narrStop(); stopSpeak(); }catch(e){} mediaAudioSession(); this.doc=d; this.player(); this.go(Math.min(Math.max(0,i||0),d.items.length-1)); },
+  start(d,i){ try{ narrStop(); stopSpeak(); }catch(e){} mediaAudioSession();
+    if(d.kind!=="hino" && "speechSynthesis" in window){ try{ const u=new SpeechSynthesisUtterance(" "); u.volume=0; u.lang=(window.LOC?LOC():"pt-BR"); speechSynthesis.speak(u); }catch(e){} }
+    this.doc=d; this.player(); this.go(Math.min(Math.max(0,i||0),d.items.length-1)); },
   async go(i){ const d=this.doc; if(!d || i<0 || i>=d.items.length) return; this.i=i; this.loading=true; store.set("daPos:"+d.id,i); daPaint(); daFocus();
     const a=this.player();
     try{ const u=await this.url(d,i); if(this.i!==i || this.doc!==d) return; a.src=u; a.playbackRate=1; this.loading=false; this.media();
@@ -8417,8 +8419,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.61.4";
+const APP_VERSION = "3.61.5";
 const CHANGELOG = [
+  { v:"3.61.5", d:"dezembro de 2026", items:["Ouvir o devocional: quando a voz natural estiver fora do ar, a leitura passa na hora para a voz do aparelho (inclusive no iPhone), sem ficar muda."] },
   { v:"3.61.4", d:"dezembro de 2026", items:["Ouvir: quando a voz natural não está disponível e o SOLA lê com a voz do aparelho, aparece um tocador só, com o estado certo (tocando ou pausado), e os botões ▶, -15 e +15 passam a controlar essa leitura.","O aviso agora diz o motivo quando a voz natural não carrega (por exemplo, limite do dia), e o app tenta de novo uma vez antes de trocar de voz."] },
   { v:"3.61.3", d:"dezembro de 2026", items:["Devocionais de 9 a 31 de dezembro reescritos: cada dia traz, dentro do próprio texto, a história real de um personagem marcante da fé (Händel, Lutero, Tyndale, Bach, Eric Liddell, Atanásio, Bunyan e outros), e “A história por trás do texto” ganhou mais contexto e o sentido de uma palavra em hebraico ou grego.","O áudio do devocional agora lê exatamente o que aparece na tela."] },
   { v:"3.61.2", d:"dezembro de 2026", items:["Nova diretriz editorial: artigos, estudos, textos de pensadores e devocionais passam a variar em extensão, estrutura e tom, com a unidade na verdade proclamada e não na uniformidade da escrita.","Pensadores: as ideias do mês e as frases de ânimo agora aparecem identificadas como síntese do SOLA, também na imagem para postar."] },
