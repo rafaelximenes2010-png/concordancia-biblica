@@ -2172,6 +2172,10 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 #view-grego .picker-search{background:var(--surface);border:2px solid var(--gold,#c99a3b);box-shadow:0 2px 10px rgba(201,154,59,.18)}
 #view-grego .picker-search:focus-within{box-shadow:0 0 0 3px rgba(201,154,59,.3)}
 #view-grego .picker-search input{background:transparent}
+#view-hebraico .picker-search{background:var(--surface);border:2px solid var(--gold,#c99a3b);box-shadow:0 2px 10px rgba(201,154,59,.18)}
+#view-hebraico .picker-search:focus-within{box-shadow:0 0 0 3px rgba(201,154,59,.3)}
+#view-hebraico .picker-search input{background:transparent}
+.gr-card .gr-l[lang="he"]{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-size:1.9rem}
 .rdx-op.rdx-v5 .rdx-dot,.rdx-sel.rdx-v5 .rdx-dot{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx-op.rdx-v6 .rdx-dot,.rdx-sel.rdx-v6 .rdx-dot{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
 .rdx.rdx-v5 .rdx-art{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx.rdx-v6 .rdx-art{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
 .hn-n{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--deep-c),var(--deep-b));color:#f4ead2;font:800 15px system-ui,sans-serif}
@@ -2844,6 +2848,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -2886,6 +2891,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -2906,6 +2912,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -2936,6 +2943,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -2968,6 +2976,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -2989,6 +2998,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -3032,6 +3042,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -3046,9 +3057,36 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <ul><li><b>Achar a palavra original:</b> se um comentário cita “G26”, busque 26 aqui e veja que é <i>agápē</i> (amor).</li>
       <li><b>Comparar usos:</b> veja como a mesma palavra grega é traduzida em versículos diferentes.</li>
       <li><b>Seguir referências:</b> os números dentro de um verbete (por exemplo, G25) são links para a palavra de origem.</li></ul>
-    <p class="gr-small">Os números do grego vão de 1 a cerca de 5.600. A letra G (de “Greek”, grego) vem sempre na frente do número, como nas obras de estudo (G26). O hebraico usa outra sequência, com a letra H, que não está neste dicionário.</p></details>
+    <p class="gr-small">Os números do grego vão de 1 a cerca de 5.600. A letra G (de “Greek”, grego) vem sempre na frente do número, como nas obras de estudo (G26). O hebraico usa outra sequência, com a letra H, no Dicionário de hebraico (aba ao lado).</p></details>
   <div id="grList"></div>
   <p class="bp-note">Dicionário de Strong (1890/1894, domínio público), em dados de Open Scriptures (CC-BY-SA), traduzido para o português para o SOLA. A tradução automática pode conter imprecisões; confira em obras de referência.</p>
+</section>
+<section class="view" id="view-hebraico" hidden aria-labelledby="heTitle">
+  <nav class="sub-tabs" aria-label="Estudos">
+    <button type="button" class="sub-tab" data-view="devocional"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Devocional</button>
+    <button type="button" class="sub-tab" data-view="planos"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg>Planos</button>
+    <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
+    <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
+    <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
+    <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
+    <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
+    <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+  </nav>
+  <div class="view-head"><div><p class="eyebrow">Estudos · língua original</p><h2 id="heTitle">Dicionário de hebraico</h2>
+    <p>Mais de 8.600 palavras do Antigo Testamento, com número de Strong (H), transliteração e significado em português.</p></div></div>
+  <div class="pen-tools">
+    <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar palavra hebraica</span><input id="heQ" type="search" placeholder="H7965, שָׁלוֹם, shalom ou paz…" autocomplete="off"></label>
+  </div>
+  <details class="gr-help"><summary>O que significam os números?</summary>
+    <p>Os números (como <b>H7965</b>) são os <b>números de Strong</b>. Cada palavra hebraica (e aramaica) do Antigo Testamento recebe um número fixo, criado pelo estudioso James Strong no dicionário que ele publicou em 1890. O número funciona como um “endereço” da palavra: a mesma palavra tem sempre o mesmo número, em qualquer obra de estudo que use esse sistema.</p>
+    <ul><li><b>Achar a palavra original:</b> se um comentário cita “H7965”, busque 7965 aqui e veja que é <i>shalom</i> (paz).</li>
+      <li><b>Hebraico se lê da direita para a esquerda:</b> os pontinhos e tracinhos sob as letras são as vogais.</li>
+      <li><b>Seguir referências:</b> os números dentro de um verbete (por exemplo, H7999) são links para a palavra de origem.</li></ul>
+    <p class="gr-small">Os números do hebraico vão de 1 a 8674. A letra H (de “Hebrew”, hebraico) vem sempre na frente do número. O grego do Novo Testamento usa outra sequência, com a letra G, no Dicionário de grego.</p></details>
+  <div id="heList"></div>
+  <p class="bp-note">Dicionário de Strong (1890/1894, domínio público), em dados de Open Scriptures (CC-BY-SA), com os significados traduzidos para o português para o SOLA. A lista “Na KJV” mostra as palavras em inglês da versão King James. Confira em obras de referência.</p>
 </section>
 <section class="view" id="view-hinario" hidden aria-labelledby="hnTitle">
   <div class="view-head"><div><p class="eyebrow">Credos e Cânticos</p><h2 id="hnTitle">Hinário SOLA</h2>
@@ -3069,6 +3107,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -3091,6 +3130,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
@@ -8645,8 +8685,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.67.1";
+const APP_VERSION = "3.68.0";
 const CHANGELOG = [
+  { v:"3.68.0", d:"dezembro de 2026", items:["Novo: Dicionário de hebraico em Estudos, com mais de 8.600 palavras do Antigo Testamento (número de Strong, palavra em hebraico, transliteração, significado em português e origem). Busca por número, hebraico, transliteração ou português.","Nos dicionários de grego e hebraico, os números G e H dentro dos verbetes levam direto à palavra no outro dicionário."] },
   { v:"3.67.1", d:"dezembro de 2026", items:["Botões de compartilhar consertados no iPhone: Compartilhe o SOLA, imagem de divulgação, WhatsApp e Compartilhar do devocional abrem direto a janela de envio, com a imagem quando ela já está pronta.","Copiar texto e copiar link passaram a funcionar também quando o navegador recusa a cópia automática."] },
   { v:"3.67.0", d:"dezembro de 2026", items:["Hinário SOLA no mesmo formato do Saltério: lista com busca por número, título, palavra ou número do Novo Cântico, letra ajustável (A− / A+), Modo culto em tela cheia, hino anterior e seguinte e botão para voltar à lista."] },
   { v:"3.66.0", d:"dezembro de 2026", items:["Hinário SOLA com mais 38 hinos, agora 109: Ó pequena cidade de Belém, Há um monte verde, ao longe, Conta-me a velha história, Toma a minha vida, Guia, Luz bondosa, Jesus me ama e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Nova seção no Hinário: Convite à salvação.","Nova seção Novo Cântico em Cânticos, Credos e Catecismos, com o link para o site do Novo Cântico.","Mais hinos do SOLA mostram o número do Novo Cântico, como Vinde, fiéis, Ao mundo paz e Que amigo temos em Cristo."] },
@@ -9159,6 +9200,7 @@ const HELP = {
   devocional:["Devocional",[["▶ Ouvir","Toque no botão redondo ▶ para ouvir o devocional inteiro em voz alta. Toque de novo para pausar; 1× muda a velocidade."],["Modo carro","Tela cheia com botões grandes (voltar, tocar/pausar, avançar), texto grande e a tela sempre ligada. Use com o celular no suporte."],["Lembrete","Ative um lembrete diário (o celular pede permissão só quando você ativa)."],["Grifar","Pinta a passagem com marca-texto."],["Salvar nas notas","Cria uma nota com o texto, a reflexão e espaço para você escrever."]]],
   estudos:["Vídeos",[["Vídeos BibleProject","Abrem no site oficial. O app não tem vínculo com o BibleProject."]]],
   grego:["Dicionário de grego",[["Buscar","Digite o número de Strong (ex.: 26), a palavra em grego, a transliteração (agapē) ou uma palavra em português (amor)."],["Toque na palavra","Abre o significado completo, o uso na tradução KJV e a origem."]]],
+  hebraico:["Dicionário de hebraico",[["Buscar","Digite o número de Strong (ex.: 7965), a palavra em hebraico, a transliteração (shalom) ou uma palavra em português (paz)."],["Toque na palavra","Abre o significado completo, as palavras da KJV e a origem. Os números H dentro do verbete levam à palavra de origem."]]],
   pensadores:["Pensadores",[["Áreas","Filtre por Filosofia e teologia, Psicologia e aconselhamento ou Política e sociedade."],["Nome do pensador","Toque para ver quem é, formação e links."],["Perplexity e ChatGPT","Abrem uma pergunta pronta sobre as ideias daquele pensador na perspectiva reformada."]]],
   artigos:["Artigos",[["Temas","Cada botão abre uma busca filtrada em sites reformados."]]],
   catecismos:["Cânticos, Credos e Catecismos",[["Abrir documento","Mostra o texto completo; toque numa referência bíblica para lê-la."],["Traduzir","Documentos em inglês podem ser traduzidos automaticamente."],["Anotar","Leva uma pergunta ou artigo para Minhas notas."]]],
@@ -9885,8 +9927,8 @@ function newsBanner(){ const seen=store.get("seenVersion",""); if(seen===APP_VER
 /* =====================================================================
    NAVEGAÇÃO EM ABAS (rota pelo #hash: #inicio, #busca, #texto…)
    ===================================================================== */
-const VIEWS=["inicio","biblia","busca","texto","devocional","planos","estudos","artigos","pensadores","grego","hinario","mapas","ouvir","noticias","catecismos","notas","config","compartilhe","meudevocional"];
-const VIEW_GROUP={ devocional:"estudos", planos:"estudos", estudos:"estudos", artigos:"estudos", pensadores:"estudos", grego:"estudos", mapas:"estudos", ouvir:"estudos", noticias:"estudos" };
+const VIEWS=["inicio","biblia","busca","texto","devocional","planos","estudos","artigos","pensadores","grego","hebraico","hinario","mapas","ouvir","noticias","catecismos","notas","config","compartilhe","meudevocional"];
+const VIEW_GROUP={ devocional:"estudos", planos:"estudos", estudos:"estudos", artigos:"estudos", pensadores:"estudos", grego:"estudos", hebraico:"estudos", mapas:"estudos", ouvir:"estudos", noticias:"estudos" };
 let lastView="inicio";
 let currentView="inicio", bpReady=false;
 document.addEventListener("click",e=>{ if(e.target.closest("[data-opensh]")){ e.preventDefault(); showView("compartilhe"); } });
@@ -9904,7 +9946,7 @@ document.addEventListener("click",e=>{
   if(currentView!=="config"){ showView("config"); setTimeout(go,120); } else go();
 });
 const VIEW_TITLE={ hinario:"Credos · Hinário", noticias:"Estudos · Notícias", ouvir:"Estudos · Ouvir", mapas:"Estudos · Mapas e Jornadas", inicio:"Início", biblia:"Bíblia", busca:"Pesquisa", texto:"Texto do dia", devocional:"Estudos · Devocional", planos:"Estudos · Planos",
-  estudos:"Estudos · Vídeos", artigos:"Estudos · Artigos", pensadores:"Estudos · Pensadores", grego:"Estudos · Dicionário de grego", catecismos:"Cânticos, Credos e Catecismos", notas:"Minhas notas", config:"Configurações", compartilhe:"Compartilhe o SOLA", meudevocional:"Meu devocional diário" };
+  estudos:"Estudos · Vídeos", artigos:"Estudos · Artigos", pensadores:"Estudos · Pensadores", grego:"Estudos · Dicionário de grego", hebraico:"Estudos · Dicionário de hebraico", catecismos:"Cânticos, Credos e Catecismos", notas:"Minhas notas", config:"Configurações", compartilhe:"Compartilhe o SOLA", meudevocional:"Meu devocional diário" };
 const navStack=[];   // páginas visitadas, para o botão Voltar
 /* Barra de abas de Estudos: cada tela tem a sua cópia da barra. Ao trocar de tela, a barra nova abre
    na mesma posição em que a anterior estava (sem pular para o começo) e garante que a aba ativa fique à vista. */
@@ -9945,6 +9987,7 @@ function showView(name, {push=true}={}){
   if(typeof paintMini==="function") setTimeout(paintMini,50);
   if(name==="pensadores") renderPensadores();
   if(name==="grego") renderGrego();
+  if(name==="hebraico") renderHebraico();
   if(name==="hinario"){ showView("catecismos",{push:false}); openHinario(); return; }
   if(name==="mapas") renderMapas().then(mpPendencias);
   if(name==="ouvir") renderOuvir();
@@ -10268,43 +10311,74 @@ const PENSADORES = [
 const PEN_CATS = { fil:["Filosofia e teologia","#3f6c99"], psi:["Psicologia e aconselhamento","#4f7a63"], pol:["Política e sociedade","#8c2f39"] };
 let penCat="";
 
-/* Dicionário de grego (Strong, em português) */
-const Grego={ dados:null, q:"" };
-const grNorm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-function grLink(t){ return esc(t).replace(/\bG(\d{1,4})\b/g,(m,n)=>`<a href="#" class="gr-ref" data-g="${n}">G${n}</a>`); }
+/* Dicionários de grego e hebraico (Strong, em português)
+   Cada verbete: [palavra, transliteração, pronúncia, significado, KJV, origem].
+   lexico("H7965") ou lexico("G26") devolve o verbete pronto (também para outras telas). */
+const Grego={ dados:null, q:"" }, Hebraico={ dados:null, q:"" };
+const LEX={
+  G:{ st:Grego, arq:"estudos/lexico-grego.json", box:"#grList", inp:"#grQ", view:"grego", lang:"grc", kjv:"Traduzido na KJV como",
+      top:["26","3056","4102","5485","1680","2316","4151","3875","4991","40"] },
+  H:{ st:Hebraico, arq:"estudos/lexico-hebraico.json", box:"#heList", inp:"#heQ", view:"hebraico", lang:"he", kjv:"Na KJV (em inglês)",
+      top:["7965","2617","1285","430","3068","6944","539","8451","7307","1288","3444","2580"] }
+};
+const grNorm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05C7\u02BB\u02BC\u02BE\u02BF'’]/g,"").replace(/ᵉ/g,"e").toLowerCase();
+function grLink(t){ return esc(t).replace(/\b([GH])0*(\d{1,4})\b/g,(m,L,n)=>`<a href="#" class="gr-ref" data-lx="${L}" data-g="${n}">${L}${n}</a>`); }
 function grGloss(e){ const it=String(e[4]||"").replace(/^--/,"").split(/,\s*(?![^()]*\))/).map(x=>x.trim()).filter(Boolean), bom=it.filter(x=>!/^X\s/.test(x)); const k=(bom.length?bom:it.map(x=>x.replace(/^X\s+/,""))).slice(0,4).join(", "); return k||String(e[3]||"").split(/[;:]/)[0]; }
-function grCard(n,e,aberto){
-  const [l,x,p,d,k,o]=e, sig=[o,d].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+function heGloss(e){ let d=String(e[3]||"").split(/;\s*/)[0].replace(/^(propriamente|literalmente|figuradamente|especificamente),?\s*/i,"").trim(); if(d.length>90) d=d.slice(0,88).replace(/[\s,]+\S*$/,"")+"…"; return d; }
+function lexGloss(L,e){ return L==="H"?heGloss(e):grGloss(e); }
+function grCard(n,e,aberto,L="G"){
+  const C=LEX[L], [l,x,p,d,k,o]=e, sig=L==="H"?String(d||"").trim():[o,d].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+  const kj=String(k||"").replace(/^--/,"").replace(/\bX\s+/g,"").replace(/\[(idiom|phrase)\]\s*/g,"");
   return `<details class="gr-card"${aberto?" open":""} data-g="${n}"><summary>
-      <span class="gr-top"><span class="gr-l" lang="grc">${esc(l)}</span><span class="gr-num">G${n}</span></span>
-      <span class="gr-x">${esc(x)}${p?` · ${esc(p)}`:""}</span>
-      <span class="gr-d">${esc(grGloss(e))}</span></summary>
-    <div class="gr-b">${sig?`<h4>Significado</h4><p>${grLink(sig)}</p>`:""}${k?`<h4>Traduzido na KJV como</h4><p>${esc(String(k).replace(/^--/,"").replace(/\bX\s+/g,""))}</p>`:""}</div></details>`;
+      <span class="gr-top"><span class="gr-l" lang="${C.lang}">${esc(l)}</span><span class="gr-num">${L}${n}</span></span>
+      <span class="gr-x">${esc(x)}${p&&L==="G"?` · ${esc(p)}`:""}</span>
+      <span class="gr-d">${esc(lexGloss(L,e))}</span></summary>
+    <div class="gr-b">${sig?`<h4>Significado</h4><p>${grLink(sig)}</p>`:""}${L==="H"&&o?`<h4>Origem</h4><p>${grLink(o)}</p>`:""}${kj?`<h4>${C.kjv}</h4><p>${grLink(kj)}</p>`:""}</div></details>`;
 }
-function grPintar(){
-  const box=$("#grList"); if(!box||!Grego.dados) return;
-  const q=grNorm(Grego.q).trim(); const D=Grego.dados; let ks;
-  if(!q) ks=["26","3056","4102","5485","1680","2316","4151","3875","4991","40"].filter(k=>D[k]);
-  else if(/^g?\d+$/.test(q)){ const n=q.replace("g",""); ks=Object.keys(D).filter(k=>k===n||k.startsWith(n)).sort((x,y)=>(y===n)-(x===n)||x-y).slice(0,60); }
+async function lexDados(L){
+  const st=LEX[L].st; if(!st.dados) st.dados=await fetch(LEX[L].arq).then(r=>{ if(!r.ok) throw 0; return r.json(); });
+  return st.dados;
+}
+async function lexico(cod){
+  const m=/^([GH])0*(\d{1,4})$/i.exec(String(cod||"").trim()); if(!m) return null;
+  const L=m[1].toUpperCase(), e=(await lexDados(L))[m[2]]; if(!e) return null;
+  return { cod:L+m[2], lingua:L==="H"?"hebraico":"grego", palavra:e[0], translit:e[1], significado:e[3], kjv:e[4], origem:e[5], resumo:lexGloss(L,e) };
+}
+function lexPintar(L){
+  const C=LEX[L], box=$(C.box); if(!box||!C.st.dados) return;
+  const q=grNorm(C.st.q).trim(), D=C.st.dados, re=new RegExp("^"+L.toLowerCase()+"?\\d+$"); let ks;
+  if(!q) ks=C.top.filter(k=>D[k]);
+  else if(re.test(q)){ const n=q.replace(/^[gh]0*/,""); ks=Object.keys(D).filter(k=>k===n||k.startsWith(n)).sort((x,y)=>(y===n)-(x===n)||x-y).slice(0,60); }
   else{
     const sc=[]; for(const k in D){ const e=D[k]; let s=0;
-      const gl=grNorm(e[0]), tx=grNorm(e[1]), df=grNorm(e[3]), kj=grNorm(e[4]);
-      if(gl===q||tx===q) s=100; else if(gl.startsWith(q)||tx.startsWith(q)) s=60; else if(df.includes(q)) s=40; else if(kj.includes(q)) s=25;
+      const gl=grNorm(e[0]), tx=grNorm(e[1]), df=grNorm(e[3]), kj=grNorm(e[4]), dw=" "+df.replace(/[^a-z0-9\u05D0-\u05EA]+/g," ")+" ";
+      if(gl===q||tx===q) s=100; else if(gl.startsWith(q)||tx.startsWith(q)) s=60; else if(dw.includes(" "+q+" ")) s=45; else if(df.includes(q)) s=40; else if(kj.includes(q)) s=25;
       if(s) sc.push([s,+k]); }
     sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); ks=sc.slice(0,60).map(a=>String(a[1]));
   }
-  box.innerHTML=(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1)).join(""):`<p class="muted">Nada encontrado.</p>`);
+  box.innerHTML=(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`);
 }
-async function renderGrego(){
-  const box=$("#grList"); if(!box) return;
-  if(!Grego.dados){ box.innerHTML=`<p class="muted">Carregando dicionário…</p>`;
-    try{ Grego.dados=await fetch("estudos/lexico-grego.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }); }
+function grPintar(){ lexPintar("G"); }
+async function lexRender(L){
+  const C=LEX[L], box=$(C.box); if(!box) return;
+  if(!C.st.dados){ box.innerHTML=`<p class="muted">Carregando dicionário…</p>`;
+    try{ await lexDados(L); }
     catch(e){ box.innerHTML=`<p class="muted">Não foi possível carregar o dicionário. Verifique a conexão e tente de novo.</p>`; return; } }
-  const inp=$("#grQ");
-  if(inp && !inp.dataset.on){ inp.dataset.on=1; let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ Grego.q=inp.value; grPintar(); },150); }); }
-  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); Grego.q=a.dataset.g; const i=$("#grQ"); if(i) i.value=Grego.q; grPintar(); window.scrollTo({top:0,behavior:"smooth"}); }); }
-  grPintar();
+  const inp=$(C.inp);
+  if(inp && !inp.dataset.on){ inp.dataset.on=1; let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ C.st.q=inp.value; lexPintar(L); },150); }); }
+  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); lexAbrir(a.dataset.lx||L, a.dataset.g); }); }
+  if(inp && inp.value!==C.st.q) inp.value=C.st.q;
+  lexPintar(L);
 }
+/* Abre um número de Strong no dicionário certo (G = grego, H = hebraico) */
+function lexAbrir(L,n){
+  const C=LEX[L]; if(!C) return; C.st.q=L+n; const i=$(C.inp); if(i) i.value=C.st.q;
+  const v=$("#view-"+C.view);
+  if(v && v.hidden) showView(C.view); else lexRender(L);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderGrego(){ return lexRender("G"); }
+function renderHebraico(){ return lexRender("H"); }
 let Hin=null;
 async function renderHinario(){
   const box=$("#hnList"); if(!box) return;
