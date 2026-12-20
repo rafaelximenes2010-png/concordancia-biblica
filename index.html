@@ -3042,10 +3042,10 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   <div class="view-head"><div><p class="eyebrow">Credos e Cânticos</p><h2 id="hnTitle">Hinário SOLA</h2>
     <p>Hinos clássicos de domínio público, em ordem litúrgica própria: do louvor à esperança da volta de Cristo.</p></div></div>
   <div class="pen-tools">
-    <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar hino</span><input id="hnQ" type="search" placeholder="Número, título ou primeira linha…" autocomplete="off"></label>
+    <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar hino</span><input id="hnQ" type="search" placeholder="Número, título, primeira linha ou nº do Novo Cântico…" autocomplete="off"></label>
   </div>
   <div id="hnList"></div>
-  <p class="bp-note">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. A sequência é própria do SOLA.</p>
+  <p class="bp-note">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. A sequência é própria do SOLA. Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, para achar o hino na igreja.</p>
 </section>
 <!-- ===================== ARTIGOS ===================== -->
 <section class="view" id="view-pensadores" hidden aria-labelledby="penTitle">
@@ -8231,7 +8231,7 @@ async function renderCatHome(){
     const list=await docsIndex(); const groups=[...new Set(list.map(d=>d.group))];
     box.innerHTML = `<section class="cat-group"><h3>Hinário</h3><div class="cat-grid">
       <button type="button" class="cat-card" data-hino-open><strong>Hinário SOLA</strong>
-        <span class="meta">Cânticos · hinos de domínio público · em português · 31 hinos</span>
+        <span class="meta">Cânticos · hinos de domínio público · em português · 71 hinos</span>
         <p>Ordem litúrgica própria, com busca por número, título ou primeira linha.</p></button></div></section><section class="cat-group"><h3>Saltério</h3><div class="cat-grid">
       <button type="button" class="cat-card" data-salt-open><strong>Saltério · IPR Recife</strong>
         <span class="meta">Cânticos · Igreja Presbiteriana Reformada em Recife · em português · 24 salmos e hinos</span>
@@ -8561,8 +8561,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.64.3";
+const APP_VERSION = "3.65.0";
 const CHANGELOG = [
+  { v:"3.65.0", d:"dezembro de 2026", items:["Hinário SOLA com 40 hinos novos, agora 71: Uma fortaleza firme é o nosso Deus, de Lutero, Do alto céu, Ouvi! Os anjos cantam, Ó cabeça ferida, Aquieta-te, minha alma, Doce hora de oração, Bendita certeza e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, e a busca também acha o hino pelo número do Novo Cântico."] },
   { v:"3.64.3", d:"dezembro de 2026", items:["A barra de baixo (Início, Bíblia, Busca…) fica sempre presa ao rodapé no iPhone, também ao rolar os devocionais longos.","Especial de Natal: área de compartilhar redesenhada, com um botão grande para enviar pelo WhatsApp e os botões Compartilhar e Copiar texto logo abaixo."] },
   { v:"3.64.0", d:"dezembro de 2026", items:["Especial de Natal com um devocional por dia, seguindo o caminho até o nascimento de Jesus: a promessa de Isaías (20), Maria (21), o encontro com Isabel (22), José (23) e a chegada a Belém (24). No dia 25, o estudo de João 1:2-14.","Cada devocional tem botões para enviar pelo WhatsApp, compartilhar e copiar, e os trechos que mais valem a pena aparecem em letra especial maior, num visual mais sóbrio."] },
   { v:"3.62.2", d:"dezembro de 2026", items:["Natal no Início: o cartão de boas-vindas fica mais limpo, sem o ícone do farol enquanto a cena de Natal estiver no ar."] },
@@ -10222,12 +10223,12 @@ async function renderHinario(){
   if(!inp.dataset.on){ inp.dataset.on=1; inp.addEventListener("input",renderHinario);
     box.addEventListener("click",ev=>{ const b=ev.target.closest("[data-hn]"); if(!b) return; const h=Hin.find(x=>x.n==b.dataset.hn); if(!h) return; VerseCard.fmt="story"; VerseCard.tab="lugares"; VerseCard.open({ text:h.v[+b.dataset.st||0].replace(/\n/g," / "), ref:"Hino "+h.n+" · "+h.t, t:"" }); }); }
   const q=norm(inp.value.trim()), num=/^\d+$/.test(q);
-  const lista=Hin.filter(h=>!q || (num? String(h.n)===q : norm(h.t+" "+h.p+" "+h.a+" "+h.s+" "+h.v.join(" ")).includes(q)));
+  const lista=Hin.filter(h=>!q || (num? String(h.n)===q || String(h.nc||"")===q : norm(h.t+" "+h.p+" "+h.a+" "+h.s+" "+h.v.join(" ")).includes(q)));
   if(!lista.length){ box.innerHTML=`<p class="muted">Nenhum hino encontrado.</p>`; return; }
   const open=lista.length===1;
   let ult="", html="";
   for(const h of lista){ if(h.s!==ult){ ult=h.s; html+=`<h3 class="st-h">${esc(ult)}</h3>`; }
-    html+=`<details class="st-row hn-row"${open?" open":""}><summary><span class="hn-n">${h.n}</span><span class="st-tx"><b>${esc(h.t)}</b><small>${esc(h.a)}</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="st-body hn-body">`+
+    html+=`<details class="st-row hn-row"${open?" open":""}><summary><span class="hn-n">${h.n}</span><span class="st-tx"><b>${esc(h.t)}</b><small>${esc(h.a)}${h.nc?` · ${esc(_t("Novo Cântico nº {n}",{n:h.nc}))}`:""}</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="st-body hn-body">`+
       h.v.map((v,i)=>`<p class="hn-st">${esc(v).replace(/\n/g,"<br>")}</p>`).join("")+
       `<button type="button" class="btn btn-sm" data-hn="${h.n}" data-st="0">Postar ou baixar</button></div></details>`; }
   box.innerHTML=html;
