@@ -415,6 +415,17 @@ dialog.reader[open]{display:flex}
 .note-ref .icon{width:13px;height:13px}
 .rd-verse.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .rd-verse.current{background:var(--mark);color:var(--mark-ink)}
+.rd-verse{touch-action:manipulation}
+.rd-verse.vi-on{background:var(--gold-soft)}
+.vi-drop{font-family:var(--font-ui);font-size:15px;line-height:1.5;margin:2px 0 12px;padding:12px 14px 10px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;background:var(--surface);animation:viDesce .18s ease-out}
+@keyframes viDesce{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.vi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.vi-head b{font-size:15px;color:var(--accent)}
+.vi-x{border:0;background:none;font-size:22px;line-height:1;padding:2px 6px;color:var(--ink-2);cursor:pointer}
+.vi-drop h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin:10px 0 4px}
+.vi-drop p{margin:0 0 6px}
+.vi-sec .vi-faixa{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:0 6px;margin-right:4px}
+.vi-meta{font-size:13px;color:var(--ink-2)}
 .rd-cmp-text{display:block;font-size:.85em;color:var(--ink-2);margin-top:2px;padding-left:10px;border-left:2px solid var(--border)}
 .rd-license{font-size:11px;color:var(--ink-3);margin-top:18px;border-top:1px solid var(--border);padding-top:8px}
 @media (max-width:760px){
@@ -3687,7 +3698,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <button type="button" class="rm-clear" data-rmc="" aria-label="Remover grifo">✕ cor</button>
     </div>
     <div class="rm-actions h-scroll">
-      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button>
+      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre com dois toques no versículo"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Contexto e original</button>
       <button type="button" class="act-chip" data-rm="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
       <a class="act-chip act-wa" id="rmWA" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
       <button type="button" class="act-chip" data-rm="card"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Imagem</button>
@@ -4395,7 +4406,7 @@ async function renderReader(){
       (cmpCh && cmpCh[x.v-1]) ? `<span class="rd-cmp-text" dir="${cv.dir}" lang="${cv.lang}"><b class="rd-cmp-tag">${esc(rd.cmp)}</b> ${esc(cmpCh[x.v-1]||"")}</span>` : ""}</p>`).join("")
     + `<p class="rd-license">${esc(ver.name)}: ${esc(ver.license)}${cv?`<br>${esc(cv.name)}: ${esc(cv.license)}`:""}</p>`;
   if(cmpMissing) el.dlgBody.insertAdjacentHTML("afterbegin",`<p class="rd-cmp-off">${esc(BOOK[rd.b].name)} não está na ${esc(rd.cmp)} — comparação pausada neste livro.</p>`);
-  rdEl.actions.hidden=true; rd.sel=null; $("#rdCom").hidden=true; if(typeof Multi!=="undefined" && Multi.set.size) endMulti();
+  rdEl.actions.hidden=true; rd.sel=null; $("#rdCom").hidden=true; if(typeof Multi!=="undefined" && Multi.set.size) endMulti(); if(typeof VTap!=="undefined") VTap.t=0;
   { const ui=(window.SOLA_I18N||{}).lang||"pt";   // versão em outro idioma que o do app: barra de tradução automática (identificada como tal)
     if(ver.lang!==ui){ el.dlgBody.insertAdjacentHTML("afterbegin", readerTranslateBar(ver)); rdTrJob++; if(Tr.auto && (TR_PROXY || ("Translator" in self))) translateReaderChapter(ui, true); } }
   const cur=el.dlgBody.querySelector(".current"); if(cur) cur.scrollIntoView({block:"center"}); else rdPosRestore();
@@ -10179,6 +10190,32 @@ document.addEventListener("click",e=>{
   const [b,c,v]=s.dataset.hk.split("."); const box=s.closest("[id]"); openComDrawer({ t:box?._ps?.t, b, c:+c, v:+v, text:s.textContent });
 });
 /* =====================================================================
+   TOQUE DUPLO NO VERSÍCULO: contexto curto e palavras-chave no original
+   Abre logo abaixo do versículo. Contexto: estudos/contexto-livros.json (texto do SOLA).
+   ===================================================================== */
+const VInfo={ ctx:null };
+async function viCtx(){ if(!VInfo.ctx) VInfo.ctx=await fetch("estudos/contexto-livros.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }); return VInfo.ctx; }
+function viClose(){ el.dlgBody.querySelectorAll(".vi-drop").forEach(x=>x.remove()); el.dlgBody.querySelectorAll(".rd-verse.vi-on").forEach(x=>x.classList.remove("vi-on")); }
+async function openVerseInfo(p){
+  const aberto=p.classList.contains("vi-on"); viClose(); if(aberto) return;
+  const b=rd.b, c=rd.c, v=+p.dataset.v, nt=BOOK[b].testament==="NT";
+  p.classList.add("vi-on");
+  const box=document.createElement("div"); box.className="vi-drop"; box.setAttribute("role","region"); box.setAttribute("aria-label",`Contexto de ${refLabel(b,c,v)}`);
+  box.innerHTML=`<p class="muted vi-load">Carregando…</p>`; p.after(box);
+  let C=null; try{ C=(await viCtx())[b]; }catch(e){}
+  if(!box.isConnected) return;
+  const sec=C?C.s.find(x=>c>=x[0]&&c<=x[1]):null, faixa=sec?(sec[0]===sec[1]?`${sec[0]}`:`${sec[0]}–${sec[1]}`):"";
+  box.innerHTML=`<div class="vi-head"><b>${esc(refLabel(b,c,v))}</b><button type="button" class="vi-x" aria-label="Fechar">×</button></div>
+    <h4>Contexto</h4>${C?`${sec?`<p class="vi-sec"><span class="vi-faixa">${esc(BOOK[b].name)} ${faixa}</span> ${esc(sec[2])}</p>`:""}
+      <p class="vi-tema">${esc(C.t)}</p>
+      <p class="vi-meta"><b>Autor:</b> ${esc(C.a)}<br><b>Época:</b> ${esc(C.d)}</p>`
+      :`<p class="muted">Não foi possível carregar o contexto. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`}
+    <h4>Palavras-chave no ${nt?"grego":"hebraico"}</h4><div class="vi-words" data-b="${b}" data-c="${c}" data-v="${v}"><p class="muted">Carregando…</p></div>`;
+  box.querySelector(".vi-x").addEventListener("click",()=>{ viClose(); p.focus({preventScroll:true}); });
+  if(typeof viPalavras==="function") viPalavras(box.querySelector(".vi-words"), b, c, v); else box.querySelector(".vi-words").innerHTML=`<p class="muted">Em preparação.</p>`;
+  const r=box.getBoundingClientRect(); if(r.bottom>innerHeight-90) box.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+/* =====================================================================
    SELECIONAR VÁRIOS VERSÍCULOS (copiar, compartilhar, grifar, anotar)
    ===================================================================== */
 const Multi = { on:false, set:new Set() };
@@ -10224,12 +10261,18 @@ $("#rdMultiBar").addEventListener("click",e=>{
   if(a==="share"){ const t=multiShare(); if(navigator.share) navigator.share({ text:t }).catch(()=>{}); else copyText(t,"Texto copiado para compartilhar."); }
   if(a==="note") openNoteEditor({ type:"estudo", title:`Estudo de ${multiRef()}`, ref:multiRef(), text:multiText()+"\n\n" });
   if(a==="fav"){ multiVerses().forEach(x=>toggleFav({ t:rd.t, b:rd.b, c:rd.c, v:x.v, text:x.text })); }
+  if(a==="info"){ const v1=Math.min(...Multi.set), vp=el.dlgBody.querySelector(`.rd-verse[data-v="${v1}"]`); if(vp) openVerseInfo(vp); return; }
   if(a==="com"){ const v1=Math.min(...Multi.set); openComDrawer({ t:rd.t, b:rd.b, c:rd.c, v:v1, text:multiVerses()[0].text }); }
 });
 /* Tocar no versículo marca/desmarca (como no YouVersion); as ações aparecem na barra de baixo */
 el.dlgBody.addEventListener("click",e=>{ const p=e.target.closest(".rd-verse"); if(!p || e.target.closest("[data-rdtr]")) return;
   if(String(getSelection()).length>2) return;
-  e.stopImmediatePropagation(); const n=+p.dataset.v; Multi.set.has(n)?Multi.set.delete(n):Multi.set.add(n); paintMulti(); }, true);
+  e.stopImmediatePropagation(); const n=+p.dataset.v, agora=Date.now();
+  /* Dois toques no mesmo versículo: desfaz a marcação do 1º toque e abre o contexto logo abaixo */
+  if(VTap.n===n && agora-VTap.t<350){ VTap.t=0; VTap.tinha?Multi.set.add(n):Multi.set.delete(n); paintMulti(); openVerseInfo(p); return; }
+  VTap.n=n; VTap.t=agora; VTap.tinha=Multi.set.has(n);
+  Multi.set.has(n)?Multi.set.delete(n):Multi.set.add(n); paintMulti(); }, true);
+const VTap={ n:0, t:0, tinha:false };
 /* Atalho da gaveta: "Vários" volta para a Bíblia com o versículo marcado */
 $("#cdFoot").addEventListener("click",e=>{ const b=e.target.closest('[data-cd="multi"]'); if(!b) return; const v=Drawer.v; closeComDrawer();
   if(el.dlg.open && rd.b===v.b && rd.c===v.c) startMulti(v.v);
