@@ -1151,6 +1151,9 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 .salt-culto .salt-cbar .sp{flex:1}
 .salt-culto .salt-cbar button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
 .salt-culto .salt-cin{max-width:1100px;margin:0 auto}
+.hin-sec{margin:16px 2px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hin-n{flex:none;min-width:2.2em;text-align:center;font-weight:800;font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
+.hin-coro .salt-ro{font-size:calc(var(--sfs) * .5);letter-spacing:.04em;text-transform:uppercase}.hin-coro p{font-style:italic}
 .salt-culto .salt-subt{color:#c9d4ea}.salt-culto .salt-ro,.salt-culto .salt-mel,.salt-culto .salt-amen{color:#f2c14e}
 .cat-group{margin:0 0 18px}
 .cat-group h3{font-family:var(--font-text);font-weight:600;font-size:18px;margin:0 0 8px;color:var(--ink)}
@@ -8304,7 +8307,71 @@ function saltCulto(){
   document.addEventListener("fullscreenchange",function h(){ if(!document.fullscreenElement && document.body.contains(o)){ o.remove(); } if(!document.body.contains(o)) document.removeEventListener("fullscreenchange",h); });
   try{ o.requestFullscreen && o.requestFullscreen().catch(()=>{}); }catch(e){}
 }
-$("#catList").addEventListener("click",e=>{ if(e.target.closest("[data-hino-open]")) showView("hinario"); else if(e.target.closest("[data-salt-open]")) openSalterio(); });
+$("#catList").addEventListener("click",e=>{ if(e.target.closest("[data-hino-open]")) openHinario(); else if(e.target.closest("[data-salt-open]")) openSalterio(); });
+/* ---------- Hinário SOLA no mesmo formato do Saltério ----------
+   Lista com busca (número, título, palavra ou nº do Novo Cântico), leitura com letra ajustável,
+   Modo culto em tela cheia, hino anterior/seguinte e voltar para a lista. Dados em hinario/hinos.json. */
+const HIN = { q:"", cur:null, fs:Math.min(40,Math.max(16,+store.get("hinFs",22)||22)) };
+const NC_URL = "https://novocantico.com.br/indice/assunto/";
+async function hinLoad(){ if(!Hin){ const r=await fetch("hinario/hinos.json"); if(!r.ok) throw new Error("hinario "+r.status); Hin=await r.json(); } return Hin; }
+async function openHinario(n){
+  const box=$("#catDoc"); $("#catHome").hidden=true; box.hidden=false; curDoc=null; box.classList.remove("da-host");
+  box.innerHTML=`<p class="muted">Carregando o Hinário…</p>`;
+  try{ await hinLoad(); }catch(e){ box.innerHTML=`<button type="button" class="btn btn-sm" data-dback>‹ Cânticos, Credos e Catecismos</button><div class="notice error" style="margin-top:12px">Não foi possível abrir o Hinário. ${navigator.onLine?"":"Conecte-se uma vez para baixá-lo."}</div>`; return; }
+  if(n) hinHymn(n); else hinIndex();
+}
+function hinIndex(){
+  const q=norm(HIN.q||"").trim(), num=/^\d+$/.test(q), box=$("#catDoc");
+  const list=Hin.filter(h=>!q || (num? String(h.n)===q || String(h.nc||"")===q : norm(`${h.t} ${h.p} ${h.a} ${h.s} ${h.v.join(" ")}`).includes(q)));
+  let ult="", rows="";
+  for(const h of list){ if(h.s!==ult){ ult=h.s; rows+=`<h4 class="hin-sec">${esc(ult)}</h4>`; }
+    rows+=`<button type="button" class="doc-item salt-row" data-hin="${h.n}"><span class="hin-n">${h.n}</span><span class="salt-tt"><b>${esc(h.t)}</b><em>${esc(h.a)}</em>${h.nc?`<i>Novo Cântico nº ${h.nc}</i>`:""}</span><span class="salt-go" aria-hidden="true">›</span></button>`; }
+  box.innerHTML=`<div class="salt"><button type="button" class="btn btn-sm" data-dback>‹ Todos os credos e catecismos</button>
+    <div class="doc-head" style="margin-top:12px"><div><h3>Hinário SOLA</h3>
+      <p class="muted" style="margin:2px 0 0">Hinos clássicos de domínio público · ordem litúrgica própria</p></div></div>
+    <div class="doc-tools"><label class="sr-only" for="hinQ">Procurar no Hinário</label><input id="hinQ" type="search" placeholder="Procurar: número, título, palavra ou nº do Novo Cântico" value="${esc(HIN.q)}"><span class="muted">${list.length} hinos</span></div>
+    <div class="salt-list">${rows || `<p class="muted">Nada encontrado para “${esc(HIN.q)}”.</p>`}</div>
+    <p class="hint">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. Quando o mesmo hino está no Novo Cântico, o número dele aparece na lista, para achar o hino na igreja.<br><a href="${NC_URL}" target="_blank" rel="noopener noreferrer">Abrir o Novo Cântico (site externo) ↗</a></p></div>`;
+  const qi=$("#hinQ"); qi.addEventListener("input",()=>{ HIN.q=qi.value; const pos=qi.selectionStart; hinIndex(); const n=$("#hinQ"); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} });
+}
+function hinBody(h,inline){ let k=0;
+  return `${inline?"":`<h2 class="salt-title">${esc(h.t)}</h2><p class="salt-subt">${esc(h.a)}</p>`}
+  <div class="salt-text">${h.v.map(st=>{ const coro=/^Coro:\n/.test(st), tx=coro?st.slice(6):st;
+    return `<div class="salt-st${coro?" hin-coro":""}"><span class="salt-ro">${coro?"Coro":ROM(k++)}</span><p>${esc(tx).replace(/\n/g,"<br>")}</p></div>`; }).join("")}</div>`; }
+function hinHymn(n){
+  const i=Hin.findIndex(x=>x.n==n); if(i<0) return hinIndex(); const h=Hin[i], prev=Hin[i-1], next=Hin[i+1];
+  $("#catDoc").innerHTML=`<div class="salt" style="--sfs:${HIN.fs}px"><button type="button" class="btn btn-sm" data-hin-idx>‹ Hinário SOLA</button>
+    <div class="doc-head" style="margin-top:12px"><div><h3>${h.n}. ${esc(h.t)}</h3>
+      <p class="muted" style="margin:2px 0 0">${esc(h.a)}${h.nc?` · Novo Cântico nº ${h.nc}`:""}</p></div></div>
+    <div class="doc-tools salt-tools"><div class="salt-fs" role="group" aria-label="Tamanho da letra"><button type="button" data-hin-fs="-2" aria-label="Diminuir letra">A−</button><span id="hinFsV">${HIN.fs}</span><button type="button" data-hin-fs="2" aria-label="Aumentar letra">A+</button></div>
+      <button type="button" class="btn btn-sm" data-hin-culto title="Letra grande em tela cheia, para projetar ou cantar">⛶ Modo culto</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-hin-post="${h.n}">Postar ou baixar</button></div>
+    <article class="doc-item salt-read">${hinBody(h,true)}</article>
+    <div class="row-actions salt-nav">${prev?`<button type="button" class="btn btn-sm" data-hin="${prev.n}">‹ ${esc(prev.t)}</button>`:"<span></span>"}${next?`<button type="button" class="btn btn-sm" data-hin="${next.n}">${esc(next.t)} ›</button>`:"<span></span>"}</div>
+    <p class="hint">${esc(h.s)} · Versão livre feita para o SOLA a partir do texto original, de domínio público.</p></div>`;
+  window.scrollTo({top:0}); HIN.cur=h.n;
+}
+function hinCulto(){
+  const h=Hin&&Hin.find(y=>y.n===HIN.cur); if(!h) return; let fs=Math.max(30,Math.round(HIN.fs*1.5));
+  const o=document.createElement("div"); o.className="salt-culto"; o.style.setProperty("--sfs",fs+"px");
+  o.innerHTML=`<div class="salt-cbar"><button type="button" data-c="-">A−</button><button type="button" data-c="+">A+</button><span class="sp"></span><button type="button" data-c="x" aria-label="Sair do modo culto">✕ Sair</button></div><div class="salt-cin">${hinBody(h)}</div>`;
+  document.body.appendChild(o);
+  const close=()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); o.remove(); };
+  o.addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(!b) return; const c=b.dataset.c;
+    if(c==="x") return close(); fs=Math.min(96,Math.max(22,fs+(c==="+"?4:-4))); o.style.setProperty("--sfs",fs+"px"); });
+  document.addEventListener("fullscreenchange",function f(){ if(!document.fullscreenElement && document.body.contains(o)){ o.remove(); } if(!document.body.contains(o)) document.removeEventListener("fullscreenchange",f); });
+  try{ o.requestFullscreen && o.requestFullscreen().catch(()=>{}); }catch(e){}
+}
+$("#catDoc").addEventListener("click",e=>{
+  const t=e.target.closest("[data-hin]"); if(t) return hinHymn(+t.dataset.hin);
+  if(e.target.closest("[data-hin-idx]")){ hinIndex(); window.scrollTo({top:0}); return; }
+  const f=e.target.closest("[data-hin-fs]"); if(f){ HIN.fs=Math.min(40,Math.max(16,HIN.fs+(+f.dataset.hinFs))); store.set("hinFs",HIN.fs);
+    $("#catDoc .salt").style.setProperty("--sfs",HIN.fs+"px"); $("#hinFsV").textContent=HIN.fs; return; }
+  if(e.target.closest("[data-hin-culto]")) return hinCulto();
+  const p=e.target.closest("[data-hin-post]"); if(p){ const h=Hin.find(x=>x.n==p.dataset.hinPost); if(!h) return;
+    const st=h.v.find(v=>!/^Coro:\n/.test(v))||h.v[0]; VerseCard.fmt="story"; VerseCard.tab="lugares"; VerseCard.open({ text:st.replace(/\n/g," / "), ref:"Hino "+h.n+" · "+h.t, t:"" }); }
+});
+
 $("#catDoc").addEventListener("click",e=>{
   const t=e.target.closest("[data-salt]"); if(t) return saltPsalm(t.dataset.salt);
   if(e.target.closest("[data-salt-idx]")){ saltIndex(); window.scrollTo({top:0}); return; }
@@ -8574,8 +8641,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.66.0";
+const APP_VERSION = "3.67.0";
 const CHANGELOG = [
+  { v:"3.67.0", d:"dezembro de 2026", items:["Hinário SOLA no mesmo formato do Saltério: lista com busca por número, título, palavra ou número do Novo Cântico, letra ajustável (A− / A+), Modo culto em tela cheia, hino anterior e seguinte e botão para voltar à lista."] },
   { v:"3.66.0", d:"dezembro de 2026", items:["Hinário SOLA com mais 38 hinos, agora 109: Ó pequena cidade de Belém, Há um monte verde, ao longe, Conta-me a velha história, Toma a minha vida, Guia, Luz bondosa, Jesus me ama e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Nova seção no Hinário: Convite à salvação.","Nova seção Novo Cântico em Cânticos, Credos e Catecismos, com o link para o site do Novo Cântico.","Mais hinos do SOLA mostram o número do Novo Cântico, como Vinde, fiéis, Ao mundo paz e Que amigo temos em Cristo."] },
   { v:"3.65.1", d:"dezembro de 2026", items:["No celular, a barra de baixo (Início, Bíblia, Busca…) agora faz parte da própria moldura do app e não sai mais do rodapé, em nenhuma tela: o conteúdo rola por cima dela, sem levá-la junto."] },
   { v:"3.65.0", d:"dezembro de 2026", items:["Hinário SOLA com 40 hinos novos, agora 71: Uma fortaleza firme é o nosso Deus, de Lutero, Do alto céu, Ouvi! Os anjos cantam, Ó cabeça ferida, Aquieta-te, minha alma, Doce hora de oração, Bendita certeza e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, e a busca também acha o hino pelo número do Novo Cântico."] },
@@ -9872,7 +9940,7 @@ function showView(name, {push=true}={}){
   if(typeof paintMini==="function") setTimeout(paintMini,50);
   if(name==="pensadores") renderPensadores();
   if(name==="grego") renderGrego();
-  if(name==="hinario") renderHinario();
+  if(name==="hinario"){ showView("catecismos",{push:false}); openHinario(); return; }
   if(name==="mapas") renderMapas().then(mpPendencias);
   if(name==="ouvir") renderOuvir();
   if(name==="noticias") renderNoticias();
