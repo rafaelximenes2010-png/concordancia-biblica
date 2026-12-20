@@ -1464,7 +1464,8 @@ dialog.drawer.closing .cd-panel{animation:cdOut .18s ease-in forwards}
 /* ===== Natal: entrada com a estrela de Belém, ramos e presépio (1º/dez a 6/jan) ===== */
 .nt-topo,.nt-cena{display:none}
 .hero.natal{flex-wrap:wrap;padding-top:56px;row-gap:0}
-.hero.natal>div:first-child,.hero.natal .hero-mark{position:relative;z-index:2}
+.hero.natal>div:first-child{position:relative;z-index:2}
+.hero.natal .hero-mark{display:none}
 .hero.natal .nt-topo{display:block;position:absolute;inset:0 0 auto 0;height:58px;z-index:1;pointer-events:none}
 .hero .nt-topo svg.nt-luzes{position:absolute;left:150px;right:0;top:0;width:calc(100% - 150px);height:46px}
 .hero .nt-topo svg.nt-ramo{position:absolute;left:0;top:0;width:200px;height:64px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
@@ -8496,8 +8497,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.62.1";
+const APP_VERSION = "3.62.2";
 const CHANGELOG = [
+  { v:"3.62.2", d:"dezembro de 2026", items:["Natal no Início: o cartão de boas-vindas fica mais limpo, sem o ícone do farol enquanto a cena de Natal estiver no ar."] },
   { v:"3.62.1", d:"dezembro de 2026", items:["Natal no Início: a estrela de Belém e o presépio aparecem inteiros também na tela do computador, e as luzinhas ficam mais suaves."] },
   { v:"3.62.0", d:"dezembro de 2026", items:["Início com cara de Natal: a estrela de Belém brilhando sobre o presépio, ramos de pinheiro e um cordão de luzinhas em forma de estrela, em todas as aparências (de 1º de dezembro a 6 de janeiro).","Especial de Natal no Início: o estudo “A Palavra que armou sua tenda entre nós” (João 1:2-14), com o texto bíblico, a história por trás do texto e a aplicação para o dia a dia."] },
   { v:"3.61.6", d:"dezembro de 2026", items:["Voz do aparelho mais humana: o SOLA escolhe a voz aprimorada do celular, com ritmo e tom naturais."] },
