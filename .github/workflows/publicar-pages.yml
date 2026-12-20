@@ -18,4 +18,4 @@ jobs:
           pip install -q playwright
           python3 tests/smoke.py
       - name: Atualizar gh-pages com o conteúdo do main
-        run: git push --force origin HEAD:refs/heads/gh-pages
+        run: bash tools/publicar-gh-pages.sh

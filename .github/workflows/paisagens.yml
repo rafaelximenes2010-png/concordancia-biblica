@@ -40,4 +40,4 @@ jobs:
             sleep 5
           done
           # O push feito por este robô não dispara o outro workflow; publica direto no gh-pages
-          git push --force origin HEAD:refs/heads/gh-pages
+          bash tools/publicar-gh-pages.sh
