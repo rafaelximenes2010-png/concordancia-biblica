@@ -1530,6 +1530,14 @@ dialog.drawer.closing .cd-panel{animation:cdOut .18s ease-in forwards}
 .ne-sh-btn .icon{width:18px;height:18px}
 .ne-sh-btn:active{background:var(--accent-soft)}
 @media (max-width:760px){ .natal-estudo h3{font-size:20px} .ne-chave,.ne-dest{font-size:19.5px!important} }
+/* ===== Moldura do app no celular (3.65.1) =====
+   A página rola dentro de #appScroll e a barra de baixo fica fora da rolagem, presa ao rodapé pelo próprio layout.
+   No iPhone, barras com position:fixed ficavam paradas no meio da tela; aqui ela não depende disso. */
+html.shell,html.shell body{height:100%;overflow:hidden!important}
+html.shell body{display:flex;flex-direction:column;padding-bottom:0!important}
+#appScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:18px}
+html.shell body.has-mini #appScroll{padding-bottom:90px}
+html.shell .bottom-nav{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;flex:none;-webkit-transform:none!important;transform:none!important;will-change:auto!important}
 /* ===== SOLA: abertura com o farol ===== */
 #splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(120% 80% at 50% 25%,#22396a 0%,#132447 55%,#0b1630 100%);color:#fff;transition:opacity .5s ease, visibility .5s}
@@ -8561,8 +8569,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.65.0";
+const APP_VERSION = "3.65.1";
 const CHANGELOG = [
+  { v:"3.65.1", d:"dezembro de 2026", items:["No celular, a barra de baixo (Início, Bíblia, Busca…) agora faz parte da própria moldura do app e não sai mais do rodapé, em nenhuma tela: o conteúdo rola por cima dela, sem levá-la junto."] },
   { v:"3.65.0", d:"dezembro de 2026", items:["Hinário SOLA com 40 hinos novos, agora 71: Uma fortaleza firme é o nosso Deus, de Lutero, Do alto céu, Ouvi! Os anjos cantam, Ó cabeça ferida, Aquieta-te, minha alma, Doce hora de oração, Bendita certeza e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, e a busca também acha o hino pelo número do Novo Cântico."] },
   { v:"3.64.3", d:"dezembro de 2026", items:["A barra de baixo (Início, Bíblia, Busca…) fica sempre presa ao rodapé no iPhone, também ao rolar os devocionais longos.","Especial de Natal: área de compartilhar redesenhada, com um botão grande para enviar pelo WhatsApp e os botões Compartilhar e Copiar texto logo abaixo."] },
   { v:"3.64.0", d:"dezembro de 2026", items:["Especial de Natal com um devocional por dia, seguindo o caminho até o nascimento de Jesus: a promessa de Isaías (20), Maria (21), o encontro com Isabel (22), José (23) e a chegada a Belém (24). No dia 25, o estudo de João 1:2-14.","Cada devocional tem botões para enviar pelo WhatsApp, compartilhar e copiar, e os trechos que mais valem a pena aparecem em letra especial maior, num visual mais sóbrio."] },
@@ -10738,7 +10747,7 @@ showView=function(name, opts={}){
   const to=currentView; if(to===from) return;
   const v=$("#view-"+to);
   if(v && !reduceMotion){ v.classList.remove("v-in-l","v-in-r"); void v.offsetWidth; v.classList.add(TAB_ORDER.indexOf(to)>TAB_ORDER.indexOf(from)?"v-in-r":"v-in-l"); }
-  const y=scrollMem[to]; if(y) setTimeout(()=>window.scrollTo(0,Math.min(y, document.documentElement.scrollHeight)),60);
+  const y=scrollMem[to]; if(y) setTimeout(()=>window.scrollTo(0,Math.min(y, (document.scrollingElement||document.documentElement).scrollHeight)),60);
 };
 /* Toque na aba já aberta: volta ao topo */
 document.querySelector(".bottom-nav")?.addEventListener("click",e=>{ const b=e.target.closest("[data-view]"); if(b && b.getAttribute("aria-current")==="page") scrollMem[currentView]=0; }, true);
@@ -10941,8 +10950,9 @@ renderReminders(); Reminders.schedule();
     if(on===locked) return; locked=on; const b=document.body;
     /* sem position:fixed no body (isso soltava a barra de baixo no iPhone): só bloqueia a rolagem do fundo */
     const h=document.documentElement;
-    if(on){ y=window.scrollY||0; h.style.overflow="hidden"; b.style.overflow="hidden"; }
-    else { h.style.overflow=""; b.style.overflow=""; if(Math.abs((window.scrollY||0)-y)>2) window.scrollTo(0,y); }
+    const sc=document.getElementById("appScroll");
+    if(on){ y=window.scrollY||0; h.style.overflow="hidden"; b.style.overflow="hidden"; if(sc) sc.style.overflowY="hidden"; }
+    else { h.style.overflow=""; b.style.overflow=""; if(sc) sc.style.overflowY=""; if(Math.abs((window.scrollY||0)-y)>2) window.scrollTo(0,y); }
     setTimeout(()=>window.pinNav&&window.pinNav(),60);
   }
   function check(){ const d=document.getElementById("comDrawer"), r=document.getElementById("ctxDialog");
@@ -10951,7 +10961,7 @@ renderReminders(); Reminders.schedule();
   ["comDrawer","ctxDialog"].forEach(id=>{ const d=document.getElementById(id); if(d) new MutationObserver(check).observe(d,{attributes:true,attributeFilter:["open"]}); });
   /* Vigia da barra de baixo: no iPhone, elementos fixos às vezes ficam "parados" no meio da tela depois de rolar,
      abrir o teclado ou voltar de outra tela. Se a barra não estiver colada ao rodapé, força o navegador a recolocá-la. */
-  function pinNav(force){ const n=document.querySelector(".bottom-nav"); if(!n || getComputedStyle(n).display==="none") return;
+  function pinNav(force){ if(document.documentElement.classList.contains("shell")) return; const n=document.querySelector(".bottom-nav"); if(!n || getComputedStyle(n).display==="none") return;
     const H=document.documentElement.clientHeight, r=n.getBoundingClientRect();
     if(force===true || Math.abs(r.bottom-H)>2){ n.style.display="none"; void n.offsetHeight; n.style.display=""; n.style.bottom="0px"; } }
   /* Quando a página cresce ou encolhe (abrir um estudo, carregar notícias), o iPhone pode desenhar a barra no lugar antigo */
@@ -10966,6 +10976,32 @@ renderReminders(); Reminders.schedule();
   function scroller(el){ while(el && el!==document.body){ const cs=getComputedStyle(el);
       if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX) && (el.scrollHeight>el.clientHeight+1 || el.scrollWidth>el.clientWidth+1)) return el; el=el.parentElement; } return null; }
   document.addEventListener("touchmove",e=>{ if(!locked || e.touches.length>1) return; if(!scroller(e.target)) e.preventDefault(); },{passive:false});
+})();
+</script>
+<script>
+/* Moldura do app no celular (3.65.1): todo o conteúdo vai para #appScroll, que rola; a barra de baixo fica fora,
+   no rodapé, sem position:fixed. window.scrollTo/scrollY e o evento "scroll" passam a valer para #appScroll. */
+(function(){
+  if(!(matchMedia("(max-width: 899px)").matches || matchMedia("(pointer: coarse)").matches)) return;
+  const nav=document.querySelector(".bottom-nav"), splash=document.getElementById("splash"); if(!nav) return;
+  const sc=document.createElement("div"); sc.id="appScroll";
+  const fica=n=>n===nav || n===splash || n===sc || (n.nodeType===1 && n.tagName==="SCRIPT");
+  [...document.body.childNodes].forEach(n=>{ if(!fica(n)) sc.appendChild(n); });
+  document.body.insertBefore(sc, nav);
+  document.documentElement.classList.add("shell");
+  /* o que o app acrescentar depois ao body (avisos, janelas) também entra na moldura */
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.parentNode===document.body && !fica(n)) sc.appendChild(n); }))).observe(document.body,{childList:true});
+  const winScrollTo=window.scrollTo.bind(window);
+  const to=(a,b)=>{ if(a && typeof a==="object") sc.scrollTo(a); else sc.scrollTo(+a||0,+b||0); };
+  window.scrollTo=to; window.scroll=to;
+  window.scrollBy=(a,b)=>{ if(a && typeof a==="object") sc.scrollBy(a); else sc.scrollBy(+a||0,+b||0); };
+  try{ Object.defineProperty(window,"scrollY",{get:()=>sc.scrollTop,configurable:true});
+       Object.defineProperty(window,"pageYOffset",{get:()=>sc.scrollTop,configurable:true}); }catch(e){}
+  try{ Object.defineProperty(document,"scrollingElement",{get:()=>sc,configurable:true}); }catch(e){}
+  sc.addEventListener("scroll",()=>window.dispatchEvent(new Event("scroll")),{passive:true});
+  /* depois do teclado, o iPhone às vezes deixa a tela deslocada: devolve ao lugar */
+  const volta=()=>setTimeout(()=>{ const r=document.documentElement; if((r.scrollTop||document.body.scrollTop||0)>0) winScrollTo(0,0); },150);
+  addEventListener("focusout",volta); if(window.visualViewport) visualViewport.addEventListener("resize",volta);
 })();
 </script>
 </body>
