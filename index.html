@@ -1157,6 +1157,7 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .cat-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
 .cat-card:hover{border-color:var(--accent)}
+a.cat-card{text-decoration:none}
 .cat-card strong{font-family:var(--font-text);font-size:16px}
 .cat-card .meta{font-size:12px;color:var(--ink-3)}
 .cat-card p{margin:0;font-size:13.5px;color:var(--ink-2)}
@@ -3054,6 +3055,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   </div>
   <div id="hnList"></div>
   <p class="bp-note">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. A sequência é própria do SOLA. Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, para achar o hino na igreja.</p>
+  <p class="bp-note"><a href="https://novocantico.com.br/indice/assunto/" target="_blank" rel="noopener noreferrer">Abrir o Novo Cântico (site externo) ↗</a></p>
 </section>
 <!-- ===================== ARTIGOS ===================== -->
 <section class="view" id="view-pensadores" hidden aria-labelledby="penTitle">
@@ -8240,7 +8242,10 @@ async function renderCatHome(){
     box.innerHTML = `<section class="cat-group"><h3>Hinário</h3><div class="cat-grid">
       <button type="button" class="cat-card" data-hino-open><strong>Hinário SOLA</strong>
         <span class="meta">Cânticos · hinos de domínio público · em português · 109 hinos</span>
-        <p>Ordem litúrgica própria, com busca por número, título ou primeira linha.</p></button></div></section><section class="cat-group"><h3>Saltério</h3><div class="cat-grid">
+        <p>Ordem litúrgica própria, com busca por número, título ou primeira linha.</p></button></div></section><section class="cat-group"><h3>Novo Cântico</h3><div class="cat-grid">
+      <a class="cat-card" href="https://novocantico.com.br/indice/assunto/" target="_blank" rel="noopener noreferrer"><strong>Novo Cântico ↗</strong>
+        <span class="meta">Hinário da Igreja Presbiteriana do Brasil · site externo · índice por assunto</span>
+        <p>Abre o site do Novo Cântico. O número que aparece ao lado dos hinos do Hinário SOLA mostra onde achar cada um lá.</p></a></div></section><section class="cat-group"><h3>Saltério</h3><div class="cat-grid">
       <button type="button" class="cat-card" data-salt-open><strong>Saltério · IPR Recife</strong>
         <span class="meta">Cânticos · Igreja Presbiteriana Reformada em Recife · em português · 24 salmos e hinos</span>
         <p>Salmos para o canto congregacional, com letra ajustável e Modo culto.</p></button></div></section>` + groups.map(g=>`<section class="cat-group"><h3>${esc(g)}</h3><div class="cat-grid">${list.filter(d=>d.group===g).map(d=>`
@@ -8571,7 +8576,7 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
    ===================================================================== */
 const APP_VERSION = "3.66.0";
 const CHANGELOG = [
-  { v:"3.66.0", d:"dezembro de 2026", items:["Hinário SOLA com mais 38 hinos, agora 109: Ó pequena cidade de Belém, Há um monte verde, ao longe, Conta-me a velha história, Toma a minha vida, Guia, Luz bondosa, Jesus me ama e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Nova seção no Hinário: Convite à salvação.","Mais hinos do SOLA mostram o número do Novo Cântico, como Vinde, fiéis, Ao mundo paz e Que amigo temos em Cristo."] },
+  { v:"3.66.0", d:"dezembro de 2026", items:["Hinário SOLA com mais 38 hinos, agora 109: Ó pequena cidade de Belém, Há um monte verde, ao longe, Conta-me a velha história, Toma a minha vida, Guia, Luz bondosa, Jesus me ama e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Nova seção no Hinário: Convite à salvação.","Nova seção Novo Cântico em Cânticos, Credos e Catecismos, com o link para o site do Novo Cântico.","Mais hinos do SOLA mostram o número do Novo Cântico, como Vinde, fiéis, Ao mundo paz e Que amigo temos em Cristo."] },
   { v:"3.65.1", d:"dezembro de 2026", items:["No celular, a barra de baixo (Início, Bíblia, Busca…) agora faz parte da própria moldura do app e não sai mais do rodapé, em nenhuma tela: o conteúdo rola por cima dela, sem levá-la junto."] },
   { v:"3.65.0", d:"dezembro de 2026", items:["Hinário SOLA com 40 hinos novos, agora 71: Uma fortaleza firme é o nosso Deus, de Lutero, Do alto céu, Ouvi! Os anjos cantam, Ó cabeça ferida, Aquieta-te, minha alma, Doce hora de oração, Bendita certeza e outros clássicos de domínio público, em versões livres feitas para o SOLA.","Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, e a busca também acha o hino pelo número do Novo Cântico."] },
   { v:"3.64.3", d:"dezembro de 2026", items:["A barra de baixo (Início, Bíblia, Busca…) fica sempre presa ao rodapé no iPhone, também ao rolar os devocionais longos.","Especial de Natal: área de compartilhar redesenhada, com um botão grande para enviar pelo WhatsApp e os botões Compartilhar e Copiar texto logo abaixo."] },
