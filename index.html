@@ -2453,6 +2453,29 @@ dialog.reader .rd-aa{width:42px;height:44px}
   .reader-multi .rm-actions .act-chip{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;border-radius:14px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;min-height:58px}
   .reader-multi .rm-actions .act-chip .icon{width:20px;height:20px}
 }
+/* ===== 3.73.2: caixa de opções do versículo com cara de app ===== */
+#rdMultiBar{gap:14px;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.16)}
+#rdMultiBar::before{content:"";align-self:center;width:38px;height:5px;border-radius:3px;background:var(--border);margin:2px 0 -4px}
+#rdMultiBar .rm-top{gap:10px}
+#rdMultiBar .rm-top strong{font-size:19px;letter-spacing:.005em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rdMultiBar .rm-all{flex:none;border:0;border-radius:999px;padding:7px 13px;background:var(--accent-soft,var(--surface-2));color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#rdMultiBar .rm-x{flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;background:var(--surface-2)!important;border:0!important}
+#rdMultiBar .rm-colors{gap:14px;padding:2px 0}
+#rdMultiBar .rm-colors .hl-dot{width:30px;height:30px;border-width:2px;transition:transform .15s}
+#rdMultiBar .rm-colors .hl-dot:active{transform:scale(.9)}
+#rdMultiBar .rm-clear{margin-left:auto;border:0;background:var(--surface-2);font-weight:600}
+#rdMultiBar .rm-prim{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rdMultiBar .rm-prim .act-chip{justify-content:center;gap:8px;min-height:48px;padding:10px 8px;border-radius:14px;border:0;background:var(--surface-2);color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.2;white-space:normal;text-align:center}
+#rdMultiBar .rm-prim .act-chip.act-main{background:var(--accent);color:var(--surface)}
+#rdMultiBar .rm-prim .act-chip .icon{width:19px;height:19px;flex:none}
+#rdMultiBar .rm-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+#rdMultiBar .rm-actions .act-chip{flex-direction:column;justify-content:flex-start;gap:7px;min-height:0;padding:4px 2px 6px;border:0;border-radius:16px;background:none;color:var(--ink-2);font-size:12.5px;font-weight:600;line-height:1.15;white-space:nowrap;text-align:center;transition:transform .12s}
+#rdMultiBar .rm-actions .act-chip .icon{box-sizing:content-box;width:22px;height:22px;padding:12px;border-radius:16px;background:var(--surface-2);color:var(--ink);transition:background .15s}
+#rdMultiBar .rm-actions .act-chip:hover .icon{background:var(--accent-soft,var(--surface-2))}
+#rdMultiBar .rm-actions .act-chip:active{transform:scale(.95)}
+#rdMultiBar .rm-actions .act-wa .icon{background:rgba(37,211,102,.16);color:#128c4a}
+@media (min-width:560px){ #rdMultiBar .rm-actions{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (min-width:900px){ #rdMultiBar{border-radius:18px 18px 0 0} #rdMultiBar::before{display:none} #rdMultiBar .rm-prim{max-width:520px} }
 /* ===== LEITOR 3.72: leitura imersiva (fundo claro/sépia/escuro, letra, espaçamento, tela cheia) ===== */
 dialog.reader{--rd-num:var(--c-biblia,#2f62b0);--rd-lh:1.8;--rd-font:var(--font-text)}
 dialog.reader.rt-claro{--bg:#fbf9f5;--surface:#ffffff;--surface-2:#f3f1ec;--border:#e5e1d8;--ink:#1d2030;--ink-2:#454a5c;--ink-3:#6a6e7c;--accent:#2b3a67;--accent-soft:#e6ebf7;--gold-text:#7a560f;--gold-soft:#fbefd2;--mark:#f8de8f;--mark-ink:#24283b;--rd-num:#2f62b0;color-scheme:light}
@@ -2696,7 +2719,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
   <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8.5 9"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <!-- Ícones de navegação -->
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.2 6.2l2 2M19.8 6.2l-2 2M2 13h3M19 13h3M5 20h14"/></symbol>
@@ -4101,24 +4124,25 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="btn btn-sm btn-primary" data-rd="multi"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Selecionar vários</button>
   </div>
   <div class="reader-multi" id="rdMultiBar" hidden>
-    <div class="rm-top"><strong id="rmCount"></strong><button type="button" class="btn btn-icon btn-ghost" data-rm="done" aria-label="Limpar seleção"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="rm-top"><strong id="rmCount"></strong><button type="button" class="rm-all" data-rm="all">Selecionar todos</button><button type="button" class="btn btn-icon btn-ghost rm-x" data-rm="done" aria-label="Limpar seleção"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="rm-colors" role="group" aria-label="Grifar com cor">
       <button type="button" class="hl-dot hl-y" data-rmc="y" aria-label="Grifar em amarelo suave"></button>
       <button type="button" class="hl-dot hl-g" data-rmc="g" aria-label="Grifar em verde-menta"></button>
       <button type="button" class="hl-dot hl-p" data-rmc="p" aria-label="Grifar em lilás"></button>
       <button type="button" class="hl-dot hl-b" data-rmc="b" aria-label="Grifar em azul-claro"></button>
       <button type="button" class="hl-dot hl-o" data-rmc="o" aria-label="Grifar em pêssego"></button>
-      <button type="button" class="rm-clear" data-rmc="" aria-label="Remover grifo">✕ cor</button>
+      <button type="button" class="rm-clear" data-rmc="" aria-label="Remover grifo">Remover cor</button>
     </div>
-    <div class="rm-actions h-scroll">
+    <div class="rm-prim">
       <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre segurando o versículo"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg>Contexto e original</button>
+    </div>
+    <div class="rm-actions">
       <button type="button" class="act-chip" data-rm="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
       <a class="act-chip act-wa" id="rmWA" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
-      <button type="button" class="act-chip" data-rm="card"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Imagem</button>
+      <button type="button" class="act-chip" data-rm="card"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Imagem</button>
       <button type="button" class="act-chip" data-rm="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Compartilhar</button>
       <button type="button" class="act-chip" data-rm="note"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotar</button>
       <button type="button" class="act-chip" data-rm="fav"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Favoritar</button>
-      <button type="button" class="act-chip" data-rm="all"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Todos</button>
     </div>
   </div>
 </dialog>
@@ -9116,8 +9140,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.73.1";
+const APP_VERSION = "3.73.2";
 const CHANGELOG = [
+  { v:"3.73.2", d:"dezembro de 2026", items:["Caixa de opções do versículo redesenhada: Comentário e Contexto e original em destaque, demais ações em ícones organizados e Selecionar todos no topo."] },
   { v:"3.73.1", d:"dezembro de 2026", items:["Ouvir: a lista de rádios volta a mostrar todas as estações ao abrir."] },
   { v:"3.73.0", d:"dezembro de 2026", items:["Mais para você organizado em seções com títulos: Leitura e estudo, Notícias e compartilhar e O app SOLA.","Ouvir ganhou uma seção especial em destaque, com a rádio ao vivo e o atalho para áudios e podcasts.","No notebook, Configurações e Minhas conquistas ficam numa barra lateral ao lado do conteúdo."] },
   { v:"3.72.1", d:"dezembro de 2026", items:["Início mais limpo: o cartão Minhas notas saiu da página principal. As notas agora ficam em Estudos, na aba Notas, além do atalho Notas."] },
