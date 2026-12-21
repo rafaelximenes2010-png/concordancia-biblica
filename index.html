@@ -2555,10 +2555,11 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
 .hm-duo>.home-card{margin:0}
 .hm-grupo .home-grid{margin-top:0}
 /* Ouvir em destaque */
-.hm-ouvir{--oc:var(--c-audio,#cc4a86);margin:24px 0 0;padding:18px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+.hm-ouvir{--oc:var(--c-audio,#cc4a86);margin:24px 0 0;padding:18px;border-radius:22px;color:#fff;position:relative;z-index:3;overflow:visible;
   background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--oc) 70%,#fff) 0%,var(--oc) 45%,color-mix(in srgb,var(--oc) 55%,#1a0f2a) 100%);
   box-shadow:0 14px 34px -14px color-mix(in srgb,var(--oc) 70%,transparent)}
-.hm-ouvir::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.08);pointer-events:none}
+.hm-ouvir::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at calc(100% - 50px) 50px,transparent 82px,rgba(255,255,255,.08) 83px,rgba(255,255,255,.08) 110px,transparent 111px)}
+.hm-ouvir .hmo-body{position:relative;z-index:2}
 .hmo-hd{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .hmo-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .hmo-ic svg{width:26px;height:26px}
@@ -9113,8 +9114,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.73.0";
+const APP_VERSION = "3.73.1";
 const CHANGELOG = [
+  { v:"3.73.1", d:"dezembro de 2026", items:["Ouvir: a lista de rádios volta a mostrar todas as estações ao abrir."] },
   { v:"3.73.0", d:"dezembro de 2026", items:["Mais para você organizado em seções com títulos: Leitura e estudo, Notícias e compartilhar e O app SOLA.","Ouvir ganhou uma seção especial em destaque, com a rádio ao vivo e o atalho para áudios e podcasts.","No notebook, Configurações e Minhas conquistas ficam numa barra lateral ao lado do conteúdo."] },
   { v:"3.72.1", d:"dezembro de 2026", items:["Início mais limpo: o cartão Minhas notas saiu da página principal. As notas agora ficam em Estudos, na aba Notas, além do atalho Notas."] },
   { v:"3.72.0", d:"dezembro de 2026", items:["Nova leitura da Bíblia: título do capítulo, texto em uma coluna confortável, números dos versículos em cor e troca suave entre capítulos.","No botão Aa: fundo claro, sépia ou escuro só para a leitura, letra com ou sem serifa e espaço entre linhas; comparar e outras versões ficam guardados num painel que abre com um toque.","Leitura em tela cheia (botão ao lado do Aa ou tecla F no notebook), barra de progresso do capítulo e setas que mostram o nome do capítulo anterior e do próximo.","Atalhos do Início com ícones novos, mais marcantes, cada um na cor da sua seção."] },
