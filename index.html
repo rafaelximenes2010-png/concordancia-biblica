@@ -1700,6 +1700,11 @@ html.shell .bottom-nav{position:relative!important;top:auto!important;bottom:aut
 .h-scroll::-webkit-scrollbar{display:none}
 .h-scroll > *{flex:none!important;scroll-snap-align:start}
 .cd-foot.h-scroll .btn{min-width:auto;white-space:nowrap}
+/* 3.78.2: rodapé do comentário com todos os botões inteiros, em duas fileiras de três (antes a fileira passava da borda e o último botão ficava cortado) */
+.cd-foot.h-scroll{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+.cd-foot.h-scroll>*{min-width:0}
+.cd-foot.h-scroll .btn{white-space:normal;text-align:center;line-height:1.15;font-size:12.5px;padding:7px 8px;min-height:38px;justify-content:center;gap:6px}
+.cd-foot.h-scroll .btn .icon{flex:none;width:15px;height:15px}
 .multi-mode .rd-verse::before{display:none}
 .rd-verse.msel{background:none!important;text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:6px;outline:none}
 .rd-verse.msel sup{color:var(--gold-text)}
@@ -9238,8 +9243,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.78.1";
+const APP_VERSION = "3.78.2";
 const CHANGELOG = [
+  { v:"3.78.2", d:"dezembro de 2026", items:["No painel do Comentário, os botões de baixo (Compartilhar, Grifar, Copiar, Anotar, Marcar vários e Mais recursos) cabem inteiros, em duas fileiras."] },
   { v:"3.78.1", d:"dezembro de 2026", items:["Em tela cheia, o Comentário do versículo agora aparece por cima da leitura. No computador, ele abre ao lado do texto.","No celular, a caixa de opções do versículo fica mais baixa, junto da barra de abas, e cobre menos o texto."] },
   { v:"3.78.0", d:"dezembro de 2026", items:["Neve de Natal no Início: ao abrir o app, flocos de neve caem pela página inicial inteira. De vez em quando as luzinhas brilham mais forte e a neve volta a cair."] },
   { v:"3.77.0", d:"dezembro de 2026", items:["Interlinear na Bíblia: em Aa › Interlinear, cada versículo ganha embaixo o grego ou o hebraico palavra por palavra, com transliteração, significado e número de Strong. Tocar numa palavra mostra o verbete do dicionário. Também ao segurar um versículo, em “Interlinear”."] },
