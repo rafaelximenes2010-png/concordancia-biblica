@@ -7890,7 +7890,7 @@ function rdxMenu(abrir){ const m=$("#rdxMenu"), b=$("#rdxSel"); if(!m||!b) retur
     sec.dataset.oc=c;
     sec.querySelectorAll(".hmo-cores [data-oc]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.oc===esc))); };
   sec.addEventListener("click",e=>{ const b=e.target.closest(".hmo-cores [data-oc]");
-    if(b){ store.set("ouvirCor",b.dataset.oc); if(b.dataset.oc==="sorte") sec.dataset.oc=""; aplica(); return; }
+    if(b){ store.set("ouvirCor",b.dataset.oc); aplica(); return; }
     if(e.target.closest(".rdx-op") && store.get("ouvirCor","rosa")==="sorte") aplica(); });
   aplica();
 })();
