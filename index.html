@@ -2461,7 +2461,7 @@ dialog.reader.rt-escuro{--bg:#101216;--surface:#15171c;--surface-2:#1e2128;--bor
 dialog.reader.rt-claro,dialog.reader.rt-sepia,dialog.reader.rt-escuro{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
 dialog.reader:is(.rt-claro,.rt-sepia,.rt-escuro) :is(.dlg-head,.dlg-body,.rd-com,.reader-multi,.reader-actions){background:var(--surface)!important;color:var(--ink)}
 dialog.reader:is(.rt-claro,.rt-sepia,.rt-escuro) .rd-panel{background:var(--surface-2)!important;color:var(--ink)}
-dialog.reader:is(.rt-claro,.rt-sepia,.rt-escuro) :is(.rd-verpill,.btn,.act-chip){color:var(--ink);border-color:var(--border);background:var(--surface)}
+dialog.reader:is(.rt-claro,.rt-sepia,.rt-escuro) :is(.rd-verpill,.btn:not(.btn-ghost),.act-chip){color:var(--ink);border-color:var(--border);background:var(--surface)}
 dialog.reader:is(.rt-claro,.rt-sepia,.rt-escuro) .act-chip.act-main{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 dialog.reader .dlg-body{transition:background .35s,color .35s}
 /* coluna de leitura confortável, centrada */
@@ -11633,6 +11633,8 @@ renderReminders(); Reminders.schedule();
   /* Tela cheia: usa a tela cheia do navegador quando existe; no iPhone, esconde o resto do app */
   const foco=()=>dlg.classList.contains("rd-foco");
   function setFoco(on){
+    if(on && !foco()){ dlg._topSave=dlg.style.getPropertyValue("top"); dlg.style.removeProperty("top"); }
+    if(!on && foco() && dlg._topSave && dlg.classList.contains("as-view")) dlg.style.setProperty("top",dlg._topSave,"important");
     dlg.classList.toggle("rd-foco",on); document.body.classList.toggle("rd-foco-on",on);
     const b=document.getElementById("rdFoco"); if(b){ b.setAttribute("aria-pressed",String(on)); b.setAttribute("aria-label",on?"Sair da tela cheia":"Leitura em tela cheia"); }
     const f=document.getElementById("rdFull"); if(f) f.lastChild.textContent=on?"Sair da tela cheia":"Ler em tela cheia";
