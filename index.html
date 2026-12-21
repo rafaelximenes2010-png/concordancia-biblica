@@ -2266,9 +2266,16 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #view-inicio>.hsec{grid-column:span 2;margin-top:18px;align-self:stretch;display:flex;flex-direction:column}
   #view-inicio>.hsec>.home-card{flex:1}
   #view-inicio>.hsec+.home-grid{margin-top:30px}
-  #view-inicio>#natalEstudo{grid-column:1/span 4}
-  #view-inicio>#fraseDia{grid-column:5/span 2;position:sticky;top:96px}
-  #view-inicio>#natalEstudo[hidden]~#fraseDia{grid-column:1/-1;position:static}
+  #view-inicio>#natalEstudo{grid-column:1/span 4;margin:0}
+  #view-inicio>#dkLado{grid-column:5/span 2;display:flex;flex-direction:column;gap:14px;align-self:stretch}
+  #view-inicio>#dkLado>*{margin:0}
+  #view-inicio>#dkLado>.frase-dia{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:240px}
+  #view-inicio>#dkLado>:empty,#view-inicio>#dkLado>[hidden]{display:none}
+  #view-inicio>#dkLado .streak{flex-direction:column;align-items:flex-start;gap:10px}
+  #view-inicio>#natalEstudo[hidden]~#dkLado{grid-column:1/-1}
+  #view-inicio>#natalEstudo[hidden]~#dkLado .streak{flex-direction:row;align-items:center}
+  #view-inicio>#natalEstudo:not([hidden])~#dkLado .inst-banner{flex-wrap:wrap}
+  #view-inicio>.sola-verse{margin-bottom:18px}
 
   /* Cartões: cantos maiores, sombra suave, linha fina */
   #view-inicio .home-card,#view-inicio .natal-estudo,#view-inicio .streak{border-radius:var(--dk-r);box-shadow:var(--dk-sh);border:1px solid var(--border)}
@@ -2282,7 +2289,8 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #view-inicio .home-grid.dk-mosaico{grid-auto-rows:4px}
   #view-inicio .home-grid>.home-card{margin:0 0 var(--dk-gap);padding:24px 26px;gap:12px;align-self:start;
     animation:dkIn .7s var(--dk-ease) both;animation-delay:calc(var(--i,0) * 45ms)}
-  #view-inicio .home-grid>.home-card.wide,#view-inicio .home-grid>.hc-texto,#view-inicio .home-grid>.hc-noite{grid-column:span 2}
+  #view-inicio .home-grid>.home-card.wide{grid-column:auto}
+  #view-inicio .home-grid>.hc-texto,#view-inicio .home-grid>.hc-noite{grid-column:span 2}
   @keyframes dkIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 
   /* Tipografia: títulos iguais em todos os cartões */
@@ -11371,6 +11379,13 @@ renderReminders(); Reminders.schedule();
 /* Notebook (≥900px): mosaico dos cartões do Início, sem buracos e na ordem de sempre.
    Cada cartão ocupa linhas de 4px conforme a sua altura real. No celular nada muda. */
 (function(){
+  /* Coluna ao lado do Especial de Natal: Frase do dia, avisos e sequência (no celular a ordem continua a mesma) */
+  const ne=document.getElementById("natalEstudo");
+  if(ne&&!document.getElementById("dkLado")){
+    const lado=document.createElement("div"); lado.id="dkLado";
+    ["fraseDia","instBanner","newsBanner","remBanner","streakBox"].forEach(id=>{ const el=document.getElementById(id); if(el) lado.appendChild(el); });
+    const ref=document.getElementById("natalDados")||ne; ref.after(lado);
+  }
   const g=document.querySelector("#view-inicio .home-grid"); if(!g||!window.matchMedia) return;
   const mq=matchMedia("(min-width:900px)"), LINHA=4;
   let fila=0;
