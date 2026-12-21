@@ -2487,6 +2487,27 @@ dialog.reader .rd-aa{width:42px;height:44px}
 #rdMultiBar .rm-actions .act-wa .icon{background:rgba(37,211,102,.16);color:#128c4a}
 @media (min-width:560px){ #rdMultiBar .rm-actions{grid-template-columns:repeat(6,minmax(0,1fr))} }
 @media (min-width:900px){ #rdMultiBar{border-radius:18px 18px 0 0} #rdMultiBar::before{display:none} #rdMultiBar .rm-prim{max-width:520px} }
+/* ===== 3.74: caixa do versículo mais compacta, na medida da letra da Bíblia ===== */
+#rdMultiBar{gap:10px;padding:6px 14px calc(12px + env(safe-area-inset-bottom))}
+#rdMultiBar::before{width:34px;height:4px;margin:0 0 -2px}
+#rdMultiBar .rm-top strong{font-size:16px}
+#rdMultiBar .rm-all{padding:5px 11px;font-size:12px}
+#rdMultiBar .rm-x{width:30px;height:30px;min-height:30px}
+#rdMultiBar .rm-x .icon{width:16px;height:16px}
+#rdMultiBar .rm-colors{gap:10px}
+#rdMultiBar .rm-colors .hl-dot{width:24px;height:24px}
+#rdMultiBar .rm-clear{padding:4px 10px;font-size:12px}
+#rdMultiBar .rm-prim{gap:6px}
+#rdMultiBar .rm-prim .act-chip{min-height:38px;padding:7px 8px;gap:6px;border-radius:11px;font-size:13.5px;white-space:nowrap}
+#rdMultiBar .rm-prim .act-chip .icon{width:16px;height:16px}
+#rdMultiBar .rm-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#rdMultiBar .rm-actions .act-chip{flex-direction:row;justify-content:flex-start;gap:6px;min-height:36px;padding:0 8px;border-radius:11px;background:var(--surface-2);color:var(--ink);font-size:12.5px;line-height:1;white-space:nowrap;overflow:hidden}
+#rdMultiBar .rm-actions .act-chip .icon{flex:none;width:16px;height:16px;padding:0;border-radius:0;background:none;color:var(--ink-2)}
+#rdMultiBar .rm-actions .act-chip:hover{background:var(--accent-soft,var(--surface-2))}
+#rdMultiBar .rm-actions .act-chip:hover .icon{background:none}
+#rdMultiBar .rm-actions .act-wa{color:#128c4a}
+#rdMultiBar .rm-actions .act-wa .icon{background:none;color:#1fa855}
+@media (min-width:560px){ #rdMultiBar .rm-actions{grid-template-columns:repeat(6,minmax(0,1fr))} #rdMultiBar .rm-actions .act-chip{justify-content:center} }
 /* ===== LEITOR 3.72: leitura imersiva (fundo claro/sépia/escuro, letra, espaçamento, tela cheia) ===== */
 dialog.reader{--rd-num:var(--c-biblia,#2f62b0);--rd-lh:1.8;--rd-font:var(--font-text)}
 dialog.reader.rt-claro{--bg:#fbf9f5;--surface:#ffffff;--surface-2:#f3f1ec;--border:#e5e1d8;--ink:#1d2030;--ink-2:#454a5c;--ink-3:#6a6e7c;--accent:#2b3a67;--accent-soft:#e6ebf7;--gold-text:#7a560f;--gold-soft:#fbefd2;--mark:#f8de8f;--mark-ink:#24283b;--rd-num:#2f62b0;color-scheme:light}
@@ -9176,7 +9197,7 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
    ===================================================================== */
 const APP_VERSION = "3.74.0";
 const CHANGELOG = [
-  { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou na Sorte, que troca a cor a cada visita e a cada rádio escolhida."] },
+  { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou na Sorte, que troca a cor a cada visita e a cada rádio escolhida.","Caixa de opções do versículo mais compacta, na medida da letra da Bíblia."] },
   { v:"3.73.3", d:"dezembro de 2026", items:["Ouvir: pregações renovadas. Agora são 39 em português, sem repetir por 13 semanas, e 18 em inglês, também com 3 novas por semana."] },
   { v:"3.73.2", d:"dezembro de 2026", items:["Caixa de opções do versículo redesenhada: Comentário e Contexto e original em destaque, demais ações em ícones organizados e Selecionar todos no topo."] },
   { v:"3.73.1", d:"dezembro de 2026", items:["Ouvir: a lista de rádios volta a mostrar todas as estações ao abrir."] },
