@@ -1,5 +1,5 @@
 {
- "nota": "Lista curada do SOLA. Para incluir: cole o link do Spotify em 'url' (playlist, álbum, podcast, episódio ou faixa). Em 'Pregações', o rodízio mostra 3 novas por semana e mantém as 3 da semana anterior (campo 'rodizio'): para renovar, acrescente itens no fim da lista, sempre de 3 em 3.",
+ "nota": "Lista curada do SOLA. Para incluir: cole o link do Spotify em 'url' (playlist, álbum, podcast, episódio ou faixa). Em 'Pregações' e 'Pregações em inglês', o rodízio mostra 3 novas por semana e mantém as 3 da semana anterior (campo 'rodizio'): para renovar, acrescente itens no fim da lista, sempre de 3 em 3.",
  "grupos": [
   {
    "titulo": "Louvor",
@@ -69,6 +69,141 @@
      "nome": "Promessas Preciosas",
      "desc": "Podcast · Spurgeon comenta as promessas de Deus",
      "url": "https://open.spotify.com/show/6r0uvEIom1Gw6sjm5p6nMD"
+    },
+    {
+     "nome": "Igreja Batista da Palavra",
+     "desc": "Podcast · sermões expositivos de Jonas Madureira",
+     "url": "https://open.spotify.com/show/7nHM4QlDz9zwsYSN6lWkiL"
+    },
+    {
+     "nome": "Igreja Batista Reformada do Recife",
+     "desc": "Podcast · sermões e catecismo",
+     "url": "https://open.spotify.com/show/19Xp7jhUDxK8pa9a3BhUvm"
+    },
+    {
+     "nome": "Igreja Presbiteriana Semear",
+     "desc": "Podcast · exposições bíblicas",
+     "url": "https://open.spotify.com/show/3pcvcgmZzgaT5FTph6LMde"
+    },
+    {
+     "nome": "Yago Martins",
+     "desc": "Podcast · sermões expositivos",
+     "url": "https://open.spotify.com/show/2jvzfoN67DpyhbYpO8r3La"
+    },
+    {
+     "nome": "Igreja Batista Reformada de São Paulo",
+     "desc": "Podcast · sermões de uma igreja reformada",
+     "url": "https://open.spotify.com/show/756oLnwbcz2knNBkjwpW0L"
+    },
+    {
+     "nome": "Igreja Presbiteriana de Joinville",
+     "desc": "Podcast · exposições bíblicas livro a livro",
+     "url": "https://open.spotify.com/show/1WLeiMrqgDR4ogIt1zd6SZ"
+    },
+    {
+     "nome": "IP de Pinheiros",
+     "desc": "Podcast · pregações de Hernandes Dias Lopes e outros",
+     "url": "https://open.spotify.com/show/4Ab5dKpP4TxEXK1kfTqklu"
+    },
+    {
+     "nome": "Igreja Reformada de Brasília",
+     "desc": "Podcast · sermões reformados",
+     "url": "https://open.spotify.com/show/21g2xBe5MNxFhRd085iUGa"
+    },
+    {
+     "nome": "Igreja Batista Reformada em Quixadá",
+     "desc": "Podcast · exposições bíblicas (Ceará)",
+     "url": "https://open.spotify.com/show/5JYOwS3R23zDjTJ5m4m9XD"
+    },
+    {
+     "nome": "Spurgeon: sermões",
+     "desc": "Podcast · sermões de C. H. Spurgeon em português",
+     "url": "https://open.spotify.com/show/2NccsGSyEV3MF9B8MLewwm"
+    },
+    {
+     "nome": "Igreja Batista da Graça (SJC)",
+     "desc": "Podcast · sermões expositivos",
+     "url": "https://open.spotify.com/show/5e7E1F7yma8OXRDZGzl1Tw"
+    },
+    {
+     "nome": "Igreja Presbiteriana de Rio Doce",
+     "desc": "Podcast · sermões e Confissão de Westminster",
+     "url": "https://open.spotify.com/show/4mtKJTtey7fqyKpCBhqxhl"
+    },
+    {
+     "nome": "Heber Campos Jr.",
+     "desc": "Podcast · pregações e estudos",
+     "url": "https://open.spotify.com/show/22NIReiiOTodFYOyQePmaL"
+    },
+    {
+     "nome": "Igreja Presbiteriana de Brasília",
+     "desc": "Podcast · sermões e conversas",
+     "url": "https://open.spotify.com/show/71upHz1RIMo3LMdBAFXufb"
+    },
+    {
+     "nome": "Igreja Batista Reformada de Campos",
+     "desc": "Podcast · sermões (RJ)",
+     "url": "https://open.spotify.com/show/2VJu0yI4U6Jfim7z2uPrgf"
+    },
+    {
+     "nome": "Teologia Batista Reformada",
+     "desc": "Podcast · pregações reformadas, inclusive dubladas",
+     "url": "https://open.spotify.com/show/0oZX8pBOSY89B4u0G030ns"
+    },
+    {
+     "nome": "Pregações IPVM",
+     "desc": "Podcast · sermões presbiterianos",
+     "url": "https://open.spotify.com/show/7CeDCjFHbZOkQuKA5GdCEc"
+    },
+    {
+     "nome": "1ª IP de Iguatu",
+     "desc": "Podcast · exposições bíblicas (Ceará)",
+     "url": "https://open.spotify.com/show/033ysricTMDgucHfOIHnbU"
+    },
+    {
+     "nome": "IP Central de Londrina",
+     "desc": "Podcast · sermões presbiterianos",
+     "url": "https://open.spotify.com/show/5LTCgPC8vSPi5SLu2aLInr"
+    },
+    {
+     "nome": "IPB Rio Preto",
+     "desc": "Podcast · sermões e estudos",
+     "url": "https://open.spotify.com/show/3pAKBvabQgMMfPERzUoJlD"
+    },
+    {
+     "nome": "Igreja Batista Reformada de São Vicente",
+     "desc": "Podcast · sermões expositivos",
+     "url": "https://open.spotify.com/show/033g7U4B3kRAZCVNTcMTl7"
+    },
+    {
+     "nome": "Igreja Presbiteriana de Itabuna",
+     "desc": "Podcast · exposições bíblicas (Bahia)",
+     "url": "https://open.spotify.com/show/1BXKlGfrcRqH7ilYiiXgPz"
+    },
+    {
+     "nome": "Igreja Batista Reformada de Porto Velho",
+     "desc": "Podcast · sermões e estudos",
+     "url": "https://open.spotify.com/show/51YkNkXF6g25zraFZoMHoo"
+    },
+    {
+     "nome": "IP Betel (Feira de Santana)",
+     "desc": "Podcast · exposições bíblicas",
+     "url": "https://open.spotify.com/show/0348J0Rr8fbn4k8vOwH1Yw"
+    },
+    {
+     "nome": "Igreja Presbiteriana de Limeira",
+     "desc": "Podcast · mensagens para a igreja",
+     "url": "https://open.spotify.com/show/2ksBE9JaIfTGf22iTCvaES"
+    },
+    {
+     "nome": "Igreja Batista Reformada em Rio Negrinho",
+     "desc": "Podcast · sermões expositivos",
+     "url": "https://open.spotify.com/show/033qVn24Xl4lFpF48Q6JuR"
+    },
+    {
+     "nome": "IP do Guará II",
+     "desc": "Podcast · sermões presbiterianos (DF)",
+     "url": "https://open.spotify.com/show/0jQj14fLpg7MNBkOAJflGI"
     }
    ],
    "icone": "g-pregacao",
@@ -97,8 +232,87 @@
      "nome": "John Piper",
      "desc": "Podcast · Light + Truth, sermões clássicos (Desiring God)",
      "url": "https://open.spotify.com/show/6JcvtQkpUuFOKmFEn6r0f5"
+    },
+    {
+     "nome": "Alistair Begg",
+     "desc": "Podcast · sermões (Truth For Life)",
+     "url": "https://open.spotify.com/show/2Y6RmvInI5STPL8nSio6KZ"
+    },
+    {
+     "nome": "Tim Keller",
+     "desc": "Podcast · sermões (Gospel in Life)",
+     "url": "https://open.spotify.com/show/5hYDVSeY9KWSpkI4YlSzKF"
+    },
+    {
+     "nome": "C. H. Spurgeon",
+     "desc": "Podcast · sermões clássicos lidos em áudio",
+     "url": "https://open.spotify.com/show/5ILqmsSz9nEvKkTdMTxmyf"
+    },
+    {
+     "nome": "John MacArthur",
+     "desc": "Podcast · sermões do púlpito (Grace to You)",
+     "url": "https://open.spotify.com/show/16OAsux8glPRBMCLpgWb8X"
+    },
+    {
+     "nome": "Sinclair Ferguson",
+     "desc": "Podcast · sermões expositivos",
+     "url": "https://open.spotify.com/show/2vdQC9DZd22cJ2i7pHEG5Q"
+    },
+    {
+     "nome": "Jonathan Edwards",
+     "desc": "Podcast · sermões clássicos lidos em áudio",
+     "url": "https://open.spotify.com/show/6plfYVaOaWgM0P0tqVK9sK"
+    },
+    {
+     "nome": "Steven Lawson",
+     "desc": "Podcast · sermões (From the Pulpit)",
+     "url": "https://open.spotify.com/show/5r4va3ECMG1YFeHjZtuH9b"
+    },
+    {
+     "nome": "Mark Dever",
+     "desc": "Podcast · sermões da Capitol Hill Baptist",
+     "url": "https://open.spotify.com/show/4dUaeAnBo6yKO01MtvHQzZ"
+    },
+    {
+     "nome": "J. C. Ryle",
+     "desc": "Podcast · sermões clássicos (SermonIndex)",
+     "url": "https://open.spotify.com/show/0HKiaSvo2mcQ30gZpHDUmD"
+    },
+    {
+     "nome": "Joel Beeke",
+     "desc": "Podcast · Doctrine for Life",
+     "url": "https://open.spotify.com/show/6oF3jaPeJgsClYWm3Ao9N2"
+    },
+    {
+     "nome": "Voddie Baucham",
+     "desc": "Podcast · sermões (SermonIndex)",
+     "url": "https://open.spotify.com/show/0y3CCTOnorjOqrAoW0rLX3"
+    },
+    {
+     "nome": "John Owen",
+     "desc": "Podcast · sermões puritanos lidos em áudio",
+     "url": "https://open.spotify.com/show/1uBxWR5Gdk1y13ca9UwMun"
+    },
+    {
+     "nome": "First Presbyterian Chattanooga",
+     "desc": "Podcast · sermões de uma igreja presbiteriana",
+     "url": "https://open.spotify.com/show/75wTOIzIs2iCVK8s2YrC4A"
+    },
+    {
+     "nome": "Peter Masters",
+     "desc": "Podcast · sermões do Metropolitan Tabernacle",
+     "url": "https://open.spotify.com/show/3EYtbFl469bJWaHykURtLG"
+    },
+    {
+     "nome": "Expository Sermons",
+     "desc": "Podcast · MacArthur, Lawson, Washer, Begg e outros",
+     "url": "https://open.spotify.com/show/5kjyNDOAaL3oBsWIdyWsRL"
     }
-   ]
+   ],
+   "rodizio": {
+    "inicio": "2026-12-21",
+    "por": 3
+   }
   },
   {
    "titulo": "Entrevistas com pastores e professores",
