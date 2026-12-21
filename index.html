@@ -2453,6 +2453,17 @@ dialog.reader .rd-aa{width:42px;height:44px}
   .reader-multi .rm-actions .act-chip{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;border-radius:14px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;min-height:58px}
   .reader-multi .rm-actions .act-chip .icon{width:20px;height:20px}
 }
+/* ===== 3.74: seis cores para a seção Ouvir (ou a sorte) ===== */
+.hm-ouvir{transition:box-shadow .4s}
+.hm-ouvir[data-oc="lilas"]{--oc:#7a4fd0}.hm-ouvir[data-oc="azul"]{--oc:#2e6bd6}.hm-ouvir[data-oc="verde"]{--oc:#17907f}.hm-ouvir[data-oc="ambar"]{--oc:#d9742b}.hm-ouvir[data-oc="grafite"]{--oc:#3f465c}
+.hmo-cores{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.hmo-cl{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-right:2px}
+.hmo-cores button[data-oc]{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:var(--sw);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.hmo-cores button[data-oc]:active{transform:scale(.9)}
+.hmo-cores button[data-oc][aria-checked="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--oc),0 0 0 4px #fff;transform:scale(1.05)}
+.hmo-cores .hmo-sorte{width:auto!important;height:28px!important;border-radius:999px!important;padding:0 11px 0 8px!important;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff;font:700 12.5px/1 var(--font-ui);margin-left:2px}
+.hmo-cores .hmo-sorte svg{width:16px;height:16px}
+.hmo-cores .hmo-sorte[aria-checked="true"]{background:#fff!important;color:var(--oc);box-shadow:none!important;border-color:#fff!important}
 /* ===== 3.73.2: caixa de opções do versículo com cara de app ===== */
 #rdMultiBar{gap:14px;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.16)}
 #rdMultiBar::before{content:"";align-self:center;width:38px;height:5px;border-radius:3px;background:var(--border);margin:2px 0 -4px}
@@ -2971,6 +2982,16 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </span>
     <button type="button" class="rdx-play" aria-label="Tocar a rádio KCBI 90.9 FM ao vivo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="rdx-ico" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
   </div>
+    </div>
+    <div class="hmo-cores" role="radiogroup" aria-label="Cor da seção Ouvir">
+      <span class="hmo-cl">Cor</span>
+      <button type="button" role="radio" data-oc="rosa" aria-label="Rosa" style="--sw:#cc4a86"></button>
+      <button type="button" role="radio" data-oc="lilas" aria-label="Lilás" style="--sw:#7a4fd0"></button>
+      <button type="button" role="radio" data-oc="azul" aria-label="Azul" style="--sw:#2e6bd6"></button>
+      <button type="button" role="radio" data-oc="verde" aria-label="Verde" style="--sw:#17907f"></button>
+      <button type="button" role="radio" data-oc="ambar" aria-label="Âmbar" style="--sw:#d9742b"></button>
+      <button type="button" role="radio" data-oc="grafite" aria-label="Grafite" style="--sw:#3f465c"></button>
+      <button type="button" role="radio" data-oc="sorte" class="hmo-sorte" title="A cor muda a cada visita e a cada rádio escolhida"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>Sorte</button>
     </div>
   </section>
   <section class="hm-grupo" aria-label="Leitura e estudo"><h3 class="hm-gt" style="--gc:var(--c-biblia)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>Leitura e estudo</h3>
@@ -7860,6 +7881,19 @@ document.addEventListener("click",e=>{ const b=e.target.closest(".rdx .rdx-play"
   if(e.target.closest("#rdxSel")){ rdxMenu($("#rdxMenu").hidden); return; }
   if(!e.target.closest("#rdxRolo")) rdxMenu(false); });
 function rdxMenu(abrir){ const m=$("#rdxMenu"), b=$("#rdxSel"); if(!m||!b) return; m.hidden=!abrir; b.setAttribute("aria-expanded",String(!!abrir)); }
+/* 3.74: cor da seção Ouvir — seis cores ou "Sorte" (muda a cada visita e a cada rádio escolhida) */
+(()=>{ const sec=document.querySelector(".hm-ouvir"); if(!sec) return;
+  const CORES=["rosa","lilas","azul","verde","ambar","grafite"];
+  const aplica=()=>{ const esc=store.get("ouvirCor","rosa"); let c=esc;
+    if(esc==="sorte"){ const ant=sec.dataset.oc||store.get("ouvirSorteUlt",""); const op=CORES.filter(x=>x!==ant); c=op[Math.floor(Math.random()*op.length)]; store.set("ouvirSorteUlt",c); }
+    if(!CORES.includes(c)) c="rosa";
+    sec.dataset.oc=c;
+    sec.querySelectorAll(".hmo-cores [data-oc]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.oc===esc))); };
+  sec.addEventListener("click",e=>{ const b=e.target.closest(".hmo-cores [data-oc]");
+    if(b){ store.set("ouvirCor",b.dataset.oc); if(b.dataset.oc==="sorte") sec.dataset.oc=""; aplica(); return; }
+    if(e.target.closest(".rdx-op") && store.get("ouvirCor","rosa")==="sorte") aplica(); });
+  aplica();
+})();
 { const k=store.get("radio","kcbi"); if(RADIOS[k] && k!=="kcbi") radioEscolher(k,false); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-vgtoggle]"); if(!b) return; const d=$("#vgDrop"); d.hidden=!d.hidden; b.setAttribute("aria-expanded",String(!d.hidden)); const on=d.querySelector("li.on"); if(on && !d.hidden) d.scrollTop=on.offsetTop-d.offsetTop-8; });
 
@@ -9140,8 +9174,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.73.3";
+const APP_VERSION = "3.74.0";
 const CHANGELOG = [
+  { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou na Sorte, que troca a cor a cada visita e a cada rádio escolhida."] },
   { v:"3.73.3", d:"dezembro de 2026", items:["Ouvir: pregações renovadas. Agora são 39 em português, sem repetir por 13 semanas, e 18 em inglês, também com 3 novas por semana."] },
   { v:"3.73.2", d:"dezembro de 2026", items:["Caixa de opções do versículo redesenhada: Comentário e Contexto e original em destaque, demais ações em ícones organizados e Selecionar todos no topo."] },
   { v:"3.73.1", d:"dezembro de 2026", items:["Ouvir: a lista de rádios volta a mostrar todas as estações ao abrir."] },
