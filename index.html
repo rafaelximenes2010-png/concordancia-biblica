@@ -415,9 +415,12 @@ dialog.reader[open]{display:flex}
 .note-ref .icon{width:13px;height:13px}
 .rd-verse.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .rd-verse.current{background:var(--mark);color:var(--mark-ink)}
-.rd-verse{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.rd-verse.vi-hold{background:var(--gold-soft);transition:background .45s ease-in}
-.rd-verse.vi-on{background:var(--gold-soft)}
+.rd-verse{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* Enquanto segura: o dourado enche da esquerda para a direita em 0,5 s (sombra interna, que não briga com o fundo do versículo marcado) */
+.rd-verse.vi-hold{animation:viSegura .5s linear forwards}
+@keyframes viSegura{from{box-shadow:inset 0 0 0 0 var(--gold-soft),inset 0 -3px 0 0 var(--gold)}to{box-shadow:inset 1600px 0 0 0 var(--gold-soft),inset 0 -3px 0 0 var(--gold)}}
+@media(prefers-reduced-motion:reduce){.rd-verse.vi-hold{animation:none;box-shadow:inset 1600px 0 0 0 var(--gold-soft)}}
+.rd-verse.vi-on{box-shadow:inset 1600px 0 0 0 var(--gold-soft)}
 .vi-drop{font-family:var(--font-ui);font-size:15px;line-height:1.5;margin:2px 0 12px;padding:12px 14px 10px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;background:var(--surface);animation:viDesce .18s ease-out}
 @keyframes viDesce{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .vi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
@@ -8708,8 +8711,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.69.1";
+const APP_VERSION = "3.69.2";
 const CHANGELOG = [
+  { v:"3.69.2", d:"dezembro de 2026", items:["Ao segurar o versículo, o dourado agora enche da esquerda para a direita sem falhar, também em versículos já marcados."] },
   { v:"3.69.1", d:"dezembro de 2026", items:["Contexto e palavras no original agora abrem ao segurar o versículo por meio segundo, no lugar dos dois toques. Um toque continua marcando o versículo."] },
   { v:"3.69.0", d:"dezembro de 2026", items:["Novo na Bíblia: segurar um versículo abre logo abaixo o contexto do trecho (seção do livro, tema, autor e época) e as palavras-chave no hebraico ou no grego, com transliteração e significado. Também pelo botão Contexto e original, na barra que aparece ao marcar um versículo."] },
   { v:"3.68.0", d:"dezembro de 2026", items:["Novo: Dicionário de hebraico em Estudos, com mais de 8.600 palavras do Antigo Testamento (número de Strong, palavra em hebraico, transliteração, significado em português e origem). Busca por número, hebraico, transliteração ou português.","Nos dicionários de grego e hebraico, os números G e H dentro dos verbetes levam direto à palavra no outro dicionário."] },
@@ -10317,7 +10321,7 @@ const VTap={ t:0, timer:0, x:0, y:0, p:null };
 function vtCancel(){ clearTimeout(VTap.timer); VTap.timer=0; if(VTap.p) VTap.p.classList.remove("vi-hold"); VTap.p=null; }
 el.dlgBody.addEventListener("pointerdown",e=>{
   const p=e.target.closest(".rd-verse"); if(!p || e.target.closest("[data-rdtr],.rd-note") || (e.pointerType==="mouse" && e.button!==0)) return;
-  vtCancel(); VTap.p=p; VTap.x=e.clientX; VTap.y=e.clientY; p.classList.add("vi-hold");
+  vtCancel(); VTap.p=p; VTap.x=e.clientX; VTap.y=e.clientY; void p.offsetWidth; p.classList.add("vi-hold");
   VTap.timer=setTimeout(()=>{ const q=VTap.p; vtCancel(); if(!q || !q.isConnected) return; VTap.t=Date.now();
     try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
     openVerseInfo(q); },500);
