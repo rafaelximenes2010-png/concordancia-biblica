@@ -440,6 +440,13 @@ dialog.reader[open]{display:flex}
 .vi-wb{padding:4px 0 2px;font-size:14px}
 .vi-o,.vi-num{font-size:12.5px;color:var(--ink-2)}
 .vi-cred{font-size:11.5px;color:var(--ink-3);margin-top:6px!important}
+.vi-xrl{list-style:none;margin:0;padding:0}
+.vi-xr{border-top:1px solid var(--border);padding:6px 0}
+.vi-xr:first-child{border-top:0}
+.vi-xr-go{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:14px;color:var(--accent);cursor:pointer;text-align:left}
+.vi-xr-t{display:block;font-size:14px;color:var(--ink-2);}
+.vi-xr-mais{margin-top:4px}
+.rd-xback{margin:0 0 10px}
 .rd-cmp-text{display:block;font-size:.85em;color:var(--ink-2);margin-top:2px;padding-left:10px;border-left:2px solid var(--border)}
 .rd-license{font-size:11px;color:var(--ink-3);margin-top:18px;border-top:1px solid var(--border);padding-top:8px}
 @media (max-width:760px){
@@ -4227,31 +4234,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
        e acrescente-a em biblias/index.json. <<<
    ===================================================================== */
 const DEMO = {
-  /* Referências cruzadas/temáticas de EXEMPLO.
-     >>> Substitua por uma base de referências cruzadas real (ex.: TSK). <<< */
-  crossRefs: {
-    "JHN.3.16":["ROM.5.8","1JN.4.19","JHN.3.17"],
-    "JHN.3.17":["JHN.3.16"],
-    "ROM.5.8":["JHN.3.16","JHN.15.13"],
-    "PSA.23.1":["JHN.10.11","ISA.40.31"],
-    "JHN.10.11":["PSA.23.1","JHN.15.13"],
-    "HAB.2.4":["ROM.1.17","HEB.11.6"],
-    "ROM.1.17":["HAB.2.4","ROM.5.1"],
-    "HEB.11.1":["HEB.11.6","2CO.5.7","ROM.10.17"],
-    "HEB.11.6":["HEB.11.1","MRK.11.22"],
-    "EPH.2.8":["EPH.2.9","ROM.5.1","2CO.12.9"],
-    "EPH.2.9":["EPH.2.8","JAS.2.17"],
-    "JAS.2.17":["EPH.2.9","HEB.11.6"],
-    "GEN.6.8":["EPH.2.8","JHN.1.17"],
-    "JHN.1.14":["JHN.1.17"],
-    "JHN.1.17":["JHN.1.14","EPH.2.8"],
-    "1CO.13.13":["1CO.13.4","1JN.4.19","HEB.11.1"],
-    "1CO.13.4":["1CO.13.13","JHN.13.34"],
-    "JHN.13.34":["JHN.15.13","1JN.4.19","DEU.6.5"],
-    "DEU.6.5":["JHN.13.34"],
-    "2CO.12.9":["EPH.2.8"]
-  },
-
   /* Famílias de palavras (formas relacionadas) de EXEMPLO, em português e inglês.
      Não são dados lexicais do hebraico/grego. >>> Substitua por um lematizador
      ou concordância real quando disponível. <<< */
@@ -4386,7 +4368,7 @@ const Repo = {
     const [b,c,v]=key.split("."); const d=Bible.data[t]; const txt=d && d.books[b] && d.books[b][c-1] && d.books[b][c-1][v-1];
     return txt ? { t, b, c:+c, v:+v, text:txt } : undefined;
   },
-  getRelated(key){ return DEMO.crossRefs[key] || []; },
+  getRelated(key){ const [b,c,v]=key.split("."); return xrefGet(b,+c,+v); },
   getLexicon(term){ return DEMO.lexicon[this.familyKey(term)] || []; },
   familyKey(term){
     const n=norm(term);
@@ -5006,7 +4988,7 @@ function setFocus(v){
   document.querySelector(`.card[data-key="${CSS.escape(favKey(v))}"]`)?.classList.add("is-focus");
   renderRelated(); renderCommentary(); renderExternal();
 }
-function renderRelated(){
+async function renderRelated(){
   const v=state.focusVerse; let html="";
   const lexTerms = state.lastMode && state.lastMode!=="ref" ? tokens(state.lastQuery) : [];
   const lex = lexTerms.flatMap(t=>Repo.getLexicon(t));
@@ -5016,13 +4998,18 @@ function renderRelated(){
     html+=`<p class="hint">Entradas ilustrativas. Nenhuma base lexical completa está conectada.</p>`;
   }
   if(!v){ el.tpRel.innerHTML = html + `<p class="muted">Selecione um resultado (“Relacionadas” ou “Contexto”) para ver referências ligadas a ele.</p>`; return; }
-  const rel=Repo.getRelated(refKey(v));
+  const alvo=refKey(v);
+  el.tpRel.innerHTML = html + `<div class="section-title">Ligadas a ${esc(refLabel(v.b,v.c,v.v))}</div><p class="muted">Carregando…</p>`;
+  let rel=[], falhou=false;
+  try{ rel=await Repo.getRelated(alvo); }catch(e){ falhou=true; }
+  if(!state.focusVerse || refKey(state.focusVerse)!==alvo) return;
   html+=`<div class="section-title">Ligadas a ${esc(refLabel(v.b,v.c,v.v))}</div>`;
-  if(!rel.length) html+=`<p class="muted">Nenhuma referência relacionada cadastrada para este versículo na amostra.</p>`;
-  else html+=`<ul class="mini-list">${rel.map(k=>{
-    const x=Repo.getVerse(v.t,k); const [b,c,vv]=k.split("."); const lbl=refLabel(b,+c,+vv);
-    return `<li class="mini"><button type="button" class="link-btn ref" data-goto="${esc(lbl)}" data-tr="${x?x.t:""}">${esc(lbl)}</button>${x?`<p>${esc(x.text)}</p>`:`<p class="muted">Fora da amostra.</p>`}</li>`;
-  }).join("")}</ul><p class="hint">Ligações temáticas de exemplo — substitua por uma base de referências cruzadas real.</p>`;
+  if(falhou) html+=`<p class="muted">Não foi possível carregar as referências. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`;
+  else if(!rel.length) html+=`<p class="muted">Nenhuma referência cruzada para este versículo.</p>`;
+  else html+=`<ul class="mini-list">${rel.map(x=>{
+    const tx=xrefText(v.t,x);
+    return `<li class="mini"><button type="button" class="link-btn ref" data-goto="${esc(refLabel(x.b,x.c,x.v))}" data-tr="${tx?v.t:""}">${esc(xrefLabel(x))}</button>${tx?`<p>${esc(tx)}</p>`:""}</li>`;
+  }).join("")}</ul><p class="hint">${XREF_CRED}</p>`;
   el.tpRel.innerHTML=html;
 }
 el.tpRel.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g) goToRef(g.dataset.goto, g.dataset.tr); });
@@ -9196,8 +9183,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.74.0";
+const APP_VERSION = "3.75.0";
 const CHANGELOG = [
+  { v:"3.75.0", d:"dezembro de 2026", items:["Referências cruzadas de verdade em toda a Bíblia: segure um versículo e veja até 12 passagens ligadas a ele, com o texto, e toque para abrir. Um botão leva de volta ao versículo de origem. Também na aba Relacionadas da pesquisa."] },
   { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou no modo Aleatório, que alterna a cor a cada visita e a cada rádio escolhida.","Caixa de opções do versículo mais compacta, na medida da letra da Bíblia."] },
   { v:"3.73.3", d:"dezembro de 2026", items:["Ouvir: pregações renovadas. Agora são 39 em português, sem repetir por 13 semanas, e 18 em inglês, também com 3 novas por semana."] },
   { v:"3.73.2", d:"dezembro de 2026", items:["Caixa de opções do versículo redesenhada: Comentário e Contexto e original em destaque, demais ações em ícones organizados e Selecionar todos no topo."] },
@@ -10703,6 +10691,46 @@ document.addEventListener("click",e=>{
   const [b,c,v]=s.dataset.hk.split("."); const box=s.closest("[id]"); openComDrawer({ t:box?._ps?.t, b, c:+c, v:+v, text:s.textContent });
 });
 /* =====================================================================
+   REFERÊNCIAS CRUZADAS: estudos/xref/LIVRO.json (gerado por tools/xref-gerar.py)
+   Fonte: OpenBible.info (CC BY), baseada no Treasury of Scripture Knowledge (domínio público),
+   ordenadas pelos votos de leitores. Até 12 por versículo, as mais fortes primeiro.
+   ===================================================================== */
+const XREF_CRED="Referências cruzadas do OpenBible.info (CC BY), baseadas no Treasury of Scripture Knowledge, as mais citadas primeiro.";
+const XRef={};
+function xrefBook(b){ return XRef[b] || (XRef[b]=fetch(`estudos/xref/${b}.json`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete XRef[b]; throw e; })); }
+function xrefParse(s){ const [a,z]=s.split("-"), [b,c,v]=a.split("."); let c2=+c, v2=+v;
+  if(z){ const q=z.split("."); if(q.length===2){ c2=+q[0]; v2=+q[1]; } else v2=+q[0]; }
+  return { b, c:+c, v:+v, c2, v2 }; }
+async function xrefGet(b,c,v){ if(!BOOK[b]) return []; const d=await xrefBook(b); return String((d[c-1]||[])[v-1]||"").split(";").filter(Boolean).map(xrefParse).filter(x=>BOOK[x.b]); }
+function xrefLabel(x){ const n=BOOK[x.b]?.name||x.b; return x.c2!==x.c ? `${n} ${x.c}:${x.v}–${x.c2}:${x.v2}` : `${n} ${x.c}:${x.v}${x.v2!==x.v?"–"+x.v2:""}`; }
+/* Texto da referência na versão aberta (trecho: primeiro versículo e reticências); vazio se a versão não tiver o livro */
+function xrefText(t,x){ const ch=((Bible.data[t]||{}).books||{})[x.b]; const tx=ch && ch[x.c-1] && ch[x.c-1][x.v-1];
+  if(!tx) return ""; return String(tx).trim() + (x.c2!==x.c || x.v2!==x.v ? " …" : ""); }
+async function viXref(box, b, c, v){
+  try{
+    const L=await xrefGet(b,c,v); if(!box.isConnected) return;
+    if(!L.length){ box.innerHTML=`<p class="muted">Nenhuma referência cruzada para este versículo.</p>`; return; }
+    const item=(x,i)=>{ const tx=xrefText(rd.t,x);
+      return `<li class="vi-xr"${i>=5?" hidden":""}><button type="button" class="vi-xr-go" data-xr="${x.b}.${x.c}.${x.v}">${esc(xrefLabel(x))}</button>${tx?`<span class="vi-xr-t">${esc(tx)}</span>`:""}</li>`; };
+    box.innerHTML=`<ul class="vi-xrl">${L.map(item).join("")}</ul>`
+      + (L.length>5?`<button type="button" class="btn btn-sm btn-ghost vi-xr-mais">Ver mais ${L.length-5}</button>`:"")
+      + `<p class="vi-cred">Toque numa referência para abrir. ${XREF_CRED}</p>`;
+    const mais=box.querySelector(".vi-xr-mais"); if(mais) mais.addEventListener("click",()=>{ box.querySelectorAll(".vi-xr[hidden]").forEach(x=>x.hidden=false); mais.remove(); });
+  }catch(e){ if(box.isConnected) box.innerHTML=`<p class="muted">Não foi possível carregar as referências. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`; }
+}
+/* Abrir uma referência cruzada no leitor, com um botão para voltar ao versículo de origem */
+el.dlgBody.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-xr]"), back=e.target.closest("[data-xrback]");
+  if(!g && !back) return; e.stopImmediatePropagation(); e.preventDefault();
+  const asView=el.dlg.classList.contains("as-view");
+  if(back){ const [b,c,v]=back.dataset.xrback.split("."); return openReader({ t:rd.t, b, c:+c, hi:+v, cmp:rd.cmp, asView }); }
+  const de=`${rd.b}.${rd.c}.${+g.closest(".vi-drop")?.previousElementSibling?.dataset.v||1}`;
+  const [b,c,v]=g.dataset.xr.split("."); viClose();
+  await openReader({ t:rd.t, b, c:+c, hi:+v, cmp:rd.cmp, asView });
+  const [ob,oc,ov]=de.split(".");
+  el.dlgBody.insertAdjacentHTML("afterbegin",`<p class="rd-xback"><button type="button" class="btn btn-sm" data-xrback="${de}">← Voltar a ${esc(refLabel(ob,+oc,+ov))}</button></p>`);
+}, true);
+/* =====================================================================
    SEGURAR O VERSÍCULO (0,5 s): contexto curto e palavras-chave no original
    Abre logo abaixo do versículo. Contexto: estudos/contexto-livros.json (texto do SOLA).
    ===================================================================== */
@@ -10723,9 +10751,11 @@ async function openVerseInfo(p){
       <p class="vi-tema">${esc(C.t)}</p>
       <p class="vi-meta"><b>Autor:</b> ${esc(C.a)}<br><b>Época:</b> ${esc(C.d)}</p>`
       :`<p class="muted">Não foi possível carregar o contexto. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`}
-    <h4>Palavras-chave no ${nt?"grego":"hebraico"}</h4><div class="vi-words" data-b="${b}" data-c="${c}" data-v="${v}"><p class="muted">Carregando…</p></div>`;
+    <h4>Palavras-chave no ${nt?"grego":"hebraico"}</h4><div class="vi-words" data-b="${b}" data-c="${c}" data-v="${v}"><p class="muted">Carregando…</p></div>
+    <h4>Referências cruzadas</h4><div class="vi-xrefs"><p class="muted">Carregando…</p></div>`;
   box.querySelector(".vi-x").addEventListener("click",()=>{ viClose(); p.focus({preventScroll:true}); });
   if(typeof viPalavras==="function") viPalavras(box.querySelector(".vi-words"), b, c, v); else box.querySelector(".vi-words").innerHTML=`<p class="muted">Em preparação.</p>`;
+  viXref(box.querySelector(".vi-xrefs"), b, c, v);
   const r=box.getBoundingClientRect(); if(r.bottom>innerHeight-90) box.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 /* Palavras-chave do versículo no original: estudos/palavras/LIVRO.json traz, por versículo, os números de Strong
