@@ -2363,6 +2363,8 @@ dialog.reader .rd-aa{width:42px;height:44px}
 #view-inicio .home-grid>.home-card h3{color:var(--hc,var(--ink))}
 #view-inicio .home-grid>.home-card h3 .icon{color:var(--hc,var(--gold))!important}
 #view-inicio .home-grid>.home-card .btn-primary{background:var(--hc,var(--accent));border-color:var(--hc,var(--accent));color:#fff}
+[data-theme="dark"] #view-inicio .home-grid>.home-card .btn-primary,[data-theme="preto"] #view-inicio .home-grid>.home-card .btn-primary,[data-theme="noite"] #view-inicio .home-grid>.home-card .btn-primary{color:#14161c}
+#view-inicio .hc-texto .btn-primary,#view-inicio .hc-noite .btn-primary{color:#1d1606!important}
 #view-inicio .hg-main{margin-bottom:6px}
 /* Mais para você (recolhível) */
 .hm-mais{margin:18px 0 8px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
@@ -11498,7 +11500,7 @@ renderReminders(); Reminders.schedule();
     lista.forEach(c=>{
       c.style.setProperty("--d",((i++)%3)*70+"ms");
       const linhas=Math.max(1,Math.ceil((c.offsetHeight+gp)/LINHA));
-      const larg=Math.min(n,(c.classList.contains("hc-texto")||c.classList.contains("hc-noite"))?2:1);
+      const larg=Math.min(n,(c.classList.contains("hc-texto")||c.classList.contains("hc-noite")||(n===3&&c.classList.contains("hc-busca")))?2:1);
       let col=0, melhor=Infinity;
       for(let k=0;k+larg<=n;k++){ const topo=Math.max(...alt.slice(k,k+larg)); if(topo<melhor-0.5){ melhor=topo; col=k; } }
       for(let k=col;k<col+larg;k++) alt[k]=melhor+linhas;
