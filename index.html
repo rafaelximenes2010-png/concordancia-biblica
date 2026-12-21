@@ -2629,6 +2629,13 @@ dialog.reader.rd-foco .dlg-head:hover,dialog.reader.rd-foco .dlg-head:focus-with
 dialog.reader.rd-foco .dlg-body{padding-top:24px}
 dialog.reader.rd-foco #rdFoco{color:var(--rd-num)}
 body.rd-foco-on .app-header,body.rd-foco-on .bottom-nav,body.rd-foco-on #backBar{visibility:hidden}
+/* ===== 3.78.1: em tela cheia o comentário abre por cima da leitura (antes ficava escondido atrás dela) ===== */
+dialog.drawer.sobre{z-index:300;background:rgba(15,20,35,.45)}
+@media (max-width:760px){ dialog.drawer.sobre{background:rgba(15,20,35,.12)} }
+body.rd-foco-on dialog.drawer.side{z-index:300}
+@media (min-width:1200px){ dialog.reader.rd-foco.cd-side{right:auto!important;width:calc(100vw - min(560px,40vw))!important} }
+/* ===== 3.78.1: no celular a caixa do versículo encosta na barra de abas (sem a folga do rodapé do iPhone, que a barra já tem) ===== */
+@media (max-width:899px){ dialog.reader.as-view #rdMultiBar{padding-bottom:10px} }
 @media (min-width:900px){
   dialog.reader .rd-verse{margin:0 0 4px!important}
   dialog.reader .dlg-body{padding-top:22px}
@@ -9231,8 +9238,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.78.0";
+const APP_VERSION = "3.78.1";
 const CHANGELOG = [
+  { v:"3.78.1", d:"dezembro de 2026", items:["Em tela cheia, o Comentário do versículo agora aparece por cima da leitura. No computador, ele abre ao lado do texto.","No celular, a caixa de opções do versículo fica mais baixa, junto da barra de abas, e cobre menos o texto."] },
   { v:"3.78.0", d:"dezembro de 2026", items:["Neve de Natal no Início: ao abrir o app, flocos de neve caem pela página inicial inteira. De vez em quando as luzinhas brilham mais forte e a neve volta a cair."] },
   { v:"3.77.0", d:"dezembro de 2026", items:["Interlinear na Bíblia: em Aa › Interlinear, cada versículo ganha embaixo o grego ou o hebraico palavra por palavra, com transliteração, significado e número de Strong. Tocar numa palavra mostra o verbete do dicionário. Também ao segurar um versículo, em “Interlinear”."] },
   { v:"3.76.0", d:"dezembro de 2026", items:["Ouvir a Bíblia: toque no fone no alto da Bíblia e o capítulo é lido em voz alta, versículo por versículo, a partir do que está na tela. O versículo lido fica marcado, a leitura segue para o próximo capítulo e dá para pausar, voltar, avançar e mudar a velocidade."] },
@@ -10607,9 +10615,11 @@ async function openComDrawer(v, pick){
   const small=matchMedia("(max-width:760px)").matches;
   const wide=matchMedia("(min-width:1200px)").matches;
   const side = wide && el.dlg.open && el.dlg.classList.contains("as-view");
-  if(drw.open && drw.classList.contains("side")!==side){ drw.close(); }
-  drw.classList.toggle("side", side); el.dlg.classList.toggle("cd-side", side);
-  if(!drw.open){ drw.querySelector(".cd-panel").classList.remove("full"); side ? drw.show() : drw.showModal(); }
+  /* em tela cheia a leitura fica por cima de tudo: o comentário abre solto, numa camada acima dela */
+  const sobre = !side && el.dlg.open && el.dlg.classList.contains("rd-foco");
+  if(drw.open && (drw.classList.contains("side")!==side || drw.classList.contains("sobre")!==sobre)){ drw.close(); }
+  drw.classList.toggle("side", side); drw.classList.toggle("sobre", sobre); el.dlg.classList.toggle("cd-side", side);
+  if(!drw.open){ drw.querySelector(".cd-panel").classList.remove("full"); (side||sobre) ? drw.show() : drw.showModal(); }
   drw.classList.remove("closing");
   drw.classList.remove("ctx");
   if(small) setTimeout(()=>keepVerseVisible(v),60);
@@ -10710,7 +10720,7 @@ function keepVerseVisible(v){
     const y=target.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top:Math.max(0,y), behavior:"smooth" }); }
 }
 function closeComDrawer(){
-  document.querySelectorAll(".card.is-reading").forEach(x=>x.classList.remove("is-reading")); el.dlg.classList.remove("cd-reading","cd-side"); drw.classList.remove("side"); if(!drw.open) return; drw.classList.add("closing"); setTimeout(()=>{ drw.close(); drw.classList.remove("closing"); },180); }
+  document.querySelectorAll(".card.is-reading").forEach(x=>x.classList.remove("is-reading")); el.dlg.classList.remove("cd-reading","cd-side"); drw.classList.remove("side","sobre"); if(!drw.open) return; drw.classList.add("closing"); setTimeout(()=>{ drw.close(); drw.classList.remove("closing"); },180); }
 $("#cdChips").addEventListener("click",e=>{ const b=e.target.closest("[data-pick]"); if(!b) return; Drawer.pick=b.dataset.pick; Drawer.tabManual=false; renderDrawerChips(); renderDrawerBody(); $("#cdBody").scrollTop=0; });
 $("#cdClose").addEventListener("click",closeComDrawer);
 $("#cdExpand").addEventListener("click",()=>drw.querySelector(".cd-panel").classList.toggle("full"));
@@ -12031,7 +12041,7 @@ renderReminders(); Reminders.schedule();
   document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && foco()) setFoco(false); });
   dlg.addEventListener("close",()=>{ if(foco()) setFoco(false); });
   document.addEventListener("keydown",e=>{ if(!dlg.open) return;
-    if(e.key==="Escape" && foco()){ e.preventDefault(); setFoco(false); }
+    if(e.key==="Escape" && foco()){ e.preventDefault(); const cd=document.getElementById("comDrawer"); if(cd && cd.open && typeof closeComDrawer==="function"){ closeComDrawer(); return; } setFoco(false); }
     if((e.key==="f"||e.key==="F") && !e.ctrlKey && !e.metaKey && !/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||""))) setFoco(!foco()); },true);
   /* Em tela cheia, o cabeçalho fica discreto e reaparece ao tocar perto do topo */
   dlg.addEventListener("pointermove",e=>{ if(!foco()) return; dlg.classList.toggle("rd-chrome", e.clientY<90); });
