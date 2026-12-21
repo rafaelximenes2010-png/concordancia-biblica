@@ -11388,7 +11388,7 @@ renderReminders(); Reminders.schedule();
     const ref=document.getElementById("natalDados")||ne; ref.after(lado);
   }
   const g=document.querySelector("#view-inicio .home-grid"); if(!g||!window.matchMedia) return;
-  const mq=matchMedia("(min-width:900px)"), LINHA=4;
+  const mq=matchMedia("(min-width:900px)"), mq3=matchMedia("(min-width:1240px)"), LINHA=4;
   let fila=0;
   function gap(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dk-gap"))||22; }
   function ajusta(){
@@ -11396,7 +11396,7 @@ renderReminders(); Reminders.schedule();
     const cards=[...g.children];
     if(!mq.matches){ g.classList.remove("dk-mosaico"); cards.forEach(c=>{ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; c.style.removeProperty("--d"); }); return; }
     g.classList.add("dk-mosaico");
-    const gp=gap(), n=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length), alt=new Array(n).fill(0);
+    const gp=gap(), n=mq3.matches?3:2, alt=new Array(n).fill(0);
     let i=0;
     const vis=cards.filter(c=>{ const v=!(c.hidden||getComputedStyle(c).display==="none"); if(!v){ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; } return v; });
     /* Os oito primeiros ficam na ordem de sempre; os atalhos do fim, do maior para o menor, para as colunas terminarem juntas */
