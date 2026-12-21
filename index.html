@@ -2200,6 +2200,7 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 #view-hebraico .picker-search{background:var(--surface);border:2px solid var(--gold,#c99a3b);box-shadow:0 2px 10px rgba(201,154,59,.18)}
 #view-hebraico .picker-search:focus-within{box-shadow:0 0 0 3px rgba(201,154,59,.3)}
 #view-hebraico .picker-search input{background:transparent}
+.lex-back{display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;font-weight:600}.lex-back span{font-size:1.2em;line-height:1}.lex-back small{opacity:.65;font-weight:500}
 .gr-card .gr-l[lang="he"]{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-size:1.9rem}
 .rdx-op.rdx-v5 .rdx-dot,.rdx-sel.rdx-v5 .rdx-dot{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx-op.rdx-v6 .rdx-dot,.rdx-sel.rdx-v6 .rdx-dot{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
 .rdx.rdx-v5 .rdx-art{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx.rdx-v6 .rdx-art{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
@@ -8711,8 +8712,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.69.3";
+const APP_VERSION = "3.69.4";
 const CHANGELOG = [
+  { v:"3.69.4", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: botão ‹ Voltar depois de pesquisar ou de tocar num número dentro do verbete, que leva de volta à pesquisa anterior, também de um dicionário para o outro."] },
   { v:"3.69.3", d:"dezembro de 2026", items:["Dicionário de hebraico todo em português: os significados das 8.674 palavras agora estão traduzidos, também nas palavras-chave que aparecem ao segurar um versículo."] },
   { v:"3.69.2", d:"dezembro de 2026", items:["Ao segurar o versículo, o dourado agora enche da esquerda para a direita sem falhar, também em versículos já marcados."] },
   { v:"3.69.1", d:"dezembro de 2026", items:["Contexto e palavras no original agora abrem ao segurar o versículo por meio segundo, no lugar dos dois toques. Um toque continua marcando o versículo."] },
@@ -10461,7 +10463,8 @@ function lexPintar(L){
       if(s) sc.push([s,+k]); }
     sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); ks=sc.slice(0,60).map(a=>String(a[1]));
   }
-  box.innerHTML=(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`);
+  const vt=LexHist[LexHist.length-1], volta=vt?`<button type="button" class="btn btn-sm lex-back" data-lexback><span aria-hidden="true">‹</span> ${vt.q?`Voltar para “${esc(vt.q)}”`:"Voltar ao início"}${vt.L!==L?` <small>(${vt.L==="H"?"hebraico":"grego"})</small>`:""}</button>`:"";
+  box.innerHTML=volta+(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`);
 }
 function grPintar(){ lexPintar("G"); }
 async function lexRender(L){
@@ -10470,14 +10473,20 @@ async function lexRender(L){
     try{ await lexDados(L); }
     catch(e){ box.innerHTML=`<p class="muted">Não foi possível carregar o dicionário. Verifique a conexão e tente de novo.</p>`; return; } }
   const inp=$(C.inp);
-  if(inp && !inp.dataset.on){ inp.dataset.on=1; let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ C.st.q=inp.value; lexPintar(L); },150); }); }
-  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); lexAbrir(a.dataset.lx||L, a.dataset.g); }); }
+  if(inp && !inp.dataset.on){ inp.dataset.on=1; let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(C.st.firme!==false && C.st.q!==inp.value){ lexGuardar(L); C.st.firme=false; } C.st.q=inp.value; lexPintar(L); },150); }); }
+  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ if(ev.target.closest("[data-lexback]")){ ev.preventDefault(); lexVoltar(); return; } const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); lexAbrir(a.dataset.lx||L, a.dataset.g, L); }); }
   if(inp && inp.value!==C.st.q) inp.value=C.st.q;
   lexPintar(L);
 }
 /* Abre um número de Strong no dicionário certo (G = grego, H = hebraico) */
-function lexAbrir(L,n){
-  const C=LEX[L]; if(!C) return; C.st.q=L+n; const i=$(C.inp); if(i) i.value=C.st.q;
+/* Voltar: guarda cada pesquisa (e de qual dicionário veio) para o botão ‹ Voltar */
+const LexHist=[];
+function lexGuardar(L){ const q=LEX[L].st.q||""; const u=LexHist[LexHist.length-1]; if(u && u.L===L && u.q===q) return; LexHist.push({L,q}); if(LexHist.length>30) LexHist.shift(); }
+function lexMostrar(L){ const C=LEX[L], i=$(C.inp); if(i) i.value=C.st.q; const v=$("#view-"+C.view);
+  if(v && v.hidden) showView(C.view); else lexRender(L); window.scrollTo({top:0,behavior:"smooth"}); }
+function lexVoltar(){ const e=LexHist.pop(); if(!e) return; const C=LEX[e.L]; C.st.q=e.q; C.st.firme=true; lexMostrar(e.L); }
+function lexAbrir(L,n,de){
+  const C=LEX[L]; if(!C) return; lexGuardar(de||L); C.st.q=L+n; C.st.firme=true; const i=$(C.inp); if(i) i.value=C.st.q;
   const v=$("#view-"+C.view);
   if(v && v.hidden) showView(C.view); else lexRender(L);
   window.scrollTo({top:0,behavior:"smooth"});
