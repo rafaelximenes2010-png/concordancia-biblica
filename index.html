@@ -11398,8 +11398,10 @@ renderReminders(); Reminders.schedule();
     g.classList.add("dk-mosaico");
     const gp=gap(), n=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length), alt=new Array(n).fill(0);
     let i=0;
-    cards.forEach(c=>{
-      if(c.hidden||getComputedStyle(c).display==="none"){ c.style.gridRowEnd=""; c.style.gridColumn=""; return; }
+    const vis=cards.filter(c=>{ const v=!(c.hidden||getComputedStyle(c).display==="none"); if(!v){ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; } return v; });
+    /* Os oito primeiros ficam na ordem de sempre; os atalhos do fim, do maior para o menor, para as colunas terminarem juntas */
+    const fim=vis.slice(8).sort((a,b)=>b.offsetHeight-a.offsetHeight);
+    vis.slice(0,8).concat(fim).forEach(c=>{
       c.style.setProperty("--d",((i++)%3)*70+"ms");
       const linhas=Math.max(1,Math.ceil((c.offsetHeight+gp)/LINHA));
       const larg=Math.min(n,(c.classList.contains("hc-texto")||c.classList.contains("hc-noite"))?2:1);
