@@ -2243,6 +2243,91 @@ dialog.reader .dlg-head .rd-pick #rdPickLbl{font-size:17px;white-space:nowrap}
 dialog.reader .dlg-head .rd-verpill{padding-left:10px;padding-right:10px;flex:none;font-size:13px}
 dialog.reader .dlg-head::after{display:none}
 dialog.reader .rd-aa{width:42px;height:44px}
+
+/* =========================================================
+   NOTEBOOK / DESKTOP (≥900px): Início mais leve e fluido, estilo Apple
+   (o celular não muda: tudo aqui só vale de 900px para cima)
+   ========================================================= */
+@media (min-width:900px){
+  :root{--dk-ease:cubic-bezier(.2,.8,.2,1);--dk-gap:22px;--dk-r:20px;
+    --dk-sh:0 1px 2px rgba(20,24,40,.04),0 6px 22px rgba(20,24,40,.06);
+    --dk-sh-h:0 2px 6px rgba(20,24,40,.06),0 18px 40px rgba(20,24,40,.11)}
+  /* Cabeçalho numa linha só, sem quebrar o menu */
+  .top-nav{flex-wrap:nowrap;gap:2px}
+  .top-nav .nav-btn{white-space:nowrap;padding:8px 11px;transition:color .2s,background .2s}
+  .top-nav .nav-btn .icon{display:none}
+  /* Largura confortável para os olhos */
+  #views,#backBar{max-width:1280px;margin-left:auto;margin-right:auto}
+  #view-inicio{padding:22px 28px 56px}
+
+  /* Início em grade: blocos de cima lado a lado quando cabem */
+  #view-inicio:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--dk-gap);align-items:start}
+  #view-inicio>*{grid-column:1/-1}
+  #view-inicio>.hsec{grid-column:span 2;margin-top:18px;align-self:stretch;display:flex;flex-direction:column}
+  #view-inicio>.hsec>.home-card{flex:1}
+  #view-inicio>.hsec+.home-grid{margin-top:30px}
+  #view-inicio>#natalEstudo{grid-column:1/span 4}
+  #view-inicio>#fraseDia{grid-column:5/span 2;position:sticky;top:96px}
+  #view-inicio>#natalEstudo[hidden]~#fraseDia{grid-column:1/-1;position:static}
+
+  /* Cartões: cantos maiores, sombra suave, linha fina */
+  #view-inicio .home-card,#view-inicio .natal-estudo,#view-inicio .streak{border-radius:var(--dk-r);box-shadow:var(--dk-sh);border:1px solid var(--border)}
+  #view-inicio .home-card:not(.ntx):not(.rdx){border-top:1px solid var(--border)!important}
+  #view-inicio .natal-estudo{border-top:3px solid var(--gold);padding:24px 28px}
+  #view-inicio .home-card{transition:transform .45s var(--dk-ease),box-shadow .45s var(--dk-ease)}
+  #view-inicio .home-card:hover{transform:translateY(-3px);box-shadow:var(--dk-sh-h)}
+
+  /* Grade dos cartões em mosaico (sem buracos), na ordem de sempre */
+  #view-inicio .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;column-gap:var(--dk-gap);row-gap:0;align-items:start}
+  #view-inicio .home-grid.dk-mosaico{grid-auto-rows:4px}
+  #view-inicio .home-grid>.home-card{margin:0 0 var(--dk-gap);padding:24px 26px;gap:12px;align-self:start;
+    animation:dkIn .7s var(--dk-ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+  #view-inicio .home-grid>.home-card.wide,#view-inicio .home-grid>.hc-texto,#view-inicio .home-grid>.hc-noite{grid-column:span 2}
+  @keyframes dkIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* Tipografia: títulos iguais em todos os cartões */
+  #view-inicio .home-card h3{font:600 20px/1.2 var(--font-text);letter-spacing:-.005em;color:var(--ink)}
+  #view-inicio .home-card h3 .icon{color:var(--gold)}
+  #view-inicio .home-grid>.home-card p{font-size:15.5px;line-height:1.6}
+  #view-inicio .home-card .row-actions{gap:8px;margin-top:auto;padding-top:6px}
+  #view-inicio .home-card .btn{border-radius:12px;min-height:40px;transition:transform .2s var(--dk-ease),background .2s,box-shadow .2s}
+  #view-inicio .home-card .btn:active,#view-inicio .home-card .pz:active{transform:scale(.97)}
+
+  /* Texto do dia / da noite: foto grande à esquerda, palavra e botões à direita */
+  #view-inicio .hc-texto:not([hidden]),#view-inicio .hc-noite:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    grid-template-areas:"tit tit" "pz animo" "pz acts";grid-template-rows:auto 1fr auto;column-gap:26px;row-gap:14px}
+  #view-inicio .hc-texto>.hc-tit,#view-inicio .hc-noite>.hc-tit{grid-area:tit;margin:0}
+  #view-inicio .hc-texto>.pz,#view-inicio .hc-noite>.pz{grid-area:pz;margin:0;min-height:340px;border-radius:18px;transition:transform .5s var(--dk-ease),box-shadow .5s var(--dk-ease)}
+  #view-inicio .hc-texto>.pz:hover,#view-inicio .hc-noite>.pz:hover{box-shadow:0 14px 34px rgba(10,16,30,.28)}
+  #view-inicio .hc-texto .pz-in,#view-inicio .hc-noite .pz-in{min-height:340px;padding:28px 30px 54px}
+  #view-inicio .hc-texto .pz-v,#view-inicio .hc-noite .pz-v{font-size:27px;line-height:1.32}
+  #view-inicio .hc-texto>.animo-mini,#view-inicio .hc-noite>.animo-mini{grid-area:animo;align-self:center;font-size:17px!important;line-height:1.65!important;margin:0}
+  #view-inicio .hc-texto>.row-actions,#view-inicio .hc-noite>.row-actions{grid-area:acts}
+  #view-inicio .hc-texto>.muted,#view-inicio .hc-texto>.notice{grid-column:1/-1}
+
+  /* Notícias, Compartilhar e Ouvir: três colunas, mesma altura */
+  #view-inicio .hsec-h{margin-bottom:10px}
+  #view-inicio .hsec .home-card{border-radius:var(--dk-r)}
+  #view-inicio a.home-card.wa3{min-height:100%}
+
+  /* Barra de abas dos Estudos: controle segmentado, estilo Apple */
+  .sub-tabs{margin:0 0 22px;padding:4px;gap:2px;border:0;width:fit-content;max-width:100%;background:var(--surface-2);border-radius:14px;box-shadow:inset 0 0 0 1px var(--border)}
+  .sub-tab{height:36px;padding:0 15px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--ink-2);transition:background .3s var(--dk-ease),color .2s,box-shadow .3s var(--dk-ease)}
+  .sub-tab:hover{color:var(--ink);background:rgba(127,127,127,.08)}
+  .sub-tab[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.08)}
+  .sub-tab[aria-current="page"] .icon{color:var(--accent)}
+}
+/* Telas médias: menu do topo numa segunda linha, centralizado */
+@media (min-width:900px) and (max-width:1399px){
+  .top-nav{order:3;flex-basis:100%;justify-content:center}
+}
+@media (min-width:1240px){
+  #view-inicio .home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){
+  #view-inicio .home-grid>.home-card{animation:none}
+  #view-inicio .home-card:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -11280,6 +11365,38 @@ renderReminders(); Reminders.schedule();
   /* depois do teclado, o iPhone às vezes deixa a tela deslocada: devolve ao lugar */
   const volta=()=>setTimeout(()=>{ const r=document.documentElement; if((r.scrollTop||document.body.scrollTop||0)>0) winScrollTo(0,0); },150);
   addEventListener("focusout",volta); if(window.visualViewport) visualViewport.addEventListener("resize",volta);
+})();
+</script>
+<script>
+/* Notebook (≥900px): mosaico dos cartões do Início, sem buracos e na ordem de sempre.
+   Cada cartão ocupa linhas de 4px conforme a sua altura real. No celular nada muda. */
+(function(){
+  const g=document.querySelector("#view-inicio .home-grid"); if(!g||!window.matchMedia) return;
+  const mq=matchMedia("(min-width:900px)"), LINHA=4;
+  let fila=0;
+  function gap(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dk-gap"))||22; }
+  function ajusta(){
+    fila=0;
+    const cards=[...g.children];
+    if(!mq.matches){ g.classList.remove("dk-mosaico"); cards.forEach(c=>{ c.style.gridRowEnd=""; c.style.removeProperty("--i"); }); return; }
+    g.classList.add("dk-mosaico");
+    const gp=gap(); let i=0;
+    cards.forEach(c=>{
+      if(c.hidden||getComputedStyle(c).display==="none"){ c.style.gridRowEnd=""; return; }
+      c.style.setProperty("--i",i++);
+      const h=c.offsetHeight;
+      c.style.gridRowEnd="span "+Math.max(1,Math.ceil((h+gp)/LINHA));
+    });
+  }
+  function agenda(){ if(!fila) fila=requestAnimationFrame(ajusta); }
+  const ro=new ResizeObserver(agenda);
+  [...g.children].forEach(c=>ro.observe(c));
+  new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.parentNode===g) ro.observe(n); })); agenda(); })
+    .observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  (mq.addEventListener?mq.addEventListener("change",agenda):mq.addListener(agenda));
+  addEventListener("resize",agenda);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(agenda);
+  agenda();
 })();
 </script>
 </body>
