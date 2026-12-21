@@ -10863,11 +10863,15 @@ el.dlg.addEventListener("close",rdaStop);
    ===================================================================== */
 const IL={ cap:{}, on:store.get("rdInter",false) };
 function ilCap(b,c){ const k=b+"."+c; return IL.cap[k] || (IL.cap[k]=fetch(`estudos/interlinear/${b}/${c}.json`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete IL.cap[k]; throw e; })); }
-function ilCurto(L,n,e){ let g=viGloss(L,n,e)||""; g=g.replace(/^(\([^)]*\)\s*)+/,"");
-  let d=0, cut=g.length; for(let i=0;i<g.length;i++){ const ch=g[i]; if(ch==="(") d++; else if(ch===")") d=Math.max(0,d-1); else if((ch===","||ch===";") && !d){ cut=i; break; } }
-  g=g.slice(0,cut).trim(); if(g.length>26) g=g.slice(0,24).replace(/\s+\S*$/,"")+"…"; return g; }
-function ilWord(w,i,D,L){ const [o,t,n,pre,suf]=w.split("|"); const num=n?n.slice(1):"", e=num && D[num];
-  const g=[pre&&pre.split("+").join(" "), e?ilCurto(L,num,e):"", suf&&suf.split("+").join(" ")].filter(Boolean).join(" · ");
+/* Significado curto: o começo da definição do dicionário (ex.: "através de", "paz"); se não servir, o 1º uso da KJV */
+function ilCurto(L,n,e){
+  let d=String(e[3]||"").replace(/^(propriamente|literalmente|figuradamente|especificamente|por implicação|objetivamente|subjetivamente)[,:]?\s*/i,"").replace(/^\([^)]*\)\s*/,"");
+  d=d.split(/[;,(]|\s+isto é\s+/)[0].replace(/["“”]/g,"").trim();
+  if(!d || d.length>24 || /\b[GH]\d/.test(d) || /^(o|a|um|uma) (pronome|negativa|partícula|preposição|conjunção)/i.test(d)) d=String(lexGloss(L,e)||"").replace(/^(\([^)]*\)\s*)+/,"").split(/[,;(]/)[0].replace(/^[X+]\s*/,"").trim();
+  d=d.replace(/^(um|uma)\s+/i,"").replace(/\s+(ou|e)$/i,"");
+  if(d.length>26) d=d.slice(0,24).replace(/\s+\S*$/,"")+"…"; return d; }
+function ilWord(w,i,D,L){ const [o,t,n,pre,suf,gl]=w.split("|"); const num=n?n.slice(1):"", e=num && D[num];
+  const g=[pre&&pre.split("+").join(" "), gl || (e?ilCurto(L,num,e):""), suf&&suf.split("+").join(" ")].filter(Boolean).join(" · ");
   return `<button type="button" class="il-w" data-il="${i}" data-n="${esc(n)}"><span class="il-o" lang="${L==="H"?"he":"grc"}">${esc(o)}</span><span class="il-t">${esc(t)}</span><span class="il-g">${esc(g||"—")}</span>${n?`<span class="il-n">${esc(n)}</span>`:""}</button>`; }
 async function ilVerseHtml(b,c,v){
   const L=BOOK[b].testament==="NT"?"G":"H";

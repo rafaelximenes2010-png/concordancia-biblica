@@ -4,8 +4,8 @@ TAHOT (hebraico, Codex de Leningrado) e TAGNT (grego; usa as palavras do Textus 
 
 Uso: python3 tools/interlinear-gerar.py "pasta/Translators Amalgamated OT+NT"
 Saída: lista de versículos (índice 0 = versículo 1); cada versículo é uma lista de palavras na ordem
-do original; cada palavra é "original|transliteração|Strong|prefixos|sufixos" (prefixos e sufixos do
-hebraico já em português, ex.: "e+o"). Os títulos dos Salmos (versículo 0) ficam de fora, como na
+do original; cada palavra é "original|transliteração|Strong|prefixos|sufixos|glosa" (prefixos e sufixos do
+hebraico já em português, ex.: "e+o"; glosa curta em português quando a palavra está em tools/glosas-pt.tsv). Os títulos dos Salmos (versículo 0) ficam de fora, como na
 numeração das versões em português. O significado vem dos dicionários do app (estudos/lexico-*.json).
 """
 import glob, json, os, re, sys
@@ -27,6 +27,11 @@ def num(s):
 def main():
     pasta = sys.argv[1]
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # glosas curtas em português das ~800 palavras mais frequentes (tools/glosas-pt.tsv, feitas para o SOLA)
+    GL = {}
+    with open(os.path.join(raiz, "tools", "glosas-pt.tsv"), encoding="utf-8") as f:
+        for ln in f:
+            if "\t" in ln: k, v = ln.rstrip("\n").split("\t", 1); GL[k] = v
     dados = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for arq in sorted(glob.glob(os.path.join(pasta, "TA[GH]*T *.txt"))):
         heb = os.path.basename(arq).startswith("TAHOT")
@@ -49,14 +54,14 @@ def main():
                     suf = [PT[p] for p in partes[i+1:] if p in PT and p not in IGNORA]
                     if partes[i].strip("{}") in PT:              # palavra que é só partícula com sufixo (ex.: "a ele")
                         suf = [PT[partes[i].strip("{}")]] + suf; principal = ""
-                    dados[livro][c][v].append("|".join([pal, tr, principal, "+".join(pre), "+".join(suf)]))
+                    dados[livro][c][v].append("|".join([pal, tr, principal, "+".join(pre), "+".join(suf), GL.get(principal, "")]))
                 else:
                     if "k" not in tipo.lower(): continue           # texto do Textus Receptus / KJV
                     gm = re.match(r"(.+?)\s*\((.+)\)\s*$", col[1])
                     pal, tr = (gm.group(1), gm.group(2)) if gm else (col[1], "")
                     pal = re.sub(r"[,.;·:\[\]⸀⸂⸃]", "", pal).strip()
                     principal = num(col[3].split("=")[0])
-                    dados[livro][c][v].append("|".join([pal, tr.strip(), principal, "", ""]))
+                    dados[livro][c][v].append("|".join([pal, tr.strip(), principal, "", "", GL.get(principal, "")]))
     saida = os.path.join(raiz, "estudos", "interlinear"); total = 0
     for livro, caps in dados.items():
         os.makedirs(os.path.join(saida, livro), exist_ok=True)
