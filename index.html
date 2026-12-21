@@ -415,7 +415,8 @@ dialog.reader[open]{display:flex}
 .note-ref .icon{width:13px;height:13px}
 .rd-verse.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .rd-verse.current{background:var(--mark);color:var(--mark-ink)}
-.rd-verse{touch-action:manipulation}
+.rd-verse{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rd-verse.vi-hold{background:var(--gold-soft);transition:background .45s ease-in}
 .rd-verse.vi-on{background:var(--gold-soft)}
 .vi-drop{font-family:var(--font-ui);font-size:15px;line-height:1.5;margin:2px 0 12px;padding:12px 14px 10px;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;background:var(--surface);animation:viDesce .18s ease-out}
 @keyframes viDesce{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -3708,7 +3709,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <button type="button" class="rm-clear" data-rmc="" aria-label="Remover grifo">✕ cor</button>
     </div>
     <div class="rm-actions h-scroll">
-      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre com dois toques no versículo"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Contexto e original</button>
+      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre segurando o versículo"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Contexto e original</button>
       <button type="button" class="act-chip" data-rm="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
       <a class="act-chip act-wa" id="rmWA" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
       <button type="button" class="act-chip" data-rm="card"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Imagem</button>
@@ -8707,9 +8708,10 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.69.0";
+const APP_VERSION = "3.69.1";
 const CHANGELOG = [
-  { v:"3.69.0", d:"dezembro de 2026", items:["Novo na Bíblia: dois toques num versículo abrem logo abaixo o contexto do trecho (seção do livro, tema, autor e época) e as palavras-chave no hebraico ou no grego, com transliteração e significado. Também pelo botão Contexto e original, na barra que aparece ao marcar um versículo."] },
+  { v:"3.69.1", d:"dezembro de 2026", items:["Contexto e palavras no original agora abrem ao segurar o versículo por meio segundo, no lugar dos dois toques. Um toque continua marcando o versículo."] },
+  { v:"3.69.0", d:"dezembro de 2026", items:["Novo na Bíblia: segurar um versículo abre logo abaixo o contexto do trecho (seção do livro, tema, autor e época) e as palavras-chave no hebraico ou no grego, com transliteração e significado. Também pelo botão Contexto e original, na barra que aparece ao marcar um versículo."] },
   { v:"3.68.0", d:"dezembro de 2026", items:["Novo: Dicionário de hebraico em Estudos, com mais de 8.600 palavras do Antigo Testamento (número de Strong, palavra em hebraico, transliteração, significado em português e origem). Busca por número, hebraico, transliteração ou português.","Nos dicionários de grego e hebraico, os números G e H dentro dos verbetes levam direto à palavra no outro dicionário."] },
   { v:"3.67.2", d:"janeiro de 2027", items:["38 novos artigos para ler e ouvir (2 por tema); novas frases do mês dos pensadores"] },
   { v:"3.67.1", d:"dezembro de 2026", items:["Botões de compartilhar consertados no iPhone: Compartilhe o SOLA, imagem de divulgação, WhatsApp e Compartilhar do devocional abrem direto a janela de envio, com a imagem quando ela já está pronta.","Copiar texto e copiar link passaram a funcionar também quando o navegador recusa a cópia automática."] },
@@ -10201,7 +10203,7 @@ document.addEventListener("click",e=>{
   const [b,c,v]=s.dataset.hk.split("."); const box=s.closest("[id]"); openComDrawer({ t:box?._ps?.t, b, c:+c, v:+v, text:s.textContent });
 });
 /* =====================================================================
-   TOQUE DUPLO NO VERSÍCULO: contexto curto e palavras-chave no original
+   SEGURAR O VERSÍCULO (0,5 s): contexto curto e palavras-chave no original
    Abre logo abaixo do versículo. Contexto: estudos/contexto-livros.json (texto do SOLA).
    ===================================================================== */
 const VInfo={ ctx:null };
@@ -10307,12 +10309,23 @@ $("#rdMultiBar").addEventListener("click",e=>{
 /* Tocar no versículo marca/desmarca (como no YouVersion); as ações aparecem na barra de baixo */
 el.dlgBody.addEventListener("click",e=>{ const p=e.target.closest(".rd-verse"); if(!p || e.target.closest("[data-rdtr]")) return;
   if(String(getSelection()).length>2) return;
-  e.stopImmediatePropagation(); const n=+p.dataset.v, agora=Date.now();
-  /* Dois toques no mesmo versículo: desfaz a marcação do 1º toque e abre o contexto logo abaixo */
-  if(VTap.n===n && agora-VTap.t<350){ VTap.t=0; VTap.tinha?Multi.set.add(n):Multi.set.delete(n); paintMulti(); openVerseInfo(p); return; }
-  VTap.n=n; VTap.t=agora; VTap.tinha=Multi.set.has(n);
-  Multi.set.has(n)?Multi.set.delete(n):Multi.set.add(n); paintMulti(); }, true);
-const VTap={ n:0, t:0, tinha:false };
+  e.stopImmediatePropagation();
+  if(Date.now()-VTap.t<800){ VTap.t=0; return; }   // o toque que terminou de segurar não marca o versículo
+  const n=+p.dataset.v; Multi.set.has(n)?Multi.set.delete(n):Multi.set.add(n); paintMulti(); }, true);
+/* Segurar o versículo por 0,5 s abre o contexto e as palavras no original logo abaixo */
+const VTap={ t:0, timer:0, x:0, y:0, p:null };
+function vtCancel(){ clearTimeout(VTap.timer); VTap.timer=0; if(VTap.p) VTap.p.classList.remove("vi-hold"); VTap.p=null; }
+el.dlgBody.addEventListener("pointerdown",e=>{
+  const p=e.target.closest(".rd-verse"); if(!p || e.target.closest("[data-rdtr],.rd-note") || (e.pointerType==="mouse" && e.button!==0)) return;
+  vtCancel(); VTap.p=p; VTap.x=e.clientX; VTap.y=e.clientY; p.classList.add("vi-hold");
+  VTap.timer=setTimeout(()=>{ const q=VTap.p; vtCancel(); if(!q || !q.isConnected) return; VTap.t=Date.now();
+    try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
+    openVerseInfo(q); },500);
+});
+el.dlgBody.addEventListener("pointermove",e=>{ if(VTap.timer && Math.hypot(e.clientX-VTap.x, e.clientY-VTap.y)>10) vtCancel(); });
+["pointerup","pointercancel","pointerleave"].forEach(t=>el.dlgBody.addEventListener(t,()=>{ if(VTap.timer) vtCancel(); }));
+el.dlgBody.addEventListener("scroll",vtCancel,{passive:true});
+el.dlgBody.addEventListener("contextmenu",e=>{ if(e.target.closest(".rd-verse")) e.preventDefault(); });
 /* Atalho da gaveta: "Vários" volta para a Bíblia com o versículo marcado */
 $("#cdFoot").addEventListener("click",e=>{ const b=e.target.closest('[data-cd="multi"]'); if(!b) return; const v=Drawer.v; closeComDrawer();
   if(el.dlg.open && rd.b===v.b && rd.c===v.c) startMulti(v.v);
