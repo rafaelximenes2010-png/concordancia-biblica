@@ -2260,23 +2260,6 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #views,#backBar{max-width:1280px;margin-left:auto;margin-right:auto}
   #view-inicio{padding:22px 28px 56px}
 
-  /* Início em grade: blocos de cima lado a lado quando cabem */
-  #view-inicio:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--dk-gap);align-items:start}
-  #view-inicio>*{grid-column:1/-1}
-  #view-inicio>.hsec{grid-column:span 2;margin-top:18px;align-self:stretch;display:flex;flex-direction:column}
-  #view-inicio>.hsec>.home-card{flex:1}
-  #view-inicio>.hsec+.home-grid{margin-top:30px}
-  #view-inicio>#natalEstudo{grid-column:1/span 4;margin:0}
-  #view-inicio>#dkLado{grid-column:5/span 2;display:flex;flex-direction:column;gap:14px;align-self:stretch}
-  #view-inicio>#dkLado>*{margin:0}
-  #view-inicio>#dkLado>.frase-dia{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:240px}
-  #view-inicio>#dkLado>:empty,#view-inicio>#dkLado>[hidden]{display:none}
-  #view-inicio>#dkLado .streak{flex-direction:column;align-items:flex-start;gap:10px}
-  #view-inicio>#natalEstudo[hidden]~#dkLado{grid-column:1/-1}
-  #view-inicio>#natalEstudo[hidden]~#dkLado .streak{flex-direction:row;align-items:center}
-  #view-inicio>#natalEstudo:not([hidden])~#dkLado .inst-banner{flex-wrap:wrap}
-  #view-inicio>.sola-verse{margin-bottom:18px}
-
   /* Cartões: cantos maiores, sombra suave, linha fina */
   #view-inicio .home-card,#view-inicio .natal-estudo,#view-inicio .streak{border-radius:var(--dk-r);box-shadow:var(--dk-sh);border:1px solid var(--border)}
   #view-inicio .home-card:not(.ntx):not(.rdx){border-top:1px solid var(--border)!important}
@@ -2292,6 +2275,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #view-inicio .home-grid.dk-mosaico>.home-card.dk-ver{transition:opacity .8s var(--dk-ease),transform .8s var(--dk-ease),box-shadow .45s var(--dk-ease);transition-delay:var(--d,0s)}
   #view-inicio .home-grid.dk-mosaico>.home-card.dk-ver:hover{transition-delay:0s}
   #view-inicio .home-grid>.home-card.wide{grid-column:auto}
+  #view-inicio .hg-mais{margin-top:8px}
   #view-inicio .home-grid>.hc-texto,#view-inicio .home-grid>.hc-noite{grid-column:span 2}
 
   /* Tipografia: títulos iguais em todos os cartões */
@@ -2317,7 +2301,6 @@ dialog.reader .rd-aa{width:42px;height:44px}
   /* Notícias, Compartilhar e Ouvir: três colunas, mesma altura */
   #view-inicio .hsec-h{margin-bottom:10px}
   #view-inicio .hsec .home-card{border-radius:var(--dk-r)}
-  #view-inicio>.hsec+.home-grid,#view-inicio>.home-grid{margin-top:30px}
 
   /* Barra de abas dos Estudos: controle segmentado, estilo Apple */
   .sub-tabs{margin:0 0 22px;padding:4px;gap:2px;border:0;width:100%;background:var(--surface-2);border-radius:14px;box-shadow:inset 0 0 0 1px var(--border)}
@@ -2345,6 +2328,91 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #view-inicio .home-grid.dk-mosaico>.home-card{opacity:1!important;transform:none!important;transition:none!important}
   #view-inicio .home-card:hover{transform:none}
 }
+
+/* =========================================================
+   REDESENHO 3.71: cores por seção, atalhos e "Mais para você"
+   (vale no celular e no notebook)
+   ========================================================= */
+:root{
+  --c-biblia:#2f62b0; --c-texto:#c58a12; --c-devo:#d2603a; --c-planos:#2f8f66; --c-biblio:#7a58ab;
+  --c-videos:#c43f4c; --c-audio:#cc4a86; --c-credos:#8d6232; --c-notas:#21879a; --c-noticias:#56708f;
+  --c-busca:#4b56b0; --c-conquista:#b07a12; --c-ajustes:#64748b;
+}
+[data-theme="dark"],[data-theme="preto"],[data-theme="noite"]{
+  --c-biblia:#7aa6ec; --c-texto:#efc15a; --c-devo:#f08f68; --c-planos:#62c79a; --c-biblio:#b497e0;
+  --c-videos:#f07a83; --c-audio:#f08bba; --c-credos:#d2a46c; --c-notas:#5cc3d4; --c-noticias:#9db3cf;
+  --c-busca:#9aa3f0; --c-conquista:#e9b84a; --c-ajustes:#a6b0c0;
+}
+/* Atalhos coloridos */
+.atalhos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px;margin:18px 0 20px;padding:16px 10px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.atalho{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:2px 0;cursor:pointer;color:var(--ink);font:600 12px/1.2 var(--font-ui);text-align:center;-webkit-tap-highlight-color:transparent}
+.at-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:var(--c);background:var(--surface-2);background:color-mix(in srgb,var(--c) 15%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.at-ic .icon{width:24px;height:24px}
+.atalho:hover .at-ic{background:color-mix(in srgb,var(--c) 24%,transparent);transform:translateY(-2px)}
+.atalho:active .at-ic{transform:scale(.93)}
+.atalho:focus-visible{outline:none}.atalho:focus-visible .at-ic{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
+.at-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* Cor de cada cartão do Início */
+#view-inicio .hc-texto,#view-inicio .hc-noite{--hc:var(--c-texto)}
+#view-inicio .hc-devo{--hc:var(--c-devo)} #view-inicio .hc-ler{--hc:var(--c-biblia)} #view-inicio .hc-busca{--hc:var(--c-busca)}
+#view-inicio .hc-pv{--hc:var(--c-planos)} #view-inicio .hc-estudo{--hc:var(--c-videos)} #view-inicio .hc-honra{--hc:var(--c-conquista)}
+#view-inicio .hc-notas{--hc:var(--c-notas)} #view-inicio #homeConc{--hc:var(--c-biblia)} #view-inicio #homeCat{--hc:var(--c-credos)}
+#view-inicio #homeCfg{--hc:var(--c-ajustes)} #view-inicio .hc-meudevo{--hc:var(--c-devo)} #view-inicio #homeShare{--hc:var(--c-planos)}
+#view-inicio #remindersCard{--hc:var(--c-texto)} #view-inicio #installCard{--hc:var(--c-biblia)}
+#view-inicio .home-card[style*="--hc"],#view-inicio .home-grid>.home-card{border-top:3px solid var(--hc,var(--gold))!important}
+#view-inicio .home-grid>.home-card h3{color:var(--hc,var(--ink))}
+#view-inicio .home-grid>.home-card h3 .icon{color:var(--hc,var(--gold))!important}
+#view-inicio .home-grid>.home-card .btn-primary{background:var(--hc,var(--accent));border-color:var(--hc,var(--accent));color:#fff}
+#view-inicio .hg-main{margin-bottom:6px}
+/* Mais para você (recolhível) */
+.hm-mais{margin:18px 0 8px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.hm-mais>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;border-radius:20px;-webkit-tap-highlight-color:transparent}
+.hm-mais>summary::-webkit-details-marker{display:none}
+.hm-mais-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hm-mais-t{font:600 18px/1.2 var(--font-text);color:var(--ink)}
+.hm-mais-s{font-size:13px;color:var(--ink-3)}
+.hm-mais-ch{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface-2);position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hm-mais-ch::after{content:"";position:absolute;left:11px;top:9px;width:8px;height:8px;border:solid var(--ink-2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hm-mais[open]>summary .hm-mais-ch{transform:rotate(180deg)}
+.hm-mais-in{padding:2px 14px 14px;animation:hmAbre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes hmAbre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.hm-mais-in>.frase-dia{margin-top:4px}
+/* Navegação com a cor de cada seção */
+.top-nav .nav-btn[data-view="biblia"]{--nc:var(--c-biblia)} .top-nav .nav-btn[data-view="busca"]{--nc:var(--c-busca)}
+.top-nav .nav-btn[data-view="texto"]{--nc:var(--c-texto)} .top-nav .nav-btn[data-view="devocional"]{--nc:var(--c-devo)}
+.top-nav .nav-btn[data-view="catecismos"]{--nc:var(--c-credos)} .top-nav .nav-btn[data-view="notas"]{--nc:var(--c-notas)}
+.top-nav .nav-btn[aria-current="page"][style],.top-nav .nav-btn[aria-current="page"]{color:var(--nc,var(--accent));box-shadow:inset 0 -2px 0 var(--nc,var(--gold))}
+.bottom-nav .nav-btn[data-view="biblia"]{--nc:var(--c-biblia)} .bottom-nav .nav-btn[data-view="busca"]{--nc:var(--c-busca)}
+.bottom-nav .nav-btn[data-view="texto"]{--nc:var(--c-texto)} .bottom-nav .nav-btn[data-view="devocional"]{--nc:var(--c-devo)}
+.bottom-nav .nav-btn[data-view="catecismos"]{--nc:var(--c-credos)} .bottom-nav .nav-btn[data-view="notas"]{--nc:var(--c-notas)}
+.bottom-nav .nav-btn[aria-current="page"]{color:var(--nc,var(--accent))!important}
+.sub-tab[data-view="devocional"]{--nc:var(--c-devo)} .sub-tab[data-view="planos"]{--nc:var(--c-planos)} .sub-tab[data-view="estudos"]{--nc:var(--c-videos)}
+.sub-tab[data-view="artigos"]{--nc:var(--c-biblio)} .sub-tab[data-view="pensadores"]{--nc:var(--c-biblio)} .sub-tab[data-view="grego"],.sub-tab[data-view="hebraico"]{--nc:var(--c-biblia)}
+.sub-tab[data-view="mapas"]{--nc:var(--c-planos)} .sub-tab[data-view="ouvir"]{--nc:var(--c-audio)} .sub-tab[data-view="noticias"]{--nc:var(--c-noticias)}
+.sub-tab .icon{color:var(--nc)}
+.sub-tab[aria-current="page"] .icon{color:var(--nc,var(--accent))!important}
+/* Cabeçalho de cada tela com a cor da seção */
+#view-texto .view-head{border-left-color:var(--c-texto)} #view-devocional .view-head{border-left-color:var(--c-devo)}
+#view-planos .view-head{border-left-color:var(--c-planos)} #view-estudos .view-head{border-left-color:var(--c-videos)}
+#view-artigos .view-head,#view-pensadores .view-head{border-left-color:var(--c-biblio)} #view-ouvir .view-head{border-left-color:var(--c-audio)}
+#view-noticias .view-head{border-left-color:var(--c-noticias)} #view-grego .view-head,#view-hebraico .view-head{border-left-color:var(--c-biblia)}
+#view-notas .view-head{border-left-color:var(--c-notas)} #view-catecismos .view-head,#view-hinario .view-head{border-left-color:var(--c-credos)}
+#view-texto .view-head .eyebrow{color:var(--c-texto)} #view-devocional .view-head .eyebrow{color:var(--c-devo)} #view-planos .view-head .eyebrow{color:var(--c-planos)}
+#view-estudos .view-head .eyebrow{color:var(--c-videos)} #view-artigos .view-head .eyebrow,#view-pensadores .view-head .eyebrow{color:var(--c-biblio)}
+#view-ouvir .view-head .eyebrow{color:var(--c-audio)} #view-noticias .view-head .eyebrow{color:var(--c-noticias)} #view-notas .view-head .eyebrow{color:var(--c-notas)}
+@media (min-width:900px){
+  .atalhos{grid-template-columns:repeat(10,minmax(0,1fr));padding:20px 16px;margin:22px 0 26px;gap:8px}
+  .at-ic{width:56px;height:56px;border-radius:17px}.at-ic .icon{width:26px;height:26px}
+  .atalho{font-size:13px}
+  #view-inicio .home-grid>.home-card{border-top:1px solid var(--border)!important}
+  #view-inicio .home-grid>.home-card h3::before{content:"";flex:none;width:10px;height:10px;border-radius:4px;background:var(--hc,var(--gold))}
+  .hm-mais>summary{padding:20px 24px}
+  .hm-mais-in{padding:6px 22px 4px}
+  .hm-mais-in>.frase-dia{margin-bottom:18px}
+  .hm-secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0 26px}
+  .hm-secs>.hsec{margin:0;display:flex;flex-direction:column}.hm-secs>.hsec>.home-card{flex:1}
+}
+@media (max-width:360px){ .atalhos{gap:12px 4px;padding:14px 6px} .at-ic{width:44px;height:44px} .atalho{font-size:11px} }
 </style>
 </head>
 <body>
@@ -2623,6 +2691,48 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </div>
   </article>
   <script type="application/json" id="natalDados">{"credito":"Textos bíblicos: Bíblia Livre (BLIVRE), de Diego Santos, Mario Sérgio e Marco Teles, licenciada sob Creative Commons Atribuição 4.0.","dias":[{"dia":20,"data":"Domingo, 20 de dezembro","titulo":"Um menino nos nasceu","ref":"Isaías 9:2, 6-7","versos":[[2,"O povo que andava em trevas viu uma grande luz; os que habitavam em terra de sombra de morte, uma luz brilhou sobre eles."],[6,"Porque um menino nos nasceu, um filho nos foi dado; e o governo está sobre seus ombros; e seu nome se chama Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz."],[7,"À grandeza de [seu] governo e à paz não haverá fim, sobre o trono de Davi, e sobre seu reino, para o firmar e fortalecer com juízo e justiça desde agora e para sempre; o zelo do SENHOR dos exércitos fará isto."]],"intro":["Antes de qualquer anjo aparecer, antes de Maria, de José e de Belém, houve uma promessa.","Setecentos anos antes do Natal, num dos tempos mais escuros da história de Israel, Deus mandou o profeta Isaías anunciar que um menino nasceria e carregaria nos ombros o governo do mundo.","Começamos o caminho até a manjedoura por onde Deus começou: pela sua palavra."],"hist":[["Isaías escreveu num tempo de medo.","O império da Assíria avançava sobre a região, e as primeiras terras a cair foram justamente as do norte de Israel, Zebulom e Naftali, a região da Galileia (Isaías 9:1).","Cidades destruídas, famílias levadas para o exílio, um povo inteiro vivendo em “terra de sombra de morte”.","Para piorar, o rei de Judá, Acaz, preferia confiar em alianças políticas a confiar no Senhor (Isaías 7).","Foi para esse povo sem rumo que Deus prometeu uma grande luz."],["E a luz começaria exatamente pela Galileia, a terra que primeiro tinha caído na escuridão.","Séculos depois, Mateus contaria que Jesus foi morar em Cafarnaum, na região de Zebulom e Naftali, “para que se cumprisse o que foi dito pelo profeta Isaías” (Mateus 4:13-16).","Deus não esqueceu o endereço da promessa."],["Os quatro nomes do menino dizem quem ele é.","Maravilhoso Conselheiro: um rei sábio, ao contrário dos reis que levaram o povo ao desastre.","Deus Forte: o mesmo título que Isaías usa para o próprio Senhor (Isaías 10:21), uma pista de que esse menino seria mais que um homem.","Pai da Eternidade: alguém que cuida do seu povo como um pai, para sempre.","Príncipe da Paz: a paz da Bíblia, o shalom, que é mais que ausência de guerra; é a vida inteira sendo posta no lugar.","Repare ainda que, no versículo 4, Isaías fala do jugo e da vara que pesavam sobre os ombros do povo.","No versículo 6, o governo passa a estar sobre os ombros do menino.","O peso muda de ombros.","E o texto termina deixando claro de quem é a obra: “o zelo do SENHOR dos exércitos fará isto”.","A salvação não depende da força do povo, mas da paixão de Deus em cumprir o que prometeu."]],"cot":[["Todo mundo já viu um pai carregando o filho nos ombros no meio de uma multidão, numa festa de rua ou num desfile.","A criança, que ali embaixo só via pernas e empurra-empurra, de repente enxerga tudo e ri.","Ela não ficou mais forte; foi levantada por alguém mais forte.","Isaías diz que o governo está sobre os ombros do menino que nasceu.","Isso quer dizer que o peso da história, e também o peso da sua história, não precisa ficar apoiado nos seus ombros cansados."],["O fim de ano costuma pesar.","É o balanço do que não deu certo, a meta que ficou pela metade, a cadeira vazia na ceia, a preocupação com o ano que vem.","Que peso você está carregando sozinho neste dezembro?","Para pensar: talvez você esteja tentando governar o que só Cristo pode governar.","Os nomes do menino respondem exatamente às nossas faltas.","Para quem não sabe que decisão tomar, ele é Maravilhoso Conselheiro.","Para quem está sem forças, ele é Deus Forte.","Para quem perdeu o pai, ou nunca teve um por perto, ele é Pai da Eternidade.","Para a casa em conflito e o coração inquieto, ele é Príncipe da Paz.","Qual desses nomes você mais precisa ouvir hoje?"],["Isaías anunciou a luz quando tudo estava escuro e muito antes de ver a promessa cumprida.","Ele creu porque quem prometeu foi Deus.","Neste domingo, vale fazer o mesmo: entregar a Cristo o peso que não é seu e encher a mente com o que é verdadeiro e digno de louvor (Filipenses 4:8).","E a coisa mais verdadeira do Natal começa aqui: um menino nos nasceu, um filho nos foi dado, e o zelo do Senhor fará isto."]],"frase":"o peso que nos esmaga cabe nos ombros do menino que Deus prometeu.","chave":["Porque um menino nos nasceu, um filho nos foi dado.","Isaías 9:6"],"dest":["Deus não esqueceu o endereço da promessa.","O peso muda de ombros.","Ela não ficou mais forte; foi levantada por alguém mais forte."]},{"dia":21,"data":"Segunda-feira, 21 de dezembro","titulo":"Eis aqui a serva do Senhor","ref":"Lucas 1:26-38","versos":[[26,"E no sexto mês o anjo Gabriel foi enviado por Deus a uma cidade da Galileia, chamada Nazaré,"],[27,"a uma virgem prometida em casamento com um homem chamado José, da descendência de Davi; e o nome da virgem era Maria."],[28,"O anjo entrou onde ela estava, e disse: Alegra-te, agraciada; o Senhor [é] contigo, bendita [és] tu entre as mulheres."],[29,"Quando ela [o] viu, perturbou-se muito por suas palavras, e se perguntava que saudação seria esta."],[30,"Então o anjo lhe disse: Maria, não temas, porque encontraste graça diante de Deus."],[31,"E eis que em teu ventre conceberás, darás à luz um filho, e chamarás o seu nome de Jesus."],[32,"Ele será grande, e será chamado Filho do Altíssimo; e o Senhor Deus lhe dará o trono de Davi, seu ancestral."],[33,"E reinará eternamente na casa de Jacó; o seu reino não terá fim."],[34,"Maria disse ao anjo: Como será isso? Pois não conheço intimamente homem algum."],[35,"O anjo lhe respondeu: O Espírito Santo virá sobre ti, e o poder do Altíssimo te cobrirá com a sua sombra. Por isso o Santo que nascerá de ti será chamado Filho de Deus."],[36,"E eis que Isabel, tua prima, também está grávida de um filho na sua velhice; e este é o sexto mês para a que era chamada de estéril."],[37,"Pois para Deus nada será impossível."],[38,"Então Maria disse: Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra. E o anjo ausentou-se dela."]],"intro":["No sexto mês da gravidez de Isabel, prima de Maria, o anjo Gabriel vai a um lugar que ninguém esperaria: uma vila pequena da Galileia, à casa de uma moça simples.","Ela não pediu nada, não estava no templo, não tinha posição.","E recebe a notícia mais extraordinária da história, junto com o pedido mais difícil da sua vida."],"hist":[["Nazaré era tão pequena e sem importância que, anos depois, Natanael perguntaria: “Pode vir alguma coisa boa de Nazaré?” (João 1:46).","É ali que Deus começa a cumprir a promessa feita séculos antes a Davi, de que um descendente dele teria um trono eterno (2 Samuel 7:12-16).","O Rei prometido viria de uma vila que ninguém levava a sério."],["Maria estava “prometida em casamento”.","No costume judaico, isso era bem mais que um noivado: era um compromisso legal, que só podia ser desfeito com um divórcio, e durava cerca de um ano antes de o casal morar junto.","Uma gravidez nesse período significava vergonha pública, a perda do casamento e, pela Lei, até risco de morte (Deuteronômio 22:23-24).","Quando Maria diz sim ao anjo, ela está dizendo sim também a olhares, comentários e incertezas."],["A palavra “agraciada” quer dizer “aquela que recebeu graça”.","O texto não apresenta Maria como fonte de graça, mas como alguém que a recebeu de Deus, e ela mesma, poucos versículos depois, chamará Deus de “meu Salvador” (Lucas 1:47).","E a frase “para Deus nada será impossível” ecoa o que Deus disse a Abraão sobre Sara: “Há coisa alguma difícil ao Senhor?” (Gênesis 18:14).","O Deus de Sara e de Isabel é o mesmo Deus de Maria."]],"cot":[["Quase todo mundo já teve um plano de vida bem desenhado que, de uma hora para outra, mudou de rumo.","A transferência de cidade que ninguém pediu, o diagnóstico que mudou a rotina, a gravidez fora de hora, a empresa que fechou.","Maria também tinha um plano: casar com José, montar uma casa em Nazaré, ter uma vida tranquila.","Deus não pediu licença ao plano dela, mas também não a tratou como peça de um jogo.","O anjo explica, responde à pergunta dela e espera a resposta.","E a resposta é uma das frases mais corajosas da Bíblia: “Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra.”"],["Repare que Maria pergunta “como será isso?”, mas não pergunta “o que vão pensar de mim?”.","Ela não entendeu tudo, nem precisava.","Obedecer a Deus quase nunca vem com o mapa completo; vem com a próxima curva da estrada.","Para pensar: em que área da sua vida você está esperando entender tudo antes de confiar?","A fé não é a ausência de perguntas.","É levar as perguntas a Deus e, mesmo assim, dizer sim."],["Talvez você esteja diante de algo que parece impossível hoje: uma reconciliação, um vício, uma dívida, um filho que não fala mais com você.","A frase do anjo continua de pé: para Deus nada será impossível.","Isso não é uma fórmula para conseguir o que queremos, mas a certeza de que nenhuma situação está fora do alcance de quem fez o céu e a terra.","Que nesta segunda-feira a oração de Maria seja também a sua: “Senhor, eu sou teu. Faze em mim conforme a tua palavra.”"]],"frase":"a fé de verdade diz sim a Deus antes de entender todo o caminho.","chave":["Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra.","Lucas 1:38"],"dest":["O Rei prometido viria de uma vila que ninguém levava a sério.","Obedecer a Deus quase nunca vem com o mapa completo; vem com a próxima curva da estrada.","A fé não é a ausência de perguntas."]},{"dia":22,"data":"Terça-feira, 22 de dezembro","titulo":"A alegria que não cabe no peito","ref":"Lucas 1:39-55","versos":[[39,"E naqueles dias, Maria levantou-se, e foi apressada à região montanhosa, a uma cidade de Judá."],[40,"Ela entrou na casa de Zacarias, e cumprimentou Isabel."],[41,"E aconteceu que, quando Isabel ouviu o cumprimento de Maria, a criança saltou no seu ventre, e Isabel foi cheia do Espírito Santo."],[42,"Então exclamou em alta voz: Bendita [és] tu entre as mulheres, e bendito [é] o fruto do teu ventre!"],[43,"Como me acontece isto, que a mãe de meu Senhor venha a mim?"],[44,"Pois eis que, quando a voz do teu cumprimento chegou aos meus ouvidos, a criança saltou de alegria no meu ventre."],[45,"E bendita é a que creu, pois as coisas que da parte do Senhor lhe foram ditas se cumprirão."],[46,"Então Maria disse: A minha alma engrandece ao Senhor,"],[47,"e o meu espírito se alegra em Deus meu Salvador."],[48,"Porque ele observou a humilde condição da sua serva; pois eis que desde agora todas as gerações me chamarão bendita."],[49,"Pois o Poderoso me fez grandes coisas; e santo [é] o seu nome."],[50,"E a sua misericórdia é de geração em geração sobre os que o temem."],[51,"Com o seu braço manifestou poder; dispersou os soberbos no pensamento dos seus corações."],[52,"Derrubou os poderosos dos tronos, e elevou os humildes."],[53,"Encheu de bens aos famintos, e despediu vazios os ricos."],[54,"Auxiliou ao seu servo Israel, lembrando-se da [sua] misericórdia,"],[55,"como falou aos nossos ancestrais, a Abraão, e à sua descendência, para sempre."]],"intro":["Depois da notícia do anjo, Maria não fica sozinha remoendo o que aconteceu.","Ela arruma as coisas e viaja para a casa de outra mulher que também carrega um milagre.","O encontro das duas vira um dos momentos mais alegres do Novo Testamento, e termina num cântico que a igreja canta há dois mil anos."],"hist":[["De Nazaré até as montanhas da Judeia eram mais de 100 quilômetros, vários dias de caminhada por estradas de terra.","Maria foi “apressada”.","Ali se encontram duas mulheres em pontas opostas da vida: uma idosa, que já tinha perdido a esperança de ser mãe, e uma moça muito jovem, que nem tinha casado ainda.","As duas grávidas por obra de Deus, e as duas sabendo que ninguém mais entenderia o que estavam vivendo."],["Antes de Maria contar qualquer coisa, o bebê de Isabel salta no ventre, e Isabel, cheia do Espírito Santo, chama Maria de “mãe de meu Senhor”.","O menino que seria João Batista já começa, antes de nascer, a fazer o que faria a vida toda: apontar para Jesus com alegria."],["O cântico de Maria, conhecido como Magnificat (a primeira palavra em latim, “engrandece”), é quase todo tecido com frases do Antigo Testamento.","Ele lembra muito o cântico de Ana, a mãe de Samuel, que também agradeceu a Deus por um filho que veio contra todas as possibilidades (1 Samuel 2:1-10).","Maria canta um Deus que vira a ordem do mundo de cabeça para baixo: derruba os poderosos, levanta os humildes, enche os famintos e manda os ricos embora de mãos vazias.","E ela fecha lembrando a promessa feita a Abraão.","O que estava acontecendo no ventre dela era a resposta de Deus a uma promessa de quase dois mil anos."]],"cot":[["Pense em como é raro alguém se alegrar de verdade com a bênção do outro.","Quando o colega é promovido, a gente dá parabéns, mas por dentro faz as contas do que perdeu.","Quando a amiga anuncia a gravidez que a outra tanto queria, o sorriso às vezes custa.","Isabel tinha todos os motivos para pensar que o milagre dela era o centro da história.","Afinal, ela esperou décadas.","Mas, quando Maria entra pela porta, Isabel se coloca de lado com uma pergunta cheia de humildade: “Como me acontece isto, que a mãe de meu Senhor venha a mim?”","Não existe inveja nessa casa, só alegria."],["Para pensar: quem precisa, nesta semana, de alguém que se alegre com ela sem competir?","Talvez seja um filho, um amigo ou um liderado que conquistou algo e está esperando um abraço sincero.","Às vezes a melhor coisa que podemos fazer pelo outro é o que Isabel fez por Maria: confirmar que ele não está louco, que Deus está agindo e que vale a pena crer."],["E repare no cântico.","Maria ainda não tinha casa própria, não sabia como José reagiria, não sabia o que diriam em Nazaré.","Mesmo assim, a primeira coisa que sai da boca dela é louvor: “A minha alma engrandece ao Senhor.”","Ela engrandece a Deus antes de os problemas estarem resolvidos.","O louvor dela não depende das circunstâncias, mas de quem Deus é.","Que tal terminar este dia escrevendo três coisas em que você viu a mão de Deus neste ano?","Encher a mente do que é amável e digno de louvor, como diz Filipenses 4:8, muda o jeito de olhar para tudo o resto."]],"frase":"quem enxerga Deus agindo se alegra com a bênção do outro e louva antes de tudo se resolver.","chave":["A minha alma engrandece ao Senhor, e o meu espírito se alegra em Deus meu Salvador.","Lucas 1:46-47"],"dest":["Não existe inveja nessa casa, só alegria.","O louvor dela não depende das circunstâncias, mas de quem Deus é."]},{"dia":23,"data":"Quarta-feira, 23 de dezembro","titulo":"O justo que acordou e obedeceu","ref":"Mateus 1:18-25","versos":[[18,"E o nascimento de Jesus Cristo foi assim: estando sua mãe Maria desposada com José, antes que se ajuntassem, ela foi achada grávida do Espírito Santo."],[19,"Então José, seu marido, sendo justo, e não querendo a expor à infâmia, pensou em deixá-la secretamente."],[20,"E ele, pretendendo isto, eis que um anjo do Senhor lhe apareceu em sonho, dizendo: José, filho de Davi, não temas receber Maria, tua mulher, porque o que nela está concebido é do Espírito Santo."],[21,"E ela dará à luz um filho, e tu chamarás seu nome Jesus; porque ele salvará seu povo de seus pecados."],[22,"E tudo isto aconteceu para que se cumprisse o que foi dito pelo Senhor por meio do profeta, que disse:"],[23,"Eis que a virgem conceberá, e dará à luz um filho, e chamarão seu nome Emanuel, que traduzido é: Deus conosco."],[24,"E despertando José do sonho, fez como o anjo do Senhor tinha lhe mandado, e recebeu sua mulher."],[25,"E ele não a conheceu [intimamente] ,até que ela deu à luz o filho dela, o primogênito, e lhe pôs por nome JESUS."]],"intro":["José é o personagem mais silencioso do Natal.","Em todos os evangelhos, ele não diz uma única palavra.","Mas o que ele faz fala alto: diante da notícia que poderia destruir sua vida, escolhe a misericórdia, e diante da palavra de Deus, escolhe obedecer."],"hist":[["Como vimos no anúncio a Maria, o compromisso de casamento era um laço legal.","Por isso Mateus já chama José de “marido” e fala em “deixá-la”, isto é, em divórcio.","Quando José descobre a gravidez, a Lei lhe dava o direito de expor Maria publicamente.","Mateus diz que ele era “justo”, e a justiça de José tinha duas faces: ele queria honrar a Lei de Deus e, ao mesmo tempo, proteger Maria da vergonha.","Por isso pensou num divórcio discreto, diante de poucas testemunhas."],["É nesse momento que Deus fala por meio de sonhos, como fez séculos antes com outro José, o filho de Jacó, que também foi levado ao Egito para salvar sua família.","O anjo chama José de “filho de Davi”, lembrando que ele é herdeiro da linhagem real.","E isso importa: quando José dá o nome ao menino, ele o assume legalmente como filho, e é assim que Jesus entra oficialmente na família de Davi, como os profetas tinham dito."],["O nome também é uma mensagem.","“Jesus” é a forma grega de Yeshua, que quer dizer “o Senhor salva”.","E Mateus liga o nascimento à profecia de Isaías 7:14: o menino seria chamado Emanuel, “Deus conosco”.","O Salvador não viria só para perdoar de longe, mas para estar no meio do seu povo."]],"cot":[["Imagine a noite de José antes do sonho.","A mulher que ele amava estava grávida, e o filho não era dele.","Qualquer pessoa da vila entenderia se ele fizesse um escândalo.","Muita gente hoje faria isso nas redes sociais antes do café da manhã.","José escolhe outro caminho: mesmo ferido, decide não humilhar ninguém.","Para pensar: quando alguém me decepciona, eu procuro proteger a dignidade dessa pessoa ou quero que todos saibam que eu estava certo?"],["Depois vem o sonho, e a parte mais bonita da história cabe numa linha: “E despertando José do sonho, fez como o anjo do Senhor tinha lhe mandado.”","Sem discurso, sem negociação, sem pedir mais garantias.","Ele acordou e obedeceu.","E a obediência dele teve um preço: carregar os comentários da vila, criar um filho que não era seu de sangue, mudar de cidade, depois fugir para o Egito.","José é o retrato de tantos homens e mulheres que servem a Deus sem holofote.","O pai que trabalha em dois empregos para manter a família de pé.","A mãe que adota e ama como se tivesse gerado.","O líder que faz a coisa certa quando ninguém está olhando."],["Qual é a obediência que Deus está pedindo de você e que ninguém vai aplaudir?","Talvez seja perdoar sem anunciar, assumir uma responsabilidade que não era sua ou simplesmente fazer o que você já sabe que precisa ser feito.","O Deus que chamou José “filho de Davi” vê a fidelidade escondida.","E o nome que José deu ao menino é a garantia para todos nós: o Senhor salva, e Deus está conosco."]],"frase":"a fé madura protege o outro, ouve a Deus e obedece sem precisar de plateia.","chave":["Eis que a virgem conceberá, e dará à luz um filho, e chamarão seu nome Emanuel, que traduzido é: Deus conosco.","Mateus 1:23"],"dest":["O Salvador não viria só para perdoar de longe, mas para estar no meio do seu povo.","Ele acordou e obedeceu."]},{"dia":24,"data":"Quinta-feira, 24 de dezembro","titulo":"Não havia lugar","ref":"Lucas 2:1-7","versos":[[1,"E aconteceu naqueles dias que saiu um decreto da parte de César Augusto, para que todo a terra se registrasse."],[2,"(Esse primeiro censo foi feito quando Quirino era o governador da Síria.)"],[3,"E todos foram se registrar, cada um à sua própria cidade."],[4,"E José também subiu da Galileia, da cidade de Nazaré à Judeia, à cidade de Davi, que se chama Belém; (porque [ele] era da casa e família de Davi.)"],[5,"Para se registrar com Maria, sua mulher, com ele prometida em casamento, que estava grávida."],[6,"E aconteceu que, enquanto eles ali, completaram-se os dias em que ela havia de dar à luz."],[7,"E deu à luz seu filho primogênito, e o envolveu em panos, e o deitou numa manjedoura; porque não havia lugar para eles na hospedaria."]],"intro":["Véspera de Natal.","A casa cheia, a ceia no forno, o telefone tocando.","Lucas nos leva a outra véspera, bem menos confortável: uma estrada longa, uma cidade lotada e um casal sem lugar para ficar.","É assim, sem pompa nenhuma, que o Rei chega."],"hist":[["César Augusto era o homem mais poderoso do mundo.","Inscrições da época o chamavam de “salvador” e anunciavam o aniversário dele como “boa notícia”, a mesma palavra que os cristãos usariam para o evangelho.","Lucas começa citando esse imperador quase de passagem, como quem diz: o verdadeiro Salvador e a verdadeira boa notícia estão chegando, e não é em Roma."],["O decreto de um censo, uma decisão de burocracia imperial, coloca José e Maria na estrada.","De Nazaré a Belém eram cerca de 150 quilômetros, com Maria no fim da gravidez.","E assim se cumpre a profecia de Miqueias, escrita setecentos anos antes: de Belém, a pequena, sairia aquele que governaria Israel (Miqueias 5:2).","Belém quer dizer “casa do pão”, e ali nasceria aquele que diria: “Eu sou o pão da vida” (João 6:35)."],["A palavra traduzida por “hospedaria” provavelmente se refere ao quarto de hóspedes de uma casa de família, não a um hotel.","Muitas casas simples da região tinham, no nível de baixo, um espaço onde os animais passavam a noite, com cochos de comida.","A manjedoura era isso: o cocho onde os animais comiam.","O Filho de Deus teve como primeiro berço o lugar mais humilde da casa."]],"cot":[["Talvez você conheça a sensação de chegar a um lugar e não ter espaço: o restaurante lotado no fim de ano, o voo cancelado, a reunião de família em que você não sabe bem onde sentar.","Maria e José sentiram isso no momento mais delicado possível.","Ninguém em Belém foi cruel com eles, ao que o texto indica.","Simplesmente estava tudo cheio.","E é exatamente aí que mora o alerta para nós.","A cidade não rejeitou Jesus por maldade; ela estava ocupada demais para perceber quem estava chegando."],["O nosso dia 24 costuma ser assim.","Tanta coisa boa para resolver, a ceia, os presentes, as visitas, que o aniversariante fica do lado de fora.","Para pensar: no meio de tudo o que você vai fazer hoje, onde está o espaço para Jesus?","Não é preciso cancelar a festa.","Talvez baste ler este texto em voz alta antes da ceia, ou agradecer com calma, olhando para cada pessoa à mesa, antes de servir o primeiro prato."],["E há um consolo escondido nesta história.","Deus usou o decreto de um imperador que nem sabia que ele existia para colocar seu Filho na cidade certa, na hora certa.","Ele não depende de condições ideais para cumprir suas promessas.","Se a sua vida está parecendo uma estrada cansativa, cheia de decisões que outros tomaram por você, lembre-se: o Senhor continua conduzindo a história.","Amanhã celebramos que a Palavra se fez carne e habitou entre nós.","Hoje, abrimos espaço para que ela habite em nossa casa.","E, como Filipenses 4:8 nos convida, que nossa mente se encha nesta noite do que é verdadeiro, puro e amável.","Nada é mais amável do que um Deus que aceitou nascer numa manjedoura para nos alcançar."]],"frase":"o mundo estava cheio demais para Jesus, mas ele nunca deixou de vir.","chave":["E deu à luz seu filho primogênito, e o envolveu em panos, e o deitou numa manjedoura.","Lucas 2:7"],"dest":["A cidade não rejeitou Jesus por maldade; ela estava ocupada demais para perceber quem estava chegando.","Ele não depende de condições ideais para cumprir suas promessas."]},{"dia":25,"data":"Sexta-feira, 25 de dezembro","titulo":"A Palavra que armou sua tenda entre nós","sub":"Estudo de João 1:2-14 · SOLA | Bíblia & Teologia","ref":"João 1:2-14","versos":[[2,"Esta estava no princípio junto de Deus."],[3,"Por esta foram feitas todas as coisas, e sem ela não se fez coisa nenhuma do que foi feito."],[4,"Nela estava a vida, e a vida era a luz dos seres humanos."],[5,"E a luz brilha nas trevas; e as trevas não a compreenderam."],[6,"Houve um homem enviado por Deus, cujo nome era João."],[7,"Este veio por testemunho, para que testemunhasse da Luz, para que todos por ele cressem."],[8,"Ele não era a Luz; mas foi enviado para que testemunhasse da Luz."],[9,"Esta era a luz verdadeira, que ilumina a todo ser humano que vem ao mundo."],[10,"No mundo estava, e por ele foi feito o mundo; e o mundo não o conheceu."],[11,"Ao seu próprio veio, e os seus não o receberam."],[12,"Mas a todos quantos o receberam, deu-lhes poder de serem feitos filhos de Deus: aos que creem em seu nome."],[13,"Os quais não são gerados de sangue, nem de vontade da carne, nem de vontade de homem, mas sim de Deus."],[14,"E aquela Palavra se fez carne, e habitou entre nós; (e vimos sua glória, como glória do unigênito do Pai) cheio de graça e de verdade."]],"intro":["Antes de contar qualquer milagre, João olha para trás, muito para trás, para antes do próprio tempo.","Ele quer que a gente saiba quem é Jesus antes de ver o que Jesus fez.","Em poucos versículos, ele vai da eternidade até o meio da nossa história e termina com a frase que mudou tudo: a Palavra se fez carne e habitou entre nós.","Este é o Natal contado por João.","Não tem pastores, estrela nem manjedoura, mas tem a pergunta mais funda de todas: quem é esse que nasceu?"],"hist":[["João escreveu seu evangelho décadas depois de Mateus, Marcos e Lucas.","A tradição antiga liga o apóstolo à cidade de Éfeso, um centro grego cheio de templos e filósofos, onde também vivia uma comunidade judaica.","Ele escreve pensando nos dois públicos ao mesmo tempo.","O versículo 1, logo antes do nosso trecho, abre com “No princípio”, as mesmas palavras de Gênesis 1:1.","Quem conhecia as Escrituras entendia na hora: João está contando a criação de novo, agora com Jesus no centro."],["A palavra “Palavra” (em grego, _logos_) é a chave.","Para o judeu, a palavra de Deus é a que cria: “Pela palavra do Senhor foram feitos os céus” (Salmo 33:6).","Deus fala, e as coisas passam a existir.","Para o grego, _logos_ era a razão que dá ordem ao universo, uma ideia fria e distante.","João pega um termo que os dois conheciam e diz algo que nenhum dos dois esperava: essa Palavra é uma pessoa.","Ela estava junto de Deus desde o princípio (v. 2) e por ela foram feitas todas as coisas (v. 3).","Nada do que existe, das galáxias ao ar que respiramos, veio de outro lugar."],["Depois vêm a luz e as trevas.","Em Gênesis, a primeira coisa que Deus cria é a luz.","Séculos depois, Isaías prometeu: “O povo que andava em trevas viu uma grande luz” (Isaías 9:2).","João anuncia que essa luz chegou.","O verbo do versículo 5, que a Bíblia Livre traduz por “compreenderam”, tem no grego dois sentidos: entender e dominar.","As trevas não entenderam a luz, e também não conseguiram apagá-la.","As duas coisas são verdade."],["De repente, no meio desse hino tão alto, aparece um homem: João Batista.","Por que interromper?","Porque João Batista era muito conhecido e respeitado.","O livro de Atos (19:1-7) mostra, justamente em Éfeso, pessoas que tinham recebido o batismo dele sem conhecer bem a Jesus.","O evangelista deixa claro, com respeito: João era testemunha, não era a luz.","A missão dele era apontar."],["“Ao seu próprio veio” fala de Israel, o povo que recebeu as promessas, os profetas e o templo.","Muitos não o receberam.","Mas a porta se abre para “todos quantos o receberam”, judeus e não judeus.","E o versículo 13 explica de onde vem essa nova família: não de sangue, isto é, de linhagem; nem da vontade da carne; nem da vontade de homem; mas de Deus.","A tradição reformada viu aqui, com razão, a graça soberana de Deus.","O novo nascimento é obra dele do começo ao fim (João 3:3-8; Efésios 2:8-9).","Crer é a mão vazia que recebe; o presente vem inteiro de Deus."],["Por fim, o versículo 14.","A palavra traduzida por “habitou” quer dizer, ao pé da letra, “armou sua tenda”.","Todo judeu se lembrava do deserto, quando Deus mandou montar o tabernáculo no meio do acampamento e a glória do Senhor encheu aquela tenda (Êxodo 40:34-35).","Agora a glória não mora numa tenda de pano, mas num corpo humano.","Moisés tinha pedido: “Mostra-me a tua glória” (Êxodo 33:18), e ouviu que Deus é “grande em misericórdia e fidelidade” (Êxodo 34:6).","João ecoa essa mesma dupla quando diz que a Palavra veio “cheia de graça e de verdade”.","O Deus que Moisés não pôde ver de rosto agora tem rosto, mãos e nome."]],"cot":[["Quem já passou por uma queda de energia à noite sabe como a casa muda.","O corredor que você conhece de olhos fechados vira um lugar estranho, e você tropeça no móvel que sempre esteve ali.","Aí alguém acende a lanterna do celular, e tudo volta a fazer sentido.","Repare numa coisa simples: a escuridão nunca empurra a luz para fora do quarto.","É sempre o contrário.","Uma vela pequena vence uma sala inteira escura.","É isso que João diz de Jesus: “a luz brilha nas trevas”, e as trevas não dão conta dela.","Talvez a sua semana tenha cômodos escuros, uma preocupação com um filho, um exame que ainda não saiu, uma conta que não fecha, uma mágoa antiga que volta quando a casa fica em silêncio.","Onde estão as trevas na sua vida hoje?","E o que muda se você acreditar, de verdade, que elas não têm a última palavra?"],["Depois vem João Batista, e com ele um retrato do que nós somos chamados a ser.","Ninguém para na estrada para admirar a placa que indica a cidade.","A placa só cumpre seu papel quando a gente olha para onde ela aponta.","João foi grande justamente porque não quis ser o centro.","No trabalho, em casa, na igreja, é fácil querer que as pessoas olhem para nós, para nosso esforço, nossa razão, nossa imagem.","Para pensar: quando alguém convive comigo durante uma semana, ele para em mim ou acaba olhando para Cristo?"],["O texto também tem uma frase que dói: “os seus não o receberam”.","Jesus sabe o que é ser ignorado por quem deveria abrir a porta.","Se você já foi deixado de lado pela própria família, por amigos antigos ou por quem você serviu com dedicação, saiba que o Senhor conhece esse caminho por dentro.","E ele não respondeu à rejeição fechando a porta.","Ele abriu uma porta maior: “a todos quantos o receberam, deu-lhes poder de serem feitos filhos de Deus”.","Pense numa criança adotada que recebe o sobrenome da nova família.","Ela não conquistou esse nome com boas notas nem com bom comportamento.","Ganhou porque foi amada e escolhida.","Assim é a graça.","Você não precisa provar a Deus que merece a mesa; ele mesmo puxou a cadeira e chamou você pelo nome."],["E chegamos ao coração do texto.","Deus não mandou um recado de longe.","Ele veio morar perto, armou sua tenda no meio da nossa rua.","É a diferença entre o amigo que manda uma mensagem quando você está no hospital e o amigo que aparece, puxa a cadeira e fica ao lado da cama.","Os dois se importam, mas só um está presente.","No Natal, a gente corre atrás de presentes, de horários, de ceia, e quase esquece que o maior presente foi justamente esse: Deus veio estar com a gente.","E veio “cheio de graça e de verdade”.","Verdade sem graça machuca; graça sem verdade engana.","Em Jesus as duas andam juntas.","Em que conversa desta semana você tende a escolher só uma delas, a dureza da verdade ou o conforto que evita a verdade?"],["Neste fim de ano, vale encher a mente com o que Paulo chama de verdadeiro, respeitável, justo, puro, amável e de boa fama (Filipenses 4:8).","Não há nada mais verdadeiro e mais amável do que isto: a luz veio, as trevas não a venceram, e quem recebe Jesus ganha um novo nome e uma nova casa.","Antes de dormir hoje, uma oração simples basta: “Senhor, obrigado por ter vindo morar perto. Acende a tua luz nos cantos escuros da minha casa e faz de mim uma placa que aponta para ti.”"]],"frase":"o Deus eterno veio morar perto, e quem o recebe ganha uma nova família.","chave":["E aquela Palavra se fez carne, e habitou entre nós.","João 1:14"],"dest":["Crer é a mão vazia que recebe; o presente vem inteiro de Deus.","O Deus que Moisés não pôde ver de rosto agora tem rosto, mãos e nome.","Uma vela pequena vence uma sala inteira escura.","Você não precisa provar a Deus que merece a mesa; ele mesmo puxou a cadeira e chamou você pelo nome.","Verdade sem graça machuca; graça sem verdade engana."]}]}</script>
+  <div class="inst-banner" id="instBanner" hidden>
+    <img src="icons/apple-touch-180.png?v=4" alt="" width="56" height="56">
+    <div class="ib-txt"><strong>Instale o SOLA | Bíblia &amp; Teologia</strong><span>Ícone na tela de início, tela cheia e leitura sem internet.</span></div>
+    <button type="button" class="btn btn-primary" id="instBannerBtn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Instalar</button>
+    <button type="button" class="ib-x" id="instBannerX" aria-label="Agora não">✕</button>
+  </div>
+  <div id="newsBanner"></div>
+  <div id="remBanner"></div>
+  <nav class="atalhos" aria-label="Atalhos do SOLA">
+    <button type="button" class="atalho" data-view="biblia" style="--c:var(--c-biblia)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="at-l">Bíblia</span></button>
+    <button type="button" class="atalho" data-view="texto" style="--c:var(--c-texto)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="at-l">Texto do dia</span></button>
+    <button type="button" class="atalho" data-view="devocional" style="--c:var(--c-devo)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg></span><span class="at-l">Devocional</span></button>
+    <button type="button" class="atalho" data-view="planos" style="--c:var(--c-planos)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg></span><span class="at-l">Planos</span></button>
+    <button type="button" class="atalho" data-view="artigos" style="--c:var(--c-biblio)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg></span><span class="at-l">Biblioteca</span></button>
+    <button type="button" class="atalho" data-view="estudos" style="--c:var(--c-videos)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span class="at-l">Vídeos</span></button>
+    <button type="button" class="atalho" data-view="ouvir" style="--c:var(--c-audio)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span><span class="at-l">Áudios</span></button>
+    <button type="button" class="atalho" data-view="catecismos" style="--c:var(--c-credos)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></span><span class="at-l">Credos</span></button>
+    <button type="button" class="atalho" data-view="notas" style="--c:var(--c-notas)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span class="at-l">Notas</span></button>
+    <button type="button" class="atalho" data-view="noticias" style="--c:var(--c-noticias)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="at-l">Notícias</span></button>
+  </nav>
+  <div class="home-grid hg-main">
+    <article class="home-card hc-noite" id="homeNoite" hidden></article>
+    <article class="home-card hc-texto" id="homeTexto"><p class="muted">Carregando o texto do dia…</p></article>
+    <article class="home-card hc-devo" id="homeDevo"></article>
+    <article class="home-card hc-ler" id="homeLer"></article>
+    <article class="home-card hc-busca">
+      <h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-magnify"/></svg>Pesquisar</h3>
+      <div class="home-mode" role="radiogroup" aria-label="Tipo de pesquisa">
+        <label><input type="radio" name="homeMode" value="busca" checked> Comentário bíblico</label>
+        <label><input type="radio" name="homeMode" value="conc"> Concordância</label>
+      </div>
+      <form class="quick-search" id="homeSearch" role="search">
+        <label for="homeQ" class="sr-only">Buscar na Bíblia</label>
+        <input id="homeQ" type="search" placeholder="Ex.: graça, Salmo 23" maxlength="120">
+        <button type="button" class="btn btn-icon mic-btn" id="homeMic" aria-label="Pesquisar por voz" title="Pesquisar por voz" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+    </article>
+  </div>
+  <details class="hm-mais" id="hmMais">
+    <summary><span class="hm-mais-tt"><span class="hm-mais-t">Mais para você</span><span class="hm-mais-s">Frase do dia, conquistas, notícias, rádio, notas e ajustes</span></span><span class="hm-mais-ch" aria-hidden="true"></span></summary>
+    <div class="hm-mais-in">
   <figure class="frase-dia" id="fraseDia" aria-label="Frase do dia">
     <p class="fd-eyebrow">Frase do dia</p>
     <blockquote id="fdTxt"></blockquote>
@@ -2633,15 +2743,8 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <button type="button" class="btn btn-sm fd-btn fd-ghost" data-fd="copy">Copiar</button>
     </div>
   </figure>
-  <div class="inst-banner" id="instBanner" hidden>
-    <img src="icons/apple-touch-180.png?v=4" alt="" width="56" height="56">
-    <div class="ib-txt"><strong>Instale o SOLA | Bíblia &amp; Teologia</strong><span>Ícone na tela de início, tela cheia e leitura sem internet.</span></div>
-    <button type="button" class="btn btn-primary" id="instBannerBtn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Instalar</button>
-    <button type="button" class="ib-x" id="instBannerX" aria-label="Agora não">✕</button>
-  </div>
-  <div id="newsBanner"></div>
-  <div id="remBanner"></div>
   <div class="streak" id="streakBox" aria-live="polite"></div>
+  <div class="hm-secs">
   <section class="hsec" aria-labelledby="hsN"><h3 class="hsec-h" id="hsN">Notícias</h3>
   <button type="button" class="home-card ntx" data-view="noticias" aria-label="Abrir as notícias do mundo cristão">
     <span class="ntx-hd"><span class="ntx-brand"><b>SOLA</b> NEWS</span><span class="ntx-ed">Mundo cristão</span><span class="ntx-date" id="ntxDate"></span></span>
@@ -2671,28 +2774,12 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </span>
     <button type="button" class="rdx-play" aria-label="Tocar a rádio KCBI 90.9 FM ao vivo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="rdx-ico" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
   </div></section>
-  <div class="home-grid">
-    <article class="home-card hc-noite" id="homeNoite" hidden></article>
-    <article class="home-card hc-texto" id="homeTexto"><p class="muted">Carregando o texto do dia…</p></article>
-    <article class="home-card hc-devo" id="homeDevo"></article>
-    <article class="home-card hc-honra" id="homeHonra"></article>
-    <article class="home-card hc-estudo" id="homeEstudo"></article>
+  </div>
+  <div class="home-grid hg-mais">
     <article class="home-card hc-pv" id="homePV"></article>
-    <article class="home-card hc-busca">
-      <h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-magnify"/></svg>Pesquisar</h3>
-      <div class="home-mode" role="radiogroup" aria-label="Tipo de pesquisa">
-        <label><input type="radio" name="homeMode" value="busca" checked> Comentário bíblico</label>
-        <label><input type="radio" name="homeMode" value="conc"> Concordância</label>
-      </div>
-      <form class="quick-search" id="homeSearch" role="search">
-        <label for="homeQ" class="sr-only">Buscar na Bíblia</label>
-        <input id="homeQ" type="search" placeholder="Ex.: graça, Salmo 23" maxlength="120">
-        <button type="button" class="btn btn-icon mic-btn" id="homeMic" aria-label="Pesquisar por voz" title="Pesquisar por voz" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
-        <button type="submit" class="btn btn-primary">Buscar</button>
-      </form>
-    </article>
+    <article class="home-card hc-estudo" id="homeEstudo"></article>
+    <article class="home-card hc-honra" id="homeHonra"></article>
     <article class="home-card hc-notas" id="homeNotas"></article>
-    <article class="home-card hc-ler" id="homeLer"></article>
     <article class="home-card" id="homeConc">
       <h3>Concordância</h3>
       <p style="margin:0;color:var(--ink-2)">Índice de palavras da Bíblia em português, com todas as ocorrências e a distribuição por livro.</p>
@@ -2755,6 +2842,8 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <p class="muted" id="installState" style="margin:0;font-size:13px"></p>
     </article>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- ===================== BÍBLIA (leitor do próprio app) ===================== -->
@@ -8814,9 +8903,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.70.1";
+const APP_VERSION = "3.71.0";
 const CHANGELOG = [
-  { v:"3.70.1", d:"dezembro de 2026", items:["Estudos no notebook: a barra de abas ocupa toda a largura, com as abas distribuídas por igual, e o título de cada tela fica alinhado ao conteúdo, com a data à direita."] },
+  { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo."] },
   { v:"3.70.0", d:"dezembro de 2026", items:["Início no notebook mais leve e fluido: os cartões se encaixam em mosaico, sem espaços vazios, com cantos mais suaves e movimento ao rolar a tela; o Texto do dia ganhou destaque com a foto maior; Notícias, Compartilhar e Ouvir ficam lado a lado; a Frase do dia acompanha o Especial de Natal; e a barra de abas dos Estudos virou um seletor no estilo Apple. No celular, nada muda."] },
   { v:"3.69.4", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: botão ‹ Voltar depois de pesquisar ou de tocar num número dentro do verbete, que leva de volta à pesquisa anterior, também de um dicionário para o outro."] },
   { v:"3.69.3", d:"dezembro de 2026", items:["Dicionário de hebraico todo em português: os significados das 8.674 palavras agora estão traduzidos, também nas palavras-chave que aparecem ao segurar um versículo."] },
@@ -11390,49 +11479,45 @@ renderReminders(); Reminders.schedule();
 /* Notebook (≥900px): mosaico dos cartões do Início, sem buracos e na ordem de sempre.
    Cada cartão ocupa linhas de 4px conforme a sua altura real. No celular nada muda. */
 (function(){
-  /* Coluna ao lado do Especial de Natal: Frase do dia, avisos e sequência (no celular a ordem continua a mesma) */
-  const ne=document.getElementById("natalEstudo");
-  if(ne&&!document.getElementById("dkLado")){
-    const lado=document.createElement("div"); lado.id="dkLado";
-    ["fraseDia","instBanner","newsBanner","remBanner","streakBox"].forEach(id=>{ const el=document.getElementById(id); if(el) lado.appendChild(el); });
-    const ref=document.getElementById("natalDados")||ne; ref.after(lado);
-  }
-  const g=document.querySelector("#view-inicio .home-grid"); if(!g||!window.matchMedia) return;
+  const grades=[...document.querySelectorAll("#view-inicio .home-grid")]; if(!grades.length||!window.matchMedia) return;
   const mq=matchMedia("(min-width:900px)"), mq3=matchMedia("(min-width:1240px)"), LINHA=4;
   let fila=0;
+  const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("dk-ver"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"}):null;
   function gap(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dk-gap"))||22; }
-  function ajusta(){
-    fila=0;
+  function limpa(c){ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; }
+  function ajustaGrade(g){
     const cards=[...g.children];
-    if(!mq.matches){ g.classList.remove("dk-mosaico"); cards.forEach(c=>{ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; c.style.removeProperty("--d"); }); return; }
+    if(!mq.matches){ g.classList.remove("dk-mosaico"); cards.forEach(c=>{ limpa(c); c.style.removeProperty("--d"); }); return; }
     g.classList.add("dk-mosaico");
     const gp=gap(), n=mq3.matches?3:2, alt=new Array(n).fill(0);
+    const vis=cards.filter(c=>{ const v=!(c.hidden||getComputedStyle(c).display==="none"); if(!v) limpa(c); return v; });
+    const fixos=g.classList.contains("hg-main")?vis.length:0;
+    /* Na grade principal tudo segue a ordem; em "Mais para você" os maiores vão primeiro, para as colunas terminarem juntas */
+    const lista=vis.slice(0,fixos).concat(vis.slice(fixos).sort((a,b)=>b.offsetHeight-a.offsetHeight));
     let i=0;
-    const vis=cards.filter(c=>{ const v=!(c.hidden||getComputedStyle(c).display==="none"); if(!v){ c.style.gridRowEnd=""; c.style.gridRowStart=""; c.style.gridColumn=""; } return v; });
-    /* Os oito primeiros ficam na ordem de sempre; os atalhos do fim, do maior para o menor, para as colunas terminarem juntas */
-    const fim=vis.slice(8).sort((a,b)=>b.offsetHeight-a.offsetHeight);
-    vis.slice(0,8).concat(fim).forEach(c=>{
+    lista.forEach(c=>{
       c.style.setProperty("--d",((i++)%3)*70+"ms");
       const linhas=Math.max(1,Math.ceil((c.offsetHeight+gp)/LINHA));
       const larg=Math.min(n,(c.classList.contains("hc-texto")||c.classList.contains("hc-noite"))?2:1);
-      /* coluna mais curta (mosaico de verdade: as colunas terminam quase juntas) */
       let col=0, melhor=Infinity;
       for(let k=0;k+larg<=n;k++){ const topo=Math.max(...alt.slice(k,k+larg)); if(topo<melhor-0.5){ melhor=topo; col=k; } }
       for(let k=col;k<col+larg;k++) alt[k]=melhor+linhas;
       c.style.gridColumn=(col+1)+" / span "+larg;
       c.style.gridRowStart=(melhor+1);
       c.style.gridRowEnd="span "+linhas;
+      if(!c.classList.contains("dk-ver")){ if(io) io.observe(c); else c.classList.add("dk-ver"); }
     });
-    revela();
   }
-  /* Os cartões aparecem suavemente ao rolar a página */
-  const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("dk-ver"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"}):null;
-  function revela(){ [...g.children].forEach(c=>{ if(c.classList.contains("dk-ver")) return; if(io) io.observe(c); else c.classList.add("dk-ver"); }); }
+  function ajusta(){ fila=0; grades.forEach(ajustaGrade); }
   function agenda(){ if(!fila) fila=requestAnimationFrame(ajusta); }
   const ro=new ResizeObserver(agenda);
-  [...g.children].forEach(c=>ro.observe(c));
-  new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.parentNode===g) ro.observe(n); })); agenda(); })
-    .observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  grades.forEach(g=>{
+    [...g.children].forEach(c=>ro.observe(c));
+    new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.parentNode===g) ro.observe(n); })); agenda(); })
+      .observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  });
+  document.getElementById("hmMais")?.addEventListener("toggle",e=>{ try{ localStorage.setItem("sola.hmMais",e.target.open?"1":"0"); }catch(_){} agenda(); });
+  try{ if(localStorage.getItem("sola.hmMais")==="1") document.getElementById("hmMais").open=true; }catch(_){}
   (mq.addEventListener?mq.addEventListener("change",agenda):mq.addListener(agenda));
   addEventListener("resize",agenda);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(agenda);
