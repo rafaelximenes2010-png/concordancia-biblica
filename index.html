@@ -10447,6 +10447,8 @@ async function lexico(cod){
   const L=m[1].toUpperCase(), e=(await lexDados(L))[m[2]]; if(!e) return null;
   return { cod:L+m[2], lingua:L==="H"?"hebraico":"grego", palavra:e[0], translit:e[1], significado:e[3], kjv:e[4], origem:e[5], resumo:lexGloss(L,e) };
 }
+/* Transliteração do hebraico simplificada, para achar "shalom" (shâlôwm) e "chesed" (chêçêd) */
+const lexTrSimples=t=>grNorm(String(t||"").replace(/[çÇ]/g,"s").replace(/[ʼʻ]/g,"")).replace(/ow/g,"o").replace(/iy/g,"i").replace(/uw/g,"u").replace(/[^a-z]/g,"");
 function lexPintar(L){
   const C=LEX[L], box=$(C.box); if(!box||!C.st.dados) return;
   const q=grNorm(C.st.q).trim(), D=C.st.dados, re=new RegExp("^"+L.toLowerCase()+"?\\d+$"); let ks;
@@ -10454,8 +10456,8 @@ function lexPintar(L){
   else if(re.test(q)){ const n=q.replace(/^[gh]0*/,""); ks=Object.keys(D).filter(k=>k===n||k.startsWith(n)).sort((x,y)=>(y===n)-(x===n)||x-y).slice(0,60); }
   else{
     const sc=[]; for(const k in D){ const e=D[k]; let s=0;
-      const gl=grNorm(e[0]), tx=grNorm(e[1]), df=grNorm(e[3]), kj=grNorm(e[4]), dw=" "+df.replace(/[^a-z0-9\u05D0-\u05EA]+/g," ")+" ";
-      if(gl===q||tx===q) s=100; else if(gl.startsWith(q)||tx.startsWith(q)) s=60; else if(dw.includes(" "+q+" ")) s=45; else if(df.includes(q)) s=40; else if(kj.includes(q)) s=25;
+      const gl=grNorm(e[0]), tx=grNorm(e[1]), ts=L==="H"?lexTrSimples(e[1]):tx, df=grNorm(e[3]), kj=grNorm(e[4]), dw=" "+df.replace(/[^a-z0-9\u05D0-\u05EA]+/g," ")+" ";
+      if(gl===q||tx===q||ts===q||ts.replace(/ch/g,"h")===q) s=100; else if(dw.includes(" "+q+" ")) s=L==="H"?70-Math.min(20,df.length/20):45; else if(gl.startsWith(q)||tx.startsWith(q)||ts.startsWith(q)) s=60; else if(df.includes(q)) s=40; else if(kj.includes(q)) s=25;
       if(s) sc.push([s,+k]); }
     sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); ks=sc.slice(0,60).map(a=>String(a[1]));
   }
