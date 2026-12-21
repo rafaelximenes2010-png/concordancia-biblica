@@ -45,6 +45,7 @@ def main():
                 if heb:
                     if not tipo.startswith(("L", "Q")): continue
                     pal = re.sub(r"[/\\׃׀]", "", col[1]).replace("־", "").strip()
+                    pal = re.sub(r"\s+[פס]$", "", pal)                 # marcas de parágrafo (פ / ס) no fim
                     tr = col[2].replace(".", "").replace("/", "").replace("\\", "").lower().strip()
                     partes = re.split(r"[/\\]", col[4])
                     i = next((k for k, p in enumerate(partes) if p.startswith("{")), None)
