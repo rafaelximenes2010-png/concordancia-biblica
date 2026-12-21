@@ -2390,7 +2390,7 @@ dialog.reader .rd-aa{width:42px;height:44px}
 .bottom-nav .nav-btn[aria-current="page"]{color:var(--nc,var(--accent))!important}
 .sub-tab[data-view="devocional"]{--nc:var(--c-devo)} .sub-tab[data-view="planos"]{--nc:var(--c-planos)} .sub-tab[data-view="estudos"]{--nc:var(--c-videos)}
 .sub-tab[data-view="artigos"]{--nc:var(--c-biblio)} .sub-tab[data-view="pensadores"]{--nc:var(--c-biblio)} .sub-tab[data-view="grego"],.sub-tab[data-view="hebraico"]{--nc:var(--c-biblia)}
-.sub-tab[data-view="mapas"]{--nc:var(--c-planos)} .sub-tab[data-view="ouvir"]{--nc:var(--c-audio)} .sub-tab[data-view="noticias"]{--nc:var(--c-noticias)}
+.sub-tab[data-view="mapas"]{--nc:var(--c-planos)} .sub-tab[data-view="ouvir"]{--nc:var(--c-audio)} .sub-tab[data-view="noticias"]{--nc:var(--c-noticias)} .sub-tab[data-view="notas"]{--nc:var(--c-notas)}
 .sub-tab .icon{color:var(--nc)}
 .sub-tab[aria-current="page"] .icon{color:var(--nc,var(--accent))!important}
 /* Cabeçalho de cada tela com a cor da seção */
@@ -2864,7 +2864,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </article>
   </div>
   <details class="hm-mais" id="hmMais">
-    <summary><span class="hm-mais-tt"><span class="hm-mais-t">Mais para você</span><span class="hm-mais-s">Frase do dia, conquistas, notícias, rádio, notas e ajustes</span></span><span class="hm-mais-ch" aria-hidden="true"></span></summary>
+    <summary><span class="hm-mais-tt"><span class="hm-mais-t">Mais para você</span><span class="hm-mais-s">Frase do dia, conquistas, notícias, rádio e ajustes</span></span><span class="hm-mais-ch" aria-hidden="true"></span></summary>
     <div class="hm-mais-in">
   <figure class="frase-dia" id="fraseDia" aria-label="Frase do dia">
     <p class="fd-eyebrow">Frase do dia</p>
@@ -2912,7 +2912,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <article class="home-card hc-pv" id="homePV"></article>
     <article class="home-card hc-estudo" id="homeEstudo"></article>
     <article class="home-card hc-honra" id="homeHonra"></article>
-    <article class="home-card hc-notas" id="homeNotas"></article>
     <article class="home-card home-cfg" id="homeCfg">
       <h3><svg class="icon" aria-hidden="true" style="width:22px;height:22px;vertical-align:-4px;margin-right:6px"><use href="#i-gear"/></svg>Configurações</h3>
       <nav class="cfg-index" aria-label="Atalhos das configurações">
@@ -3187,6 +3186,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head">
     <svg class="ill" aria-hidden="true"><use href="#ill-lamp"/></svg>
@@ -3230,6 +3230,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head">
     <svg class="ill" aria-hidden="true"><use href="#ill-lamp"/></svg>
@@ -3251,6 +3252,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head">
     <svg class="ill" aria-hidden="true"><use href="#ill-film"/></svg>
@@ -3282,6 +3284,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · música e podcasts</p><h2 id="spTitle">Ouvir</h2>
     <p>Hinos que tocam inteiros no SOLA, mais louvor, pregações e entrevistas do Spotify.</p></div></div>
@@ -3315,6 +3318,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · igreja no mundo</p><h2 id="ntTitle">Notícias do mundo cristão</h2>
     <p>Todos os dias, as 5 notícias mais importantes de cada tipo: igreja perseguida, missões, seminários reformados e igreja no mundo, traduzidas para o português.</p></div></div>
@@ -3337,6 +3341,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div id="mpHome">
     <div class="view-head"><div><p class="eyebrow">Estudos · geografia bíblica</p><h2 id="mpTitle">Mapas e Jornadas Bíblicas</h2>
@@ -3381,6 +3386,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · língua original</p><h2 id="grTitle">Dicionário de grego</h2>
     <p>Mais de 5.500 palavras do Novo Testamento, com número de Strong (G), transliteração e significado em português.</p></div></div>
@@ -3408,6 +3414,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · língua original</p><h2 id="heTitle">Dicionário de hebraico</h2>
     <p>Mais de 8.600 palavras do Antigo Testamento, com número de Strong (H), transliteração e significado em português.</p></div></div>
@@ -3446,6 +3453,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · cosmovisão reformada</p><h2 id="penTitle">Pensadores</h2>
     <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
@@ -3469,6 +3477,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
     <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
     <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div id="artReader" hidden></div>
   <div id="artHome">
@@ -7233,7 +7242,7 @@ async function renderHome(){
     <div class="row-actions"><a class="btn btn-sm btn-ext" href="${esc(pick.url)}" target="_blank" rel="noopener noreferrer">Abrir no BibleProject ↗</a>
     <button type="button" class="btn btn-sm" data-go="estudos">Ver todos os estudos</button></div>`;
   const notes=NotesStore.all();
-  $("#homeNotas").innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-notebook"/></svg>Minhas notas</h3>
+  if($("#homeNotas")) $("#homeNotas").innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-notebook"/></svg>Minhas notas</h3>
     <p style="margin:0">${notes.length?`${notes.length} ${notes.length===1?"nota salva":"notas salvas"}. Última: <strong>${esc(notes.slice().sort((a,b)=>b.updatedAt-a.updatedAt)[0].title)}</strong>`:"Registre aqui suas anotações de cultos e estudos."}</p>
     <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-newnote>Nova nota</button><button type="button" class="btn btn-sm" data-go="notas">Abrir notas</button></div>`;
   const last=store.get("readerTab",null)||store.get("reader",null);
@@ -9046,8 +9055,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.72.0";
+const APP_VERSION = "3.72.1";
 const CHANGELOG = [
+  { v:"3.72.1", d:"dezembro de 2026", items:["Início mais limpo: o cartão Minhas notas saiu da página principal. As notas agora ficam em Estudos, na aba Notas, além do atalho Notas."] },
   { v:"3.72.0", d:"dezembro de 2026", items:["Nova leitura da Bíblia: título do capítulo, texto em uma coluna confortável, números dos versículos em cor e troca suave entre capítulos.","No botão Aa: fundo claro, sépia ou escuro só para a leitura, letra com ou sem serifa e espaço entre linhas; comparar e outras versões ficam guardados num painel que abre com um toque.","Leitura em tela cheia (botão ao lado do Aa ou tecla F no notebook), barra de progresso do capítulo e setas que mostram o nome do capítulo anterior e do próximo.","Atalhos do Início com ícones novos, mais marcantes, cada um na cor da sua seção."] },
   { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo.","Texto do dia e Devocional agora ficam lado a lado, do mesmo tamanho, e o Devocional ganhou capa ilustrada.","Na Bíblia, a barra que aparece ao marcar um versículo mostra todas as opções, sem precisar rolar."] },
   { v:"3.70.0", d:"dezembro de 2026", items:["Início no notebook mais leve e fluido: os cartões se encaixam em mosaico, sem espaços vazios, com cantos mais suaves e movimento ao rolar a tela; o Texto do dia ganhou destaque com a foto maior; Notícias, Compartilhar e Ouvir ficam lado a lado; a Frase do dia acompanha o Especial de Natal; e a barra de abas dos Estudos virou um seletor no estilo Apple. No celular, nada muda."] },
