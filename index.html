@@ -2415,6 +2415,44 @@ dialog.reader .rd-aa{width:42px;height:44px}
   .hm-secs>.hsec{margin:0;display:flex;flex-direction:column}.hm-secs>.hsec>.home-card{flex:1}
 }
 @media (max-width:360px){ .atalhos{gap:12px 4px;padding:14px 6px} .at-ic{width:44px;height:44px} .atalho{font-size:11px} }
+/* ===== 3.71: Texto do dia e Devocional lado a lado, do mesmo tamanho ===== */
+.hm-dupla{display:grid;gap:16px;margin:0 0 16px}
+.hm-dupla>.home-card{display:flex;flex-direction:column;margin:0}
+.hm-dupla>.home-card>.row-actions{margin-top:auto;padding-top:12px}
+.hc-tit-d .hc-ic{background:radial-gradient(circle at 30% 30%,#ffc6a8,#e2774a 72%);box-shadow:0 4px 14px rgba(210,96,58,.35)}
+.hc-tit-d .hc-ic .icon{color:#5a1e06;stroke:#5a1e06}
+.hc-tit-d .hc-tt small{color:var(--c-devo)}
+.dv-capa{position:relative;display:block;width:100%;min-height:300px;margin:2px 0 12px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#3a2a22;color:#fff;text-align:left;font:inherit;-webkit-tap-highlight-color:transparent}
+.dv-arte{position:absolute;inset:0;line-height:0}
+.dv-arte svg{width:100%;height:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.dv-capa:hover .dv-arte svg{transform:scale(1.04)}
+.dv-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(16,10,6,.55) 62%,rgba(16,10,6,.85))}
+.dv-in{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px}
+.dv-serie{font:700 11.5px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#ffd2b8;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.dv-t{font:600 27px/1.18 var(--font-text);text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 16px rgba(0,0,0,.45)}
+.dv-r{font-size:14px;font-weight:600;opacity:.92;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.dv-trecho b{color:var(--c-devo)!important}
+#view-inicio .hc-devo .btn-primary{background:var(--c-devo)!important;border-color:var(--c-devo)!important}
+@media (min-width:900px){
+  .hm-dupla{grid-template-columns:1fr 1fr;gap:var(--dk-gap,22px);margin-bottom:var(--dk-gap,22px);align-items:stretch}
+  #view-inicio .hm-dupla>.hc-texto:not([hidden]),#view-inicio .hm-dupla>.hc-noite:not([hidden]){display:flex;flex-direction:column}
+  #view-inicio .hm-dupla .hc-tit{margin:0 0 14px}
+  #view-inicio .hm-dupla .pz,#view-inicio .hm-dupla .dv-capa{min-height:360px;margin:0 0 14px}
+  #view-inicio .hm-dupla .pz-in{min-height:360px;padding:26px 28px 52px}
+  #view-inicio .hm-dupla .pz-v{font-size:24px;line-height:1.34}
+  #view-inicio .hm-dupla .dv-in{padding:26px 28px 28px}
+  #view-inicio .hm-dupla .dv-t{font-size:32px}
+  #view-inicio .hm-dupla .animo-mini{font-size:16px!important;line-height:1.6!important;margin:0;align-self:auto}
+  #view-inicio .hm-dupla>.home-card{padding:24px 26px}
+}
+/* ===== 3.71: barra do versículo sem rolagem, todas as opções à vista ===== */
+.reader-multi .rm-actions.h-scroll{flex-wrap:wrap!important;overflow:visible;gap:8px}
+.reader-multi .rm-actions.h-scroll>*{flex:0 0 auto!important}
+@media (max-width:899px){
+  .reader-multi .rm-actions.h-scroll{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .reader-multi .rm-actions .act-chip{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;border-radius:14px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;min-height:58px}
+  .reader-multi .rm-actions .act-chip .icon{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -2713,10 +2751,12 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="atalho" data-view="notas" style="--c:var(--c-notas)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span class="at-l">Notas</span></button>
     <button type="button" class="atalho" data-view="noticias" style="--c:var(--c-noticias)"><span class="at-ic"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="at-l">Notícias</span></button>
   </nav>
-  <div class="home-grid hg-main">
+  <div class="hm-dupla">
     <article class="home-card hc-noite" id="homeNoite" hidden></article>
     <article class="home-card hc-texto" id="homeTexto"><p class="muted">Carregando o texto do dia…</p></article>
     <article class="home-card hc-devo" id="homeDevo"></article>
+  </div>
+  <div class="home-grid hg-main">
     <article class="home-card hc-ler" id="homeLer"></article>
     <article class="home-card hc-busca">
       <h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-magnify"/></svg>Pesquisar</h3>
@@ -2782,16 +2822,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <article class="home-card hc-estudo" id="homeEstudo"></article>
     <article class="home-card hc-honra" id="homeHonra"></article>
     <article class="home-card hc-notas" id="homeNotas"></article>
-    <article class="home-card" id="homeConc">
-      <h3>Concordância</h3>
-      <p style="margin:0;color:var(--ink-2)">Índice de palavras da Bíblia em português, com todas as ocorrências e a distribuição por livro.</p>
-      <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-conc>Abrir a concordância</button></div>
-    </article>
-    <article class="home-card" id="homeCat">
-      <h3>Cânticos, Credos e Catecismos</h3>
-      <p style="margin:0;color:var(--ink-2)">Credo Apostólico e Niceno, Catecismo de Heidelberg, Breve e Maior de Westminster, Confissões e Cânones de Dort.</p>
-      <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-go="catecismos">Abrir</button></div>
-    </article>
     <article class="home-card home-cfg" id="homeCfg">
       <h3><svg class="icon" aria-hidden="true" style="width:22px;height:22px;vertical-align:-4px;margin-right:6px"><use href="#i-gear"/></svg>Configurações</h3>
       <nav class="cfg-index" aria-label="Atalhos das configurações">
@@ -2800,11 +2830,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <a href="#config" data-cfg="cfgLeitura"><span class="ci" style="background:#b8862e"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><b>Letra, tema e versão</b><span class="chev" aria-hidden="true">›</span></a>
         <a href="#config" data-cfg="cfgAjuda"><span class="ci" style="background:#4f7a63"><svg class="icon" aria-hidden="true"><use href="#i-listen"/></svg></span><b>Voz e lembretes</b><span class="chev" aria-hidden="true">›</span></a>
       </nav>
-    </article>
-    <article class="home-card hc-meudevo">
-      <h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-lamp"/></svg>Receba o devocional diário</h3>
-      <p style="margin:0;color:var(--ink-2)">Comece o dia com a Palavra: siga o Canal SOLA no WhatsApp ou ative o lembrete neste celular.</p>
-      <div class="row-actions"><button type="button" class="btn btn-sm btn-primary" data-view="meudevocional">Quero receber</button></div>
     </article>
     <article class="home-card" id="homeShare">
       <h3>Compartilhar o app</h3>
@@ -3906,7 +3931,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <button type="button" class="rm-clear" data-rmc="" aria-label="Remover grifo">✕ cor</button>
     </div>
     <div class="rm-actions h-scroll">
-      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre segurando o versículo"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Contexto e original</button>
+      <button type="button" class="act-chip act-main" data-rm="com"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Comentário</button><button type="button" class="act-chip" data-rm="info" title="Também abre segurando o versículo"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg>Contexto e original</button>
       <button type="button" class="act-chip" data-rm="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
       <a class="act-chip act-wa" id="rmWA" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
       <button type="button" class="act-chip" data-rm="card"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Imagem</button>
@@ -7069,16 +7094,22 @@ async function renderHome(){
       </div>`;
     Paisagem.preenche(ht, new Date(), false);
     const dv=devoFor(new Date()), ps2=await getPassage(dv.p); hd._ps=ps2; hd._p=dv.p; hd._dv=dv; setTimeout(()=>devoArtPrepara(dv),1500);
-    hd.innerHTML = `<h3><svg class="badge-ill" aria-hidden="true"><use href="#ill-lamp"/></svg>Devocional</h3>
-      <p style="margin:0;font-weight:700;font-size:16px">${esc(dv.title)}</p>
-      <p class="muted" style="margin:0">${esc(ps2.label)} · ${esc(ps2.t)}</p>
-      <p style="margin:0;color:var(--ink-2)">${esc((dv.texto?.[0]||dv.reflection).slice(0,150).replace(/\s+\S*$/,""))}…</p>
+    { const dd=new Date(), serie=dv.series?`${_t("Série de")} ${dd.toLocaleDateString(LOC(),{month:"long"})} · ${_t("Dia")} ${dv.day} ${_t("de")} ${dv.total}`:fmtDate(dd);
+      const arte=devoArt(dv).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ");
+      const trecho=(dv.texto?.[0]||dv.reflection||"").replace(/\*/g,"");
+      hd.innerHTML = `<header class="hc-tit hc-tit-d"><span class="hc-ic" aria-hidden="true"><svg class="icon"><use href="#i-lamp"/></svg></span>
+      <span class="hc-tt"><small>${esc(serie.charAt(0).toUpperCase()+serie.slice(1))}</small><b>${esc(_t("Devocional"))}</b></span></header>
+      <button type="button" class="dv-capa" data-go="devocional" aria-label="${esc(_t("Ler o devocional"))}: ${esc(dv.title)}">
+        <span class="dv-arte" aria-hidden="true">${arte}</span>
+        <span class="dv-in">${dv.series?`<span class="dv-serie">${esc(dv.series)}</span>`:""}<span class="dv-t">${esc(dv.title)}</span><span class="dv-r">${esc(ps2.label)} · ${esc(ps2.t)}</span></span>
+      </button>
+      <p class="animo-mini dv-trecho"><b>${esc(_t("Para o seu dia:"))}</b> ${esc(trecho.length>170?trecho.slice(0,170).replace(/\s+\S*$/,"")+"…":trecho)}</p>
       <div class="row-actions">
         <button type="button" class="btn btn-sm btn-primary" data-go="devocional">Ler o devocional</button>
         <a class="btn btn-sm btn-wa" href="${esc(waUrl(dayShareText(ps2,dv)))}" target="_blank" rel="noopener noreferrer" aria-label="Enviar devocional pelo WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
         <button type="button" class="btn btn-sm" data-day="share" aria-label="Compartilhar devocional"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
         <button type="button" class="btn btn-sm" data-day="note" aria-label="Salvar devocional nas notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button>
-      </div>`;
+      </div>`; }
   }catch(e){ ht.innerHTML=`<p class="notice error">Não foi possível carregar a Bíblia agora.</p>`; }
   // Estudo sugerido: ligado ao livro do devocional, quando houver
   const dv=devoFor(new Date());
@@ -8907,7 +8938,7 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
    ===================================================================== */
 const APP_VERSION = "3.71.0";
 const CHANGELOG = [
-  { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo."] },
+  { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo.","Texto do dia e Devocional agora ficam lado a lado, do mesmo tamanho, e o Devocional ganhou capa ilustrada.","Na Bíblia, a barra que aparece ao marcar um versículo mostra todas as opções, sem precisar rolar."] },
   { v:"3.70.0", d:"dezembro de 2026", items:["Início no notebook mais leve e fluido: os cartões se encaixam em mosaico, sem espaços vazios, com cantos mais suaves e movimento ao rolar a tela; o Texto do dia ganhou destaque com a foto maior; Notícias, Compartilhar e Ouvir ficam lado a lado; a Frase do dia acompanha o Especial de Natal; e a barra de abas dos Estudos virou um seletor no estilo Apple. No celular, nada muda."] },
   { v:"3.69.4", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: botão ‹ Voltar depois de pesquisar ou de tocar num número dentro do verbete, que leva de volta à pesquisa anterior, também de um dicionário para o outro."] },
   { v:"3.69.3", d:"dezembro de 2026", items:["Dicionário de hebraico todo em português: os significados das 8.674 palavras agora estão traduzidos, também nas palavras-chave que aparecem ao segurar um versículo."] },
