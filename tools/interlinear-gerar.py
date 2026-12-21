@@ -59,7 +59,7 @@ def main():
                     if "k" not in tipo.lower(): continue           # texto do Textus Receptus / KJV
                     gm = re.match(r"(.+?)\s*\((.+)\)\s*$", col[1])
                     pal, tr = (gm.group(1), gm.group(2)) if gm else (col[1], "")
-                    pal = re.sub(r"[,.;·:\[\]⸀⸂⸃]", "", pal).strip()
+                    pal = re.sub(r"[,.;·;:¶\[\]⸀⸁⸂⸃⸄⸅]", "", pal).strip()
                     principal = num(col[3].split("=")[0])
                     dados[livro][c][v].append("|".join([pal, tr.strip(), principal, "", "", GL.get(principal, "")]))
     saida = os.path.join(raiz, "estudos", "interlinear"); total = 0
