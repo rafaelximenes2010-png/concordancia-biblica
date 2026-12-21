@@ -446,6 +446,23 @@ dialog.reader[open]{display:flex}
 .vi-xr-go{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:14px;color:var(--accent);cursor:pointer;text-align:left}
 .vi-xr-t{display:block;font-size:14px;color:var(--ink-2);}
 .vi-xr-mais{margin-top:4px}
+.rd-audio{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 6px 22px rgba(0,0,0,.18);font-family:var(--font-ui);max-width:620px;margin:0 auto}
+dialog.reader.as-view .rd-audio{bottom:14px}
+dialog.reader.rd-ouvindo .reader-nav{display:none}
+dialog.reader.rd-ouvindo .dlg-body{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
+.rda-b{flex:none;min-width:38px;height:38px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:17px;cursor:pointer;display:grid;place-items:center}
+.rda-b:hover{background:var(--accent-soft)}
+.rda-play{background:var(--accent);color:#fff;border-radius:50%;width:42px;height:42px}
+.rda-play:hover{background:var(--accent)}
+.rda-play .icon{width:20px;height:20px}
+.rda-rate{font-size:13px;font-weight:700}
+.rda-i{flex:1;min-width:0;line-height:1.2}
+.rda-i b,.rda-i small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rda-i b{font-size:14px;color:var(--ink)}
+.rda-i small{font-size:12px;color:var(--ink-2)}
+#rdOuvir[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+.rd-verse.rd-lendo{box-shadow:inset 3px 0 0 var(--gold);background:var(--gold-soft);border-radius:6px}
+@media(max-width:380px){.rda-rate{display:none}}
 .rd-xback{position:sticky;top:6px;z-index:5;margin:0 0 10px;pointer-events:none}
 .rd-xback .btn{pointer-events:auto;background:var(--surface);box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .rd-cmp-text{display:block;font-size:.85em;color:var(--ink-2);margin-top:2px;padding-left:10px;border-left:2px solid var(--border)}
@@ -4121,6 +4138,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <label class="sr-only" for="rdVersion">Versão</label><select id="rdVersion"></select></span>
     <button type="button" class="btn btn-icon btn-ghost rd-aa" id="rdSearch" aria-label="Buscar na Bíblia"><svg class="icon" aria-hidden="true"><use href="#i-farol-busca"/></svg></button>
     <button type="button" class="btn btn-icon btn-ghost rd-aa" id="rdFoco" aria-pressed="false" aria-label="Leitura em tela cheia" title="Tela cheia"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" class="btn btn-icon btn-ghost rd-aa" id="rdOuvir" aria-pressed="false" aria-label="Ouvir o capítulo" title="Ouvir o capítulo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg></button>
     <button type="button" class="btn btn-icon btn-ghost rd-aa" id="rdAa" aria-expanded="false" aria-controls="rdPanel" aria-label="Leitura: fundo, letra, comparar e versões" title="Ajustes de leitura"><span class="rd-aa-t" aria-hidden="true">Aa</span></button>
     <button type="button" class="btn btn-icon btn-ghost" id="ctxClose" hidden aria-label="Fechar leitura"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
@@ -4158,6 +4176,14 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   </div>
   <div class="rd-prog" aria-hidden="true"><i id="rdProg"></i></div>
   <div class="dlg-body" id="ctxBody"></div>
+  <div class="rd-audio" id="rdAudio" hidden role="region" aria-label="Ouvir a Bíblia">
+    <button type="button" class="rda-b rda-play" data-rda="play" aria-label="Pausar"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <div class="rda-i"><b id="rdaT">Ouvindo</b><small id="rdaS" aria-live="polite"></small></div>
+    <button type="button" class="rda-b" data-rda="prev" aria-label="Versículo anterior">⏮</button>
+    <button type="button" class="rda-b" data-rda="next" aria-label="Próximo versículo">⏭</button>
+    <button type="button" class="rda-b rda-rate" data-rda="rate" aria-label="Velocidade da leitura">1×</button>
+    <button type="button" class="rda-b" data-rda="stop" aria-label="Parar de ouvir">×</button>
+  </div>
   <div class="reader-nav">
     <button type="button" class="btn rd-arrow" id="rdPrev" aria-label="Capítulo anterior">‹</button>
     <span class="rd-mid"><span id="rdPos" class="muted"></span></span>
@@ -9184,8 +9210,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.75.0";
+const APP_VERSION = "3.76.0";
 const CHANGELOG = [
+  { v:"3.76.0", d:"dezembro de 2026", items:["Ouvir a Bíblia: toque no fone no alto da Bíblia e o capítulo é lido em voz alta, versículo por versículo, a partir do que está na tela. O versículo lido fica marcado, a leitura segue para o próximo capítulo e dá para pausar, voltar, avançar e mudar a velocidade."] },
   { v:"3.75.0", d:"dezembro de 2026", items:["Referências cruzadas de verdade em toda a Bíblia: segure um versículo e veja até 12 passagens ligadas a ele, com o texto, e toque para abrir. Um botão leva de volta ao versículo de origem. Também na aba Relacionadas da pesquisa."] },
   { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou no modo Aleatório, que alterna a cor a cada visita e a cada rádio escolhida.","Caixa de opções do versículo mais compacta, na medida da letra da Bíblia."] },
   { v:"3.73.3", d:"dezembro de 2026", items:["Ouvir: pregações renovadas. Agora são 39 em português, sem repetir por 13 semanas, e 18 em inglês, também com 3 novas por semana."] },
@@ -10731,6 +10758,84 @@ el.dlgBody.addEventListener("click",async e=>{
   const [ob,oc,ov]=de.split(".");
   el.dlgBody.insertAdjacentHTML("afterbegin",`<p class="rd-xback"><button type="button" class="btn btn-sm" data-xrback="${de}">← Voltar a ${esc(refLabel(ob,+oc,+ov))}</button></p>`);
 }, true);
+/* =====================================================================
+   OUVIR A BÍBLIA NO LEITOR: voz do aparelho (grátis, sem limite e sem internet), versículo por
+   versículo, no idioma da versão aberta. Marca e acompanha o versículo lido e segue para o
+   próximo capítulo. Começa no versículo que está no alto da tela.
+   ===================================================================== */
+const RdA={ on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false };
+const RDA_RATES=[0.8,1,1.25,1.5];
+function rdaLang(t){ const v=Repo.version(t); return (v && v.lang) || "pt"; }
+function rdaVoice(lang){
+  if(!("speechSynthesis" in window)) return null;
+  if(lang==="pt" && vozLang()==="pt"){ const v=ptVoice(); if(v) return v; }
+  const L={ grc:"el", he:"he", hbo:"he", la:"it", zh:"zh" }[lang] || lang;
+  const vs=speechSynthesis.getVoices().filter(v=>new RegExp("^"+L,"i").test(v.lang));
+  return vs.sort((a,b)=>((NICE.test(b.name)?8:0)+(b.localService?1:0))-((NICE.test(a.name)?8:0)+(a.localService?1:0)))[0] || null;
+}
+function rdaLangTag(lang){ return ({ pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", nl:"nl-NL", ru:"ru-RU", zh:"zh-TW", el:"el-GR", grc:"el-GR", hu:"hu-HU", pl:"pl-PL", sv:"sv-SE", la:"it-IT", he:"he-IL", hbo:"he-IL" })[lang] || lang; }
+function rdaPaint(){
+  const bar=$("#rdAudio"), btn=$("#rdOuvir"); if(!bar) return;
+  bar.hidden=!RdA.on; el.dlg.classList.toggle("rd-ouvindo", RdA.on); btn.setAttribute("aria-pressed", RdA.on?"true":"false");
+  el.dlgBody.querySelectorAll(".rd-verse.rd-lendo").forEach(p=>p.classList.remove("rd-lendo"));
+  if(!RdA.on) return;
+  const v=RdA.vs[RdA.i]; const p=v && el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`); if(p && rd.b===RdA.b && rd.c===RdA.c) p.classList.add("rd-lendo");
+  $("#rdaT").textContent = `${RdA.paused?"Pausado":"Ouvindo"} · ${BOOK[RdA.b]?.name||""} ${RdA.c}`;
+  $("#rdaS").textContent = v ? `Versículo ${v.v} de ${RdA.vs.length} · voz do aparelho` : "";
+  const pb=bar.querySelector('[data-rda="play"]'); pb.querySelector("use").setAttribute("href", RdA.paused?"#i-playfill":"#i-pause"); pb.setAttribute("aria-label", RdA.paused?"Continuar":"Pausar");
+  bar.querySelector('[data-rda="rate"]').textContent = String(RdA.rate).replace(".",",")+"×";
+}
+function rdaFirstVisible(){ const body=el.dlgBody, top=body.getBoundingClientRect().top+8;
+  if(body.scrollTop<40) return 1;
+  for(const p of body.querySelectorAll(".rd-verse")){ if(p.getBoundingClientRect().bottom>top) return +p.dataset.v; } return 1; }
+function rdaStopOthers(){ try{ DA.doc && DA.stop(); }catch(e){} try{ narrStop(); }catch(e){} try{ stopSpeak(); }catch(e){} try{ radioStop(); }catch(e){}
+  try{ document.querySelectorAll("audio").forEach(a=>a.pause()); }catch(e){} }
+async function rdaStart(fromV){
+  if(!("speechSynthesis" in window)){ toast("Este aparelho não tem leitura em voz alta."); return; }
+  rdaStopOthers(); mediaAudioSession();
+  const verses=await Repo.getChapter(rd.t, rd.b, rd.c);
+  Object.assign(RdA,{ on:true, paused:false, b:rd.b, c:rd.c, t:rd.t, vs:verses, tok:RdA.tok+1 });
+  RdA.i=Math.max(0, verses.findIndex(x=>x.v>=(fromV||1)));
+  RdA.intro = RdA.i===0;
+  keepAwake(true);
+  if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({ title:`${BOOK[rd.b].name} ${rd.c}`, artist:"SOLA | Bíblia & Teologia", album:Repo.version(rd.t)?.name||rd.t, artwork:[{ src:"icons/apple-touch-180.png?v=4", sizes:"180x180", type:"image/png" }] });
+    navigator.mediaSession.setActionHandler("play",()=>{ if(RdA.on && RdA.paused) rdaToggle(); });
+    navigator.mediaSession.setActionHandler("pause",()=>{ if(RdA.on && !RdA.paused) rdaToggle(); });
+    navigator.mediaSession.setActionHandler("nexttrack",()=>rdaSeek(1)); navigator.mediaSession.setActionHandler("previoustrack",()=>rdaSeek(-1)); }catch(e){} }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  rdaPaint(); setTimeout(rdaSpeak,60);
+}
+function rdaStop(){ if(!RdA.on) return; RdA.on=false; RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} keepAwake(false); rdaPaint(); }
+function rdaToggle(){ if(!RdA.on) return;
+  if(RdA.paused){ RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(rdaSpeak,60); }   // recomeça o versículo (mais confiável que resume no iPhone)
+  else { RdA.paused=true; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} }
+  rdaPaint(); }
+function rdaSeek(step){ if(!RdA.on) return; RdA.i=Math.max(0,Math.min(RdA.vs.length-1,RdA.i+step)); RdA.intro=false; RdA.paused=false; RdA.tok++;
+  try{ speechSynthesis.cancel(); }catch(e){} rdaPaint(); setTimeout(rdaSpeak,60); }
+function rdaSpeak(){
+  if(!RdA.on || RdA.paused) return;
+  if(rd.b!==RdA.b || rd.c!==RdA.c || rd.t!==RdA.t || !el.dlg.open){ rdaStop(); return; }   // mudou de capítulo, versão ou fechou a Bíblia
+  if(RdA.i>=RdA.vs.length){   // fim do capítulo: segue para o próximo
+    const n=neighbor(1); if(!n){ rdaStop(); toast("Fim da leitura. Soli Deo gloria!"); return; }
+    const tok=++RdA.tok; rd.b=n.b; rd.c=n.c; rd.hi=null;
+    Promise.resolve(renderReader()).then(()=>{ if(tok!==RdA.tok || !RdA.on) return; el.dlgBody.scrollTop=0; rdaStart(1); }); return; }
+  const lang=rdaLang(RdA.t), v=RdA.vs[RdA.i], voz=rdaVoice(lang);
+  let txt=String(v.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim();
+  if(RdA.intro){ txt=(lang==="pt" ? falaRefs(`${BOOK[RdA.b].name} ${RdA.c}`).replace(/(\d+)$/,"capítulo $1") : `${BOOK[RdA.b].name} ${RdA.c}`)+". "+txt; RdA.intro=false; }
+  const u=new SpeechSynthesisUtterance(txt); u.lang=voz?voz.lang:rdaLangTag(lang); if(voz) u.voice=voz;
+  u.rate=RdA.rate*0.95; u.pitch=1; u.volume=1;
+  const tok=++RdA.tok;
+  u.onend=()=>{ if(tok!==RdA.tok) return; RdA.i++; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },250); };
+  u.onerror=e=>{ if(tok!==RdA.tok) return; if(e && (e.error==="interrupted"||e.error==="canceled")) return; RdA.i++; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },250); };
+  speechSynthesis.speak(u); rdaPaint();
+  const p=el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`);
+  if(p){ const r=p.getBoundingClientRect(), bx=el.dlgBody.getBoundingClientRect(); if(r.top<bx.top+40 || r.bottom>bx.bottom-150) p.scrollIntoView({ block:"center", behavior:"smooth" }); }
+}
+$("#rdOuvir").addEventListener("click",()=>{ if(RdA.on) return rdaStop(); rdaStart(rdaFirstVisible()); });
+$("#rdAudio").addEventListener("click",e=>{ const b=e.target.closest("[data-rda]"); if(!b) return; const k=b.dataset.rda;
+  if(k==="play") rdaToggle(); if(k==="stop") rdaStop(); if(k==="prev") rdaSeek(-1); if(k==="next") rdaSeek(1);
+  if(k==="rate"){ RdA.rate=RDA_RATES[(RDA_RATES.indexOf(RdA.rate)+1)%RDA_RATES.length]; store.set("rdaRate",RdA.rate); if(!RdA.paused){ RdA.tok++; try{ speechSynthesis.cancel(); }catch(_){} setTimeout(rdaSpeak,60); } rdaPaint(); } });
+el.dlg.addEventListener("close",rdaStop);
 /* =====================================================================
    SEGURAR O VERSÍCULO (0,5 s): contexto curto e palavras-chave no original
    Abre logo abaixo do versículo. Contexto: estudos/contexto-livros.json (texto do SOLA).
