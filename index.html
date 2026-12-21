@@ -2501,13 +2501,14 @@ dialog.reader .rd-aa{width:42px;height:44px}
 #rdMultiBar .rm-prim .act-chip{min-height:38px;padding:7px 8px;gap:6px;border-radius:11px;font-size:13.5px;white-space:nowrap}
 #rdMultiBar .rm-prim .act-chip .icon{width:16px;height:16px}
 #rdMultiBar .rm-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#rdMultiBar .rm-actions .act-chip{flex-direction:row;justify-content:flex-start;gap:6px;min-height:36px;padding:0 8px;border-radius:11px;background:var(--surface-2);color:var(--ink);font-size:12.5px;line-height:1;white-space:nowrap;overflow:hidden}
-#rdMultiBar .rm-actions .act-chip .icon{flex:none;width:16px;height:16px;padding:0;border-radius:0;background:none;color:var(--ink-2)}
+#rdMultiBar .rm-actions .act-chip{flex-direction:row;justify-content:center;gap:5px;min-height:36px;padding:0 6px;border-radius:11px;background:var(--surface-2);color:var(--ink);font-size:12px;letter-spacing:-.005em;line-height:1;white-space:nowrap;overflow:hidden}
+#rdMultiBar .rm-actions .act-chip .icon{flex:none;width:15px;height:15px;padding:0;border-radius:0;background:none;color:var(--ink-2)}
 #rdMultiBar .rm-actions .act-chip:hover{background:var(--accent-soft,var(--surface-2))}
 #rdMultiBar .rm-actions .act-chip:hover .icon{background:none}
 #rdMultiBar .rm-actions .act-wa{color:#128c4a}
 #rdMultiBar .rm-actions .act-wa .icon{background:none;color:#1fa855}
-@media (min-width:560px){ #rdMultiBar .rm-actions{grid-template-columns:repeat(6,minmax(0,1fr))} #rdMultiBar .rm-actions .act-chip{justify-content:center} }
+@media (max-width:379px){ #rdMultiBar .rm-actions .act-chip{font-size:11.5px;gap:4px} }
+@media (min-width:560px){ #rdMultiBar .rm-actions{grid-template-columns:repeat(6,minmax(0,1fr))} }
 /* ===== LEITOR 3.72: leitura imersiva (fundo claro/sépia/escuro, letra, espaçamento, tela cheia) ===== */
 dialog.reader{--rd-num:var(--c-biblia,#2f62b0);--rd-lh:1.8;--rd-font:var(--font-text)}
 dialog.reader.rt-claro{--bg:#fbf9f5;--surface:#ffffff;--surface-2:#f3f1ec;--border:#e5e1d8;--ink:#1d2030;--ink-2:#454a5c;--ink-3:#6a6e7c;--accent:#2b3a67;--accent-soft:#e6ebf7;--gold-text:#7a560f;--gold-soft:#fbefd2;--mark:#f8de8f;--mark-ink:#24283b;--rd-num:#2f62b0;color-scheme:light}
