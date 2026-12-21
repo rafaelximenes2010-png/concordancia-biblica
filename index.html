@@ -464,6 +464,19 @@ dialog.reader.rd-ouvindo .dlg-body{padding-bottom:calc(130px + env(safe-area-ins
 .rd-verse.rd-lendo{box-shadow:inset 3px 0 0 var(--gold);background:var(--gold-soft);border-radius:6px}
 @media(max-width:380px){.rda-rate{display:none}}
 @media(max-width:400px){#rdFoco{display:none}}
+.rd-il{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-4px 0 14px;padding:8px 10px;border-radius:10px;background:var(--surface-2,var(--accent-soft));font-family:var(--font-ui)}
+.rd-il[dir="rtl"]{direction:rtl}
+.il-w{display:flex;flex-direction:column;align-items:center;min-width:44px;max-width:120px;padding:4px 6px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer;text-align:center;color:var(--ink);font:inherit}
+.il-w:hover,.il-w.on{border-color:var(--gold);background:var(--surface)}
+.il-o{font-size:20px;line-height:1.3;font-family:"SBL Hebrew","Ezra SIL","SBL Greek","Gentium Plus","Times New Roman",serif}
+.il-t{font-size:11.5px;font-style:italic;color:var(--ink-2);direction:ltr}
+.il-g{font-size:12.5px;line-height:1.2;color:var(--ink);direction:ltr}
+.il-n{font-size:10px;color:var(--ink-3);direction:ltr}
+.il-info{flex-basis:100%;direction:ltr;margin-top:4px;padding:8px 10px;border-top:1px solid var(--border);font-size:14px}
+.il-info .il-dic{margin-top:6px}
+.vi-il{margin-top:10px}
+.vi-il summary{cursor:pointer;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);font-weight:700}
+.vi-il .rd-il{margin:8px 0 4px}
 .rd-xback{position:sticky;top:6px;z-index:5;margin:0 0 10px;pointer-events:none}
 .rd-xback .btn{pointer-events:auto;background:var(--surface);box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .rd-cmp-text{display:block;font-size:.85em;color:var(--ink-2);margin-top:2px;padding-left:10px;border-left:2px solid var(--border)}
@@ -4156,6 +4169,8 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
         <div class="rdx-seg" role="radiogroup" aria-label="Tipo de letra"><button type="button" role="radio" data-rfonte="serif" aria-checked="false">Serifa</button><button type="button" role="radio" data-rfonte="sans" aria-checked="false">Sem serifa</button></div></div>
       <div class="rdx-row"><span class="rd-plbl">Espaço entre linhas</span>
         <div class="rdx-seg" role="radiogroup" aria-label="Espaço entre linhas"><button type="button" role="radio" data-resp="1.55" aria-checked="false">Justo</button><button type="button" role="radio" data-resp="1.8" aria-checked="false">Normal</button><button type="button" role="radio" data-resp="2.1" aria-checked="false">Amplo</button></div></div>
+      <div class="rdx-row"><span class="rd-plbl">Interlinear</span>
+        <div class="rdx-seg" role="radiogroup" aria-label="Interlinear"><button type="button" role="radio" data-rinter="0" aria-checked="true">Desligado</button><button type="button" role="radio" data-rinter="1" aria-checked="false">Grego e hebraico</button></div></div>
     </div>
     <div class="reader-bar">
       <label class="sr-only" for="rdBook">Livro</label><select id="rdBook"></select>
@@ -9211,8 +9226,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.76.0";
+const APP_VERSION = "3.77.0";
 const CHANGELOG = [
+  { v:"3.77.0", d:"dezembro de 2026", items:["Interlinear na Bíblia: em Aa › Interlinear, cada versículo ganha embaixo o grego ou o hebraico palavra por palavra, com transliteração, significado e número de Strong. Tocar numa palavra mostra o verbete do dicionário. Também ao segurar um versículo, em “Interlinear”."] },
   { v:"3.76.0", d:"dezembro de 2026", items:["Ouvir a Bíblia: toque no fone no alto da Bíblia e o capítulo é lido em voz alta, versículo por versículo, a partir do que está na tela. O versículo lido fica marcado, a leitura segue para o próximo capítulo e dá para pausar, voltar, avançar e mudar a velocidade."] },
   { v:"3.75.0", d:"dezembro de 2026", items:["Referências cruzadas de verdade em toda a Bíblia: segure um versículo e veja até 12 passagens ligadas a ele, com o texto, e toque para abrir. Um botão leva de volta ao versículo de origem. Também na aba Relacionadas da pesquisa."] },
   { v:"3.74.0", d:"dezembro de 2026", items:["Ouvir com seis cores à sua escolha (rosa, lilás, azul, verde, âmbar e grafite) ou no modo Aleatório, que alterna a cor a cada visita e a cada rádio escolhida.","Caixa de opções do versículo mais compacta, na medida da letra da Bíblia."] },
@@ -10840,6 +10856,58 @@ $("#rdAudio").addEventListener("click",e=>{ const b=e.target.closest("[data-rda]
   if(k==="rate"){ RdA.rate=RDA_RATES[(RDA_RATES.indexOf(RdA.rate)+1)%RDA_RATES.length]; store.set("rdaRate",RdA.rate); if(!RdA.paused){ RdA.tok++; try{ speechSynthesis.cancel(); }catch(_){} setTimeout(rdaSpeak,60); } rdaPaint(); } });
 el.dlg.addEventListener("close",rdaStop);
 /* =====================================================================
+   INTERLINEAR: estudos/interlinear/LIVRO/CAP.json (gerado por tools/interlinear-gerar.py a partir do
+   texto marcado do STEPBible.org, CC BY: hebraico do Códice de Leningrado e grego do Textus Receptus).
+   Cada palavra: original, transliteração, Strong e, no hebraico, prefixos/sufixos já em português.
+   O significado vem dos dicionários de grego e hebraico do SOLA; tocar abre o verbete.
+   ===================================================================== */
+const IL={ cap:{}, on:store.get("rdInter",false) };
+function ilCap(b,c){ const k=b+"."+c; return IL.cap[k] || (IL.cap[k]=fetch(`estudos/interlinear/${b}/${c}.json`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete IL.cap[k]; throw e; })); }
+function ilCurto(L,n,e){ let g=viGloss(L,n,e)||""; g=g.replace(/^(\([^)]*\)\s*)+/,"");
+  let d=0, cut=g.length; for(let i=0;i<g.length;i++){ const ch=g[i]; if(ch==="(") d++; else if(ch===")") d=Math.max(0,d-1); else if((ch===","||ch===";") && !d){ cut=i; break; } }
+  g=g.slice(0,cut).trim(); if(g.length>26) g=g.slice(0,24).replace(/\s+\S*$/,"")+"…"; return g; }
+function ilWord(w,i,D,L){ const [o,t,n,pre,suf]=w.split("|"); const num=n?n.slice(1):"", e=num && D[num];
+  const g=[pre&&pre.split("+").join(" "), e?ilCurto(L,num,e):"", suf&&suf.split("+").join(" ")].filter(Boolean).join(" · ");
+  return `<button type="button" class="il-w" data-il="${i}" data-n="${esc(n)}"><span class="il-o" lang="${L==="H"?"he":"grc"}">${esc(o)}</span><span class="il-t">${esc(t)}</span><span class="il-g">${esc(g||"—")}</span>${n?`<span class="il-n">${esc(n)}</span>`:""}</button>`; }
+async function ilVerseHtml(b,c,v){
+  const L=BOOK[b].testament==="NT"?"G":"H";
+  const [cap,D]=await Promise.all([ilCap(b,c), lexDados(L)]);
+  const ws=cap[v-1]||[]; if(!ws.length) return "";
+  return `<div class="rd-il" dir="${L==="H"?"rtl":"ltr"}" data-il-v="${v}" data-l="${L}">${ws.map((w,i)=>ilWord(w,i,D,L)).join("")}</div>`;
+}
+const IL_CRED = L => `<p class="vi-cred">${L==="H"?"Hebraico do Códice de Leningrado":"Grego do Textus Receptus"}, palavra por palavra, do STEPBible.org (CC BY). Significados dos dicionários do SOLA; toque numa palavra para ver mais.</p>`;
+async function ilPaint(){
+  el.dlgBody.querySelectorAll(":scope > .rd-il, :scope > .il-cred").forEach(x=>x.remove());
+  if(!IL.on || !el.dlg.open) return;
+  const b=rd.b, c=rd.c, L=BOOK[b].testament==="NT"?"G":"H";
+  try{ const [cap,D]=await Promise.all([ilCap(b,c), lexDados(L)]); if(rd.b!==b || rd.c!==c || !IL.on) return;
+    el.dlgBody.querySelectorAll(".rd-verse").forEach(p=>{ const ws=cap[+p.dataset.v-1]; if(!ws||!ws.length) return;
+      const next=p.nextElementSibling; const at=(next && next.classList.contains("vi-drop")) ? next : p;
+      at.insertAdjacentHTML("afterend",`<div class="rd-il" dir="${L==="H"?"rtl":"ltr"}" data-il-v="${p.dataset.v}" data-l="${L}">${ws.map((w,i)=>ilWord(w,i,D,L)).join("")}</div>`); });
+    const lic=el.dlgBody.querySelector(".rd-license"); if(lic) lic.insertAdjacentHTML("beforebegin",`<div class="il-cred">${IL_CRED(L)}</div>`);
+  }catch(e){ toast(navigator.onLine?"Não foi possível carregar o interlinear deste capítulo.":"Conecte-se à internet para baixar o interlinear na primeira vez."); }
+}
+function ilMarca(){ document.querySelectorAll("[data-rinter]").forEach(x=>x.setAttribute("aria-checked", String((x.dataset.rinter==="1")===IL.on))); }
+document.addEventListener("click",e=>{ const x=e.target.closest("[data-rinter]"); if(!x) return; IL.on=x.dataset.rinter==="1"; store.set("rdInter",IL.on); ilMarca(); ilPaint();
+  if(IL.on) toast("Interlinear ligado: o grego ou o hebraico aparece debaixo de cada versículo."); });
+ilMarca();
+/* Tocar numa palavra: mostra o verbete do dicionário logo abaixo, com atalho para o dicionário completo */
+el.dlgBody.addEventListener("click",async e=>{
+  const dic=e.target.closest("[data-ildic]"); if(dic){ e.stopImmediatePropagation(); const [L,n]=dic.dataset.ildic.split(":"); closeReader(); lexAbrir(L,n); return; }
+  const w=e.target.closest(".il-w"); if(!w) return; e.stopImmediatePropagation();
+  const row=w.closest(".rd-il"), L=row.dataset.l, n=w.dataset.n.slice(1), aberto=w.classList.contains("on");
+  row.querySelectorAll(".il-w.on").forEach(x=>x.classList.remove("on")); row.querySelector(".il-info")?.remove(); if(aberto) return;
+  w.classList.add("on");
+  const D=await lexDados(L).catch(()=>null), ent=D && n && D[n];
+  row.insertAdjacentHTML("beforeend",`<div class="il-info">${ent?grCard(n,ent,true,L)+`<button type="button" class="btn btn-sm il-dic" data-ildic="${L}:${n}">Abrir no dicionário de ${L==="H"?"hebraico":"grego"}</button>`:`<p class="muted">${w.querySelector(".il-g").textContent!=="—"?esc(w.querySelector(".il-g").textContent):"Palavra sem verbete no dicionário."}</p>`}</div>`);
+}, true);
+{ const orig=renderReader; renderReader=async function(){ const r=await orig.apply(this,arguments); if(IL.on) ilPaint(); return r; }; }
+/* No quadro de segurar o versículo: o versículo palavra por palavra, ao abrir */
+el.dlgBody.addEventListener("toggle",async e=>{ const d=e.target; if(!d.classList || !d.classList.contains("vi-il") || !d.open || d.dataset.ok) return; d.dataset.ok=1;
+  const host=d.querySelector(".il-host"), b=d.dataset.b, c=+d.dataset.c, v=+d.dataset.v;
+  try{ const h=await ilVerseHtml(b,c,v); host.innerHTML = h ? h+IL_CRED(BOOK[b].testament==="NT"?"G":"H") : `<p class="muted">Sem interlinear para este versículo.</p>`; }
+  catch(_){ d.dataset.ok=""; host.innerHTML=`<p class="muted">Não foi possível carregar. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`; } }, true);
+/* =====================================================================
    SEGURAR O VERSÍCULO (0,5 s): contexto curto e palavras-chave no original
    Abre logo abaixo do versículo. Contexto: estudos/contexto-livros.json (texto do SOLA).
    ===================================================================== */
@@ -10861,7 +10929,8 @@ async function openVerseInfo(p){
       <p class="vi-meta"><b>Autor:</b> ${esc(C.a)}<br><b>Época:</b> ${esc(C.d)}</p>`
       :`<p class="muted">Não foi possível carregar o contexto. ${navigator.onLine?"Tente de novo.":"Conecte-se à internet na primeira vez."}</p>`}
     <h4>Palavras-chave no ${nt?"grego":"hebraico"}</h4><div class="vi-words" data-b="${b}" data-c="${c}" data-v="${v}"><p class="muted">Carregando…</p></div>
-    <h4>Referências cruzadas</h4><div class="vi-xrefs"><p class="muted">Carregando…</p></div>`;
+    <h4>Referências cruzadas</h4><div class="vi-xrefs"><p class="muted">Carregando…</p></div>
+    <details class="vi-il" data-b="${b}" data-c="${c}" data-v="${v}"><summary>Interlinear: o versículo palavra por palavra</summary><div class="il-host"><p class="muted">Carregando…</p></div></details>`;
   box.querySelector(".vi-x").addEventListener("click",()=>{ viClose(); p.focus({preventScroll:true}); });
   if(typeof viPalavras==="function") viPalavras(box.querySelector(".vi-words"), b, c, v); else box.querySelector(".vi-words").innerHTML=`<p class="muted">Em preparação.</p>`;
   viXref(box.querySelector(".vi-xrefs"), b, c, v);
