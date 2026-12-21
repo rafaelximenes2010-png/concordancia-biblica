@@ -1551,6 +1551,10 @@ dialog.drawer.closing .cd-panel{animation:cdOut .18s ease-in forwards}
   .hero.natal .nt-cena{height:112px;margin:2px -16px -16px}
 }
 @media (prefers-reduced-motion: reduce){ .nt-tw,.nt-estrela{animation:none} }
+/* Neve de Natal: cai pela página inicial inteira, por cima de tudo, sem pegar toques */
+#neve{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:70;opacity:0;transition:opacity .8s ease}
+#neve.on{opacity:1}
+.hero.natal.brilho .nt-tw{animation-duration:.45s;filter:brightness(1.35) drop-shadow(0 0 3px #ffe08a)}
 /* Abertura no Natal: estrela de Belém e ramos */
 .sp-natal-art{display:none}
 #splash.sp-natal .sp-natal-art{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -4102,6 +4106,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
 <div class="sel-bar" id="selBar" hidden role="toolbar" aria-label="Grifar trecho selecionado"></div>
 
 <!-- Navegação inferior (celular) -->
+<canvas id="neve" aria-hidden="true"></canvas>
 <nav class="bottom-nav" aria-label="Seções do aplicativo">
   <button type="button" class="nav-btn" data-view="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</button>
   <button type="button" class="nav-btn" data-view="biblia"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Bíblia</button>
@@ -9226,8 +9231,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.77.0";
+const APP_VERSION = "3.78.0";
 const CHANGELOG = [
+  { v:"3.78.0", d:"dezembro de 2026", items:["Neve de Natal no Início: ao abrir o app, flocos de neve caem pela página inicial inteira. De vez em quando as luzinhas brilham mais forte e a neve volta a cair."] },
   { v:"3.77.0", d:"dezembro de 2026", items:["Interlinear na Bíblia: em Aa › Interlinear, cada versículo ganha embaixo o grego ou o hebraico palavra por palavra, com transliteração, significado e número de Strong. Tocar numa palavra mostra o verbete do dicionário. Também ao segurar um versículo, em “Interlinear”."] },
   { v:"3.76.0", d:"dezembro de 2026", items:["Ouvir a Bíblia: toque no fone no alto da Bíblia e o capítulo é lido em voz alta, versículo por versículo, a partir do que está na tela. O versículo lido fica marcado, a leitura segue para o próximo capítulo e dá para pausar, voltar, avançar e mudar a velocidade."] },
   { v:"3.75.0", d:"dezembro de 2026", items:["Referências cruzadas de verdade em toda a Bíblia: segure um versículo e veja até 12 passagens ligadas a ele, com o texto, e toque para abrir. Um botão leva de volta ao versículo de origem. Também na aba Relacionadas da pesquisa."] },
@@ -11968,7 +11974,7 @@ renderReminders(); Reminders.schedule();
   if(!(matchMedia("(max-width: 899px)").matches || matchMedia("(pointer: coarse)").matches)) return;
   const nav=document.querySelector(".bottom-nav"), splash=document.getElementById("splash"); if(!nav) return;
   const sc=document.createElement("div"); sc.id="appScroll";
-  const fica=n=>n===nav || n===splash || n===sc || (n.nodeType===1 && n.tagName==="SCRIPT");
+  const fica=n=>n===nav || n===splash || n===sc || (n.nodeType===1 && (n.tagName==="SCRIPT" || n.id==="neve"));
   [...document.body.childNodes].forEach(n=>{ if(!fica(n)) sc.appendChild(n); });
   document.body.insertBefore(sc, nav);
   document.documentElement.classList.add("shell");
@@ -12105,6 +12111,59 @@ renderReminders(); Reminders.schedule();
   addEventListener("resize",agenda);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(agenda);
   agenda();
+})();
+</script>
+<script>
+/* Neve de Natal (3.78): flocos caem pela página inicial inteira ao abrir o app e, de vez em quando,
+   junto com um brilho mais forte das luzinhas. Só no período de Natal, só no Início, nunca com "reduzir movimento". */
+(function(){
+  const cv=document.getElementById("neve");
+  if(!cv || typeof natalAtivo!=="function" || !natalAtivo()) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx=cv.getContext("2d"); if(!ctx) return;
+  let W=0,H=0,flakes=[],run=false,ate=0,ultima=0,t0=0;
+  function medir(){ const d=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight;
+    cv.width=Math.round(W*d); cv.height=Math.round(H*d); ctx.setTransform(d,0,0,d,0,0); }
+  const noInicio=()=>{ const v=document.getElementById("view-inicio"); return !!v && !v.hidden && document.visibilityState==="visible"; };
+  /* flocos desenhados uma vez (miolo branco com borda azulada): aparecem no verde do topo e no fundo claro da página */
+  function sprite(estrela){ const c=document.createElement("canvas"), N=64, g=c.getContext("2d"); c.width=c.height=N; g.translate(N/2,N/2);
+    if(estrela){ g.lineCap="round"; const arm=(w,col)=>{ g.strokeStyle=col; g.lineWidth=w; g.beginPath();
+        for(let i=0;i<6;i++){ const a=i*Math.PI/3, x=Math.cos(a), y=Math.sin(a), r=26; g.moveTo(0,0); g.lineTo(x*r,y*r);
+          const bx=x*r*.55, by=y*r*.55, b=r*.32; g.moveTo(bx,by); g.lineTo(bx+Math.cos(a+.7)*b,by+Math.sin(a+.7)*b); g.moveTo(bx,by); g.lineTo(bx+Math.cos(a-.7)*b,by+Math.sin(a-.7)*b); }
+        g.stroke(); };
+      arm(7,"rgba(90,120,165,.35)"); arm(3.2,"#fff"); }
+    else { const gr=g.createRadialGradient(0,0,0,0,0,30); gr.addColorStop(0,"rgba(255,255,255,1)"); gr.addColorStop(.45,"rgba(255,255,255,.95)");
+      gr.addColorStop(.62,"rgba(150,175,210,.55)"); gr.addColorStop(1,"rgba(150,175,210,0)"); g.fillStyle=gr; g.beginPath(); g.arc(0,0,30,0,6.283); g.fill(); }
+    return c; }
+  let SP_BOLA=null, SP_EST=null;
+  function floco(cima){ const g=Math.random()<.3, s=g?2.6+Math.random()*2.6:1+Math.random()*1.7;
+    return { x:Math.random()*W, y:cima?-12-Math.random()*H*.7:Math.random()*H*.2-20, s, vy:.45+s*.2+Math.random()*.35,
+      fase:Math.random()*6.28, amp:.3+Math.random()*.7, vel:.01+Math.random()*.015, rot:Math.random()*6.28, vr:(Math.random()-.5)*.02,
+      estrela:g && s>3.4, a:.7+Math.random()*.3 }; }
+  function desenha(f){ ctx.globalAlpha=f.a;
+    if(f.estrela){ const r=f.s*3.4; ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.rot); ctx.drawImage(SP_EST,-r,-r,2*r,2*r); ctx.restore(); }
+    else { const r=f.s*1.8; ctx.drawImage(SP_BOLA,f.x-r,f.y-r,2*r,2*r); }
+    ctx.globalAlpha=1; }
+  function quadro(t){
+    if(!noInicio()){ parar(); return; }
+    const k=Math.min(3,(t-(t0||t))/16.7)||1; t0=t; ctx.clearRect(0,0,W,H); const cai=t<ate;
+    for(let i=flakes.length-1;i>=0;i--){ const f=flakes[i]; f.fase+=f.vel*k; f.y+=f.vy*k; f.x+=Math.sin(f.fase)*f.amp*.6*k; f.rot+=f.vr*k;
+      if(f.y>H+14 || f.x<-20 || f.x>W+20){ if(cai) flakes[i]=floco(true); else { flakes.splice(i,1); continue; } }
+      desenha(f); }
+    if(flakes.length){ requestAnimationFrame(quadro); } else parar(); }
+  function parar(){ run=false; t0=0; flakes=[]; ctx.clearRect(0,0,W,H); cv.classList.remove("on"); }
+  function nevar(ms,dens){ if(!noInicio()) return; ultima=Date.now(); medir(); if(!SP_BOLA){ SP_BOLA=sprite(false); SP_EST=sprite(true); }
+    const n=Math.round(Math.min(110,Math.max(40,W*H/6500))*(dens||1)); for(let i=0;i<n;i++) flakes.push(floco(true));
+    ate=performance.now()+ms; cv.classList.add("on"); if(!run){ run=true; requestAnimationFrame(quadro); } }
+  function brilho(){ const h=document.querySelector(".hero.natal"); if(!h) return; h.classList.add("brilho"); setTimeout(()=>h.classList.remove("brilho"),6500); }
+  /* 1) ao abrir o app: depois da tela de abertura */
+  const depoisAbertura=f=>{ const sp=document.getElementById("splash"); if(sp && !sp.classList.contains("sp-out")) return setTimeout(()=>depoisAbertura(f),200); setTimeout(f,350); };
+  depoisAbertura(()=>nevar(7500,1));
+  /* 2) ao voltar para o app depois de um tempo fora */
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && Date.now()-ultima>90000) setTimeout(()=>nevar(6000,.8),400); });
+  /* 3) de vez em quando, não toda vez: as luzinhas brilham mais e a neve volta */
+  (function sorteio(){ setTimeout(()=>{ if(noInicio() && !run && Math.random()<.4){ brilho(); setTimeout(()=>nevar(5500,.6),500); } sorteio(); }, 25000+Math.random()*35000); })();
+  addEventListener("resize",()=>{ if(run) medir(); },{passive:true});
 })();
 </script>
 </body>
