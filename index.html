@@ -2320,11 +2320,18 @@ dialog.reader .rd-aa{width:42px;height:44px}
   #view-inicio>.hsec+.home-grid,#view-inicio>.home-grid{margin-top:30px}
 
   /* Barra de abas dos Estudos: controle segmentado, estilo Apple */
-  .sub-tabs{margin:0 0 22px;padding:4px;gap:2px;border:0;width:fit-content;max-width:100%;background:var(--surface-2);border-radius:14px;box-shadow:inset 0 0 0 1px var(--border)}
-  .sub-tab{height:36px;padding:0 15px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--ink-2);transition:background .3s var(--dk-ease),color .2s,box-shadow .3s var(--dk-ease)}
+  .sub-tabs{margin:0 0 22px;padding:4px;gap:2px;border:0;width:100%;background:var(--surface-2);border-radius:14px;box-shadow:inset 0 0 0 1px var(--border)}
+  .sub-tab{flex:1 0 auto!important;justify-content:center;height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--ink-2);transition:background .3s var(--dk-ease),color .2s,box-shadow .3s var(--dk-ease)}
   .sub-tab:hover{color:var(--ink);background:rgba(127,127,127,.08)}
   .sub-tab[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 10px rgba(0,0,0,.08)}
   .sub-tab[aria-current="page"] .icon{color:var(--accent)}
+  /* Cabeçalho das telas de Estudos: título à esquerda, data/descrição à direita, alinhado ao cartão */
+  .view-head{margin:0 0 18px;padding:2px 0 2px 16px}
+  .view-head>div{flex:1;min-width:0}
+  .view-head>div:has(>p.eyebrow+h2+p:last-child){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:end}
+  .view-head>div:has(>p.eyebrow+h2+p:last-child)>.eyebrow{grid-column:1/-1}
+  .view-head>div:has(>p.eyebrow+h2+p:last-child)>p:last-child{grid-column:2;grid-row:2;text-align:right;max-width:46ch;margin:0 0 4px}
+  .view-head h2{font-size:28px;line-height:1.15}
 }
 /* Telas médias: menu do topo numa segunda linha, centralizado */
 @media (min-width:900px) and (max-width:1399px){
@@ -8807,8 +8814,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.70.0";
+const APP_VERSION = "3.70.1";
 const CHANGELOG = [
+  { v:"3.70.1", d:"dezembro de 2026", items:["Estudos no notebook: a barra de abas ocupa toda a largura, com as abas distribuídas por igual, e o título de cada tela fica alinhado ao conteúdo, com a data à direita."] },
   { v:"3.70.0", d:"dezembro de 2026", items:["Início no notebook mais leve e fluido: os cartões se encaixam em mosaico, sem espaços vazios, com cantos mais suaves e movimento ao rolar a tela; o Texto do dia ganhou destaque com a foto maior; Notícias, Compartilhar e Ouvir ficam lado a lado; a Frase do dia acompanha o Especial de Natal; e a barra de abas dos Estudos virou um seletor no estilo Apple. No celular, nada muda."] },
   { v:"3.69.4", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: botão ‹ Voltar depois de pesquisar ou de tocar num número dentro do verbete, que leva de volta à pesquisa anterior, também de um dicionário para o outro."] },
   { v:"3.69.3", d:"dezembro de 2026", items:["Dicionário de hebraico todo em português: os significados das 8.674 palavras agora estão traduzidos, também nas palavras-chave que aparecem ao segurar um versículo."] },
