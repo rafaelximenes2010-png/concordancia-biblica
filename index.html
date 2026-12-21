@@ -2544,6 +2544,48 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
 .atalho:hover .at-l{color:var(--c)}
 @media (min-width:900px){ .at-g{width:30px;height:30px} }
 @media (max-width:360px){ .at-g{width:24px;height:24px} }
+/* ===== 3.73: "Mais para você" organizado em seções, Ouvir em destaque e barra lateral no notebook ===== */
+.hm-layout{display:block}
+.hm-grupo{margin:26px 0 0}
+.hm-gt{display:flex;align-items:center;gap:10px;margin:0 2px 12px;font:600 19px/1.2 var(--font-text);color:var(--ink)}
+.hm-gt::after{content:"";flex:1;height:1px;background:var(--border);margin-left:6px}
+.hm-gi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--gc) 62%,#fff),var(--gc));box-shadow:0 4px 10px -3px color-mix(in srgb,var(--gc) 55%,transparent)}
+.hm-gi .icon{width:16px;height:16px;color:#fff;stroke:#fff}
+.hm-duo{display:grid;gap:14px}
+.hm-duo>.home-card{margin:0}
+.hm-grupo .home-grid{margin-top:0}
+/* Ouvir em destaque */
+.hm-ouvir{--oc:var(--c-audio,#cc4a86);margin:24px 0 0;padding:18px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--oc) 70%,#fff) 0%,var(--oc) 45%,color-mix(in srgb,var(--oc) 55%,#1a0f2a) 100%);
+  box-shadow:0 14px 34px -14px color-mix(in srgb,var(--oc) 70%,transparent)}
+.hm-ouvir::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.08);pointer-events:none}
+.hmo-hd{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.hmo-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.hmo-ic svg{width:26px;height:26px}
+.hmo-tt{flex:1;display:flex;flex-direction:column;min-width:0}
+.hmo-tt small{font:700 11px/1.2 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.hmo-tt b{font:600 24px/1.15 var(--font-text)}
+.hmo-more{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important;white-space:nowrap}
+.hmo-body{position:relative;z-index:1;margin-top:14px;display:grid;gap:10px}
+.hm-ouvir .rdx{margin:0!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important;color:#fff;box-shadow:none!important}
+.hm-ouvir .rdx .rdx-title,.hm-ouvir .rdx .rdx-sub,.hm-ouvir .rdx .rdx-livetxt{color:#fff!important}
+.hm-ouvir .rdx-sel{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}
+.hm-ouvir .rdx-sel small{color:rgba(255,255,255,.8)!important}
+/* barra lateral: ajustes e conquistas */
+.hm-lado{display:grid;gap:16px;margin-top:26px}
+.hm-lado>.home-card{margin:0}
+@media (min-width:900px){
+  .hm-duo{grid-template-columns:1fr 1fr;gap:var(--dk-gap,22px)}
+  .hm-duo>.home-card{height:100%}
+  .hm-ouvir{padding:24px 26px}
+  .hmo-body{grid-template-columns:minmax(220px,.8fr) 2fr;align-items:center}
+}
+@media (min-width:1100px){
+  .hm-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+  .hm-lado{margin-top:0;position:sticky;top:84px;padding:16px;border-radius:22px;background:var(--surface-2);border:1px solid var(--border)}
+  .hm-lado::before{content:"Seu espaço";font:700 11px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:2px 4px 0}
+  .hm-lado>.home-card{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -2864,8 +2906,10 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </article>
   </div>
   <details class="hm-mais" id="hmMais">
-    <summary><span class="hm-mais-tt"><span class="hm-mais-t">Mais para você</span><span class="hm-mais-s">Frase do dia, conquistas, notícias, rádio e ajustes</span></span><span class="hm-mais-ch" aria-hidden="true"></span></summary>
+    <summary><span class="hm-mais-tt"><span class="hm-mais-t">Mais para você</span><span class="hm-mais-s">Rádio, para você, notícias, o app e seus ajustes</span></span><span class="hm-mais-ch" aria-hidden="true"></span></summary>
     <div class="hm-mais-in">
+  <div class="hm-layout">
+  <div class="hm-main">
   <figure class="frase-dia" id="fraseDia" aria-label="Frase do dia">
     <p class="fd-eyebrow">Frase do dia</p>
     <blockquote id="fdTxt"></blockquote>
@@ -2877,18 +2921,11 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     </div>
   </figure>
   <div class="streak" id="streakBox" aria-live="polite"></div>
-  <div class="hm-secs">
-  <section class="hsec" aria-labelledby="hsN"><h3 class="hsec-h" id="hsN">Notícias</h3>
-  <button type="button" class="home-card ntx" data-view="noticias" aria-label="Abrir as notícias do mundo cristão">
-    <span class="ntx-hd"><span class="ntx-brand"><b>SOLA</b> NEWS</span><span class="ntx-ed">Mundo cristão</span><span class="ntx-date" id="ntxDate"></span></span>
-    <span class="ntx-lead"><span class="ntx-tag" id="ntxTag">Igreja perseguida</span><b id="ntHomeSub">Missões, igreja perseguida e seminários reformados pelo mundo</b><span class="ntx-src"><small id="ntxSrc"></small><span class="ntx-more">Ler tudo →</span></span></span>
-  </button></section>
-  <section class="hsec" aria-labelledby="hsC"><h3 class="hsec-h" id="hsC">Compartilhar</h3>
-  <a class="home-card wa3" href="site/whatsapp.html">
-    <span class="wa3-vs">“Ide por todo o mundo, pregai o Evangelho a toda criatura.”<cite>Marcos 16:15</cite></span>
-    <span class="wa3-cta"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Enviar</span>
-  </a></section>
-  <section class="hsec" aria-labelledby="hsO"><h3 class="hsec-h" id="hsO">Ouvir</h3>
+  <section class="hm-ouvir" aria-labelledby="hmOuvirT">
+    <div class="hmo-hd"><span class="hmo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4.2 14.5V12a7.8 7.8 0 0 1 15.6 0v2.5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/><rect x="2.8" y="12.8" width="5.2" height="8" rx="2.3"/><rect x="16" y="12.8" width="5.2" height="8" rx="2.3"/></svg></span>
+      <span class="hmo-tt"><small>Ao vivo e sob demanda</small><b id="hmOuvirT">Ouvir</b></span>
+      <button type="button" class="btn btn-sm hmo-more" data-view="ouvir">Áudios e podcasts ›</button></div>
+    <div class="hmo-body">
   <div class="rdx-rolo" id="rdxRolo">
     <button type="button" class="rdx-sel" id="rdxSel" aria-haspopup="true" aria-expanded="false" aria-label="Escolha a rádio"><i class="rdx-dot"></i><span id="rdxSelTxt">KCBI 90.9</span><small id="rdxSelSub">Dallas · inglês</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="rdx-menu" id="rdxMenu" role="radiogroup" aria-label="Escolha a rádio" hidden>
@@ -2906,21 +2943,27 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <span class="rdx-live"><i></i><span class="rdx-livetxt">Ao vivo</span><span class="rdx-sub"> · Dallas, EUA</span><span class="rdx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
     </span>
     <button type="button" class="rdx-play" aria-label="Tocar a rádio KCBI 90.9 FM ao vivo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="rdx-ico" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-  </div></section>
   </div>
+    </div>
+  </section>
+  <section class="hm-grupo" aria-label="Para você"><h3 class="hm-gt" style="--gc:var(--c-biblia)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>Para você</h3>
   <div class="home-grid hg-mais">
     <article class="home-card hc-pv" id="homePV"></article>
     <article class="home-card hc-estudo" id="homeEstudo"></article>
-    <article class="home-card hc-honra" id="homeHonra"></article>
-    <article class="home-card home-cfg" id="homeCfg">
-      <h3><svg class="icon" aria-hidden="true" style="width:22px;height:22px;vertical-align:-4px;margin-right:6px"><use href="#i-gear"/></svg>Configurações</h3>
-      <nav class="cfg-index" aria-label="Atalhos das configurações">
-        <a href="#config" data-cfg="cfgPerfil"><span class="ci" style="background:#2b3a67"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><b>Meu perfil</b><span class="chev" aria-hidden="true">›</span></a>
-        <a href="#config" data-cfg="cfgIdioma"><span class="ci" style="background:#2f6b7a"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><b>Idioma</b><small id="ciLang"></small><span class="chev" aria-hidden="true">›</span></a>
-    <a href="#config" data-cfg="cfgLeitura"><span class="ci" style="background:#b8862e"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><b>Letra, tema e versão</b><span class="chev" aria-hidden="true">›</span></a>
-        <a href="#config" data-cfg="cfgAjuda"><span class="ci" style="background:#4f7a63"><svg class="icon" aria-hidden="true"><use href="#i-listen"/></svg></span><b>Voz e lembretes</b><span class="chev" aria-hidden="true">›</span></a>
-      </nav>
-    </article>
+  </div></section>
+  <section class="hm-grupo" aria-label="Notícias e compartilhar"><h3 class="hm-gt" style="--gc:var(--c-noticias)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>Notícias e compartilhar</h3>
+  <div class="hm-duo">
+  <button type="button" class="home-card ntx" data-view="noticias" aria-label="Abrir as notícias do mundo cristão">
+    <span class="ntx-hd"><span class="ntx-brand"><b>SOLA</b> NEWS</span><span class="ntx-ed">Mundo cristão</span><span class="ntx-date" id="ntxDate"></span></span>
+    <span class="ntx-lead"><span class="ntx-tag" id="ntxTag">Igreja perseguida</span><b id="ntHomeSub">Missões, igreja perseguida e seminários reformados pelo mundo</b><span class="ntx-src"><small id="ntxSrc"></small><span class="ntx-more">Ler tudo →</span></span></span>
+  </button>
+  <a class="home-card wa3" href="site/whatsapp.html">
+    <span class="wa3-vs">“Ide por todo o mundo, pregai o Evangelho a toda criatura.”<cite>Marcos 16:15</cite></span>
+    <span class="wa3-cta"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Enviar</span>
+  </a>
+  </div></section>
+  <section class="hm-grupo" aria-label="O app SOLA"><h3 class="hm-gt" style="--gc:var(--c-planos)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>O app SOLA</h3>
+  <div class="home-grid hg-mais">
     <article class="home-card" id="homeShare">
       <h3>Compartilhar o app</h3>
       <p style="margin:0;color:var(--ink-2)">Envie o app SOLA | Bíblia & Teologia para amigos, família ou o grupo da igreja.</p>
@@ -2958,6 +3001,20 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       </ul>
       <p class="muted" id="installState" style="margin:0;font-size:13px"></p>
     </article>
+  </div></section>
+  </div>
+  <aside class="hm-lado" aria-label="Seu perfil, ajustes e conquistas">
+    <article class="home-card home-cfg" id="homeCfg">
+      <h3><svg class="icon" aria-hidden="true" style="width:22px;height:22px;vertical-align:-4px;margin-right:6px"><use href="#i-gear"/></svg>Configurações</h3>
+      <nav class="cfg-index" aria-label="Atalhos das configurações">
+        <a href="#config" data-cfg="cfgPerfil"><span class="ci" style="background:#2b3a67"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><b>Meu perfil</b><span class="chev" aria-hidden="true">›</span></a>
+        <a href="#config" data-cfg="cfgIdioma"><span class="ci" style="background:#2f6b7a"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><b>Idioma</b><small id="ciLang"></small><span class="chev" aria-hidden="true">›</span></a>
+    <a href="#config" data-cfg="cfgLeitura"><span class="ci" style="background:#b8862e"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><b>Letra, tema e versão</b><span class="chev" aria-hidden="true">›</span></a>
+        <a href="#config" data-cfg="cfgAjuda"><span class="ci" style="background:#4f7a63"><svg class="icon" aria-hidden="true"><use href="#i-listen"/></svg></span><b>Voz e lembretes</b><span class="chev" aria-hidden="true">›</span></a>
+      </nav>
+    </article>
+    <article class="home-card hc-honra" id="homeHonra"></article>
+  </aside>
   </div>
     </div>
   </details>
@@ -9055,8 +9112,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.72.1";
+const APP_VERSION = "3.73.0";
 const CHANGELOG = [
+  { v:"3.73.0", d:"dezembro de 2026", items:["Mais para você organizado em seções com títulos: Para você, Notícias e compartilhar e O app SOLA.","Ouvir ganhou uma seção especial em destaque, com a rádio ao vivo e o atalho para áudios e podcasts.","No notebook, Configurações e Minhas conquistas ficam numa barra lateral ao lado do conteúdo."] },
   { v:"3.72.1", d:"dezembro de 2026", items:["Início mais limpo: o cartão Minhas notas saiu da página principal. As notas agora ficam em Estudos, na aba Notas, além do atalho Notas."] },
   { v:"3.72.0", d:"dezembro de 2026", items:["Nova leitura da Bíblia: título do capítulo, texto em uma coluna confortável, números dos versículos em cor e troca suave entre capítulos.","No botão Aa: fundo claro, sépia ou escuro só para a leitura, letra com ou sem serifa e espaço entre linhas; comparar e outras versões ficam guardados num painel que abre com um toque.","Leitura em tela cheia (botão ao lado do Aa ou tecla F no notebook), barra de progresso do capítulo e setas que mostram o nome do capítulo anterior e do próximo.","Atalhos do Início com ícones novos, mais marcantes, cada um na cor da sua seção."] },
   { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo.","Texto do dia e Devocional agora ficam lado a lado, do mesmo tamanho, e o Devocional ganhou capa ilustrada.","Na Bíblia, a barra que aparece ao marcar um versículo mostra todas as opções, sem precisar rolar."] },
@@ -11714,7 +11772,7 @@ renderReminders(); Reminders.schedule();
     const cards=[...g.children];
     if(!mq.matches){ g.classList.remove("dk-mosaico"); cards.forEach(c=>{ limpa(c); c.style.removeProperty("--d"); }); return; }
     g.classList.add("dk-mosaico");
-    const gp=gap(), n=mq3.matches?3:2, alt=new Array(n).fill(0);
+    const gp=gap(), n=(mq3.matches && !g.classList.contains("hg-mais"))?3:2, alt=new Array(n).fill(0);
     const vis=cards.filter(c=>{ const v=!(c.hidden||getComputedStyle(c).display==="none"); if(!v) limpa(c); return v; });
     const fixos=g.classList.contains("hg-main")?vis.length:0;
     /* Na grade principal tudo segue a ordem; em "Mais para você" os maiores vão primeiro, para as colunas terminarem juntas */
