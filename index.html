@@ -2573,6 +2573,7 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
 .hm-ouvir .rdx-sel small{color:rgba(255,255,255,.8)!important}
 /* barra lateral: ajustes e conquistas */
 .hm-lado{display:grid;gap:16px;margin-top:26px}
+@media (min-width:900px){ #view-inicio .hm-layout .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
 .hm-lado>.home-card{margin:0}
 @media (min-width:900px){
   .hm-duo{grid-template-columns:1fr 1fr;gap:var(--dk-gap,22px)}
@@ -2946,7 +2947,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   </div>
     </div>
   </section>
-  <section class="hm-grupo" aria-label="Para você"><h3 class="hm-gt" style="--gc:var(--c-biblia)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>Para você</h3>
+  <section class="hm-grupo" aria-label="Leitura e estudo"><h3 class="hm-gt" style="--gc:var(--c-biblia)"><span class="hm-gi" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>Leitura e estudo</h3>
   <div class="home-grid hg-mais">
     <article class="home-card hc-pv" id="homePV"></article>
     <article class="home-card hc-estudo" id="homeEstudo"></article>
@@ -9114,7 +9115,7 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
    ===================================================================== */
 const APP_VERSION = "3.73.0";
 const CHANGELOG = [
-  { v:"3.73.0", d:"dezembro de 2026", items:["Mais para você organizado em seções com títulos: Para você, Notícias e compartilhar e O app SOLA.","Ouvir ganhou uma seção especial em destaque, com a rádio ao vivo e o atalho para áudios e podcasts.","No notebook, Configurações e Minhas conquistas ficam numa barra lateral ao lado do conteúdo."] },
+  { v:"3.73.0", d:"dezembro de 2026", items:["Mais para você organizado em seções com títulos: Leitura e estudo, Notícias e compartilhar e O app SOLA.","Ouvir ganhou uma seção especial em destaque, com a rádio ao vivo e o atalho para áudios e podcasts.","No notebook, Configurações e Minhas conquistas ficam numa barra lateral ao lado do conteúdo."] },
   { v:"3.72.1", d:"dezembro de 2026", items:["Início mais limpo: o cartão Minhas notas saiu da página principal. As notas agora ficam em Estudos, na aba Notas, além do atalho Notas."] },
   { v:"3.72.0", d:"dezembro de 2026", items:["Nova leitura da Bíblia: título do capítulo, texto em uma coluna confortável, números dos versículos em cor e troca suave entre capítulos.","No botão Aa: fundo claro, sépia ou escuro só para a leitura, letra com ou sem serifa e espaço entre linhas; comparar e outras versões ficam guardados num painel que abre com um toque.","Leitura em tela cheia (botão ao lado do Aa ou tecla F no notebook), barra de progresso do capítulo e setas que mostram o nome do capítulo anterior e do próximo.","Atalhos do Início com ícones novos, mais marcantes, cada um na cor da sua seção."] },
   { v:"3.71.0", d:"dezembro de 2026", items:["Novo Início, mais leve: atalhos coloridos para Bíblia, Texto do dia, Devocional, Planos, Biblioteca, Vídeos, Áudios, Credos, Notas e Notícias; na tela ficam só o essencial (Texto do dia, Devocional, continuar a leitura e pesquisar) e o resto foi para Mais para você, que abre com um toque.","Cada seção ganhou a sua cor, nos atalhos, nos menus, nas abas e nos títulos.","Estudos no notebook: a barra de abas ocupa toda a largura e o título de cada tela fica alinhado ao conteúdo.","Texto do dia e Devocional agora ficam lado a lado, do mesmo tamanho, e o Devocional ganhou capa ilustrada.","Na Bíblia, a barra que aparece ao marcar um versículo mostra todas as opções, sem precisar rolar."] },
