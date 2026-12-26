@@ -10974,7 +10974,7 @@ function rdaSpeak(){
 /* VOZ NATURAL nos versículos marcados: a mesma voz dos devocionais (Azure, pela ponte /tts do Worker), num só áudio
    com a referência e os versículos. Gasta pouco da cota (só o trecho marcado) e fica guardado no aparelho e no servidor.
    Sem a voz natural (desligada nas configurações, internet, limite do dia ou cota), lê com a voz do aparelho. */
-function rdaNatOk(lang){ return lang==="pt" && vozLang()==="pt" && store.get("naturalVoice",true) && !!TR_PROXY && Date.now()-(DA.vozFora||0)>=9e5; }
+function rdaNatOk(lang){ return lang==="pt" && store.get("naturalVoice",true) && !!TR_PROXY && Date.now()-(DA.vozFora||0)>=9e5; }
 function rdaNatText(){ const vs=RdA.vs, vl=rangeLabel(vs.map(x=>+x.v));
   const ref=falaRefs(`${BOOK[RdA.b].name} ${RdA.c}:${vl}`).replace(/versículo (\d+)-(\d+)/g,"versículos $1 a $2").replace(/,(\d+)/g," e $1");
   const corpo=vs.map(x=>String(x.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim()).join(" ");
