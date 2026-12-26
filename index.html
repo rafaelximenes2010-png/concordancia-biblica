@@ -9326,8 +9326,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.83.0";
+const APP_VERSION = "3.83.1";
 const CHANGELOG = [
+  { v:"3.83.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro agora usa uma voz masculina sempre que o aparelho tiver uma em português (o Felipe, no iPhone). A dica do iPhone ensina a baixar o Felipe na versão Aprimorada. Quem preferir outra voz pode escolher em Configurações › Voz e lembretes."] },
   { v:"3.83.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro ficou mais natural. O SOLA escolhe sozinho a melhor voz em português do aparelho (as vozes Aprimoradas e Premium do iPhone vêm primeiro), lê num ritmo mais calmo, faz pausas no fim das frases e segue direto quando a frase continua no próximo versículo. Palavras entre colchetes agora são lidas, e SENHOR não é mais soletrado. No iPhone, uma dica mostra como baixar a voz Aprimorada."] },
   { v:"3.82.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: os versículos marcados agora são lidos com a voz natural dos devocionais (Macério, mais humana e profissional). O capítulo inteiro continua com a voz do aparelho. Sem internet ou sem a voz natural, lê com a voz do aparelho."] },
   { v:"3.81.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: com versículos marcados, o fone lê só os marcados (com a referência no início) e para no fim. Sem marcação, continua lendo o capítulo inteiro."] },
@@ -10900,7 +10901,8 @@ const RDA_RATES=[0.8,1,1.25,1.5];
 function rdaLang(t){ const v=Repo.version(t); return (v && v.lang) || "pt"; }
 /* Vozes "de brincadeira" da Apple (Eddy, Flo, Grandma…) e as antigas robóticas ficam por último */
 const RDA_RUIM=/\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|fred|ralph|bad news|good news)\b|espeak/i;
-function rdaScore(v){ let s=voiceScore(v); if(/pt[-_]BR/i.test(v.lang)) s+=4; if(/premium/i.test(v.name+" "+(v.voiceURI||""))) s+=4; if(/google/i.test(v.name)) s+=3; if(RDA_RUIM.test(v.name)) s-=30; return s; }
+/* Voz masculina primeiro (pedido do Rafael): Felipe no iPhone, Antônio/Daniel no Windows e outras masculinas conhecidas */
+function rdaScore(v){ let s=voiceScore(v); if(MALE_PT.test(v.name+" "+(v.voiceURI||""))) s+=20; if(/pt[-_]BR/i.test(v.lang)) s+=4; if(/premium/i.test(v.name+" "+(v.voiceURI||""))) s+=4; if(/google/i.test(v.name)) s+=3; if(RDA_RUIM.test(v.name)) s-=30; return s; }
 function rdaVoice(lang){
   if(!("speechSynthesis" in window)) return null;
   if(lang==="pt"){ const all=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)), saved=store.get("ttsVoice","");
@@ -10965,10 +10967,10 @@ function rdaPartes(t){ if(t.length<=220) return [t];
 /* Pausa depois de cada trecho: maior no fim de frase, curta quando o versículo continua a mesma frase */
 function rdaPausa(t){ t=String(t).trim(); return /[.!?…][”"’)]*$/.test(t) ? 480 : /[;:][”"’)]*$/.test(t) ? 260 : 90; }
 /* Dica única no iPhone: baixar a voz Aprimorada deixa a leitura muito mais natural */
-function rdaDicaVoz(lang){ try{ if(lang!=="pt" || store.get("rdaDicaVoz",false) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
-    const v=rdaVoice("pt"); if(v && /enhanced|premium|aprimorad/i.test(v.name+" "+(v.voiceURI||""))) return;
-    store.set("rdaDicaVoz",true);
-    setTimeout(()=>toast("Dica: para uma voz mais natural, abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil) e baixe a Luciana ou o Felipe na versão Aprimorada. O SOLA passa a usar essa voz sozinho.",12000),1500); }catch(e){} }
+function rdaDicaVoz(lang){ try{ if(lang!=="pt" || store.get("rdaDicaVoz2",false) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+    const v=rdaVoice("pt"), id=v?v.name+" "+(v.voiceURI||""):""; if(v && MALE_PT.test(id) && /enhanced|premium|aprimorad/i.test(id)) return;
+    store.set("rdaDicaVoz2",true);
+    setTimeout(()=>toast("Dica: para uma voz masculina mais natural, abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil) › Felipe e baixe a versão Aprimorada. O SOLA passa a usar essa voz sozinho.",12000),1500); }catch(e){} }
 function rdaSpeak(){
   if(!RdA.on || RdA.paused) return;
   if(rd.b!==RdA.b || rd.c!==RdA.c || rd.t!==RdA.t || !el.dlg.open){ rdaStop(); return; }   // mudou de capítulo, versão ou fechou a Bíblia
