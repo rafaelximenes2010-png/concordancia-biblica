@@ -9326,8 +9326,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.83.1";
+const APP_VERSION = "3.84.0";
 const CHANGELOG = [
+  { v:"3.84.0", d:"dezembro de 2026", items:["Devocional em áudio: agora é lido com a voz do próprio aparelho, a mesma do capítulo da Bíblia (o Felipe, no iPhone, com voz masculina primeiro). O Texto do dia e os versículos marcados continuam com a voz natural."] },
   { v:"3.83.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro agora usa uma voz masculina sempre que o aparelho tiver uma em português (o Felipe, no iPhone). A dica do iPhone ensina a baixar o Felipe na versão Aprimorada. Quem preferir outra voz pode escolher em Configurações › Voz e lembretes."] },
   { v:"3.83.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro ficou mais natural. O SOLA escolhe sozinho a melhor voz em português do aparelho (as vozes Aprimoradas e Premium do iPhone vêm primeiro), lê num ritmo mais calmo, faz pausas no fim das frases e segue direto quando a frase continua no próximo versículo. Palavras entre colchetes agora são lidas, e SENHOR não é mais soletrado. No iPhone, uma dica mostra como baixar a voz Aprimorada."] },
   { v:"3.82.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: os versículos marcados agora são lidos com a voz natural dos devocionais (Macério, mais humana e profissional). O capítulo inteiro continua com a voz do aparelho. Sem internet ou sem a voz natural, lê com a voz do aparelho."] },
@@ -11622,7 +11623,7 @@ async function devoArtPng(dv){
 const Speak = { on:false, paused:false, parts:[], i:0, rate:store.get("ttsRate",1), btn:null };
 const isTrack = d => !!d && ["artigo","devo","votd"].includes(d.kind);   // um áudio único, com -15/+15
 function listenBar(kind){
-  if(narrAvailable()){
+  if(narrAvailable(kind)){
     const day = kind==="devo" ? todayKey(addDays(devoOffset)) : todayKey(new Date());
     const box = () => kind==="devo" ? $("#devoBody") : $("#votdBody");
     const d = { id:`${kind}-${day}`, kind, items:[{ n:"1" }], author:"SOLA | Bíblia & Teologia",
@@ -11670,7 +11671,7 @@ function speakTextFor(kind){
 function speakNext(){
   if(!Speak.on) return;
   if(Speak.i>=Speak.parts.length){ stopSpeak(); return; }
-  const u=new SpeechSynthesisUtterance(Speak.parts[Speak.i]); u.lang=(window.LOC?LOC():"pt-BR"); const v=ptVoice(); if(v) u.voice=v;
+  const u=new SpeechSynthesisUtterance(Speak.parts[Speak.i]); u.lang=(window.LOC?LOC():"pt-BR"); const v=(Speak.kind==="devo" && vozLang()==="pt") ? rdaVoice("pt") : ptVoice(); if(v){ u.voice=v; u.lang=v.lang; }   // devocional: voz masculina primeiro (Felipe)
   u.rate=Speak.rate*0.96; u.pitch=1; u.volume=1;   // ritmo e tom naturais: soa menos robótico
   const tok=Speak.tok=(Speak.tok||0)+1;
   u.onend=()=>{ if(tok!==Speak.tok) return; Speak.i++; const endPar=/[.!?…”]\s*$/.test(Speak.parts[Speak.i-1]||""); setTimeout(()=>{ if(tok===Speak.tok) speakNext(); }, endPar?450:200); }; u.onerror=()=>{ if(tok!==Speak.tok) return; Speak.i++; speakNext(); };
@@ -11693,7 +11694,7 @@ function paintCar(){
 function openCarMode(kind){
   const box = kind==="devo" ? $("#devoBody") : $("#votdBody");
   $("#carTitle").textContent = box._dv ? box._dv.title : (box._ps?.label||"Texto do dia");
-  if(narrAvailable()){ $("#carMode").showModal(); keepAwake(true); if(Narr.kind!==kind) narrPlay(kind); paintCar(); return; }
+  if(narrAvailable(kind)){ $("#carMode").showModal(); keepAwake(true); if(Narr.kind!==kind) narrPlay(kind); paintCar(); return; }
   if(!(Speak.on && Speak.kind===kind)){ stopSpeak(); Speak.kind=kind; Speak.parts=speakTextFor(kind); Speak.i=0; Speak.on=true; speakNext(); }
   $("#carMode").showModal(); keepAwake(true); paintCar();
   if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({ title:$("#carTitle").textContent, artist:"SOLA | Bíblia & Teologia", artwork:[{ src:"icons/apple-touch-180.png?v=4", sizes:"180x180", type:"image/png" }] }); }catch(e){} }
@@ -11728,7 +11729,8 @@ if("mediaSession" in navigator){
 
 /* ---------- Voz natural gravada (MP3): toca no CarPlay, Bluetooth e com a tela bloqueada ---------- */
 const Narr = { audio:null, kind:null, loading:false, url:null };
-function narrAvailable(){ return !!TR_PROXY && store.get("naturalVoice",true) && ((window.SOLA_I18N||{}).lang||"pt")==="pt"; }   // a voz natural do locutor é em português; nos outros idiomas lê a voz do aparelho
+function narrAvailable(kind){ if(kind==="devo") return false;   // devocional: voz do aparelho (Felipe no iPhone), pedido do Rafael em 26/12/2026
+  return !!TR_PROXY && store.get("naturalVoice",true) && ((window.SOLA_I18N||{}).lang||"pt")==="pt"; }   // a voz natural do locutor é em português; nos outros idiomas lê a voz do aparelho
 function narrText(kind){
   const box = kind==="devo" ? $("#devoBody") : $("#votdBody"); const ps=box._ps, dv=box._dv; if(!ps) return "";
   const parts=[]; if(dv) parts.push(dv.title+".");
@@ -11815,7 +11817,7 @@ document.addEventListener("click",e=>{
     if(Speak.paused){ Speak.paused=false; speechSynthesis.resume(); } else { Speak.paused=true; speechSynthesis.pause(); }
     return paintListen();
   }
-  if(narrAvailable()){ if(Speak.on) stopSpeak(); return narrPlay(kind); }
+  if(narrAvailable(kind)){ if(Speak.on) stopSpeak(); return narrPlay(kind); }
   stopSpeak(); Speak.kind=kind; Speak.parts=speakTextFor(kind); Speak.i=0; Speak.on=true; speakNext();
 });
 /* =====================================================================
