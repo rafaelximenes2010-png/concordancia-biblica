@@ -683,6 +683,7 @@ export class Cota {
       add(D, "spChars", n); add(M, "spChars", n); add(D, "bibChars", n); add(M, "bibChars", n);
       return { ok: true };
     }
+    if (b.op === "amostra") { P.amostra = true; this.setTot("biblia", P); return { ok: true }; }
     if (b.op === "espera") { P.espera = { motivo: String(b.motivo || "").slice(0, 20), em: new Date().toISOString() }; this.setTot("biblia", P); return { ok: true }; }
     if (b.op === "estorno" || b.op === "erro") {
       if (b.op === "estorno") { add(D, "spChars", -n); add(M, "spChars", -n); add(D, "bibChars", -n); add(M, "bibChars", -n); }
@@ -886,7 +887,14 @@ async function bibPost(env, body){ const r = await cotaStub(env).fetch("https://
 async function bibliaTick(env, quando){
   try { await bibliaGrava(env); }
   finally {                                              // uma vez por hora, o estado vai para o KV (bib:estado), para conferir pela API do Cloudflare
-    if (env.TR_CACHE && new Date(quando || Date.now()).getUTCMinutes() < 15) { try { await env.TR_CACHE.put("bib:estado", JSON.stringify({ ...(await bibPost(env, { op: "estado" })), em: new Date().toISOString() })); } catch (e) {} }
+    if (env.TR_CACHE) { try {
+      const E = await bibPost(env, { op: "estado" });
+      if ((E.feitos || 0) > 0 && !E.amostra) {                // amostra de Gênesis 1 no KV (bib:amostra:GEN.1, 30 dias) para ouvir antes de aprovar
+        const g = await env.COTA.get(env.COTA.idFromName("bib:GEN")).fetch("https://cota/bib-get?c=GEN.1", { method: "POST" });
+        if (g.ok) { await env.TR_CACHE.put("bib:amostra:GEN.1", await g.arrayBuffer(), { expirationTtl: 30 * 86400 }); await bibPost(env, { op: "amostra" }); }
+      }
+      if (new Date(quando || Date.now()).getUTCMinutes() < 15) await env.TR_CACHE.put("bib:estado", JSON.stringify({ ...E, em: new Date().toISOString() }));
+    } catch (e) { console.log("biblia estado", e.message); } }
   }
 }
 async function bibliaGrava(env){
@@ -914,7 +922,6 @@ async function bibliaGrava(env){
     if (!w.ok) { await bibPost(env, { op: "estorno", chars: n - usado, msg: "gravar " + w.status }); return; }
   }
   const bytes = audios.reduce((s, a) => s + a.byteLength, 0);
-  if ((st.feitos || 0) < 3 && env.TR_CACHE) { try { await env.TR_CACHE.put(`bib:amostra:${b}.${c}`, await new Blob(audios).arrayBuffer(), { expirationTtl: 30 * 864e5 }); } catch (e) {} }
   await bibPost(env, { op: "feito", i, b, c, partes: partes.length, bytes, chars: n });
 }
 async function bibliaRoute(request, env, u0){
