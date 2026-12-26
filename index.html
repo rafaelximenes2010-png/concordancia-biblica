@@ -9326,8 +9326,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.81.0";
+const APP_VERSION = "3.81.1";
 const CHANGELOG = [
+  { v:"3.81.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: com versículos marcados, o fone lê só os marcados (com a referência no início) e para no fim. Sem marcação, continua lendo o capítulo inteiro."] },
   { v:"3.81.0", d:"dezembro de 2026", items:["Nos Mapas, a jornada “Paulo: de Damasco à carta aos tessalonicenses”, em três etapas, com o estudo completo de por que Paulo escreveu “agradecei em tudo”. Abre também pelo Especial de Virada de Ano e pelo Editorial do dia."] },
   { v:"3.80.0", d:"dezembro de 2026", items:["Editorial do dia, junto do Texto do dia, no Início e na aba Texto: até 1º de janeiro, um texto por dia sobre gratidão, a soberania de Deus, bom ânimo, fé, esperança, coragem e confiança no Senhor."] },
   { v:"3.79.1", d:"dezembro de 2026", items:["O botão “Ler o texto do dia” e o da noite, no Início, agora têm letra clara quando o botão é escuro."] },
@@ -10892,7 +10893,7 @@ el.dlgBody.addEventListener("click",async e=>{
    versículo, no idioma da versão aberta. Marca e acompanha o versículo lido e segue para o
    próximo capítulo. Começa no versículo que está no alto da tela.
    ===================================================================== */
-const RdA={ err:0, on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false };
+const RdA={ err:0, on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false, sel:false };
 const RDA_RATES=[0.8,1,1.25,1.5];
 function rdaLang(t){ const v=Repo.version(t); return (v && v.lang) || "pt"; }
 function rdaVoice(lang){
@@ -10909,8 +10910,8 @@ function rdaPaint(){
   el.dlgBody.querySelectorAll(".rd-verse.rd-lendo").forEach(p=>p.classList.remove("rd-lendo"));
   if(!RdA.on) return;
   const v=RdA.vs[RdA.i]; const p=v && el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`); if(p && rd.b===RdA.b && rd.c===RdA.c) p.classList.add("rd-lendo");
-  $("#rdaT").textContent = `${RdA.paused?"Pausado":"Ouvindo"} · ${BOOK[RdA.b]?.name||""} ${RdA.c}`;
-  $("#rdaS").textContent = v ? `Versículo ${v.v} de ${RdA.vs.length} · voz do aparelho` : "";
+  $("#rdaT").textContent = `${RdA.paused?"Pausado":"Ouvindo"} · ${BOOK[RdA.b]?.name||""} ${RdA.c}${RdA.sel?":"+rangeLabel(RdA.vs.map(x=>+x.v)):""}`;
+  $("#rdaS").textContent = !v ? "" : RdA.sel ? (RdA.vs.length>1?`Versículo ${v.v} · ${RdA.i+1} de ${RdA.vs.length} marcados`:`Só o versículo marcado`) : `Versículo ${v.v} de ${RdA.vs.length} · voz do aparelho`;
   const pb=bar.querySelector('[data-rda="play"]'); pb.querySelector("use").setAttribute("href", RdA.paused?"#i-playfill":"#i-pause"); pb.setAttribute("aria-label", RdA.paused?"Continuar":"Pausar");
   bar.querySelector('[data-rda="rate"]').textContent = String(RdA.rate).replace(".",",")+"×";
 }
@@ -10919,13 +10920,15 @@ function rdaFirstVisible(){ const body=el.dlgBody, top=body.getBoundingClientRec
   for(const p of body.querySelectorAll(".rd-verse")){ if(p.getBoundingClientRect().bottom>top) return +p.dataset.v; } return 1; }
 function rdaStopOthers(){ try{ DA.doc && DA.stop(); }catch(e){} try{ narrStop(); }catch(e){} try{ stopSpeak(); }catch(e){} try{ radioStop(); }catch(e){}
   try{ document.querySelectorAll("audio").forEach(a=>a.pause()); }catch(e){} }
-async function rdaStart(fromV){
+/* only: lista de números de versículos marcados; lê só esses e para no fim (sem seguir para o próximo capítulo) */
+async function rdaStart(fromV, only){
   if(!("speechSynthesis" in window)){ toast("Este aparelho não tem leitura em voz alta."); return; }
   rdaStopOthers(); mediaAudioSession();
-  const verses=await Repo.getChapter(rd.t, rd.b, rd.c);
-  Object.assign(RdA,{ on:true, paused:false, b:rd.b, c:rd.c, t:rd.t, vs:verses, tok:RdA.tok+1 });
-  RdA.i=Math.max(0, verses.findIndex(x=>x.v>=(fromV||1)));
-  RdA.intro = RdA.i===0;
+  let verses=await Repo.getChapter(rd.t, rd.b, rd.c);
+  const sel=!!(only && only.length); if(sel){ const set=new Set(only.map(Number)); verses=verses.filter(x=>set.has(+x.v)); if(!verses.length) return; }
+  Object.assign(RdA,{ on:true, paused:false, b:rd.b, c:rd.c, t:rd.t, vs:verses, tok:RdA.tok+1, sel });
+  RdA.i=sel?0:Math.max(0, verses.findIndex(x=>x.v>=(fromV||1)));
+  RdA.intro = sel || RdA.i===0;
   keepAwake(true);
   if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({ title:`${BOOK[rd.b].name} ${rd.c}`, artist:"SOLA | Bíblia & Teologia", album:Repo.version(rd.t)?.name||rd.t, artwork:[{ src:"icons/apple-touch-180.png?v=4", sizes:"180x180", type:"image/png" }] });
     navigator.mediaSession.setActionHandler("play",()=>{ if(RdA.on && RdA.paused) rdaToggle(); });
@@ -10944,13 +10947,15 @@ function rdaSeek(step){ if(!RdA.on) return; RdA.i=Math.max(0,Math.min(RdA.vs.len
 function rdaSpeak(){
   if(!RdA.on || RdA.paused) return;
   if(rd.b!==RdA.b || rd.c!==RdA.c || rd.t!==RdA.t || !el.dlg.open){ rdaStop(); return; }   // mudou de capítulo, versão ou fechou a Bíblia
+  if(RdA.i>=RdA.vs.length && RdA.sel){ rdaStop(); return; }   // terminou os versículos marcados
   if(RdA.i>=RdA.vs.length){   // fim do capítulo: segue para o próximo
     const n=neighbor(1); if(!n){ rdaStop(); toast("Fim da leitura. Soli Deo gloria!"); return; }
     const tok=++RdA.tok; rd.b=n.b; rd.c=n.c; rd.hi=null;
     Promise.resolve(renderReader()).then(()=>{ if(tok!==RdA.tok || !RdA.on) return; el.dlgBody.scrollTop=0; rdaStart(1); }); return; }
   const lang=rdaLang(RdA.t), v=RdA.vs[RdA.i], voz=rdaVoice(lang);
   let txt=String(v.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim();
-  if(RdA.intro){ txt=(lang==="pt" ? falaRefs(`${BOOK[RdA.b].name} ${RdA.c}`).replace(/(\d+)$/,"capítulo $1") : `${BOOK[RdA.b].name} ${RdA.c}`)+". "+txt; RdA.intro=false; }
+  if(RdA.intro){ const vl=RdA.sel?rangeLabel(RdA.vs.map(x=>+x.v)):"";
+    txt=(lang==="pt" ? (RdA.sel ? falaRefs(`${BOOK[RdA.b].name} ${RdA.c}:${vl.replace(/,.*/,"")}`) : falaRefs(`${BOOK[RdA.b].name} ${RdA.c}`).replace(/(\d+)$/,"capítulo $1")) : `${BOOK[RdA.b].name} ${RdA.c}${vl?":"+vl:""}`)+". "+txt; RdA.intro=false; }
   const u=new SpeechSynthesisUtterance(txt); u.lang=voz?voz.lang:rdaLangTag(lang); if(voz) u.voice=voz;
   u.rate=RdA.rate*0.95; u.pitch=1; u.volume=1;
   const tok=++RdA.tok;
@@ -10962,7 +10967,10 @@ function rdaSpeak(){
   const p=el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`);
   if(p){ const r=p.getBoundingClientRect(), bx=el.dlgBody.getBoundingClientRect(); if(r.top<bx.top+40 || r.bottom>bx.bottom-150) p.scrollIntoView({ block:"center", behavior:"smooth" }); }
 }
-$("#rdOuvir").addEventListener("click",()=>{ if(RdA.on) return rdaStop(); rdaStart(rdaFirstVisible()); });
+$("#rdOuvir").addEventListener("click",()=>{ if(RdA.on) return rdaStop();
+  const marc = typeof Multi!=="undefined" && Multi.set.size ? [...Multi.set].sort((a,b)=>a-b) : rd.sel && rd.sel.b===rd.b && rd.sel.c===rd.c && el.dlgBody.querySelector(`.rd-verse.sel[data-v="${rd.sel.v}"]`) ? [rd.sel.v] : null;
+  if(marc){ try{ endMulti(); }catch(e){} rdaStart(marc[0], marc); return; }   // versículo(s) marcado(s): lê só eles (o painel fecha para mostrar o tocador)
+  rdaStart(rdaFirstVisible()); });
 $("#rdAudio").addEventListener("click",e=>{ const b=e.target.closest("[data-rda]"); if(!b) return; const k=b.dataset.rda;
   if(k==="play") rdaToggle(); if(k==="stop") rdaStop(); if(k==="prev") rdaSeek(-1); if(k==="next") rdaSeek(1);
   if(k==="rate"){ RdA.rate=RDA_RATES[(RDA_RATES.indexOf(RdA.rate)+1)%RDA_RATES.length]; store.set("rdaRate",RdA.rate); if(!RdA.paused){ RdA.tok++; try{ speechSynthesis.cancel(); }catch(_){} setTimeout(rdaSpeak,60); } rdaPaint(); } });
