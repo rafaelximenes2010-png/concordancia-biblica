@@ -9326,8 +9326,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.81.1";
+const APP_VERSION = "3.82.0";
 const CHANGELOG = [
+  { v:"3.82.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: os versículos marcados agora são lidos com a voz natural dos devocionais (Macério, mais humana e profissional). O capítulo inteiro continua com a voz do aparelho. Sem internet ou sem a voz natural, lê com a voz do aparelho."] },
   { v:"3.81.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: com versículos marcados, o fone lê só os marcados (com a referência no início) e para no fim. Sem marcação, continua lendo o capítulo inteiro."] },
   { v:"3.81.0", d:"dezembro de 2026", items:["Nos Mapas, a jornada “Paulo: de Damasco à carta aos tessalonicenses”, em três etapas, com o estudo completo de por que Paulo escreveu “agradecei em tudo”. Abre também pelo Especial de Virada de Ano e pelo Editorial do dia."] },
   { v:"3.80.0", d:"dezembro de 2026", items:["Editorial do dia, junto do Texto do dia, no Início e na aba Texto: até 1º de janeiro, um texto por dia sobre gratidão, a soberania de Deus, bom ânimo, fé, esperança, coragem e confiança no Senhor."] },
@@ -10893,7 +10894,7 @@ el.dlgBody.addEventListener("click",async e=>{
    versículo, no idioma da versão aberta. Marca e acompanha o versículo lido e segue para o
    próximo capítulo. Começa no versículo que está no alto da tela.
    ===================================================================== */
-const RdA={ err:0, on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false, sel:false };
+const RdA={ err:0, on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false, sel:false, nat:false, aud:null };
 const RDA_RATES=[0.8,1,1.25,1.5];
 function rdaLang(t){ const v=Repo.version(t); return (v && v.lang) || "pt"; }
 function rdaVoice(lang){
@@ -10909,9 +10910,9 @@ function rdaPaint(){
   bar.hidden=!RdA.on; el.dlg.classList.toggle("rd-ouvindo", RdA.on); btn.setAttribute("aria-pressed", RdA.on?"true":"false");
   el.dlgBody.querySelectorAll(".rd-verse.rd-lendo").forEach(p=>p.classList.remove("rd-lendo"));
   if(!RdA.on) return;
-  const v=RdA.vs[RdA.i]; const p=v && el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`); if(p && rd.b===RdA.b && rd.c===RdA.c) p.classList.add("rd-lendo");
+  const v=RdA.vs[RdA.i]; if(rd.b===RdA.b && rd.c===RdA.c) (RdA.nat?RdA.vs:[v]).forEach(x=>{ const p=x && el.dlgBody.querySelector(`.rd-verse[data-v="${x.v}"]`); if(p) p.classList.add("rd-lendo"); });
   $("#rdaT").textContent = `${RdA.paused?"Pausado":"Ouvindo"} · ${BOOK[RdA.b]?.name||""} ${RdA.c}${RdA.sel?":"+rangeLabel(RdA.vs.map(x=>+x.v)):""}`;
-  $("#rdaS").textContent = !v ? "" : RdA.sel ? (RdA.vs.length>1?`Versículo ${v.v} · ${RdA.i+1} de ${RdA.vs.length} marcados`:`Só o versículo marcado`) : `Versículo ${v.v} de ${RdA.vs.length} · voz do aparelho`;
+  $("#rdaS").textContent = !v ? "" : RdA.nat ? (RdA.loading?"Preparando a voz natural…":`${RdA.vs.length>1?RdA.vs.length+" versículos marcados":"Versículo marcado"} · voz natural`) : RdA.sel ? (RdA.vs.length>1?`Versículo ${v.v} · ${RdA.i+1} de ${RdA.vs.length} marcados`:`Só o versículo marcado`) : `Versículo ${v.v} de ${RdA.vs.length} · voz do aparelho`;
   const pb=bar.querySelector('[data-rda="play"]'); pb.querySelector("use").setAttribute("href", RdA.paused?"#i-playfill":"#i-pause"); pb.setAttribute("aria-label", RdA.paused?"Continuar":"Pausar");
   bar.querySelector('[data-rda="rate"]').textContent = String(RdA.rate).replace(".",",")+"×";
 }
@@ -10935,14 +10936,17 @@ async function rdaStart(fromV, only){
     navigator.mediaSession.setActionHandler("pause",()=>{ if(RdA.on && !RdA.paused) rdaToggle(); });
     navigator.mediaSession.setActionHandler("nexttrack",()=>rdaSeek(1)); navigator.mediaSession.setActionHandler("previoustrack",()=>rdaSeek(-1)); }catch(e){} }
   try{ speechSynthesis.cancel(); }catch(e){}
-  rdaPaint(); setTimeout(rdaSpeak,60);
+  RdA.nat = sel && rdaNatOk(rdaLang(rd.t));
+  rdaPaint(); if(RdA.nat) rdaNatural(); else setTimeout(rdaSpeak,60);
 }
-function rdaStop(){ if(!RdA.on) return; RdA.on=false; RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} keepAwake(false); rdaPaint(); }
+function rdaStop(){ if(!RdA.on) return; RdA.on=false; RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} try{ RdA.aud && RdA.aud.pause(); }catch(e){} RdA.nat=false; keepAwake(false); rdaPaint(); }
 function rdaToggle(){ if(!RdA.on) return;
+  if(RdA.nat){ const a=RdA.aud; if(!a || !a.src){ RdA.paused=!RdA.paused; rdaPaint(); return; } if(a.paused){ RdA.paused=false; a.play().catch(()=>{}); } else { RdA.paused=true; a.pause(); } rdaPaint(); return; }
   if(RdA.paused){ RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(rdaSpeak,60); }   // recomeça o versículo (mais confiável que resume no iPhone)
   else { RdA.paused=true; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} }
   rdaPaint(); }
-function rdaSeek(step){ if(!RdA.on) return; RdA.i=Math.max(0,Math.min(RdA.vs.length-1,RdA.i+step)); RdA.intro=false; RdA.paused=false; RdA.tok++;
+function rdaSeek(step){ if(!RdA.on) return; if(RdA.nat){ const a=RdA.aud; if(a && a.src){ a.currentTime = step<0 ? 0 : Math.min((a.duration||0)-0.2, a.currentTime+10); } return; }
+  RdA.i=Math.max(0,Math.min(RdA.vs.length-1,RdA.i+step)); RdA.intro=false; RdA.paused=false; RdA.tok++;
   try{ speechSynthesis.cancel(); }catch(e){} rdaPaint(); setTimeout(rdaSpeak,60); }
 function rdaSpeak(){
   if(!RdA.on || RdA.paused) return;
@@ -10967,12 +10971,52 @@ function rdaSpeak(){
   const p=el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`);
   if(p){ const r=p.getBoundingClientRect(), bx=el.dlgBody.getBoundingClientRect(); if(r.top<bx.top+40 || r.bottom>bx.bottom-150) p.scrollIntoView({ block:"center", behavior:"smooth" }); }
 }
+/* VOZ NATURAL nos versículos marcados: a mesma voz dos devocionais (Azure, pela ponte /tts do Worker), num só áudio
+   com a referência e os versículos. Gasta pouco da cota (só o trecho marcado) e fica guardado no aparelho e no servidor.
+   Sem a voz natural (desligada nas configurações, internet, limite do dia ou cota), lê com a voz do aparelho. */
+function rdaNatOk(lang){ return lang==="pt" && vozLang()==="pt" && store.get("naturalVoice",true) && !!TR_PROXY && Date.now()-(DA.vozFora||0)>=9e5; }
+function rdaNatText(){ const vs=RdA.vs, vl=rangeLabel(vs.map(x=>+x.v));
+  const ref=falaRefs(`${BOOK[RdA.b].name} ${RdA.c}:${vl}`).replace(/versículo (\d+)-(\d+)/g,"versículos $1 a $2").replace(/,(\d+)/g," e $1");
+  const corpo=vs.map(x=>String(x.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim()).join(" ");
+  return ref+".\n\n"+pronuncia(speechClean(corpo)); }
+function rdaAudEl(){ let a=RdA.aud; if(a) return a;
+  a=RdA.aud=document.createElement("audio"); a.setAttribute("playsinline",""); a.style.display="none"; document.body.appendChild(a);
+  a.addEventListener("ended",()=>{ if(RdA.nat && a.src && a.src===a._url) rdaStop(); });
+  a.addEventListener("play",()=>{ if(RdA.nat && a.src===a._url){ RdA.paused=false; rdaPaint(); } });
+  a.addEventListener("pause",()=>{ if(RdA.nat && a.src===a._url && !a.ended){ RdA.paused=true; rdaPaint(); } }); return a; }
+/* No iPhone, o áudio só toca depois de um toque: um instante de silêncio no próprio toque libera o tocador para a voz que chega depois */
+function rdaAudLibera(){ try{ const a=rdaAudEl(); if(!rdaAudLibera.u){ const n=800, b=new ArrayBuffer(44+n*2), d=new DataView(b), w=(o,t)=>{ for(let i=0;i<t.length;i++) d.setUint8(o+i,t.charCodeAt(i)); };
+      w(0,"RIFF"); d.setUint32(4,36+n*2,true); w(8,"WAVEfmt "); d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true); d.setUint32(24,8000,true); d.setUint32(28,16000,true); d.setUint16(32,2,true); d.setUint16(34,16,true); w(36,"data"); d.setUint32(40,n*2,true);
+      rdaAudLibera.u=URL.createObjectURL(new Blob([b],{ type:"audio/wav" })); }
+    a.src=rdaAudLibera.u; a.play().catch(()=>{}); }catch(e){} }
+async function rdaNatural(){
+  const tok=++RdA.tok; RdA.loading=true; rdaPaint();
+  const voice=store.get("ttsVoiceNat","pt-BR-MacerioMultilingualNeural"), text=rdaNatText();
+  try{
+    const ck="/__rda/"+encodeURIComponent(voice+":"+Tr.key(text)); const cache=await caches.open("sola-audio-v1").catch(()=>null);
+    let blob=null; const hit=cache && await cache.match(ck); if(hit) blob=await hit.blob();
+    if(!blob){ let r=null; try{ r=await fetch(TR_PROXY.replace(/\/$/,"")+"/tts",{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text, voice, dev:store.get("devId","") }) }); }catch(e){ r=null; }
+      if(!r || !r.ok){ let m=""; try{ const j=await r.json(); m=(j && j.message)||(j && j.error==="quota"?"A cota de vozes naturais do SOLA acabou por agora.":""); }catch(_){} if(!r || r.status>=500 || r.status===401 || r.status===403) DA.vozFora=Date.now(); const er=new Error("tts"); er.msg=m; throw er; }
+      blob=await r.blob(); try{ cache && await cache.put(ck,new Response(blob,{ headers:{ "Content-Type":"audio/mpeg" } })); }catch(e){} }
+    if(tok!==RdA.tok || !RdA.on) return;
+    const a=rdaAudEl();
+    if(a._url) URL.revokeObjectURL(a._url); a._url=URL.createObjectURL(blob); a.src=a._url;
+    a.preservesPitch=true; a.webkitPreservesPitch=true; a.playbackRate=RdA.rate;
+    RdA.loading=false; rdaPaint();
+    const p=el.dlgBody.querySelector(`.rd-verse[data-v="${RdA.vs[0].v}"]`); if(p) p.scrollIntoView({ block:"center", behavior:"smooth" });
+    if(!RdA.paused) await a.play();
+  }catch(e){
+    if(tok!==RdA.tok || !RdA.on) return; RdA.loading=false;
+    if(e && (e.name==="NotAllowedError" || e.name==="AbortError")){ RdA.paused=true; rdaPaint(); return; }
+    RdA.nat=false; RdA.i=0; RdA.intro=true; toast((e && e.msg ? e.msg+" " : "Voz natural indisponível agora; ")+"Lendo com a voz do aparelho.",4500); rdaPaint(); setTimeout(rdaSpeak,60); }
+}
 $("#rdOuvir").addEventListener("click",()=>{ if(RdA.on) return rdaStop();
   const marc = typeof Multi!=="undefined" && Multi.set.size ? [...Multi.set].sort((a,b)=>a-b) : rd.sel && rd.sel.b===rd.b && rd.sel.c===rd.c && el.dlgBody.querySelector(`.rd-verse.sel[data-v="${rd.sel.v}"]`) ? [rd.sel.v] : null;
-  if(marc){ try{ endMulti(); }catch(e){} rdaStart(marc[0], marc); return; }   // versículo(s) marcado(s): lê só eles (o painel fecha para mostrar o tocador)
+  if(marc){ try{ endMulti(); }catch(e){} if(rdaNatOk(rdaLang(rd.t))) rdaAudLibera(); rdaStart(marc[0], marc); return; }   // versículo(s) marcado(s): lê só eles (o painel fecha para mostrar o tocador)
   rdaStart(rdaFirstVisible()); });
 $("#rdAudio").addEventListener("click",e=>{ const b=e.target.closest("[data-rda]"); if(!b) return; const k=b.dataset.rda;
   if(k==="play") rdaToggle(); if(k==="stop") rdaStop(); if(k==="prev") rdaSeek(-1); if(k==="next") rdaSeek(1);
+  if(k==="rate" && RdA.nat){ RdA.rate=RDA_RATES[(RDA_RATES.indexOf(RdA.rate)+1)%RDA_RATES.length]; store.set("rdaRate",RdA.rate); if(RdA.aud) RdA.aud.playbackRate=RdA.rate; rdaPaint(); return; }
   if(k==="rate"){ RdA.rate=RDA_RATES[(RDA_RATES.indexOf(RdA.rate)+1)%RDA_RATES.length]; store.set("rdaRate",RdA.rate); if(!RdA.paused){ RdA.tok++; try{ speechSynthesis.cancel(); }catch(_){} setTimeout(rdaSpeak,60); } rdaPaint(); } });
 el.dlg.addEventListener("close",rdaStop);
 /* =====================================================================
