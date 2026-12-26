@@ -2,6 +2,108 @@
  "about": "Planos de devocionais do SOLA | Bíblia & Teologia, organizados em capítulos. Cada plano tem os meses em que é oferecido (\"meses\"). Os temas se renovam a cada mês; quem já começou um plano continua com ele até terminar.",
  "plans": [
   {
+   "id": "virada-ano",
+   "title": "Virada de Ano",
+   "subtitle": "Sete dias para entrar em 2027 com fé, ânimo e coragem",
+   "art": "passaros",
+   "palette": {
+    "tint": "#2f4f7a",
+    "tintOpacity": 0.16,
+    "glow": "#ffe2a8"
+   },
+   "intro": "A virada de ano costuma vir cheia de fogos, promessas e um pouco de medo do que vem pela frente. Este plano, de 26 de dezembro a 1º de janeiro, olha para o calendário a partir do trono de Deus: ele governa o tempo, e por isso podemos ter bom ânimo, coragem, fé, esperança e confiança no Senhor.",
+   "meses": [
+    "2026-12"
+   ],
+   "chapters": [
+    {
+     "title": "Quem segura o tempo",
+     "days": [
+      {
+       "title": "Os meus tempos estão nas tuas mãos",
+       "ref": "PSA 31 14-15",
+       "meditation": "Davi escreve cercado de inimigos, com a vida por um fio, e mesmo assim faz uma das declarações mais tranquilas da Bíblia: os meus tempos estão nas tuas mãos. Não só os dias bons. Os tempos, todos eles. O ano que termina, com o que deu certo e com o que doeu, esteve nas mãos de Deus. O ano que começa também está. Na virada, muita gente faz contagem regressiva olhando para o relógio. O cristão pode fazer a sua olhando para as mãos que seguram o relógio. Isso não tira o trabalho, o planejamento nem as lágrimas, mas tira o desespero.",
+       "questions": [
+        "Que parte deste ano você ainda não colocou nas mãos de Deus?",
+        "O que muda saber que o próximo ano já está nas mãos dele antes de começar?"
+       ],
+       "application": "Escreva \"Os meus tempos estão nas tuas mãos\" e cole num lugar onde você vai ver todos os dias da semana."
+      },
+      {
+       "title": "O fim desde o princípio",
+       "ref": "ISA 46 9-10",
+       "meditation": "Os babilônios carregavam seus ídolos em carroças. Isaías acabou de mostrar a cena: deuses que precisam ser carregados, que não andam sozinhos e não salvam ninguém. Então Deus fala: eu sou Deus, e não há outro. Eu anuncio o fim desde o princípio. O meu propósito ficará de pé. Essa é a soberania de Deus. Não é um destino frio, nem uma força sem rosto. É o Senhor que conhece o fim da história antes do primeiro capítulo e que, em vez de ser carregado por nós, nos carrega. Nenhuma notícia de 2027 vai pegá-lo de surpresa.",
+       "questions": [
+        "Que \"ídolos\" você tem carregado como se pudessem garantir o seu futuro?",
+        "Como a soberania de Deus traz descanso, e não medo, para o seu coração?"
+       ],
+       "application": "Leia Isaías 46:3-4 e agradeça a Deus por cada fase da sua vida em que ele carregou você."
+      }
+     ]
+    },
+    {
+     "title": "Coração firme",
+     "days": [
+      {
+       "title": "Tende bom ânimo",
+       "ref": "JHN 16 33",
+       "meditation": "Jesus diz isso na noite em que seria traído. Os discípulos estavam assustados, e ele não promete uma vida sem problemas. Pelo contrário: no mundo tereis aflições. É uma das promessas mais honestas da Bíblia. Mas a frase continua: tende bom ânimo, eu venci o mundo. Repare no tempo do verbo. Ele ainda não tinha ido à cruz, e já fala da vitória como coisa feita. O bom ânimo cristão não nasce de previsões otimistas para o ano novo. Nasce de uma vitória que já aconteceu. Por isso dá para ter paz até no meio da aflição.",
+       "questions": [
+        "Que aflição tem tirado o seu ânimo neste fim de ano?",
+        "Qual é a diferença entre otimismo e o bom ânimo que Jesus oferece?"
+       ],
+       "application": "Mande uma mensagem de ânimo para alguém que está passando por um momento difícil, com João 16:33."
+      },
+      {
+       "title": "Sê forte e corajoso",
+       "ref": "JOS 1 9",
+       "meditation": "Moisés tinha morrido. Josué precisava levar um povo inteiro para uma terra cheia de cidades muradas e inimigos fortes. Deus repete três vezes no mesmo capítulo: sê forte e corajoso. Se ele repete, é porque Josué estava com medo. Coragem, na Bíblia, não é a ausência de medo; é obedecer apesar dele. E o motivo da coragem vem no fim do versículo: o SENHOR teu Deus estará contigo por onde quer que andares. Josué não recebeu um mapa completo, recebeu uma companhia. É o que levamos para o ano novo: não a certeza do caminho, mas a certeza de quem caminha conosco.",
+       "questions": [
+        "Que travessia você precisa fazer em 2027 e tem adiado por medo?",
+        "Você tem esperado ter o mapa completo para começar a obedecer?"
+       ],
+       "application": "Dê hoje um primeiro passo concreto naquilo que Deus já mostrou que você precisa fazer."
+      }
+     ]
+    },
+    {
+     "title": "Fé, esperança e confiança",
+     "days": [
+      {
+       "title": "Eu creio, ajuda a minha falta de fé",
+       "ref": "MRK 9 23-24",
+       "meditation": "Um pai desesperado leva o filho doente a Jesus. Os discípulos não tinham conseguido ajudar. Ele diz: se podes fazer alguma coisa, tem compaixão de nós. Jesus devolve a frase: se podes? Tudo é possível ao que crê. E o pai responde com a oração mais sincera do evangelho: eu creio, ajuda-me na minha incredulidade. Que alívio saber que Jesus não espera uma fé perfeita. A fé daquele homem era pequena e misturada com dúvida, mas estava voltada para o lugar certo. Não é o tamanho da nossa fé que salva; é o tamanho do Cristo em quem ela se apoia.",
+       "questions": [
+        "Em que área a sua fé está misturada com dúvida?",
+        "Você tem levado essa dúvida a Jesus ou escondido dele?"
+       ],
+       "application": "Faça hoje a oração daquele pai com as suas palavras, nomeando a situação em que você mais precisa de fé."
+      },
+      {
+       "title": "O Deus da esperança",
+       "ref": "ROM 15 13",
+       "meditation": "Paulo chama Deus de um jeito bonito: o Deus da esperança. Ele não é só alguém em quem colocamos esperança; ele é a fonte dela. E Paulo pede três coisas: que Deus nos encha de alegria, de paz e que transbordemos de esperança. Repare de onde vem tudo isso: no crer e pelo poder do Espírito Santo. A esperança cristã não é torcida, como quem diz \"tomara que o ano seja bom\". É uma certeza que ainda não se vê, firmada no caráter de Deus. Quem enche a mente do que é verdadeiro e digno de louvor, como diz Filipenses 4:8, encontra mais espaço para essa esperança.",
+       "questions": [
+        "Sua esperança para o ano novo está mais em circunstâncias ou no caráter de Deus?",
+        "Quem perto de você precisa de alguém que transborde esperança?"
+       ],
+       "application": "Escreva uma oração de esperança para 2027 com base em Romanos 15:13 e leia em voz alta com a sua família na noite da virada."
+      },
+      {
+       "title": "Como árvore junto às águas",
+       "ref": "JER 17 7-8",
+       "meditation": "Primeiro dia do ano. Jeremias compara quem confia no Senhor a uma árvore plantada junto às águas. As raízes vão até o ribeiro. Quando chega o calor, ela não teme. E a frase mais forte: no ano da sequidão não se perturba, nem deixa de dar fruto. Repare que o texto não promete que não haverá ano de seca. Promete que a árvore vai continuar de pé e dando fruto. O segredo não está nas folhas, que todos veem, mas nas raízes, que ninguém vê. Comece 2027 cuidando das raízes: a Palavra, a oração, a igreja, a confiança diária no Senhor.",
+       "questions": [
+        "Onde as suas raízes têm buscado água nos últimos meses?",
+        "Que fruto você gostaria que Deus produzisse em você neste ano?"
+       ],
+       "application": "Separe hoje um horário fixo para ler a Bíblia e orar todos os dias de 2027, e comece já. Se quiser, comece também a Bíblia em 1 ano no SOLA."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "patriarcas",
    "title": "Patriarcas",
    "subtitle": "Homens comuns, um Deus fiel",
