@@ -9326,8 +9326,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.82.0";
+const APP_VERSION = "3.83.0";
 const CHANGELOG = [
+  { v:"3.83.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro ficou mais natural. O SOLA escolhe sozinho a melhor voz em português do aparelho (as vozes Aprimoradas e Premium do iPhone vêm primeiro), lê num ritmo mais calmo, faz pausas no fim das frases e segue direto quando a frase continua no próximo versículo. Palavras entre colchetes agora são lidas, e SENHOR não é mais soletrado. No iPhone, uma dica mostra como baixar a voz Aprimorada."] },
   { v:"3.82.0", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: os versículos marcados agora são lidos com a voz natural dos devocionais (Macério, mais humana e profissional). O capítulo inteiro continua com a voz do aparelho. Sem internet ou sem a voz natural, lê com a voz do aparelho."] },
   { v:"3.81.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: com versículos marcados, o fone lê só os marcados (com a referência no início) e para no fim. Sem marcação, continua lendo o capítulo inteiro."] },
   { v:"3.81.0", d:"dezembro de 2026", items:["Nos Mapas, a jornada “Paulo: de Damasco à carta aos tessalonicenses”, em três etapas, com o estudo completo de por que Paulo escreveu “agradecei em tudo”. Abre também pelo Especial de Virada de Ano e pelo Editorial do dia."] },
@@ -10897,9 +10898,13 @@ el.dlgBody.addEventListener("click",async e=>{
 const RdA={ err:0, on:false, paused:false, b:"", c:0, t:"", i:0, vs:[], tok:0, rate:store.get("rdaRate",1), intro:false, sel:false, nat:false, aud:null };
 const RDA_RATES=[0.8,1,1.25,1.5];
 function rdaLang(t){ const v=Repo.version(t); return (v && v.lang) || "pt"; }
+/* Vozes "de brincadeira" da Apple (Eddy, Flo, Grandma…) e as antigas robóticas ficam por último */
+const RDA_RUIM=/\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|fred|ralph|bad news|good news)\b|espeak/i;
+function rdaScore(v){ let s=voiceScore(v); if(/pt[-_]BR/i.test(v.lang)) s+=4; if(/premium/i.test(v.name+" "+(v.voiceURI||""))) s+=4; if(/google/i.test(v.name)) s+=3; if(RDA_RUIM.test(v.name)) s-=30; return s; }
 function rdaVoice(lang){
   if(!("speechSynthesis" in window)) return null;
-  if(lang==="pt" && vozLang()==="pt"){ const v=ptVoice(); if(v) return v; }
+  if(lang==="pt"){ const all=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)), saved=store.get("ttsVoice","");
+    const v=all.find(x=>x.name===saved) || all.sort((a,b)=>rdaScore(b)-rdaScore(a))[0]; if(v) return v; }
   const L={ grc:"el", he:"he", hbo:"he", la:"it", zh:"zh" }[lang] || lang;
   const vs=speechSynthesis.getVoices().filter(v=>new RegExp("^"+L,"i").test(v.lang));
   return vs.sort((a,b)=>((NICE.test(b.name)?8:0)+(b.localService?1:0))-((NICE.test(a.name)?8:0)+(a.localService?1:0)))[0] || null;
@@ -10937,7 +10942,7 @@ async function rdaStart(fromV, only){
     navigator.mediaSession.setActionHandler("nexttrack",()=>rdaSeek(1)); navigator.mediaSession.setActionHandler("previoustrack",()=>rdaSeek(-1)); }catch(e){} }
   try{ speechSynthesis.cancel(); }catch(e){}
   RdA.nat = sel && rdaNatOk(rdaLang(rd.t));
-  rdaPaint(); if(RdA.nat) rdaNatural(); else setTimeout(rdaSpeak,60);
+  RdA.parts=null; rdaPaint(); if(RdA.nat) rdaNatural(); else { rdaDicaVoz(rdaLang(rd.t)); setTimeout(rdaSpeak,60); }
 }
 function rdaStop(){ if(!RdA.on) return; RdA.on=false; RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} try{ RdA.aud && RdA.aud.pause(); }catch(e){} RdA.nat=false; keepAwake(false); rdaPaint(); }
 function rdaToggle(){ if(!RdA.on) return;
@@ -10945,9 +10950,25 @@ function rdaToggle(){ if(!RdA.on) return;
   if(RdA.paused){ RdA.paused=false; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(rdaSpeak,60); }   // recomeça o versículo (mais confiável que resume no iPhone)
   else { RdA.paused=true; RdA.tok++; try{ speechSynthesis.cancel(); }catch(e){} }
   rdaPaint(); }
-function rdaSeek(step){ if(!RdA.on) return; if(RdA.nat){ const a=RdA.aud; if(a && a.src){ a.currentTime = step<0 ? 0 : Math.min((a.duration||0)-0.2, a.currentTime+10); } return; }
+function rdaSeek(step){ if(!RdA.on) return; RdA.parts=null; if(RdA.nat){ const a=RdA.aud; if(a && a.src){ a.currentTime = step<0 ? 0 : Math.min((a.duration||0)-0.2, a.currentTime+10); } return; }
   RdA.i=Math.max(0,Math.min(RdA.vs.length-1,RdA.i+step)); RdA.intro=false; RdA.paused=false; RdA.tok++;
   try{ speechSynthesis.cancel(); }catch(e){} rdaPaint(); setTimeout(rdaSpeak,60); }
+/* Texto do versículo para o ouvido: palavras entre colchetes (acréscimos do tradutor) são lidas sem os colchetes;
+   notas longas entre colchetes saem; "SENHOR" e outras palavras em maiúsculas não são soletradas. */
+function rdaLimpa(t,lang){ let x=String(t).replace(/\[([^\]]{0,30})\]/g,"$1").replace(/\s*\[[^\]]*\]/g,"").replace(/[{}*]/g,"").replace(/\s{2,}/g," ").trim();
+  if(lang==="pt") x=x.replace(/\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{3,})\b/g,m=>m[0]+m.slice(1).toLowerCase());
+  return x; }
+/* Versículos longos em frases (o iPhone às vezes corta textos longos e a entonação fica melhor) */
+function rdaPartes(t){ if(t.length<=220) return [t];
+  const fr=(t.match(/[^.!?;:]+[.!?;:]+[”"’)]*\s*|[^.!?;:]+$/g)||[t]).map(x=>x.trim()).filter(Boolean), out=[];
+  for(const f of fr){ if(out.length && (out[out.length-1].length+f.length)<160) out[out.length-1]+=" "+f; else out.push(f); } return out; }
+/* Pausa depois de cada trecho: maior no fim de frase, curta quando o versículo continua a mesma frase */
+function rdaPausa(t){ t=String(t).trim(); return /[.!?…][”"’)]*$/.test(t) ? 480 : /[;:][”"’)]*$/.test(t) ? 260 : 90; }
+/* Dica única no iPhone: baixar a voz Aprimorada deixa a leitura muito mais natural */
+function rdaDicaVoz(lang){ try{ if(lang!=="pt" || store.get("rdaDicaVoz",false) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+    const v=rdaVoice("pt"); if(v && /enhanced|premium|aprimorad/i.test(v.name+" "+(v.voiceURI||""))) return;
+    store.set("rdaDicaVoz",true);
+    setTimeout(()=>toast("Dica: para uma voz mais natural, abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil) e baixe a Luciana ou o Felipe na versão Aprimorada. O SOLA passa a usar essa voz sozinho.",12000),1500); }catch(e){} }
 function rdaSpeak(){
   if(!RdA.on || RdA.paused) return;
   if(rd.b!==RdA.b || rd.c!==RdA.c || rd.t!==RdA.t || !el.dlg.open){ rdaStop(); return; }   // mudou de capítulo, versão ou fechou a Bíblia
@@ -10957,16 +10978,19 @@ function rdaSpeak(){
     const tok=++RdA.tok; rd.b=n.b; rd.c=n.c; rd.hi=null;
     Promise.resolve(renderReader()).then(()=>{ if(tok!==RdA.tok || !RdA.on) return; el.dlgBody.scrollTop=0; rdaStart(1); }); return; }
   const lang=rdaLang(RdA.t), v=RdA.vs[RdA.i], voz=rdaVoice(lang);
-  let txt=String(v.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim();
-  if(RdA.intro){ const vl=RdA.sel?rangeLabel(RdA.vs.map(x=>+x.v)):"";
+  if(!RdA.parts || RdA.partsV!==RdA.i){ RdA.parts=rdaPartes(rdaLimpa(v.text,lang)); RdA.partsV=RdA.i; RdA.pi=0; }
+  let txt=RdA.parts[RdA.pi]||"";
+  if(RdA.intro && RdA.pi===0){ const vl=RdA.sel?rangeLabel(RdA.vs.map(x=>+x.v)):"";
     txt=(lang==="pt" ? (RdA.sel ? falaRefs(`${BOOK[RdA.b].name} ${RdA.c}:${vl.replace(/,.*/,"")}`) : falaRefs(`${BOOK[RdA.b].name} ${RdA.c}`).replace(/(\d+)$/,"capítulo $1")) : `${BOOK[RdA.b].name} ${RdA.c}${vl?":"+vl:""}`)+". "+txt; RdA.intro=false; }
   const u=new SpeechSynthesisUtterance(txt); u.lang=voz?voz.lang:rdaLangTag(lang); if(voz) u.voice=voz;
-  u.rate=RdA.rate*0.95; u.pitch=1; u.volume=1;
+  u.rate=RdA.rate*0.93; u.pitch=1; u.volume=1;
   const tok=++RdA.tok;
-  u.onend=()=>{ if(tok!==RdA.tok) return; RdA.err=0; RdA.i++; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },250); };
+  u.onend=()=>{ if(tok!==RdA.tok) return; RdA.err=0;
+    if(RdA.pi < RdA.parts.length-1){ RdA.pi++; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },rdaPausa(txt)); return; }
+    RdA.i++; RdA.parts=null; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },rdaPausa(txt)); };
   u.onerror=e=>{ if(tok!==RdA.tok) return; if(e && (e.error==="interrupted"||e.error==="canceled")) return;
     if(++RdA.err>=2){ rdaStop(); toast("Este aparelho não tem voz para ler esta versão em voz alta. Tente uma versão em português."); return; }   // sem voz no idioma: para, em vez de pular tudo
-    RdA.i++; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },250); };
+    RdA.i++; RdA.parts=null; setTimeout(()=>{ if(tok===RdA.tok) rdaSpeak(); },250); };
   speechSynthesis.speak(u); rdaPaint();
   const p=el.dlgBody.querySelector(`.rd-verse[data-v="${v.v}"]`);
   if(p){ const r=p.getBoundingClientRect(), bx=el.dlgBody.getBoundingClientRect(); if(r.top<bx.top+40 || r.bottom>bx.bottom-150) p.scrollIntoView({ block:"center", behavior:"smooth" }); }
@@ -10977,7 +11001,7 @@ function rdaSpeak(){
 function rdaNatOk(lang){ return lang==="pt" && store.get("naturalVoice",true) && !!TR_PROXY && Date.now()-(DA.vozFora||0)>=9e5; }
 function rdaNatText(){ const vs=RdA.vs, vl=rangeLabel(vs.map(x=>+x.v));
   const ref=falaRefs(`${BOOK[RdA.b].name} ${RdA.c}:${vl}`).replace(/versículo (\d+)-(\d+)/g,"versículos $1 a $2").replace(/,(\d+)/g," e $1");
-  const corpo=vs.map(x=>String(x.text).replace(/\s*\[[^\]]{0,80}\]/g,"").replace(/[{}]/g,"").trim()).join(" ");
+  const corpo=vs.map(x=>rdaLimpa(x.text,"pt")).join(" ");
   return ref+".\n\n"+pronuncia(speechClean(corpo)); }
 function rdaAudEl(){ let a=RdA.aud; if(a) return a;
   a=RdA.aud=document.createElement("audio"); a.setAttribute("playsinline",""); a.style.display="none"; document.body.appendChild(a);
