@@ -551,6 +551,7 @@ export class Cota {
   soma(dia, k, c, r){ this.sql.exec("INSERT INTO uso (dia, k, c, r) VALUES (?, ?, ?, ?) ON CONFLICT(dia, k) DO UPDATE SET c = c + excluded.c, r = r + excluded.r", dia, k, c, r); }
   async fetch(request){
     const path = new URL(request.url).pathname.slice(1);
+    if (path === "bib-put" || path === "bib-get") return this.bibAudio(path, request);
     let b = {}; try { b = await request.json(); } catch {}
     if (path === "trc") {                                    // gaveta do cache de traduções
       this.sql.exec("CREATE TABLE IF NOT EXISTS trc (k TEXT PRIMARY KEY, v TEXT)");
@@ -646,6 +647,8 @@ export class Cota {
       this.setTot("app:" + dia, A);
     } else if (path === "admin") {
       if (b.chat) { const A = this.tot("admin"); A.chat = String(b.chat); this.setTot("admin", A); out = { ok: true }; }
+    } else if (path === "biblia") {
+      out = this.biblia(b, D, M, L, dia);
     } else if (path === "uso") {
       out = this.resumo(D, M, L, dia);
     }
@@ -653,6 +656,45 @@ export class Cota {
     if (Math.random() < 0.01) { const velho = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10); this.sql.exec("DELETE FROM uso WHERE dia < ?", velho); this.sql.exec("DELETE FROM tot WHERE p LIKE 'd:%' AND p < ?", "d:" + velho); }
     await this.alertas(D, M, L, dia);
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
+  }
+  async bibAudio(path, request){                           // gaveta do áudio de um livro da Bíblia (um capítulo pode ter várias partes)
+    this.sql.exec("CREATE TABLE IF NOT EXISTS aud (c TEXT, p INTEGER, v BLOB, PRIMARY KEY (c, p))");
+    const q = new URL(request.url).searchParams, c = String(q.get("c") || "");
+    if (path === "bib-put") {
+      const a = await request.arrayBuffer(); if (!a.byteLength) return new Response("vazio", { status: 400 });
+      this.sql.exec("INSERT OR REPLACE INTO aud (c, p, v) VALUES (?, ?, ?)", c, Number(q.get("p")) || 0, a);
+      return new Response("ok");
+    }
+    const rows = [...this.sql.exec("SELECT v FROM aud WHERE c = ? ORDER BY p", c)];
+    if (!rows.length) return new Response("não gravado", { status: 404 });
+    return new Response(new Blob(rows.map(r => r.v)), { headers: { "Content-Type": "audio/mpeg" } });
+  }
+  biblia(b, D, M, L, dia){                                  // progresso e ritmo da gravação da Bíblia em áudio
+    const P = this.tot("biblia"), add = (o, k, v) => { o[k] = (o[k] || 0) + (v || 0); }, n = Math.max(0, Number(b.chars) || 0);
+    const reserva = Number(this.env.BIB_RESERVA) > 0 ? Number(this.env.BIB_RESERVA) : 60000, teto = L.spMes * 0.97 - reserva;
+    const hoje = new Date(dia + "T12:00:00Z"), diasMes = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() + 1, 0)).getUTCDate();
+    const resta = diasMes - hoje.getUTCDate() + 1;
+    if (b.op === "estado") return { ...P, mes: { biblia: M.bibChars || 0, vozNaturalTotal: M.spChars || 0, teto: Math.round(teto) } };
+    if (b.op === "reserva") {
+      if (Number(b.i) !== (P.i || 0)) return { ok: false, motivo: "ordem" };
+      const livre = teto - (M.spChars || 0), cotaDia = (livre + (D.bibChars || 0)) / resta;
+      if (n > livre) return { ok: false, motivo: "mes" };
+      if ((D.bibChars || 0) > 0 && (D.bibChars || 0) + n > cotaDia) return { ok: false, motivo: "dia" };
+      add(D, "spChars", n); add(M, "spChars", n); add(D, "bibChars", n); add(M, "bibChars", n);
+      return { ok: true };
+    }
+    if (b.op === "estorno" || b.op === "erro") {
+      if (b.op === "estorno") { add(D, "spChars", -n); add(M, "spChars", -n); add(D, "bibChars", -n); add(M, "bibChars", -n); }
+      P.erros = (P.erros || 0) + 1; P.ultimoErro = { msg: String(b.msg || "").slice(0, 60), em: new Date().toISOString() };
+      if (b.pausa) P.pausa = Date.now() + 6 * 36e5;
+      this.setTot("biblia", P); return { ok: true };
+    }
+    if (b.op === "feito" && Number(b.i) === (P.i || 0)) {
+      P.i = (P.i || 0) + 1; P.feitos = P.i; add(P, "chars", n); add(P, "bytes", Number(b.bytes) || 0);
+      P.ultimo = { cap: `${b.b} ${b.c}`, partes: b.partes, em: new Date().toISOString() }; if (!P.inicio) P.inicio = dia;
+      this.setTot("biblia", P);
+    }
+    return { ok: true };
   }
   async alarm(){                                              // cofre de sincronização sem uso há 12 meses
     try { this.sql.exec("DELETE FROM cofre"); } catch {}
@@ -665,6 +707,7 @@ export class Cota {
       ["Tradução (Microsoft) no mês", (M.trChars || 0) - (M.trPago || 0), L.azMes, "caracteres"],
       ...(L.pago ? [["Tradução paga no mês (≈ US$ " + ((M.trPago || 0) / 1e6 * 10).toFixed(2) + ")", M.trPago || 0, L.pagoMes, "caracteres"]] : []),
       ["Voz natural (Azure Speech) no mês", M.spChars || 0, L.spMes, "caracteres"],
+      ["Bíblia em áudio gravada no mês (já somada na voz natural)", M.bibChars || 0, L.spMes, "caracteres"],
       ["Pedidos ao servidor hoje", D.req || 0, L.req, "pedidos"],
       ["Leituras do KV hoje", D.kvR || 0, L.kvR, "leituras"],
       ["Gravações do KV hoje", D.kvW || 0, L.kvW, "gravações"],
@@ -675,7 +718,7 @@ export class Cota {
     ].map(([nome, v, lim, un]) => ({ nome, valor: v, limite: lim, unidade: un, pct: Math.round(v / lim * 100) }));
   }
   resumo(D, M, L, dia){
-    const med = this.medidas(D, M, L), max = Math.max(...med.filter(m => !m.nome.startsWith("Tradução automática")).map(m => m.pct));
+    const med = this.medidas(D, M, L), max = Math.max(...med.filter(m => alertavel(m, M)).map(m => m.pct));
     const bloq = [...this.sql.exec("SELECT COUNT(*) AS n FROM uso WHERE dia = ? AND k LIKE 'bloq:%'", dia)][0].n;
     const aparelhos = [...this.sql.exec("SELECT COUNT(*) AS n FROM uso WHERE dia = ? AND k LIKE 'tr:d:%'", dia)][0].n;
     const status = max >= 90 || (D.kvErr || 0) > 0 ? "critico" : max >= ALERTA * 100 || bloq >= 10 || (D.azErr || 0) >= 5 ? "atencao" : "ok";
@@ -695,7 +738,7 @@ export class Cota {
   async alertas(D, M, L, dia){
     const A = this.tot("al:" + dia); A.lista = A.lista || []; const novos = [];
     const marca = (id, txt) => { if (!A.lista.some(x => x.id === id)) { const a = { id, txt, ts: Date.now() }; A.lista.push(a); novos.push(a); } };
-    for (const m of this.medidas(D, M, L).filter(m => !m.nome.startsWith("Tradução automática"))) {   // o teto diário do GitHub é esperado: não é alerta
+    for (const m of this.medidas(D, M, L).filter(m => alertavel(m, M))) {   // o teto diário do GitHub é esperado: não é alerta
       if (m.pct >= 90) marca("90:" + m.nome, `🔴 ${m.nome}: ${m.pct}% do limite (${m.valor.toLocaleString("pt-BR")} de ${m.limite.toLocaleString("pt-BR")} ${m.unidade}).`);
       else if (m.pct >= ALERTA * 100) marca("70:" + m.nome, `🟠 ${m.nome}: ${m.pct}% do limite (${m.valor.toLocaleString("pt-BR")} de ${m.limite.toLocaleString("pt-BR")} ${m.unidade}).`);
     }
@@ -721,6 +764,7 @@ export default {
   async scheduled(event, env, ctx) {
     env = wrapEnv(env);
     ctx.waitUntil((async () => {
+      if (new Date(event.scheduledTime || Date.now()).getUTCMinutes() % 15 !== 0) { await bibliaTick(env).catch(e => console.log("biblia", e.message)); return; }   // minutos 7, 22, 37 e 52: só a Bíblia em áudio
       await postDevocional(env, false).catch(e => console.log("telegram", e.message));
       await pushTick(env).catch(e => console.log("push", e.message));
       await cota(env, "conta", {});
@@ -729,6 +773,7 @@ export default {
   async fetch(request, env, ctx) {
     env = wrapEnv(env); ISO.req++; talvezEnviar(env, ctx);
     const u0 = new URL(request.url);
+    if (u0.pathname.startsWith("/biblia-audio/")) return bibliaRoute(request, env, u0);
     if (u0.pathname === "/uso") {                         // resumo público de uso (só números, sem dados pessoais)
       const h0 = cors(request.headers.get("Origin") || "", env);
       const r = await cota(env, "uso", {});
@@ -820,3 +865,72 @@ export default {
     }
   }
 };
+
+
+/* ---------- Bíblia inteira em áudio (Macério), gravada aos poucos com a sobra do limite grátis ----------
+   Nos minutos 7, 22, 37 e 52 de cada hora, grava no máximo 1 capítulo da Bíblia Livre, de Gênesis a Apocalipse.
+   Texto falado: solabiblia.net.br/biblias/fala/BLIVRE/LIVRO/CAP.json (tools/biblia-fala.mjs, mesmas regras do leitor).
+   Áudio: Durable Object COTA "bib:LIVRO" (SQLite, MP3 48 kbps). Progresso e contas: COTA "sola-global", caminho "biblia".
+   Ritmo: só usa a cota de voz natural do mês que sobra depois de guardar BIB_RESERVA (padrão 60 mil caracteres)
+   para o app (versículos marcados, Texto do dia, artigos), dividida pelos dias que faltam no mês.
+   Variables opcionais: BIBLIA_AUDIO = "nao" pausa a gravação · BIB_RESERVA muda a folga do app.
+   GET /biblia-audio/estado → progresso · GET /biblia-audio/ouvir/GEN/1 → MP3 do capítulo (ainda não ligado ao app) */
+const BIB_LIVROS = [["GEN",50],["EXO",40],["LEV",27],["NUM",36],["DEU",34],["JOS",24],["JDG",21],["RUT",4],["1SA",31],["2SA",24],["1KI",22],["2KI",25],["1CH",29],["2CH",36],["EZR",10],["NEH",13],["EST",10],["JOB",42],["PSA",150],["PRO",31],["ECC",12],["SNG",8],["ISA",66],["JER",52],["LAM",5],["EZK",48],["DAN",12],["HOS",14],["JOL",3],["AMO",9],["OBA",1],["JON",4],["MIC",7],["NAM",3],["HAB",3],["ZEP",3],["HAG",2],["ZEC",14],["MAL",4],["MAT",28],["MRK",16],["LUK",24],["JHN",21],["ACT",28],["ROM",16],["1CO",16],["2CO",13],["GAL",6],["EPH",6],["PHP",4],["COL",4],["1TH",5],["2TH",3],["1TI",6],["2TI",4],["TIT",3],["PHM",1],["HEB",13],["JAS",5],["1PE",5],["2PE",3],["1JN",5],["2JN",1],["3JN",1],["JUD",1],["REV",22]];
+const BIB_VOZ = "pt-BR-MacerioMultilingualNeural", BIB_RITMO = "-4%", BIB_FONTE = "https://solabiblia.net.br/biblias/fala/BLIVRE/";
+const BIB_TOTAL = BIB_LIVROS.reduce((s, x) => s + x[1], 0);
+function bibCap(i){ for (const [b, n] of BIB_LIVROS) { if (i < n) return [b, i + 1]; i -= n; } return null; }
+const alertavel = (m, M) => !m.nome.startsWith("Tradução automática") && !m.nome.startsWith("Bíblia em áudio") &&
+  !(m.nome.startsWith("Voz natural") && (M.bibChars || 0) > 0 && m.pct < 97);   // a gravação da Bíblia usa a sobra do mês de propósito
+async function bibPost(env, body){ const r = await cotaStub(env).fetch("https://cota/biblia", { method: "POST", body: JSON.stringify(body) }); return r.json(); }
+async function bibliaTick(env){
+  if (!env.SPEECH_KEY || !env.COTA || env.BIBLIA_AUDIO === "nao") return;
+  const st = await bibPost(env, { op: "estado" });
+  if (st.pausa && st.pausa > Date.now()) return;
+  const i = st.i || 0, cap = bibCap(i); if (!cap) return;
+  const [b, c] = cap;
+  const tr = await fetch(BIB_FONTE + b + "/" + c + ".json");
+  if (!tr.ok) { await bibPost(env, { op: "erro", msg: "texto " + tr.status }); return; }
+  const t = await tr.json(), partes = (t.partes || []).filter(Boolean), n = partes.reduce((s, p) => s + p.length, 0);
+  if (!n) { await bibPost(env, { op: "erro", msg: "texto vazio" }); return; }
+  const res = await bibPost(env, { op: "reserva", chars: n, i });
+  if (!res.ok) return;
+  const gaveta = env.COTA.get(env.COTA.idFromName("bib:" + b)), audios = [];
+  let usado = 0;
+  for (let p = 0; p < partes.length; p++) {
+    const r = await fetch(`https://${env.SPEECH_REGION || "brazilsouth"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: "POST", body: ssml(partes[p], BIB_VOZ, BIB_RITMO),
+      headers: { "Ocp-Apim-Subscription-Key": env.SPEECH_KEY, "Content-Type": "application/ssml+xml",
+                 "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "sola-biblia" } });
+    if (!r.ok) { await bibPost(env, { op: "estorno", chars: n - usado, msg: "azure " + r.status, pausa: r.status === 429 || r.status === 403 }); return; }
+    const a = await r.arrayBuffer(); usado += partes[p].length; audios.push(a);
+    const w = await gaveta.fetch(`https://cota/bib-put?c=${b}.${c}&p=${p}`, { method: "POST", body: a });
+    if (!w.ok) { await bibPost(env, { op: "estorno", chars: n - usado, msg: "gravar " + w.status }); return; }
+  }
+  const bytes = audios.reduce((s, a) => s + a.byteLength, 0);
+  if ((st.feitos || 0) < 3 && env.TR_CACHE) { try { await env.TR_CACHE.put(`bib:amostra:${b}.${c}`, await new Blob(audios).arrayBuffer(), { expirationTtl: 30 * 864e5 }); } catch (e) {} }
+  await bibPost(env, { op: "feito", i, b, c, partes: partes.length, bytes, chars: n });
+}
+async function bibliaRoute(request, env, u0){
+  const h = { ...cors(request.headers.get("Origin") || "", env), "Cache-Control": "no-store" };
+  if (!env.COTA) return json({ error: "config" }, 503, h);
+  const m = u0.pathname.match(/^\/biblia-audio\/ouvir\/([1-3A-Z]{3})\/(\d{1,3})(?:\.mp3)?$/);
+  if (m) {
+    const r = await env.COTA.get(env.COTA.idFromName("bib:" + m[1])).fetch(`https://cota/bib-get?c=${m[1]}.${+m[2]}`, { method: "POST" });
+    if (!r.ok) return new Response("Capítulo ainda não gravado.", { status: 404, headers: { ...h, "Content-Type": "text/plain; charset=utf-8" } });
+    const a = new Uint8Array(await r.arrayBuffer()), rg = /bytes=(\d*)-(\d*)/.exec(request.headers.get("Range") || "");
+    const base = { ...h, "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400" };
+    if (rg && (rg[1] || rg[2])) {                            // o iPhone pede o áudio em pedaços
+      let ini = rg[1] ? +rg[1] : Math.max(0, a.length - +rg[2]), fim = rg[1] && rg[2] ? Math.min(+rg[2], a.length - 1) : a.length - 1;
+      if (ini >= a.length) return new Response(null, { status: 416, headers: { ...base, "Content-Range": `bytes */${a.length}` } });
+      return new Response(a.slice(ini, fim + 1), { status: 206, headers: { ...base, "Content-Range": `bytes ${ini}-${fim}/${a.length}` } });
+    }
+    return new Response(a, { headers: base });
+  }
+  if (u0.pathname === "/biblia-audio/estado") {
+    const P = await bibPost(env, { op: "estado" }), prox = bibCap(P.i || 0);
+    return json({ voz: BIB_VOZ, capitulosGravados: P.feitos || 0, capitulosTotal: BIB_TOTAL, proximo: prox ? prox.join(" ") : null, pronta: !prox,
+      caracteresGravados: P.chars || 0, megabytes: Math.round((P.bytes || 0) / 104857.6) / 10, comecou: P.inicio || null, ultimo: P.ultimo || null,
+      erros: P.erros || 0, ultimoErro: P.ultimoErro || null, pausada: env.BIBLIA_AUDIO === "nao", mes: P.mes || null }, 200, h);
+  }
+  return json({ error: "rota" }, 404, h);
+}

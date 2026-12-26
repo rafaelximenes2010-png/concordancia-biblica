@@ -57,3 +57,15 @@ quem marcou “Novas versões”. Só avisa quando o número da versão muda.
 
 Limite do plano gratuito: até 40 envios por rodada; o restante segue na fila e sai nas
 rodadas seguintes (a cada 15 minutos).
+
+## 6. Bíblia inteira em áudio (Macério), gravada aos poucos
+O mesmo Worker grava a Bíblia Livre com a voz natural do Macério, um capítulo por vez, nos minutos
+7, 22, 37 e 52 de cada hora (Cron Trigger: `0,7,15,22,30,37,45,52 * * * *`; os minutos 0/15/30/45
+continuam com Telegram e notificações). Usa só a cota grátis de voz natural que sobra no mês, depois de
+guardar 60 mil caracteres para o app, dividida pelos dias que faltam. Nada disso aparece no app ainda.
+
+- Texto falado de cada capítulo: `biblias/fala/BLIVRE/` (gerado por `tools/biblia-fala.mjs`).
+- Áudio: no Durable Object `COTA` (um banco por livro, MP3 48 kbps, cerca de 1,6 GB no total; grátis até 5 GB).
+- Progresso: https://tradutor.rafael-ximenes-2010.workers.dev/biblia-audio/estado
+- Ouvir um capítulo já gravado: https://tradutor.rafael-ximenes-2010.workers.dev/biblia-audio/ouvir/GEN/1
+- Pausar: variável `BIBLIA_AUDIO` = `nao`. Mudar a folga do app: `BIB_RESERVA` (em caracteres).
