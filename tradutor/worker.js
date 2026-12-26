@@ -683,6 +683,7 @@ export class Cota {
       add(D, "spChars", n); add(M, "spChars", n); add(D, "bibChars", n); add(M, "bibChars", n);
       return { ok: true };
     }
+    if (b.op === "espera") { P.espera = { motivo: String(b.motivo || "").slice(0, 20), em: new Date().toISOString() }; this.setTot("biblia", P); return { ok: true }; }
     if (b.op === "estorno" || b.op === "erro") {
       if (b.op === "estorno") { add(D, "spChars", -n); add(M, "spChars", -n); add(D, "bibChars", -n); add(M, "bibChars", -n); }
       P.erros = (P.erros || 0) + 1; P.ultimoErro = { msg: String(b.msg || "").slice(0, 60), em: new Date().toISOString() };
@@ -764,7 +765,7 @@ export default {
   async scheduled(event, env, ctx) {
     env = wrapEnv(env);
     ctx.waitUntil((async () => {
-      if (new Date(event.scheduledTime || Date.now()).getUTCMinutes() % 15 !== 0) { await bibliaTick(env).catch(e => console.log("biblia", e.message)); return; }   // minutos 7, 22, 37 e 52: só a Bíblia em áudio
+      if (new Date(event.scheduledTime || Date.now()).getUTCMinutes() % 15 !== 0) { await bibliaTick(env, event.scheduledTime).catch(e => console.log("biblia", e.message)); return; }   // minutos 7, 22, 37 e 52: só a Bíblia em áudio
       await postDevocional(env, false).catch(e => console.log("telegram", e.message));
       await pushTick(env).catch(e => console.log("push", e.message));
       await cota(env, "conta", {});
@@ -882,7 +883,13 @@ function bibCap(i){ for (const [b, n] of BIB_LIVROS) { if (i < n) return [b, i +
 const alertavel = (m, M) => !m.nome.startsWith("Tradução automática") && !m.nome.startsWith("Bíblia em áudio") &&
   !(m.nome.startsWith("Voz natural") && (M.bibChars || 0) > 0 && m.pct < 97);   // a gravação da Bíblia usa a sobra do mês de propósito
 async function bibPost(env, body){ const r = await cotaStub(env).fetch("https://cota/biblia", { method: "POST", body: JSON.stringify(body) }); return r.json(); }
-async function bibliaTick(env){
+async function bibliaTick(env, quando){
+  try { await bibliaGrava(env); }
+  finally {                                              // uma vez por hora, o estado vai para o KV (bib:estado), para conferir pela API do Cloudflare
+    if (env.TR_CACHE && new Date(quando || Date.now()).getUTCMinutes() < 15) { try { await env.TR_CACHE.put("bib:estado", JSON.stringify({ ...(await bibPost(env, { op: "estado" })), em: new Date().toISOString() })); } catch (e) {} }
+  }
+}
+async function bibliaGrava(env){
   if (!env.SPEECH_KEY || !env.COTA || env.BIBLIA_AUDIO === "nao") return;
   const st = await bibPost(env, { op: "estado" });
   if (st.pausa && st.pausa > Date.now()) return;
@@ -893,7 +900,7 @@ async function bibliaTick(env){
   const t = await tr.json(), partes = (t.partes || []).filter(Boolean), n = partes.reduce((s, p) => s + p.length, 0);
   if (!n) { await bibPost(env, { op: "erro", msg: "texto vazio" }); return; }
   const res = await bibPost(env, { op: "reserva", chars: n, i });
-  if (!res.ok) return;
+  if (!res.ok) { if (res.motivo !== "dia") await bibPost(env, { op: "espera", motivo: res.motivo }); return; }
   const gaveta = env.COTA.get(env.COTA.idFromName("bib:" + b)), audios = [];
   let usado = 0;
   for (let p = 0; p < partes.length; p++) {
