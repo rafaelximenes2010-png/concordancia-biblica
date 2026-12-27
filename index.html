@@ -2475,18 +2475,18 @@ dialog.reader .rd-aa{width:42px;height:44px}
 .bottom-nav .nav-btn[data-view="catecismos"]{--nc:var(--c-credos)} .bottom-nav .nav-btn[data-view="notas"]{--nc:var(--c-notas)}
 .bottom-nav .nav-btn[aria-current="page"]{color:var(--nc,var(--accent))!important}
 .sub-tab[data-view="devocional"]{--nc:var(--c-devo)} .sub-tab[data-view="planos"]{--nc:var(--c-planos)} .sub-tab[data-view="estudos"]{--nc:var(--c-videos)}
-.sub-tab[data-view="artigos"]{--nc:var(--c-biblio)} .sub-tab[data-view="pensadores"]{--nc:var(--c-biblio)} .sub-tab[data-view="grego"],.sub-tab[data-view="hebraico"]{--nc:var(--c-biblia)}
+.sub-tab[data-view="artigos"]{--nc:var(--c-biblio)} .sub-tab[data-view="pensadores"],.sub-tab[data-view="cosmovisao"]{--nc:var(--c-biblio)} .sub-tab[data-view="grego"],.sub-tab[data-view="hebraico"]{--nc:var(--c-biblia)}
 .sub-tab[data-view="mapas"]{--nc:var(--c-planos)} .sub-tab[data-view="ouvir"]{--nc:var(--c-audio)} .sub-tab[data-view="noticias"]{--nc:var(--c-noticias)} .sub-tab[data-view="notas"]{--nc:var(--c-notas)}
 .sub-tab .icon{color:var(--nc)}
 .sub-tab[aria-current="page"] .icon{color:var(--nc,var(--accent))!important}
 /* Cabeçalho de cada tela com a cor da seção */
 #view-texto .view-head{border-left-color:var(--c-texto)} #view-devocional .view-head{border-left-color:var(--c-devo)}
 #view-planos .view-head{border-left-color:var(--c-planos)} #view-estudos .view-head{border-left-color:var(--c-videos)}
-#view-artigos .view-head,#view-pensadores .view-head{border-left-color:var(--c-biblio)} #view-ouvir .view-head{border-left-color:var(--c-audio)}
+#view-artigos .view-head,#view-pensadores .view-head,#view-cosmovisao .view-head{border-left-color:var(--c-biblio)} #view-ouvir .view-head{border-left-color:var(--c-audio)}
 #view-noticias .view-head{border-left-color:var(--c-noticias)} #view-grego .view-head,#view-hebraico .view-head{border-left-color:var(--c-biblia)}
 #view-notas .view-head{border-left-color:var(--c-notas)} #view-catecismos .view-head,#view-hinario .view-head{border-left-color:var(--c-credos)}
 #view-texto .view-head .eyebrow{color:var(--c-texto)} #view-devocional .view-head .eyebrow{color:var(--c-devo)} #view-planos .view-head .eyebrow{color:var(--c-planos)}
-#view-estudos .view-head .eyebrow{color:var(--c-videos)} #view-artigos .view-head .eyebrow,#view-pensadores .view-head .eyebrow{color:var(--c-biblio)}
+#view-estudos .view-head .eyebrow{color:var(--c-videos)} #view-artigos .view-head .eyebrow,#view-pensadores .view-head .eyebrow,#view-cosmovisao .view-head .eyebrow{color:var(--c-biblio)}
 #view-ouvir .view-head .eyebrow{color:var(--c-audio)} #view-noticias .view-head .eyebrow{color:var(--c-noticias)} #view-notas .view-head .eyebrow{color:var(--c-notas)}
 @media (min-width:900px){
   .atalhos{grid-template-columns:repeat(10,minmax(0,1fr));padding:20px 16px;margin:22px 0 26px;gap:8px}
@@ -3405,6 +3405,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3449,6 +3450,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3471,6 +3473,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3503,6 +3506,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3537,6 +3541,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3560,6 +3565,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3605,6 +3611,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3633,6 +3640,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3672,6 +3680,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -3682,13 +3691,32 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   <div class="view-head"><div><p class="eyebrow">Estudos · cosmovisão reformada</p><h2 id="penTitle">Pensadores</h2>
     <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política, da economia e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
   <div id="penHoje"></div>
-  <div id="penCosmo"></div>
   <div class="pen-tools">
     <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Procurar pensador</span><input id="penQ" type="search" placeholder="Procurar por nome, tema ou obra…" autocomplete="off"></label>
     <div class="hl-filter" id="penChips" role="group" aria-label="Área"></div>
   </div>
   <div id="penList"></div>
   <p class="bp-note">As “ideias do mês” são resumos livres do pensamento de cada autor (não são citações literais) e mudam todo mês. Resumos preparados para este app como ponto de partida; os botões abrem pesquisas externas (Perplexity, ChatGPT, Google Livros, YouTube). Respostas de IA devem ser conferidas nas fontes.</p>
+</section>
+<section class="view narrow" id="view-cosmovisao" hidden aria-labelledby="cosTitle">
+  <nav class="sub-tabs" aria-label="Estudos">
+    <button type="button" class="sub-tab" data-view="devocional"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>Devocional</button>
+    <button type="button" class="sub-tab" data-view="planos"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg>Planos</button>
+    <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
+    <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
+    <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
+    <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
+    <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
+    <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
+    <button type="button" class="sub-tab" data-view="ouvir"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Ouvir</button>
+    <button type="button" class="sub-tab" data-view="noticias"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Notícias</button>
+    <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
+  </nav>
+  <div class="view-head"><div><p class="eyebrow">Estudos · Cristo, Senhor de toda a vida</p><h2 id="cosTitle">Filosofia, política e economia</h2>
+    <p>Artigos de pensadores, economistas, administradores e filósofos reformados, como Abraham Kuyper, Cornelius Van Til e Francis Schaeffer. Eles mostram que Cristo é o caminho e que a Reforma trouxe ordem, bons costumes, trabalho digno e boas universidades.</p></div></div>
+  <div id="penCosmo"></div>
+  <p class="bp-note">Os artigos desta série são textos próprios do SOLA que apresentam, com nossas palavras, o pensamento de cada autor; as obras citadas pertencem aos seus autores e editoras. Novos artigos entram aqui conforme forem publicados.</p>
 </section>
 <section class="view" id="view-artigos" hidden aria-labelledby="artTitle">
   <nav class="sub-tabs" aria-label="Estudos">
@@ -3697,6 +3725,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="estudos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Vídeos</button>
     <button type="button" class="sub-tab" data-view="artigos"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Artigos</button>
     <button type="button" class="sub-tab" data-view="pensadores"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Pensadores</button>
+    <button type="button" class="sub-tab" data-view="cosmovisao"><svg class="icon" aria-hidden="true"><use href="#t-soberania"/></svg>Filosofia, política e economia</button>
     <button type="button" class="sub-tab" data-view="grego"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Grego</button>
     <button type="button" class="sub-tab" data-view="hebraico"><svg class="icon" aria-hidden="true"><use href="#i-article"/></svg>Hebraico</button>
     <button type="button" class="sub-tab" data-view="mapas"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapas</button>
@@ -8062,7 +8091,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-vgtoggle]
 const FS_SECOES = [
   ["Início","inicio","inicio home pagina principal"],["Bíblia","biblia","biblia ler leitura capitulo versao"],["Busca e concordância","busca","busca concordancia comentario palavra pesquisa"],
   ["Texto do dia","texto","texto do dia versiculo"],["Devocional","devocional","devocional diario meditacao"],["Vídeos e visão geral","estudos","videos estudos bibleproject visao geral"],
-  ["Artigos","artigos","artigos textos leitura ensaios"],["Pensadores","pensadores","pensadores autores teologos filosofos"],["Mapas e jornadas","mapas","mapas jornadas geografia paulo"],
+  ["Artigos","artigos","artigos textos leitura ensaios"],["Pensadores","pensadores","pensadores autores teologos filosofos"],["Filosofia, política e economia","cosmovisao","filosofia politica economia cosmovisao sociedade pobreza kuyper reforma"],["Mapas e jornadas","mapas","mapas jornadas geografia paulo"],
   ["Ouvir","ouvir","ouvir audio musica hinos"],["Notícias do mundo cristão","noticias","noticias news missoes perseguicao seminarios"],["Credos e catecismos","catecismos","credos catecismos confissao westminster heidelberg dort"],
   ["Notas","notas","notas anotacoes"],["Meu devocional","meudevocional","meu devocional diario pessoal"],["Configurações","config","configuracoes ajustes tema letra versao notificacoes"],
   ["Devocional pelo WhatsApp","wa","whatsapp vip canal enviar compartilhar"],["Rádios ao vivo (KCBI, RefNet, Rádio IPB, Radio Evangélica España, Premier Christian Radio, Radio Cristiana)","radio","radio kcbi refnet ligonier ipb presbiteriana musica ao vivo ouvir"]
@@ -8496,7 +8525,7 @@ async function openArticle(id){
   const list=await artsLoad().catch(()=>[]); const x=list.find(a=>a.id===id); if(!x) return toast("Artigo não encontrado.");
   const d=artAsDoc(x); DA_REG[d.id]=d; const box=$("#artReader"); $("#artHome").hidden=true; box.hidden=false; window.scrollTo({top:0});
   const topic=(ART_TOPICS[x.t]||[])[0]||(x.t===ART_PEN?_t("Artigo do dia · Pensadores"):"");
-  box.innerHTML=`<button type="button" class="btn btn-sm" data-artback>${artFrom==="pensadores"?"‹ "+esc(_t("Voltar a Pensadores")):"‹ Todos os artigos"}</button>
+  box.innerHTML=`<button type="button" class="btn btn-sm" data-artback>${artFrom==="pensadores"?"‹ "+esc(_t("Voltar a Pensadores")):artFrom==="cosmovisao"?"‹ "+esc(_t("Filosofia, política e economia")):"‹ Todos os artigos"}</button>
     <article class="art-read da-host" data-docid="${d.id}">
       <p class="eyebrow" style="margin:14px 0 4px">${esc(topic)} · ${x.min} min</p>
       <h2 class="art-h">${esc(x.title)}</h2>
@@ -8511,8 +8540,8 @@ async function openArticle(id){
     </article>`;
   daPaint();
 }
-let artLastId=null, artFrom=null;   // artFrom: "pensadores" quando o artigo foi aberto pela aba Pensadores
-async function artBackToList(){ if(artFrom==="pensadores"){ const id=artFrom&&artLastId; artFrom=null; showView("pensadores"); setTimeout(()=>{ const r=id&&document.querySelector(`#view-pensadores [data-penart="${id}"]`); (r||$("#penCosmo")||document.body).scrollIntoView({block:"center"}); },120); return; } await renderArticles(); const r=artLastId && document.querySelector(`#artList [data-art="${artLastId}"]`);
+let artLastId=null, artFrom=null;   // artFrom: aba de onde o artigo foi aberto ("pensadores" ou "cosmovisao"); o voltar leva de volta a ela
+async function artBackToList(){ if(artFrom==="pensadores"||artFrom==="cosmovisao"){ const v=artFrom, id=artLastId; artFrom=null; showView(v); setTimeout(()=>{ const r=id&&document.querySelector(`#view-${v} [data-penart="${id}"]`); if(r) r.scrollIntoView({block:"center"}); },300); return; } await renderArticles(); const r=artLastId && document.querySelector(`#artList [data-art="${artLastId}"]`);
   if(r){ const det=r.closest("details"); if(det) det.open=true; const od=r.closest(".art-old"); if(od) od.open=true; r.scrollIntoView({block:"center"}); } else window.scrollTo({top:0}); }
 $("#artList").addEventListener("click",e=>{ const b=e.target.closest("[data-art]"); if(b){ artFrom=null; artLastId=b.dataset.art; openArticle(b.dataset.art); } });
 $("#artReader").addEventListener("click",e=>{
@@ -9344,8 +9373,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.86.0";
+const APP_VERSION = "3.87.0";
 const CHANGELOG = [
+  { v:"3.87.0", d:"dezembro de 2026", items:["Filosofia, política e economia agora tem aba própria na barra de Estudos, ao lado de Pensadores. O artigo aberto por ela volta para a mesma aba."] },
   { v:"3.86.0", d:"dezembro de 2026", items:["Nova série em Estudos › Pensadores: Filosofia, política e economia, com artigos de pensadores reformados que mostram Cristo como Senhor de toda a vida. O primeiro é sobre O Problema da Pobreza, de Abraham Kuyper (1891). A série também aparece como tema em Estudos › Artigos."] },
   { v:"3.85.2", d:"dezembro de 2026", items:["Especial de Virada de Ano no Início: agora com um texto novo por dia, até 1º de janeiro, sobre a soberania de Deus, bom ânimo, fé, esperança, coragem e confiança no Senhor. O cartão troca sozinho a cada dia, e os anteriores continuam nos botões de data."] },
   { v:"3.85.1", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: o botão “Voltar ao texto” aparece uma vez só, no alto do verbete."] },
@@ -9900,6 +9930,7 @@ const HELP = {
   grego:["Dicionário de grego",[["Buscar","Digite o número de Strong (ex.: 26), a palavra em grego, a transliteração (agapē) ou uma palavra em português (amor)."],["Toque na palavra","Abre o significado completo, o uso na tradução KJV e a origem."]]],
   hebraico:["Dicionário de hebraico",[["Buscar","Digite o número de Strong (ex.: 7965), a palavra em hebraico, a transliteração (shalom) ou uma palavra em português (paz)."],["Toque na palavra","Abre o significado completo, as palavras da KJV e a origem. Os números H dentro do verbete levam à palavra de origem."]]],
   pensadores:["Pensadores",[["Áreas","Filtre por Filosofia e teologia, Psicologia e aconselhamento ou Política e sociedade."],["Nome do pensador","Toque para ver quem é, formação e links."],["Perplexity e ChatGPT","Abrem uma pergunta pronta sobre as ideias daquele pensador na perspectiva reformada."]]],
+  cosmovisao:["Filosofia, política e economia",[["Série","Artigos de pensadores reformados sobre filosofia, política e economia. Toque no artigo para ler ou ouvir; o botão do alto volta para esta aba."]]],
   artigos:["Artigos",[["Temas","Cada botão abre uma busca filtrada em sites reformados."]]],
   catecismos:["Cânticos, Credos e Catecismos",[["Abrir documento","Mostra o texto completo; toque numa referência bíblica para lê-la."],["Traduzir","Documentos em inglês podem ser traduzidos automaticamente."],["Anotar","Leva uma pergunta ou artigo para Minhas notas."]]],
   notas:["Minhas notas",[["Notas","Anotações de cultos e estudos, com filtros por tipo, data e referência."],["Grifos","Todos os versículos e trechos de comentários que você grifou, por cor."],["Comentários salvos","Comentários que você guardou, para reler, copiar ou enviar pelo WhatsApp."]]],
@@ -10625,8 +10656,8 @@ function newsBanner(){ const seen=store.get("seenVersion",""); if(seen===APP_VER
 /* =====================================================================
    NAVEGAÇÃO EM ABAS (rota pelo #hash: #inicio, #busca, #texto…)
    ===================================================================== */
-const VIEWS=["inicio","biblia","busca","texto","devocional","planos","estudos","artigos","pensadores","grego","hebraico","hinario","mapas","ouvir","noticias","catecismos","notas","config","compartilhe","meudevocional"];
-const VIEW_GROUP={ devocional:"estudos", planos:"estudos", estudos:"estudos", artigos:"estudos", pensadores:"estudos", grego:"estudos", hebraico:"estudos", mapas:"estudos", ouvir:"estudos", noticias:"estudos" };
+const VIEWS=["inicio","biblia","busca","texto","devocional","planos","estudos","artigos","pensadores","cosmovisao","grego","hebraico","hinario","mapas","ouvir","noticias","catecismos","notas","config","compartilhe","meudevocional"];
+const VIEW_GROUP={ devocional:"estudos", planos:"estudos", estudos:"estudos", artigos:"estudos", pensadores:"estudos", cosmovisao:"estudos", grego:"estudos", hebraico:"estudos", mapas:"estudos", ouvir:"estudos", noticias:"estudos" };
 let lastView="inicio";
 let currentView="inicio", bpReady=false;
 document.addEventListener("click",e=>{ if(e.target.closest("[data-opensh]")){ e.preventDefault(); showView("compartilhe"); } });
@@ -10644,7 +10675,7 @@ document.addEventListener("click",e=>{
   if(currentView!=="config"){ showView("config"); setTimeout(go,120); } else go();
 });
 const VIEW_TITLE={ hinario:"Credos · Hinário", noticias:"Estudos · Notícias", ouvir:"Estudos · Ouvir", mapas:"Estudos · Mapas e Jornadas", inicio:"Início", biblia:"Bíblia", busca:"Pesquisa", texto:"Texto do dia", devocional:"Estudos · Devocional", planos:"Estudos · Planos",
-  estudos:"Estudos · Vídeos", artigos:"Estudos · Artigos", pensadores:"Estudos · Pensadores", grego:"Estudos · Dicionário de grego", hebraico:"Estudos · Dicionário de hebraico", catecismos:"Cânticos, Credos e Catecismos", notas:"Minhas notas", config:"Configurações", compartilhe:"Compartilhe o SOLA", meudevocional:"Meu devocional diário" };
+  estudos:"Estudos · Vídeos", artigos:"Estudos · Artigos", pensadores:"Estudos · Pensadores", cosmovisao:"Estudos · Filosofia, política e economia", grego:"Estudos · Dicionário de grego", hebraico:"Estudos · Dicionário de hebraico", catecismos:"Cânticos, Credos e Catecismos", notas:"Minhas notas", config:"Configurações", compartilhe:"Compartilhe o SOLA", meudevocional:"Meu devocional diário" };
 const navStack=[];   // páginas visitadas, para o botão Voltar
 /* Barra de abas de Estudos: cada tela tem a sua cópia da barra. Ao trocar de tela, a barra nova abre
    na mesma posição em que a anterior estava (sem pular para o começo) e garante que a aba ativa fique à vista. */
@@ -10684,6 +10715,7 @@ function showView(name, {push=true}={}){
   if(name==="meudevocional") renderMeuDevo();
   if(typeof paintMini==="function") setTimeout(paintMini,50);
   if(name==="pensadores") renderPensadores();
+  if(name==="cosmovisao") renderPenCosmo();
   if(name==="grego") renderGrego();
   if(name==="hebraico") renderHebraico();
   if(name==="hinario"){ showView("catecismos",{push:false}); openHinario(); return; }
@@ -11490,17 +11522,16 @@ async function renderPenCosmo(){
   const x=arts[0], resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
   box.innerHTML=`<article class="pen-hoje pen-cosmo">
     <p class="eyebrow">${esc(_t("Cristo, Senhor de toda a vida"))} · ${arts.length} ${esc(arts.length>1?_t("artigos"):_t("artigo"))}</p>
-    <h3 class="pen-cosmo-h">${esc(_t("Filosofia, política e economia"))}</h3>
-    <p class="pen-cosmo-sub">${esc(_t("Pensadores, economistas e filósofos reformados que tiram as vendas dos olhos: a Reforma trouxe ordem, trabalho digno, famílias firmes e boas universidades, e Cristo é o caminho para fora do mal e da pobreza."))}</p>
+    <p class="pen-cosmo-sub">${esc(_t("Artigos que tiram as vendas dos olhos e libertam das garras do mal e da pobreza."))}</p>
     <button type="button" class="pen-cosmo-art" data-penart="${esc(x.id)}"><span class="pen-hoje-ic" aria-hidden="true">${esc(x.author.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join(""))}</span><span><b>${esc(x.title)}</b><small>${esc(x.author)} · ${esc(x.work)}</small></span></button>
     <p class="pen-hoje-tx">${esc(resumo)}</p>
     <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" data-penart="${esc(x.id)}">${esc(_t("Ler o artigo"))} · ${x.min} min</button><button type="button" class="btn btn-sm" data-penart="${esc(x.id)}">🎧 ${esc(_t("Ouvir"))}</button></div>
     ${arts.length>1?`<details class="pen-hoje-old" open><summary>${esc(_t("Todos os artigos da série"))} (${arts.length})</summary>${arts.map(a=>`<button type="button" class="pen-hoje-row" data-penart="${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${a.min} min</small></button>`).join("")}</details>`:`<p class="pen-cosmo-next">${esc(_t("Novos artigos da série em breve."))}</p>`}
   </article>`;
 }
-$("#penCosmo").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="pensadores"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
+$("#penCosmo").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="cosmovisao"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
 function renderPensadores(){
-  renderPenHoje(); renderPenCosmo();
+  renderPenHoje();
   if(PenMes===null){ PenMes=false; fetch("estudos/pensadores-mes.json").then(r=>r.ok?r.json():{}).then(j=>{ PenMes=j; renderPensadores(); }).catch(()=>{}); }
   if(PenAn===null){ PenAn=false; fetch("estudos/pensadores-animo.json").then(r=>r.ok?r.json():{}).then(j=>{ PenAn=j; renderPensadores(); }).catch(()=>{}); }
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }
@@ -11978,7 +12009,7 @@ $("#helpBtn").addEventListener("click",()=>{ _openHelp();
   $("#helpBody").insertAdjacentHTML("beforeend",`<div class="help-zoom"><span>Tamanho do texto:</span><button type="button" class="btn btn-sm" data-zoom="-1" aria-label="Diminuir">A−</button><strong class="hz-val">${AppZoom.get()}%</strong><button type="button" class="btn btn-sm" data-zoom="1" aria-label="Aumentar">A+</button></div>`); });
 
 /* Transição lateral entre seções e posição de rolagem guardada em cada seção (como as abas do iOS) */
-const TAB_ORDER=["inicio","biblia","busca","texto","devocional","estudos","artigos","pensadores","catecismos","notas","config"];
+const TAB_ORDER=["inicio","biblia","busca","texto","devocional","estudos","artigos","pensadores","cosmovisao","catecismos","notas","config"];
 const scrollMem={};
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const _showView=showView;
