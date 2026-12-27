@@ -1,0 +1,37 @@
+# Confere se os projetos dos apps das lojas compilam (sem assinar nada e sem enviar nada às lojas).
+# Roda só no ramo "lojas" ou à mão. Os arquivos gerados ficam em Actions › esta execução › Artifacts.
+name: Apps das lojas (teste de compilação)
+on:
+  push:
+    branches: [lojas]
+    paths: ["lojas/**", ".github/workflows/lojas-build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: lojas/android/projeto } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Compilar (APK de teste e AAB sem assinatura)
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-teste
+          path: |
+            lojas/android/projeto/app/build/outputs/apk/debug/*.apk
+            lojas/android/projeto/app/build/outputs/bundle/release/*.aab
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: lojas/ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: xcodebuild -version
+      - run: npm ci && npx cap sync ios
+      - name: Compilar para o simulador (sem assinatura)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40

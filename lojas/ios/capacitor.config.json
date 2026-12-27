@@ -1,0 +1,20 @@
+{
+  "appId": "br.net.solabiblia.app",
+  "appName": "SOLA",
+  "webDir": "www",
+  "server": {
+    "url": "https://solabiblia.net.br/index.html#inicio",
+    "errorPath": "offline.html",
+    "allowNavigation": ["solabiblia.net.br"]
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true,
+    "contentInset": "never",
+    "backgroundColor": "#0f1b33",
+    "scheme": "SOLA"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0f1b33", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#e1b553" }
+  }
+}
