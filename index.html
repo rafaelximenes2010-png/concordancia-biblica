@@ -2277,6 +2277,8 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 #view-hebraico .picker-search{background:var(--surface);border:2px solid var(--gold,#c99a3b);box-shadow:0 2px 10px rgba(201,154,59,.18)}
 #view-hebraico .picker-search:focus-within{box-shadow:0 0 0 3px rgba(201,154,59,.3)}
 #view-hebraico .picker-search input{background:transparent}
+.lex-volta{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin:4px 0 10px;font-weight:700;min-height:44px}
+.lex-volta-fim{margin-top:14px}
 .lex-back{display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;font-weight:600}.lex-back span{font-size:1.2em;line-height:1}.lex-back small{opacity:.65;font-weight:500}
 .gr-card .gr-l[lang="he"]{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-size:1.9rem}
 .rdx-op.rdx-v5 .rdx-dot,.rdx-sel.rdx-v5 .rdx-dot{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx-op.rdx-v6 .rdx-dot,.rdx-sel.rdx-v6 .rdx-dot{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
@@ -9327,8 +9329,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.84.2";
+const APP_VERSION = "3.85.0";
 const CHANGELOG = [
+  { v:"3.85.0", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: ao abrir uma palavra pelo texto, o botão “Voltar ao texto” (no alto e no fim do verbete) leva de volta ao mesmo versículo, com o quadro e a palavra abertos como estavam. O ‹ do alto e o voltar do celular fazem o mesmo."] },
   { v:"3.84.2", d:"dezembro de 2026", items:["Interlinear: tocar de novo numa palavra já marcada desmarca a palavra e fecha o verbete. No iPhone a borda dourada não fica mais presa depois do toque."] },
   { v:"3.84.1", d:"dezembro de 2026", items:["Devocional em áudio: voltou a ser lido com a voz natural do Macério, que toca no CarPlay e com a tela bloqueada."] },
   { v:"3.84.0", d:"dezembro de 2026", items:["Devocional em áudio: agora é lido com a voz do próprio aparelho, a mesma do capítulo da Bíblia (o Felipe, no iPhone, com voz masculina primeiro). O Texto do dia e os versículos marcados continuam com a voz natural."] },
@@ -10670,8 +10673,10 @@ function showView(name, {push=true}={}){
   if(name==="ouvir") renderOuvir();
   if(name==="noticias") renderNoticias();
   if(name==="planos") renderPlanos();
+  if(LexVolta && name!=="grego" && name!=="hebraico"){ if(name===LexVolta.view) LexVolta.pend=true; else LexVolta=null; }
   if(name==="biblia") openReader({ hi:null, asView:true });
   else { if(el.dlg.classList.contains("as-view")) closeReader(); lastView=name; }
+  if(LexVolta && LexVolta.pend && !LexVolta.asView) lexVoltaReabre();
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-view]"); if(b){ e.preventDefault(); showView(b.dataset.view); } });
 /* Voltar: primeiro fecha o que estiver aberto dentro da página (documento, editor);
@@ -11091,7 +11096,10 @@ document.addEventListener("click",e=>{ const x=e.target.closest("[data-rinter]")
 ilMarca();
 /* Tocar numa palavra: mostra o verbete do dicionário logo abaixo, com atalho para o dicionário completo */
 el.dlgBody.addEventListener("click",async e=>{
-  const dic=e.target.closest("[data-ildic]"); if(dic){ e.stopImmediatePropagation(); const [L,n]=dic.dataset.ildic.split(":"); closeReader(); lexAbrir(L,n); return; }
+  const dic=e.target.closest("[data-ildic]"); if(dic){ e.stopImmediatePropagation(); const [L,n]=dic.dataset.ildic.split(":");
+    const row=dic.closest(".rd-il"), w=row&&row.querySelector(".il-w.on");   // de onde veio: para voltar ao mesmo ponto com um toque
+    LexVolta={ t:rd.t, b:rd.b, c:rd.c, v:+(row&&row.dataset.ilV||0), vi:!!dic.closest(".vi-drop"), wi:w?+w.dataset.il:-1, asView:el.dlg.classList.contains("as-view"), view:currentView, pend:false };
+    closeReader(); lexAbrir(L,n,null,true); return; }
   const w=e.target.closest(".il-w"); if(!w) return; e.stopImmediatePropagation();
   const row=w.closest(".rd-il"), L=row.dataset.l, n=w.dataset.n.slice(1), aberto=w.classList.contains("on");
   row.querySelectorAll(".il-w.on").forEach(x=>x.classList.remove("on")); row.querySelector(".il-info")?.remove(); if(aberto) return;
@@ -11101,6 +11109,19 @@ el.dlgBody.addEventListener("click",async e=>{
   row.insertAdjacentHTML("beforeend",`<div class="il-info">${ent?grCard(n,ent,true,L)+`<button type="button" class="btn btn-sm il-dic" data-ildic="${L}:${n}">Abrir no dicionário de ${L==="H"?"hebraico":"grego"}</button>`:`<p class="muted">${w.querySelector(".il-g").textContent!=="—"?esc(w.querySelector(".il-g").textContent):"Palavra sem verbete no dicionário."}</p>`}</div>`);
 }, true);
 { const orig=renderReader; renderReader=async function(){ const r=await orig.apply(this,arguments); if(IL.on) ilPaint(); return r; }; }
+/* Voltar do dicionário ao texto: mesmo capítulo, mesmo versículo, com o quadro e a palavra abertos como estavam */
+{ const orig=renderReader; renderReader=async function(){ const r=await orig.apply(this,arguments); const o=LexVolta;
+    if(o && o.pend && rd.b===o.b && rd.c===o.c){ LexVolta=null; lexVoltaPosto(o).catch(()=>{}); } return r; }; }
+async function lexVoltaPosto(o){
+  const body=el.dlgBody, p=body.querySelector(`.rd-verse[data-v="${o.v}"]`); if(!p) return;
+  const espera=async sel=>{ for(let i=0;i<50;i++){ const x=body.querySelector(sel); if(x) return x; await new Promise(r=>setTimeout(r,80)); } return null; };
+  let row=null;
+  if(o.vi){ await openVerseInfo(p); const d=body.querySelector(".vi-drop .vi-il"); if(d){ d.open=true; row=await espera(".vi-drop .vi-il .rd-il"); } }
+  else row=await espera(`.rd-il[data-il-v="${o.v}"]`);
+  const w=row && o.wi>=0 ? row.querySelector(`.il-w[data-il="${o.wi}"]`) : null;
+  if(w && !w.classList.contains("on")) w.click();
+  (w||row||p).scrollIntoView({block:"center"});
+}
 /* No quadro de segurar o versículo: o versículo palavra por palavra, ao abrir */
 el.dlgBody.addEventListener("toggle",async e=>{ const d=e.target; if(!d.classList || !d.classList.contains("vi-il") || !d.open || d.dataset.ok) return; d.dataset.ok=1;
   const host=d.querySelector(".il-host"), b=d.dataset.b, c=+d.dataset.c, v=+d.dataset.v;
@@ -11364,7 +11385,8 @@ function lexPintar(L){
     sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); ks=sc.slice(0,60).map(a=>String(a[1]));
   }
   const vt=LexHist[LexHist.length-1], volta=vt?`<button type="button" class="btn btn-sm lex-back" data-lexback><span aria-hidden="true">‹</span> ${vt.q?`Voltar para “${esc(vt.q)}”`:"Voltar ao início"}${vt.L!==L?` <small>(${vt.L==="H"?"hebraico":"grego"})</small>`:""}</button>`:"";
-  box.innerHTML=volta+(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`);
+  const vb=LexVolta?`<button type="button" class="btn btn-primary lex-volta" data-lexvolta><span aria-hidden="true">‹</span> Voltar ao texto: ${esc(refLabel(LexVolta.b,LexVolta.c,LexVolta.v))}</button>`:"";
+  box.innerHTML=vb+volta+(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`)+(vb&&ks.length?`<div class="lex-volta-fim">${vb}</div>`:"");
 }
 function grPintar(){ lexPintar("G"); }
 async function lexRender(L){
@@ -11374,19 +11396,25 @@ async function lexRender(L){
     catch(e){ box.innerHTML=`<p class="muted">Não foi possível carregar o dicionário. Verifique a conexão e tente de novo.</p>`; return; } }
   const inp=$(C.inp);
   if(inp && !inp.dataset.on){ inp.dataset.on=1; let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(C.st.firme!==false && C.st.q!==inp.value){ lexGuardar(L); C.st.firme=false; } C.st.q=inp.value; lexPintar(L); },150); }); }
-  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ if(ev.target.closest("[data-lexback]")){ ev.preventDefault(); lexVoltar(); return; } const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); lexAbrir(a.dataset.lx||L, a.dataset.g, L); }); }
+  if(!box.dataset.on){ box.dataset.on=1; box.addEventListener("click",ev=>{ if(ev.target.closest("[data-lexvolta]")){ ev.preventDefault(); lexVoltaTexto(); return; } if(ev.target.closest("[data-lexback]")){ ev.preventDefault(); lexVoltar(); return; } const a=ev.target.closest(".gr-ref"); if(!a) return; ev.preventDefault(); lexAbrir(a.dataset.lx||L, a.dataset.g, L); }); }
   if(inp && inp.value!==C.st.q) inp.value=C.st.q;
   lexPintar(L);
 }
 /* Abre um número de Strong no dicionário certo (G = grego, H = hebraico) */
 /* Voltar: guarda cada pesquisa (e de qual dicionário veio) para o botão ‹ Voltar */
 const LexHist=[];
+var LexVolta=null;   // {t,b,c,v,vi,wi,asView,view}: o ponto do texto de onde o dicionário foi aberto
+function lexVoltaTexto(){ const o=LexVolta; if(!o) return;
+  if(currentView===o.view){ o.pend=true; lexVoltaReabre(); return; }
+  if(navStack[navStack.length-1]===o.view){ goBack(); return; }
+  showView(o.view); }
+function lexVoltaReabre(){ const o=LexVolta; if(o && !o.asView) openReader({ t:o.t, b:o.b, c:o.c, asView:false }); }
 function lexGuardar(L){ const q=LEX[L].st.q||""; const u=LexHist[LexHist.length-1]; if(u && u.L===L && u.q===q) return; LexHist.push({L,q}); if(LexHist.length>30) LexHist.shift(); }
 function lexMostrar(L){ const C=LEX[L], i=$(C.inp); if(i) i.value=C.st.q; const v=$("#view-"+C.view);
   if(v && v.hidden) showView(C.view); else lexRender(L); window.scrollTo({top:0,behavior:"smooth"}); }
 function lexVoltar(){ const e=LexHist.pop(); if(!e) return; const C=LEX[e.L]; C.st.q=e.q; C.st.firme=true; lexMostrar(e.L); }
-function lexAbrir(L,n,de){
-  const C=LEX[L]; if(!C) return; lexGuardar(de||L); C.st.q=L+n; C.st.firme=true; const i=$(C.inp); if(i) i.value=C.st.q;
+function lexAbrir(L,n,de,doTexto){
+  const C=LEX[L]; if(!C) return; if(doTexto) LexHist.length=0; else lexGuardar(de||L); C.st.q=L+n; C.st.firme=true; const i=$(C.inp); if(i) i.value=C.st.q;
   const v=$("#view-"+C.view);
   if(v && v.hidden) showView(C.view); else lexRender(L);
   window.scrollTo({top:0,behavior:"smooth"});
