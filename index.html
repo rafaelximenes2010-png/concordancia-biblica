@@ -1243,6 +1243,8 @@ dialog.reader.as-view .rd-com{max-height:24vh}
 .salt-culto .salt-cbar .sp{flex:1}
 .salt-culto .salt-cbar button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
 .salt-culto .salt-cin{max-width:1100px;margin:0 auto}
+.nc-row{cursor:default}.nc-row .salt-tt i{color:var(--ink-3)}.nc-row:hover{border-color:var(--line,rgba(0,0,0,.08))}
+.nc-filt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.nc-filt button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.15));background:var(--surface);color:var(--ink);cursor:pointer}.nc-filt button[aria-pressed="true"]{background:var(--gold,#c99a3b);border-color:var(--gold,#c99a3b);color:#fff}
 .hin-sec{margin:16px 2px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .hin-n{flex:none;min-width:2.2em;text-align:center;font-weight:800;font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
 .hin-coro .salt-ro{font-size:calc(var(--sfs) * .5);letter-spacing:.04em;text-transform:uppercase}.hin-coro p{font-style:italic}
@@ -3667,7 +3669,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   </div>
   <div id="hnList"></div>
   <p class="bp-note">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. A sequência é própria do SOLA. Quando o mesmo hino está no Novo Cântico, o número dele aparece ao lado do autor, para achar o hino na igreja.</p>
-  <p class="bp-note"><a href="https://novocantico.com.br/indice/assunto/" target="_blank" rel="noopener noreferrer">Abrir o Novo Cântico (site externo) ↗</a></p>
 </section>
 <!-- ===================== ARTIGOS ===================== -->
 <section class="view" id="view-pensadores" hidden aria-labelledby="penTitle">
@@ -8964,9 +8965,9 @@ async function renderCatHome(){
       <button type="button" class="cat-card" data-hino-open><strong>Hinário SOLA</strong>
         <span class="meta">Cânticos · hinos de domínio público · em português · 109 hinos</span>
         <p>Ordem litúrgica própria, com busca por número, título ou primeira linha.</p></button></div></section><section class="cat-group"><h3>Novo Cântico</h3><div class="cat-grid">
-      <a class="cat-card" href="https://novocantico.com.br/indice/assunto/" target="_blank" rel="noopener noreferrer"><strong>Novo Cântico ↗</strong>
-        <span class="meta">Hinário da Igreja Presbiteriana do Brasil · site externo · índice por assunto</span>
-        <p>Abre o site do Novo Cântico. O número que aparece ao lado dos hinos do Hinário SOLA mostra onde achar cada um lá.</p></a></div></section><section class="cat-group"><h3>Saltério</h3><div class="cat-grid">
+      <button type="button" class="cat-card" data-nc-open><strong>Novo Cântico</strong>
+        <span class="meta">Hinário da Igreja Presbiteriana do Brasil · índice completo · 409 hinos · 94 com letra no SOLA</span>
+        <p>Todos os números e títulos, por assunto, dentro do app. Os hinos que também estão no Hinário SOLA abrem com a letra.</p></button></div></section><section class="cat-group"><h3>Saltério</h3><div class="cat-grid">
       <button type="button" class="cat-card" data-salt-open><strong>Saltério · IPR Recife</strong>
         <span class="meta">Cânticos · Igreja Presbiteriana Reformada em Recife · em português · 24 salmos e hinos</span>
         <p>Salmos para o canto congregacional, com letra ajustável e Modo culto.</p></button></div></section>` + groups.map(g=>`<section class="cat-group"><h3>${esc(g)}</h3><div class="cat-grid">${list.filter(d=>d.group===g).map(d=>`
@@ -9025,21 +9026,20 @@ function saltCulto(){
   document.addEventListener("fullscreenchange",function h(){ if(!document.fullscreenElement && document.body.contains(o)){ o.remove(); } if(!document.body.contains(o)) document.removeEventListener("fullscreenchange",h); });
   try{ o.requestFullscreen && o.requestFullscreen().catch(()=>{}); }catch(e){}
 }
-$("#catList").addEventListener("click",e=>{ if(e.target.closest("[data-hino-open]")) openHinario(); else if(e.target.closest("[data-salt-open]")) openSalterio(); });
+$("#catList").addEventListener("click",e=>{ if(e.target.closest("[data-hino-open]")) openHinario(); else if(e.target.closest("[data-nc-open]")) openNovoCantico(); else if(e.target.closest("[data-salt-open]")) openSalterio(); });
 /* ---------- Hinário SOLA no mesmo formato do Saltério ----------
    Lista com busca (número, título, palavra ou nº do Novo Cântico), leitura com letra ajustável,
    Modo culto em tela cheia, hino anterior/seguinte e voltar para a lista. Dados em hinario/hinos.json. */
 const HIN = { q:"", cur:null, fs:Math.min(40,Math.max(16,+store.get("hinFs",22)||22)) };
-const NC_URL = "https://novocantico.com.br/indice/assunto/";
 async function hinLoad(){ if(!Hin){ const r=await fetch("hinario/hinos.json"); if(!r.ok) throw new Error("hinario "+r.status); Hin=await r.json(); } return Hin; }
 async function openHinario(n){
-  const box=$("#catDoc"); $("#catHome").hidden=true; box.hidden=false; curDoc=null; box.classList.remove("da-host");
+  HIN.from=""; const box=$("#catDoc"); $("#catHome").hidden=true; box.hidden=false; curDoc=null; box.classList.remove("da-host");
   box.innerHTML=`<p class="muted">Carregando o Hinário…</p>`;
   try{ await hinLoad(); }catch(e){ box.innerHTML=`<button type="button" class="btn btn-sm" data-dback>‹ Cânticos, Credos e Catecismos</button><div class="notice error" style="margin-top:12px">Não foi possível abrir o Hinário. ${navigator.onLine?"":"Conecte-se uma vez para baixá-lo."}</div>`; return; }
   if(n) hinHymn(n); else hinIndex();
 }
 function hinIndex(){
-  const q=norm(HIN.q||"").trim(), num=/^\d+$/.test(q), box=$("#catDoc");
+  HIN.from=""; const q=norm(HIN.q||"").trim(), num=/^\d+$/.test(q), box=$("#catDoc");
   const list=Hin.filter(h=>!q || (num? String(h.n)===q || String(h.nc||"")===q : norm(`${h.t} ${h.p} ${h.a} ${h.s} ${h.v.join(" ")}`).includes(q)));
   let ult="", rows="";
   for(const h of list){ if(h.s!==ult){ ult=h.s; rows+=`<h4 class="hin-sec">${esc(ult)}</h4>`; }
@@ -9049,8 +9049,39 @@ function hinIndex(){
       <p class="muted" style="margin:2px 0 0">Hinos clássicos de domínio público · ordem litúrgica própria</p></div></div>
     <div class="doc-tools"><label class="sr-only" for="hinQ">Procurar no Hinário</label><input id="hinQ" type="search" placeholder="Procurar: número, título, palavra ou nº do Novo Cântico" value="${esc(HIN.q)}"><span class="muted">${list.length} hinos</span></div>
     <div class="salt-list">${rows || `<p class="muted">Nada encontrado para “${esc(HIN.q)}”.</p>`}</div>
-    <p class="hint">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. Quando o mesmo hino está no Novo Cântico, o número dele aparece na lista, para achar o hino na igreja.<br><a href="${NC_URL}" target="_blank" rel="noopener noreferrer">Abrir o Novo Cântico (site externo) ↗</a></p></div>`;
+    <p class="hint">Hinos de autores falecidos há mais de 70 anos (domínio público). As letras em português são versões livres feitas para o SOLA a partir dos textos originais; não reproduzem hinários protegidos, como o Novo Cântico. Quando o mesmo hino está no Novo Cântico, o número dele aparece na lista, para achar o hino na igreja.<br><button type="button" class="btn btn-sm" data-nc-open style="margin-top:8px">Ver o índice do Novo Cântico</button></p></div>`;
   const qi=$("#hinQ"); qi.addEventListener("input",()=>{ HIN.q=qi.value; const pos=qi.selectionStart; hinIndex(); const n=$("#hinQ"); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} });
+}
+/* ---------- Novo Cântico dentro do SOLA ----------
+   Índice completo (número, título e assunto) em hinario/novo-cantico.json, sem link externo.
+   As letras do Novo Cântico são protegidas por direito autoral e não entram no app. Quando o mesmo hino
+   está no Hinário SOLA (campo nc de hinos.json), a linha abre a versão livre do SOLA, de domínio público. */
+const NC = { q:"", so:false, data:null };
+async function ncLoad(){ if(!NC.data){ const r=await fetch("hinario/novo-cantico.json"); if(!r.ok) throw new Error("novo-cantico "+r.status); NC.data=await r.json(); } await hinLoad(); return NC.data; }
+async function openNovoCantico(){
+  const box=$("#catDoc"); $("#catHome").hidden=true; box.hidden=false; curDoc=null; box.classList.remove("da-host");
+  box.innerHTML=`<p class="muted">Carregando o Novo Cântico…</p>`;
+  try{ await ncLoad(); }catch(e){ box.innerHTML=`<button type="button" class="btn btn-sm" data-dback>‹ Cânticos, Credos e Catecismos</button><div class="notice error" style="margin-top:12px">Não foi possível abrir o Novo Cântico. ${navigator.onLine?"":"Conecte-se uma vez para baixá-lo."}</div>`; return; }
+  ncIndex(); window.scrollTo({top:0});
+}
+function ncIndex(){
+  HIN.from="nc"; const box=$("#catDoc"), q=norm(NC.q||"").trim(), num=/^\d+[a-z]?$/.test(q);
+  const sola={}; for(const h of Hin) if(h.nc) sola[String(h.nc)]=h;
+  const comLetra=NC.data.filter(x=>sola[x.n]).length;
+  const list=NC.data.filter(x=>(!NC.so||sola[x.n]) && (!q || (num? norm(x.n)===q : norm(`${x.t} ${x.s} ${sola[x.n]?sola[x.n].t:""}`).includes(q))));
+  let ult="", rows="";
+  for(const x of list){ if(x.s!==ult){ ult=x.s; rows+=`<h4 class="hin-sec">${esc(ult)}</h4>`; }
+    const h=sola[x.n];
+    rows+= h ? `<button type="button" class="doc-item salt-row" data-nc-hin="${h.n}"><span class="hin-n">${esc(x.n)}</span><span class="salt-tt"><b>${esc(x.t)}</b><i>Letra no SOLA: ${esc(h.t)} (Hinário SOLA nº ${h.n})</i></span><span class="salt-go" aria-hidden="true">›</span></button>`
+             : `<div class="doc-item salt-row nc-row"><span class="hin-n">${esc(x.n)}</span><span class="salt-tt"><b>${esc(x.t)}</b><i>Letra no hinário impresso</i></span></div>`; }
+  box.innerHTML=`<div class="salt"><button type="button" class="btn btn-sm" data-dback>‹ Todos os credos e catecismos</button>
+    <div class="doc-head" style="margin-top:12px"><div><h3>Novo Cântico</h3>
+      <p class="muted" style="margin:2px 0 0">Hinário da Igreja Presbiteriana do Brasil · índice por assunto</p></div></div>
+    <div class="doc-tools"><label class="sr-only" for="ncQ">Procurar no Novo Cântico</label><input id="ncQ" type="search" placeholder="Procurar: número ou título" value="${esc(NC.q)}"><span class="muted">${list.length} hinos</span></div>
+    <div class="nc-filt" role="group" aria-label="Mostrar"><button type="button" data-nc-so="0" aria-pressed="${!NC.so}">Todos (${NC.data.length})</button><button type="button" data-nc-so="1" aria-pressed="${NC.so}">Com letra no SOLA (${comLetra})</button></div>
+    <div class="salt-list">${rows || `<p class="muted">Nada encontrado para “${esc(NC.q)}”.</p>`}</div>
+    <p class="hint">Números e títulos do Novo Cântico (Cultura Cristã), para achar o hino na igreja. As letras do Novo Cântico são protegidas por direito autoral e por isso não estão no app. Quando o mesmo hino está no Hinário SOLA, a linha abre a versão livre feita para o SOLA a partir do texto original, de domínio público, que pode ter palavras diferentes das do Novo Cântico.</p></div>`;
+  const qi=$("#ncQ"); qi.addEventListener("input",()=>{ NC.q=qi.value; const pos=qi.selectionStart; ncIndex(); const n=$("#ncQ"); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} });
 }
 function hinBody(h,inline){ let k=0;
   return `${inline?"":`<h2 class="salt-title">${esc(h.t)}</h2><p class="salt-subt">${esc(h.a)}</p>`}
@@ -9058,7 +9089,7 @@ function hinBody(h,inline){ let k=0;
     return `<div class="salt-st${coro?" hin-coro":""}"><span class="salt-ro">${coro?"Coro":ROM(k++)}</span><p>${esc(tx).replace(/\n/g,"<br>")}</p></div>`; }).join("")}</div>`; }
 function hinHymn(n){
   const i=Hin.findIndex(x=>x.n==n); if(i<0) return hinIndex(); const h=Hin[i], prev=Hin[i-1], next=Hin[i+1];
-  $("#catDoc").innerHTML=`<div class="salt" style="--sfs:${HIN.fs}px"><button type="button" class="btn btn-sm" data-hin-idx>‹ Hinário SOLA</button>
+  $("#catDoc").innerHTML=`<div class="salt" style="--sfs:${HIN.fs}px">${HIN.from==="nc"?`<button type="button" class="btn btn-sm" data-nc-idx>‹ Novo Cântico</button>`:`<button type="button" class="btn btn-sm" data-hin-idx>‹ Hinário SOLA</button>`}
     <div class="doc-head" style="margin-top:12px"><div><h3>${h.n}. ${esc(h.t)}</h3>
       <p class="muted" style="margin:2px 0 0">${esc(h.a)}${h.nc?` · Novo Cântico nº ${h.nc}`:""}</p></div></div>
     <div class="doc-tools salt-tools"><div class="salt-fs" role="group" aria-label="Tamanho da letra"><button type="button" data-hin-fs="-2" aria-label="Diminuir letra">A−</button><span id="hinFsV">${HIN.fs}</span><button type="button" data-hin-fs="2" aria-label="Aumentar letra">A+</button></div>
@@ -9081,6 +9112,10 @@ function hinCulto(){
   try{ o.requestFullscreen && o.requestFullscreen().catch(()=>{}); }catch(e){}
 }
 $("#catDoc").addEventListener("click",e=>{
+  if(e.target.closest("[data-nc-open]")) return openNovoCantico();
+  const nh=e.target.closest("[data-nc-hin]"); if(nh){ HIN.from="nc"; return hinHymn(+nh.dataset.ncHin); }
+  if(e.target.closest("[data-nc-idx]")){ ncIndex(); window.scrollTo({top:0}); return; }
+  const so=e.target.closest("[data-nc-so]"); if(so){ NC.so=so.dataset.ncSo==="1"; ncIndex(); return; }
   const t=e.target.closest("[data-hin]"); if(t) return hinHymn(+t.dataset.hin);
   if(e.target.closest("[data-hin-idx]")){ hinIndex(); window.scrollTo({top:0}); return; }
   const f=e.target.closest("[data-hin-fs]"); if(f){ HIN.fs=Math.min(40,Math.max(16,HIN.fs+(+f.dataset.hinFs))); store.set("hinFs",HIN.fs);
@@ -9364,8 +9399,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.89.0";
+const APP_VERSION = "3.90.0";
 const CHANGELOG = [
+  { v:"3.90.0", d:"dezembro de 2026", items:["Novo Cântico dentro do SOLA, sem abrir outro site: em Cânticos, Credos e Catecismos, o índice completo dos 409 hinos, por assunto, com busca por número ou título. Os 94 que também estão no Hinário SOLA abrem com a letra; os outros mostram o número e o título para achar no hinário impresso."] },
   { v:"3.89.0", d:"dezembro de 2026", items:["No Devocional, toque no texto bíblico do alto (a referência ou os versículos) para abrir a Bíblia direto nesse trecho, com os versículos do devocional marcados. O ‹ do alto volta ao devocional."] },
   { v:"3.88.0", d:"dezembro de 2026", items:["Filosofia, política e economia: três artigos novos em Estudos › Artigos, sobre Cornelius Van Til (ninguém é neutro), Francis Schaeffer (paz pessoal e afluência) e João Calvino (Genebra, o trabalho e a economia). A série voltou a ficar dentro de Artigos e de Pensadores, como na 3.86.0, sem a aba própria da 3.87.0."] },
   { v:"3.86.0", d:"dezembro de 2026", items:["Nova série em Estudos › Pensadores: Filosofia, política e economia, com artigos de pensadores reformados que mostram Cristo como Senhor de toda a vida. O primeiro é sobre O Problema da Pobreza, de Abraham Kuyper (1891). A série também aparece como tema em Estudos › Artigos."] },
