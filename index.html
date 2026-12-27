@@ -2278,7 +2278,6 @@ dialog.reader .dlg-body,.cd-body,.rd-panel,dialog{overscroll-behavior:contain;-w
 #view-hebraico .picker-search:focus-within{box-shadow:0 0 0 3px rgba(201,154,59,.3)}
 #view-hebraico .picker-search input{background:transparent}
 .lex-volta{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin:4px 0 10px;font-weight:700;min-height:44px}
-.lex-volta-fim{margin-top:14px}
 .lex-back{display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;font-weight:600}.lex-back span{font-size:1.2em;line-height:1}.lex-back small{opacity:.65;font-weight:500}
 .gr-card .gr-l[lang="he"]{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-size:1.9rem}
 .rdx-op.rdx-v5 .rdx-dot,.rdx-sel.rdx-v5 .rdx-dot{background:linear-gradient(145deg,#d9534f,#7a1f2b)}.rdx-op.rdx-v6 .rdx-dot,.rdx-sel.rdx-v6 .rdx-dot{background:linear-gradient(145deg,#5b6dc9,#232a6b)}
@@ -9329,8 +9328,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.85.0";
+const APP_VERSION = "3.85.1";
 const CHANGELOG = [
+  { v:"3.85.1", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: o botão “Voltar ao texto” aparece uma vez só, no alto do verbete."] },
   { v:"3.85.0", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: ao abrir uma palavra pelo texto, o botão “Voltar ao texto” (no alto e no fim do verbete) leva de volta ao mesmo versículo, com o quadro e a palavra abertos como estavam. O ‹ do alto e o voltar do celular fazem o mesmo."] },
   { v:"3.84.2", d:"dezembro de 2026", items:["Interlinear: tocar de novo numa palavra já marcada desmarca a palavra e fecha o verbete. No iPhone a borda dourada não fica mais presa depois do toque."] },
   { v:"3.84.1", d:"dezembro de 2026", items:["Devocional em áudio: voltou a ser lido com a voz natural do Macério, que toca no CarPlay e com a tela bloqueada."] },
@@ -11386,7 +11386,7 @@ function lexPintar(L){
   }
   const vt=LexHist[LexHist.length-1], volta=vt?`<button type="button" class="btn btn-sm lex-back" data-lexback><span aria-hidden="true">‹</span> ${vt.q?`Voltar para “${esc(vt.q)}”`:"Voltar ao início"}${vt.L!==L?` <small>(${vt.L==="H"?"hebraico":"grego"})</small>`:""}</button>`:"";
   const vb=LexVolta?`<button type="button" class="btn btn-primary lex-volta" data-lexvolta><span aria-hidden="true">‹</span> Voltar ao texto: ${esc(refLabel(LexVolta.b,LexVolta.c,LexVolta.v))}</button>`:"";
-  box.innerHTML=vb+volta+(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`)+(vb&&ks.length?`<div class="lex-volta-fim">${vb}</div>`:"");
+  box.innerHTML=vb+volta+(!q?`<p class="muted">Algumas palavras importantes. Busque acima para ver as demais.</p>`:"")+(ks.length?ks.map(k=>grCard(k,D[k],ks.length===1,L)).join(""):`<p class="muted">Nada encontrado.</p>`);
 }
 function grPintar(){ lexPintar("G"); }
 async function lexRender(L){
