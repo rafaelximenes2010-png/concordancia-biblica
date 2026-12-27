@@ -467,7 +467,8 @@ dialog.reader.rd-ouvindo .dlg-body{padding-bottom:calc(130px + env(safe-area-ins
 .rd-il{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-4px 0 14px;padding:8px 10px;border-radius:10px;background:var(--surface-2,var(--accent-soft));font-family:var(--font-ui)}
 .rd-il[dir="rtl"]{direction:rtl}
 .il-w{display:flex;flex-direction:column;align-items:center;min-width:44px;max-width:120px;padding:4px 6px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer;text-align:center;color:var(--ink);font:inherit}
-.il-w:hover,.il-w.on{border-color:var(--gold);background:var(--surface)}
+.il-w.on{border-color:var(--gold);background:var(--surface)}
+@media (hover:hover){.il-w:hover{border-color:var(--gold);background:var(--surface)}}
 .il-o{font-size:20px;line-height:1.3;font-family:"SBL Hebrew","Ezra SIL","SBL Greek","Gentium Plus","Times New Roman",serif}
 .il-t{font-size:11.5px;font-style:italic;color:var(--ink-2);direction:ltr}
 .il-g{font-size:12.5px;line-height:1.2;color:var(--ink);direction:ltr}
@@ -9326,8 +9327,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.84.1";
+const APP_VERSION = "3.84.2";
 const CHANGELOG = [
+  { v:"3.84.2", d:"dezembro de 2026", items:["Interlinear: tocar de novo numa palavra já marcada desmarca a palavra e fecha o verbete. No iPhone a borda dourada não fica mais presa depois do toque."] },
   { v:"3.84.1", d:"dezembro de 2026", items:["Devocional em áudio: voltou a ser lido com a voz natural do Macério, que toca no CarPlay e com a tela bloqueada."] },
   { v:"3.84.0", d:"dezembro de 2026", items:["Devocional em áudio: agora é lido com a voz do próprio aparelho, a mesma do capítulo da Bíblia (o Felipe, no iPhone, com voz masculina primeiro). O Texto do dia e os versículos marcados continuam com a voz natural."] },
   { v:"3.83.1", d:"dezembro de 2026", items:["Bíblia em áudio no leitor: o capítulo inteiro agora usa uma voz masculina sempre que o aparelho tiver uma em português (o Felipe, no iPhone). A dica do iPhone ensina a baixar o Felipe na versão Aprimorada. Quem preferir outra voz pode escolher em Configurações › Voz e lembretes."] },
@@ -11095,6 +11097,7 @@ el.dlgBody.addEventListener("click",async e=>{
   row.querySelectorAll(".il-w.on").forEach(x=>x.classList.remove("on")); row.querySelector(".il-info")?.remove(); if(aberto) return;
   w.classList.add("on");
   const D=await lexDados(L).catch(()=>null), ent=D && n && D[n];
+  if(!w.classList.contains("on") || row.querySelector(".il-info")) return;   // tocou de novo enquanto carregava: fica desmarcada
   row.insertAdjacentHTML("beforeend",`<div class="il-info">${ent?grCard(n,ent,true,L)+`<button type="button" class="btn btn-sm il-dic" data-ildic="${L}:${n}">Abrir no dicionário de ${L==="H"?"hebraico":"grego"}</button>`:`<p class="muted">${w.querySelector(".il-g").textContent!=="—"?esc(w.querySelector(".il-g").textContent):"Palavra sem verbete no dicionário."}</p>`}</div>`);
 }, true);
 { const orig=renderReader; renderReader=async function(){ const r=await orig.apply(this,arguments); if(IL.on) ilPaint(); return r; }; }
