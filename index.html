@@ -688,6 +688,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .ed-acts .btn-wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
 .day-ref{font-size:20px;font-weight:750;color:var(--accent);margin:0 0 4px;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
 .day-text{font-family:var(--font-text);font-size:21px;line-height:1.7;margin:10px 0}
+.devo-abre{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.day-ref.devo-abre{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.devo-abre-ic{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-ui);font-size:12px;font-weight:650;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:2px 9px;letter-spacing:0}
+.devo-abre-ic .icon{width:13px;height:13px}
+.day-text.devo-abre:active{opacity:.75}
 .day-text sup{font-family:var(--font-ui);font-size:11px;color:var(--accent);font-weight:700;margin-right:3px}
 .day-meta{font-size:12px;color:var(--ink-3)}
 .day-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0}
@@ -4907,7 +4912,7 @@ function openDialog(d){ if(typeof d.showModal==="function"){ if(!d.open) d.showM
 async function openReader(opts={}){
   if(typeof rdPosSave==="function"){ clearTimeout(rdPosT); rdPosSave(); rdPosHold=true; }   // guarda onde estava antes de trocar de modo/capítulo
   const last=(opts.asView && store.get("readerTab",null)) || store.get("reader",{});
-  Object.assign(rd, { t:last.t||el.tr.value||DEFAULT_VERSION, b:last.b||"JHN", c:last.c||1, cmp:last.cmp||"" }, opts);
+  Object.assign(rd, { t:last.t||el.tr.value||DEFAULT_VERSION, b:last.b||"JHN", c:last.c||1, cmp:last.cmp||"", hi2:null }, opts);
   rd.sel=null;
   const asView=!!opts.asView;
   if(el.dlg.open && el.dlg.classList.contains("as-view")!==asView) el.dlg.close();
@@ -4967,14 +4972,14 @@ async function renderReader(){
   const verses=await Repo.getChapter(rd.t, rd.b, rd.c);
   let cmpCh = rd.cmp ? ((Bible.data[rd.cmp].books[rd.b]||[])[rd.c-1]||[]) : null;
   const cmpMissing = !!(rd.cmp && !cmpCh.length); if(cmpMissing) cmpCh=null;
-  el.dlgBody.innerHTML = verses.map(x=>`<p class="rd-verse ${x.v===rd.hi?"current":""}" data-v="${x.v}" tabindex="0" dir="${ver.dir}" lang="${ver.lang}"><sup>${x.v}</sup><span class="vt ${Hl.cls(rd.b+"."+rd.c+"."+x.v)}" data-hk="${rd.b}.${rd.c}.${x.v}">${esc(x.text)}</span>${
+  el.dlgBody.innerHTML = verses.map(x=>`<p class="rd-verse ${rd.hi && (x.v===rd.hi || (rd.hi2 && x.v>rd.hi && x.v<=rd.hi2))?"current":""}" data-v="${x.v}" tabindex="0" dir="${ver.dir}" lang="${ver.lang}"><sup>${x.v}</sup><span class="vt ${Hl.cls(rd.b+"."+rd.c+"."+x.v)}" data-hk="${rd.b}.${rd.c}.${x.v}">${esc(x.text)}</span>${
       (cmpCh && cmpCh[x.v-1]) ? `<span class="rd-cmp-text" dir="${cv.dir}" lang="${cv.lang}"><b class="rd-cmp-tag">${esc(rd.cmp)}</b> ${esc(cmpCh[x.v-1]||"")}</span>` : ""}</p>`).join("")
     + `<p class="rd-license">${esc(ver.name)}: ${esc(ver.license)}${cv?`<br>${esc(cv.name)}: ${esc(cv.license)}`:""}</p>`;
   if(cmpMissing) el.dlgBody.insertAdjacentHTML("afterbegin",`<p class="rd-cmp-off">${esc(BOOK[rd.b].name)} não está na ${esc(rd.cmp)} — comparação pausada neste livro.</p>`);
   rdEl.actions.hidden=true; rd.sel=null; $("#rdCom").hidden=true; if(typeof Multi!=="undefined" && Multi.set.size) endMulti(); if(typeof VTap!=="undefined") VTap.t=0;
   { const ui=(window.SOLA_I18N||{}).lang||"pt";   // versão em outro idioma que o do app: barra de tradução automática (identificada como tal)
     if(ver.lang!==ui){ el.dlgBody.insertAdjacentHTML("afterbegin", readerTranslateBar(ver)); rdTrJob++; if(Tr.auto && (TR_PROXY || ("Translator" in self))) translateReaderChapter(ui, true); } }
-  const cur=el.dlgBody.querySelector(".current"); if(cur) cur.scrollIntoView({block:"center"}); else rdPosRestore();
+  const cur=el.dlgBody.querySelector(".current"); if(cur) cur.scrollIntoView({block:rd.hi2?"start":"center"}); else rdPosRestore();
   rdPosCur={ b:rd.b, c:rd.c }; setTimeout(()=>{ if(rdPosCur && rdPosCur.b===rd.b && rdPosCur.c===rd.c){ rdPosHold=false; rdPosSave(); } },300);
   paintNoteIcons();
   rdEl.prev.disabled = !neighbor(-1); rdEl.next.disabled = !neighbor(1);
@@ -6858,9 +6863,9 @@ async function renderDevo(){
     box.innerHTML = `${dv.series?`<p class="devo-series"><span>Série de ${esc(d.toLocaleDateString(LOC(),{month:"long"}))}</span><strong>${esc(dv.series)}</strong><em>Dia ${dv.day} de ${dv.total}</em></p>`:""}
       <figure class="devo-art">${devoArt(dv)}</figure>
       <h3 style="font-size:22px;margin:10px 0 4px">${esc(dv.title)}</h3>
-      <p class="day-ref" style="font-size:16px">${esc(ps.label)}</p>${versionTag(ps.t)}
+      <p class="day-ref devo-abre" style="font-size:16px" data-devo-abre data-i18n-skip role="button" tabindex="0" aria-label="${esc(_t("Abrir na Bíblia"))}: ${esc(ps.label)}">${esc(ps.label)} <span class="devo-abre-ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg>${esc(_t("Abrir na Bíblia"))}</span></p>${versionTag(ps.t)}
       ${listenBar("devo")}
-      <p class="day-text" style="font-size:19px">${passageHtml(ps)}</p>
+      <p class="day-text devo-abre" style="font-size:19px" data-devo-abre title="${esc(_t("Abrir na Bíblia"))}">${passageHtml(ps)}</p>
       ${dv.texto?.length ? `
       ${dv.reflection?`<p class="devo-intro">${esc(dv.reflection)}</p>`:""}
       ${dv.story?.length?`<div class="devo-story"><h4>A história por trás do texto</h4>${dv.story.map((t,i)=>`<p><span class="ds-n">${i+1}</span>${esc(t)}</p>`).join("")}</div>`:""}
@@ -7289,6 +7294,20 @@ async function dayAction(act, box){
       text:`“${ps.text}” (${ps.t})\n\n${dv?(dv.texto?.length?`${dv.texto.join("\n\n").replace(/\*/g,"")}\n\n`:`${_t("Reflexão:")} ${dv.reflection}\n\n${_t("Aplicação:")} ${dv.application}\n\n`):""}${_t("Minhas anotações:")}\n` });
   if(act==="com"){ showView("busca"); el.q.value=ps.label; setMode("ref"); await runSearch({auto:false}); selectTab("com"); openStudyOnMobile(); }
 }
+/* Devocional: tocar no texto bíblico do alto (referência ou versículos) abre a Bíblia nesse trecho, com o trecho marcado.
+   O ‹ do alto e o voltar do celular fecham a Bíblia e voltam ao devocional. */
+function devoAbreBiblia(box){
+  const ps=box._ps, p=box._p; if(!ps || !p) return;
+  const v1=p.v1||null, v2=p.v2&&p.v2!==p.v1?p.v2:null;
+  setFocus({ t:ps.t, b:p.b, c:p.c, v:v1, text:ps.verses[0]?.text||"" });
+  openReader({ t:ps.t, b:p.b, c:p.c, hi:v1, hi2:v2, asView:false });
+}
+$("#devoBody").addEventListener("click",e=>{
+  if(e.target.closest("button,a")) return;
+  const a=e.target.closest("[data-devo-abre]"); if(!a || String(getSelection()).length>2) return;
+  e.preventDefault(); devoAbreBiblia(e.currentTarget);
+});
+$("#devoBody").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches?.("[data-devo-abre][role=button]")){ e.preventDefault(); devoAbreBiblia(e.currentTarget); } });
 ["#votdBody","#noiteBody","#devoBody","#homeTexto","#homeNoite","#homeDevo"].forEach(sel=>$(sel).addEventListener("click",e=>{
   const b=e.target.closest("button[data-day]"); if(b){ e.preventDefault(); dayAction(b.dataset.day, e.currentTarget); }
 }));
@@ -9345,8 +9364,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.88.0";
+const APP_VERSION = "3.89.0";
 const CHANGELOG = [
+  { v:"3.89.0", d:"dezembro de 2026", items:["No Devocional, toque no texto bíblico do alto (a referência ou os versículos) para abrir a Bíblia direto nesse trecho, com os versículos do devocional marcados. O ‹ do alto volta ao devocional."] },
   { v:"3.88.0", d:"dezembro de 2026", items:["Filosofia, política e economia: três artigos novos em Estudos › Artigos, sobre Cornelius Van Til (ninguém é neutro), Francis Schaeffer (paz pessoal e afluência) e João Calvino (Genebra, o trabalho e a economia). A série voltou a ficar dentro de Artigos e de Pensadores, como na 3.86.0, sem a aba própria da 3.87.0."] },
   { v:"3.86.0", d:"dezembro de 2026", items:["Nova série em Estudos › Pensadores: Filosofia, política e economia, com artigos de pensadores reformados que mostram Cristo como Senhor de toda a vida. O primeiro é sobre O Problema da Pobreza, de Abraham Kuyper (1891). A série também aparece como tema em Estudos › Artigos."] },
   { v:"3.85.2", d:"dezembro de 2026", items:["Especial de Virada de Ano no Início: agora com um texto novo por dia, até 1º de janeiro, sobre a soberania de Deus, bom ânimo, fé, esperança, coragem e confiança no Senhor. O cartão troca sozinho a cada dia, e os anteriores continuam nos botões de data."] },
@@ -10877,7 +10897,7 @@ $("#cdFoot").addEventListener("click",e=>{ const b=e.target.closest("[data-cd]")
 })();
 /* Versículos do Texto do dia, Devocional e Início: tocar abre a gaveta */
 document.addEventListener("click",e=>{
-  const s=e.target.closest(".day-text .vt[data-hk], .hl-item .vt[data-hk]"); if(!s || String(getSelection()).length>2) return;
+  const s=e.target.closest(".day-text .vt[data-hk], .hl-item .vt[data-hk]"); if(!s || s.closest("[data-devo-abre]") || String(getSelection()).length>2) return;
   const [b,c,v]=s.dataset.hk.split("."); const box=s.closest("[id]"); openComDrawer({ t:box?._ps?.t, b, c:+c, v:+v, text:s.textContent });
 });
 /* =====================================================================
