@@ -494,7 +494,7 @@ function limites(env){
            ipReq: n(env.LIM_IP_REQ, 3000), ttsDev: n(env.LIM_TTS_DEV, 15), azMes: n(env.AZ_MES, 2000000), spMes: n(env.SPEECH_MES, 500000),
            kvW: 1000, kvR: 100000, kvL: 1000, req: 100000, syncBytes: n(env.LIM_SYNC_BYTES, 1000000000),
            pago: !!env.AZURE_KEY2, pagoMes: env.AZURE_KEY2 ? n(env.AZ_PAGO_MES, 2000000) : 0,
-           loteDia: n(env.LIM_LOTE_DIA, env.AZURE_KEY2 ? 80000 : 40000) };   // com o recurso pago, o lote diário dobra   // tradução automática do GitHub: até 40 mil caracteres por dia (~1,2 milhão/mês)   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
+           loteDia: n(env.LIM_LOTE_DIA, env.AZURE_KEY2 || brToday() <= "2026-12-31" ? 80000 : 40000) };   // 27/12: dobrado até 31/12 a pedido do Rafael (já publicado), volta a 40 mil em 1º/1   // com o recurso pago, o lote diário dobra   // tradução automática do GitHub: até 40 mil caracteres por dia (~1,2 milhão/mês)   // 1 GB (o plano grátis da Cloudflare tem 5 GB)
 }
 /* contadores do KV e de pedidos deste isolado, enviados ao COTA junto com a próxima chamada */
 const ISO = { req: 0, kvR: 0, kvW: 0, kvL: 0, kvErr: 0, trCache: 0, azErr: 0, dia: "", porDev: new Map(), porIp: new Map(), ultimo: 0 };

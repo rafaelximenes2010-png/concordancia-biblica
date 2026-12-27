@@ -32,7 +32,12 @@ jobs:
             const prob = [];
             if (!/^(200|301|302|304)$/.test(site)) prob.push(`🔴 O site solabiblia.net.br respondeu ${site} (fora do ar ou com erro).`);
             if (uso.status === 'atencao' || uso.status === 'critico') {
-              for (const m of uso.medidas || []) if (m.pct >= 70) prob.push(`${m.pct >= 90 ? '🔴' : '🟠'} ${m.nome}: ${m.pct}% (${m.valor.toLocaleString('pt-BR')} de ${m.limite.toLocaleString('pt-BR')} ${m.unidade})`);
+              // Mesmo filtro do Worker (alertavel): o teto diário da tradução automática e a gravação da
+              // Bíblia em áudio usam a sobra de propósito, então chegar a 100% neles não é alerta.
+              const gravandoBiblia = (uso.medidas || []).some(x => /^Bíblia em áudio/.test(x.nome) && x.valor > 0);
+              const alertavel = m => !/^(Tradução automática|Bíblia em áudio)/.test(m.nome) &&
+                !(/^Voz natural/.test(m.nome) && gravandoBiblia && m.pct < 97);
+              for (const m of (uso.medidas || []).filter(alertavel)) if (m.pct >= 70) prob.push(`${m.pct >= 90 ? '🔴' : '🟠'} ${m.nome}: ${m.pct}% (${m.valor.toLocaleString('pt-BR')} de ${m.limite.toLocaleString('pt-BR')} ${m.unidade})`);
               for (const a of uso.alertasHoje || []) if (!prob.some(p => p.includes(a.txt.slice(2, 40)))) prob.push(a.txt);
             }
             if (uso.service && !uso.status) { core.warning('Ponte antiga ainda no ar: limites e alertas serão ativados quando a nova for publicada.'); return; }
