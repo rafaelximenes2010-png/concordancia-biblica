@@ -909,6 +909,12 @@ div.home-card.rdx{grid-template-columns:auto 1fr auto;gap:12px;padding:10px 12px
 .pen-hoje .btn:not(.btn-primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
 .pen-hoje .btn-primary{background:#f2c14e!important;color:#13213a!important;border-color:#f2c14e!important}
 .pen-hoje-old{margin-top:10px}.pen-hoje-old summary{cursor:pointer;color:#f2c14e;font-weight:700;font-size:13.5px}
+.pen-hoje.pen-cosmo{background:radial-gradient(120% 70% at 10% 0%,rgba(255,226,160,.14),transparent 55%),linear-gradient(160deg,#4f2129,#38171d 55%,#1a0d10)}
+.pen-cosmo-h{font-family:var(--font-text);font-size:22px;line-height:1.2;margin:0 0 6px;color:#fff}
+.pen-cosmo-sub{margin:0 0 12px;color:#e9dcc0;font:italic 14.5px/1.45 var(--font-text)}
+.pen-cosmo-art{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:#fff;padding:0;cursor:pointer;font:inherit}
+.pen-cosmo-art b{display:block;font-family:var(--font-text);font-size:18px;line-height:1.25;color:#fff}.pen-cosmo-art small{display:block;margin-top:4px;color:#f4ead2;font:italic 13.5px/1.3 var(--font-text)}
+.pen-cosmo-next{margin:10px 0 0;color:#cdbf9f;font-size:13px}
 .pen-hoje-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.15);background:none;color:#fff;padding:9px 2px;cursor:pointer;font:inherit}.pen-hoje-row small{color:#b9c5de}
 /* Identidade visual dos Pensadores: fundo escuro (esmeralda, sépia ou vinho), serifa creme e detalhes dourados */
 .pen-q-fil{--pq1:#1c5550;--pq2:#14403c;--pq3:#0b2422}.pen-q-psi{--pq1:#4a3218;--pq2:#33220f;--pq3:#170f09}.pen-q-pol{--pq1:#4f2129;--pq2:#38171d;--pq3:#1a0d10}
@@ -3674,8 +3680,9 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
     <button type="button" class="sub-tab" data-view="notas"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Notas</button>
   </nav>
   <div class="view-head"><div><p class="eyebrow">Estudos · cosmovisão reformada</p><h2 id="penTitle">Pensadores</h2>
-    <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
+    <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política, da economia e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
   <div id="penHoje"></div>
+  <div id="penCosmo"></div>
   <div class="pen-tools">
     <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Procurar pensador</span><input id="penQ" type="search" placeholder="Procurar por nome, tema ou obra…" autocomplete="off"></label>
     <div class="hl-filter" id="penChips" role="group" aria-label="Área"></div>
@@ -8419,11 +8426,13 @@ const ART_TOPICS = [
   ["Aborto e a santidade da vida","aborto santidade da vida"],["Conselhos para o casamento","conselhos para o casamento cristão"],
   ["Especial de Natal","natal advento encarnação de Cristo"],
   ["Missões contemporâneas","missões contemporâneas igreja perseguida povos não alcançados"],
-  ["Violência doméstica","violência doméstica abuso igreja acolhimento"]
+  ["Violência doméstica","violência doméstica abuso igreja acolhimento"],
+  null,["Filosofia, política e economia","cosmovisão reformada filosofia política economia Kuyper"]
 ];
-const ART_ICONS = ["t-graca", "t-soberania", "t-oracao", "t-santif", "t-familia", "t-filhos", "t-ansiedade", "t-sofrimento", "t-igreja", "t-sacram", "t-missoes", "t-escrituras", "t-trindade", "t-cristo", "t-espirito", "t-ultimas", null, "t-pureza", "t-vida", "t-conselhos", "t-natal", "t-missoes", "t-sofrimento"];
-const ART_TCOL = ["#2b3a67", "#3f6c99", "#4f7a63", "#6f8f3a", "#b8862e", "#d9694c", "#2f6b7a", "#7a3550", "#3a4a7a", "#8a5a9e", "#2f6b3a", "#9a6b2e", "#5a4a9e", "#b0463c", "#c46a1f", "#4a5a6a", null, "#3f6c99", "#a8455e", "#b8862e", "#9b2c2c", "#7a1f2b", "#6b2f6b"];
+const ART_ICONS = ["t-graca", "t-soberania", "t-oracao", "t-santif", "t-familia", "t-filhos", "t-ansiedade", "t-sofrimento", "t-igreja", "t-sacram", "t-missoes", "t-escrituras", "t-trindade", "t-cristo", "t-espirito", "t-ultimas", null, "t-pureza", "t-vida", "t-conselhos", "t-natal", "t-missoes", "t-sofrimento", null, "t-soberania"];
+const ART_TCOL = ["#2b3a67", "#3f6c99", "#4f7a63", "#6f8f3a", "#b8862e", "#d9694c", "#2f6b7a", "#7a3550", "#3a4a7a", "#8a5a9e", "#2f6b3a", "#9a6b2e", "#5a4a9e", "#b0463c", "#c46a1f", "#4a5a6a", null, "#3f6c99", "#a8455e", "#b8862e", "#9b2c2c", "#7a1f2b", "#6b2f6b", null, "#8c2f39"];
 const ART_PEN = 23;     // Pensadores · artigo do dia: um pensador diferente por dia (campo "dia"), sobre sentido da vida, ânimo, fé, família, paz e eternidade
+const ART_COSMO = 24;   // Filosofia, política e economia: série em Estudos › Pensadores (também aparece como tema em Artigos)
 const ART_NATAL = 20;   // especial do Advento: um artigo por dia, de 1º a 25 de dezembro (campo "dia")
 const artSearch = (q, sites) => "https://www.google.com/search?q="+encodeURIComponent(`${q} (${sites.map(x=>"site:"+x).join(" OR ")})`);
 const ART_COLORS=["#2b3a67","#3f6c99","#4f7a63","#b8862e","#8a5a9e","#d9694c","#2f6b3a","#7a3550"];
@@ -8487,7 +8496,7 @@ async function openArticle(id){
   const list=await artsLoad().catch(()=>[]); const x=list.find(a=>a.id===id); if(!x) return toast("Artigo não encontrado.");
   const d=artAsDoc(x); DA_REG[d.id]=d; const box=$("#artReader"); $("#artHome").hidden=true; box.hidden=false; window.scrollTo({top:0});
   const topic=(ART_TOPICS[x.t]||[])[0]||(x.t===ART_PEN?_t("Artigo do dia · Pensadores"):"");
-  box.innerHTML=`<button type="button" class="btn btn-sm" data-artback>‹ Todos os artigos</button>
+  box.innerHTML=`<button type="button" class="btn btn-sm" data-artback>${artFrom==="pensadores"?"‹ "+esc(_t("Voltar a Pensadores")):"‹ Todos os artigos"}</button>
     <article class="art-read da-host" data-docid="${d.id}">
       <p class="eyebrow" style="margin:14px 0 4px">${esc(topic)} · ${x.min} min</p>
       <h2 class="art-h">${esc(x.title)}</h2>
@@ -8502,10 +8511,10 @@ async function openArticle(id){
     </article>`;
   daPaint();
 }
-let artLastId=null;
-async function artBackToList(){ await renderArticles(); const r=artLastId && document.querySelector(`#artList [data-art="${artLastId}"]`);
+let artLastId=null, artFrom=null;   // artFrom: "pensadores" quando o artigo foi aberto pela aba Pensadores
+async function artBackToList(){ if(artFrom==="pensadores"){ const id=artFrom&&artLastId; artFrom=null; showView("pensadores"); setTimeout(()=>{ const r=id&&document.querySelector(`#view-pensadores [data-penart="${id}"]`); (r||$("#penCosmo")||document.body).scrollIntoView({block:"center"}); },120); return; } await renderArticles(); const r=artLastId && document.querySelector(`#artList [data-art="${artLastId}"]`);
   if(r){ const det=r.closest("details"); if(det) det.open=true; const od=r.closest(".art-old"); if(od) od.open=true; r.scrollIntoView({block:"center"}); } else window.scrollTo({top:0}); }
-$("#artList").addEventListener("click",e=>{ const b=e.target.closest("[data-art]"); if(b){ artLastId=b.dataset.art; openArticle(b.dataset.art); } });
+$("#artList").addEventListener("click",e=>{ const b=e.target.closest("[data-art]"); if(b){ artFrom=null; artLastId=b.dataset.art; openArticle(b.dataset.art); } });
 $("#artReader").addEventListener("click",e=>{
   if(e.target.closest("[data-artback]")) return artBackToList();
   if(e.target.closest("[data-artcopy]")){ const host=e.target.closest(".da-host"); const d=DA_REG[host.dataset.docid]; return copyText(artShareText(d.src,d),"Artigo copiado com a marca SOLA."); }
@@ -8513,7 +8522,7 @@ $("#artReader").addEventListener("click",e=>{
   const dd=e.target.closest("[data-artdoc]"); if(dd){ showView("catecismos"); setTimeout(()=>openDoc(dd.dataset.artdoc),150); }
 });
 (function artDeepLink(){ const id=new URLSearchParams(location.search).get("artigo"); if(id) setTimeout(()=>{ showView("artigos"); setTimeout(()=>openArticle(id),300); },600); })();
-$("#artDestaque").addEventListener("click",e=>{ const b=e.target.closest("[data-artdest]"); if(b){ artLastId=b.dataset.artdest; openArticle(b.dataset.artdest); } });
+$("#artDestaque").addEventListener("click",e=>{ const b=e.target.closest("[data-artdest]"); if(b){ artFrom=null; artLastId=b.dataset.artdest; openArticle(b.dataset.artdest); } });
 $("#artForm").addEventListener("submit",e=>{ e.preventDefault(); const q=$("#artQ").value.trim(); if(!q){ toast("Digite um tema ou uma referência."); return; }
   window.open(artSearch(q,ART_SITES_PT),"_blank","noopener") || (location.href=artSearch(q,ART_SITES_PT)); });
 
@@ -9159,6 +9168,7 @@ $("#catDoc").addEventListener("click",async e=>{
 const DA_REG = {};
 /* Pronúncia de nomes estrangeiros pela voz brasileira (só no áudio; o texto na tela não muda) */
 const PRONUNCIA = [
+  [/\bHet sociale vraagstuk en de christelijke religie\b/g,"Hét sossiále fráchstuk én de kristêleke relíguie"],[/\bThe Problem of Poverty\b/g,"Dê Próblem óv Póverti"],[/\bThomas Nelson\b/g,"Tômas Nélson"],[/\bLeão XIII\b/g,"Leão Treze"],[/\bRerum Novarum\b/g,"Rérum Novárum"],[/\bLeiden\b/g,"Láiden"],
   [/\bRobert Murray M[’']Cheyne\b/g,"Róbert Mârei Mac-Chêini"],[/\bM[’']Cheyne\b/g,"Mac-Chêini"],[/\bDundee\b/g,"Dandí"],[/\bJ\. ?Gresham Machen\b/g,"Djêi Grésham Mêitchen"],[/\bGresham\b/g,"Grésham"],[/\bMachen\b/g,"Mêitchen"],[/\bBismarck\b/g,"Bízmarc"],[/\bWilliam Cowper\b/g,"Uíliam Cúper"],[/\bCowper\b/g,"Cúper"],[/\bWilliam Wilberforce\b/g,"Uíliam Uílberforss"],[/\bWilberforce\b/g,"Uílberforss"],
   [/\bCharles Haddon Spurgeon\b/g,"Tchárls Hádon Spârdjon"],[/\bColchester\b/g,"Côltchester"],[/\bOlney\b/g,"Ôuni"],[/\bGrossmünster\b/g,"Gróssmunster"],[/\bAnwoth\b/g,"Ánuoth"],[/\bCharles Simeon\b/g,"Tchárls Símion"],[/\bSimeon\b/g,"Símion"],[/\bKing[’']s College\b/g,"Kíngs Cólidj"],[/\bWilliam Tyndale\b/g,"Uíliam Tíndeil"],[/\bTyndale\b/g,"Tíndeil"],[/\bGloucester\b/g,"Glóster"],[/\bJ\. ?R\. ?R\. Tolkien\b/g,"Djêi Ár Ár Tólkin"],[/\bTolkien\b/g,"Tólkin"],[/\bWhipsnade\b/g,"Uípsneid"],[/\bThomas Bilney\b/g,"Tômas Bílni"],[/\bBilney\b/g,"Bílni"],[/\bHugh Latimer\b/g,"Hiu Látimer"],[/\bLatimer\b/g,"Látimer"],[/\bNorfolk\b/g,"Nórfoc"],[/\bNorwich\b/g,"Nórritch"],[/\bGreyfriars\b/g,"Grêifráiers"],[/\bcovenanters\b/g,"cavenânters"],[/\bEdmund Calamy\b/g,"Édmund Cálami"],[/\bCalamy\b/g,"Cálami"],[/\bOliver Cromwell\b/g,"Óliver Crômuel"],[/\bCorrie ten Boom\b/g,"Córi ten Bôm"],[/\bCorrie\b/g,"Córi"],[/\bBetsie\b/g,"Bétsi"],[/\bHaarlem\b/g,"Hárlem"],[/\bRavensbrück\b/g,"Rávensbruk"],[/\bNikolaus Ludwig von Zinzendorf\b/g,"Nícolaus Lúdvig fon Tsíntsendorf"],[/\bZinzendorf\b/g,"Tsíntsendorf"],[/\bHerrnhut\b/g,"Hérnhut"],[/\bDüsseldorf\b/g,"Díusseldorf"],[/\bGladys Aylward\b/g,"Glédis Êiluard"],[/\bGladys\b/g,"Glédis"],[/\bJeannie Lawson\b/g,"Djíni Lóson"],[/\bRobert Robinson\b/g,"Róbert Róbinson"],[/\bCome, Thou Fount of Every Blessing\b/g,"Câm, Dáu Fáunt óv Évri Bléssing"],
   [/\bHoratius Bonar\b/g,"Horácio Bônar"],[/\bBonar\b/g,"Bônar"],[/\bStephen Charnock\b/g,"Stíven Tchárnoc"],[/\bCharnock\b/g,"Tchárnoc"],[/\bJohn Flavel\b/g,"Djón Flêivel"],[/\bFlavel\b/g,"Flêivel"],[/\bDartmouth\b/g,"Dártmuth"],[/\bWalter Marshall\b/g,"Uólter Márxal"],[/\bMarshall\b/g,"Márxal"],[/\bHenry Scougal\b/g,"Rênri Scúgal"],[/\bScougal\b/g,"Scúgal"],[/\bAberdeen\b/g,"Ábérdin"],[/\bGeorge Whitefield\b/g,"Djórdj Uáitfild"],[/\bWhitefield\b/g,"Uáitfild"],[/\bMatthew Henry\b/g,"Máthiu Rênri"],[/\bWilliam Gouge\b/g,"Uíliam Gúdj"],[/\bGouge\b/g,"Gúdj"],[/\bBlackfriars\b/g,"Blécfráiers"],[/\bJohn Newton\b/g,"Djón Níuton"],[/\bNewton\b/g,"Níuton"],[/\bAmazing Grace\b/g,"Améizing Grêis"],[/\bDavid Powlison\b/g,"Dêivid Páulisson"],[/\bPowlison\b/g,"Páulisson"],[/\bJoy Davidman\b/g,"Djói Dêividman"],[/\bEdmund Clowney\b/g,"Édmund Cláuni"],[/\bClowney\b/g,"Cláuni"],[/\bIsaac Watts\b/g,"Áizac Uóts"],[/\bWatts\b/g,"Uóts"],[/\bMelanchthon\b/g,"Melânkton"],[/\bBucer\b/g,"Bútser"],[/\bJohn Murray\b/g,"Djón Mârei"],[/\bMurray\b/g,"Mârei"],[/\bDavid Brainerd\b/g,"Dêivid Brêinerd"],[/\bBrainerd\b/g,"Brêinerd"],[/\bJerusha\b/g,"Djerúxa"],[/\bCrossweeksung\b/g,"Crós-uíksang"],[/\bNorthampton\b/g,"Nortâmpton"],[/\bMassachusetts\b/g,"Massatchússets"],[/\bStockbridge\b/g,"Stócbridj"],[/\bYale\b/g,"Iêil"],[/\bNova Jersey\b/g,"Nova Djérsei"],[/\bHenry Martyn\b/g,"Rênri Mártin"],[/\bWilliam Whitaker\b/g,"Uíliam Uítaker"],[/\bWhitaker\b/g,"Uítaker"],[/\bAlan Myatt\b/g,"Álan Máiat"],[/\bGeerhardus Vos\b/g,"Guérrardus Fós"],[/\bVos\b/g,"Fós"],[/\bWayne Mack\b/g,"Uêin Méc"],[/\bMack\b/g,"Méc"],[/\bJay Adams\b/g,"Djêi Ádams"],[/\bCromwell\b/g,"Crômuel"],[/\bDelaware\b/g,"Délauér"],[/\bStrengthening Your Marriage\b/g,"Stréngthening Iór Mérridj"],[/\bSex in a Broken World\b/g,"Séx in a Brôuken Uórld"],
@@ -9334,8 +9344,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.85.2";
+const APP_VERSION = "3.86.0";
 const CHANGELOG = [
+  { v:"3.86.0", d:"dezembro de 2026", items:["Nova série em Estudos › Pensadores: Filosofia, política e economia, com artigos de pensadores reformados que mostram Cristo como Senhor de toda a vida. O primeiro é sobre O Problema da Pobreza, de Abraham Kuyper (1891). A série também aparece como tema em Estudos › Artigos."] },
   { v:"3.85.2", d:"dezembro de 2026", items:["Especial de Virada de Ano no Início: agora com um texto novo por dia, até 1º de janeiro, sobre a soberania de Deus, bom ânimo, fé, esperança, coragem e confiança no Senhor. O cartão troca sozinho a cada dia, e os anteriores continuam nos botões de data."] },
   { v:"3.85.1", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: o botão “Voltar ao texto” aparece uma vez só, no alto do verbete."] },
   { v:"3.85.0", d:"dezembro de 2026", items:["Dicionários de grego e hebraico: ao abrir uma palavra pelo texto, o botão “Voltar ao texto” (no alto e no fim do verbete) leva de volta ao mesmo versículo, com o quadro e a palavra abertos como estavam. O ‹ do alto e o voltar do celular fazem o mesmo."] },
@@ -11470,9 +11481,26 @@ async function renderPenHoje(){
     ${dias.length>1?`<details class="pen-hoje-old"><summary>${esc(_t("Dias anteriores"))} (${dias.length-1})</summary>${dias.slice(1,15).map(a=>`<button type="button" class="pen-hoje-row" data-penart="${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${new Date(a.dia+"T12:00:00").toLocaleDateString(LOC(),{day:"numeric",month:"short"})}</small></button>`).join("")}</details>`:""}
   </article>`;
 }
-$("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); await openArticle(b.dataset.penart); });
+$("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="pensadores"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
+/* Filosofia, política e economia: série de artigos (t:24) que mostra Cristo como Senhor de toda a vida, da sociedade, do trabalho e da riqueza */
+async function renderPenCosmo(){
+  const box=$("#penCosmo"); if(!box) return; let list=[]; try{ list=await artsLoad(); }catch(e){ box.innerHTML=""; return; }
+  const mk=monthKey(new Date()), arts=list.map((x,k)=>({...x,_k:k})).filter(x=>x.t===ART_COSMO && (x.mes||"")<=mk).sort((a,b)=>(b.mes||"").localeCompare(a.mes||"")||b._k-a._k);
+  if(!arts.length){ box.innerHTML=""; return; }
+  const x=arts[0], resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
+  box.innerHTML=`<article class="pen-hoje pen-cosmo">
+    <p class="eyebrow">${esc(_t("Cristo, Senhor de toda a vida"))} · ${arts.length} ${esc(arts.length>1?_t("artigos"):_t("artigo"))}</p>
+    <h3 class="pen-cosmo-h">${esc(_t("Filosofia, política e economia"))}</h3>
+    <p class="pen-cosmo-sub">${esc(_t("Pensadores, economistas e filósofos reformados que tiram as vendas dos olhos: a Reforma trouxe ordem, trabalho digno, famílias firmes e boas universidades, e Cristo é o caminho para fora do mal e da pobreza."))}</p>
+    <button type="button" class="pen-cosmo-art" data-penart="${esc(x.id)}"><span class="pen-hoje-ic" aria-hidden="true">${esc(x.author.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join(""))}</span><span><b>${esc(x.title)}</b><small>${esc(x.author)} · ${esc(x.work)}</small></span></button>
+    <p class="pen-hoje-tx">${esc(resumo)}</p>
+    <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" data-penart="${esc(x.id)}">${esc(_t("Ler o artigo"))} · ${x.min} min</button><button type="button" class="btn btn-sm" data-penart="${esc(x.id)}">🎧 ${esc(_t("Ouvir"))}</button></div>
+    ${arts.length>1?`<details class="pen-hoje-old" open><summary>${esc(_t("Todos os artigos da série"))} (${arts.length})</summary>${arts.map(a=>`<button type="button" class="pen-hoje-row" data-penart="${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${a.min} min</small></button>`).join("")}</details>`:`<p class="pen-cosmo-next">${esc(_t("Novos artigos da série em breve."))}</p>`}
+  </article>`;
+}
+$("#penCosmo").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="pensadores"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
 function renderPensadores(){
-  renderPenHoje();
+  renderPenHoje(); renderPenCosmo();
   if(PenMes===null){ PenMes=false; fetch("estudos/pensadores-mes.json").then(r=>r.ok?r.json():{}).then(j=>{ PenMes=j; renderPensadores(); }).catch(()=>{}); }
   if(PenAn===null){ PenAn=false; fetch("estudos/pensadores-animo.json").then(r=>r.ok?r.json():{}).then(j=>{ PenAn=j; renderPensadores(); }).catch(()=>{}); }
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }
