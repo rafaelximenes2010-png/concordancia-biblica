@@ -2815,6 +2815,7 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
     <p class="sp-verse">“A minha graça te basta.” <span>2 Coríntios 12:9</span></p>
   </div>
 </div>
+<script src="nativo.js?v=1"></script>
 <script src="i18n/i18n.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;h.classList.add("by-pointer");addEventListener("pointerdown",function(){h.classList.add("by-pointer")},true);addEventListener("keydown",function(e){if(e.key==="Tab"||e.key.indexOf("Arrow")===0)h.classList.remove("by-pointer")},true);})();
@@ -4060,6 +4061,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
       <div class="cfg-form">
         <a class="btn btn-sm" href="site/privacidade.html" target="_blank" rel="noopener">Política de privacidade ↗</a>
         <a class="btn btn-sm" href="site/termos.html" target="_blank" rel="noopener">Termos de uso ↗</a>
+        <a class="btn btn-sm" href="site/licencas.html" target="_blank" rel="noopener">Créditos e licenças ↗</a>
         <a class="btn btn-sm" href="site/" target="_blank" rel="noopener">Site do SOLA | Bíblia &amp; Teologia ↗</a>
         <a class="btn btn-sm" href="mailto:contato@solabiblia.net.br">Fale conosco: contato@solabiblia.net.br</a>
       </div>
@@ -9404,8 +9406,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.91.0";
+const APP_VERSION = "3.92.0";
 const CHANGELOG = [
+  { v:"3.92.0", d:"dezembro de 2026", items:["Política de privacidade e termos de uso revistos (LGPD), agora também em inglês, e nova página Créditos e licenças, com a fonte e a licença de cada conteúdo: em Configurações › Privacidade e termos.","Preparação do SOLA para chegar à App Store e ao Google Play."] },
   { v:"3.91.0", d:"dezembro de 2026", items:["Toda referência bíblica escrita no app agora é um toque que abre a Bíblia no trecho, com os versículos marcados: artigos, Pensadores, editorial do dia, devocionais, Texto do dia, estudos, catecismos e confissões, mapas e notícias. Vale para formatos como João 3:16, Jo 3.16, 1 Coríntios 13:4-7, Sl 23 e listas como Rm 3:23; 6:23. O ‹ do alto e o voltar do celular trazem de volta ao ponto onde você estava."] },
   { v:"3.90.0", d:"dezembro de 2026", items:["Novo Cântico dentro do SOLA, sem abrir outro site: em Cânticos, Credos e Catecismos, o índice completo dos 409 hinos, por assunto, com busca por número ou título. Os 94 que também estão no Hinário SOLA abrem com a letra; os outros mostram o número e o título para achar no hinário impresso."] },
   { v:"3.89.0", d:"dezembro de 2026", items:["No Devocional, toque no texto bíblico do alto (a referência ou os versículos) para abrir a Bíblia direto nesse trecho, com os versículos do devocional marcados. O ‹ do alto volta ao devocional."] },
@@ -10065,6 +10068,12 @@ $("#cfgNatTest").addEventListener("click",()=>{ if(natTestAudio && !natTestAudio
 $("#cfgNatName").addEventListener("change",()=>natTest());
 $("#cfgVoiceTest").addEventListener("click",()=>{ if(!("speechSynthesis" in window)) return toast("Este navegador não tem leitura em voz alta.");
   speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(_t("A minha graça te basta, porque o poder se aperfeiçoa na fraqueza.")); u.lang=(window.LOC?LOC():"pt-BR"); const v=ptVoice(); if(v) u.voice=v; u.rate=Speak.rate*0.92; u.pitch=0.95; speechSynthesis.speak(u); });
+
+/* ---------- Política e termos no idioma do app (inglês e espanhol têm página própria) ---------- */
+document.addEventListener("click",e=>{ const a=e.target.closest?.('a[href*="site/privacidade.html"],a[href*="site/termos.html"]'); if(!a) return;
+  const lang=(window.SOLA_I18N||{}).lang||"pt"; if(lang==="pt") return;
+  const map={ en:{ "privacidade.html":"privacy.html", "termos.html":"terms.html" }, es:{ "privacidade.html":"privacidad.html", "termos.html":"terminos.html" } }[lang]; if(!map) return;
+  a.href=a.getAttribute("href").replace(/(privacidade|termos)\.html/,m=>map[m]); },true);
 
 /* ---------- Modo administrador (só no aparelho de quem tem a senha) ----------
    A senha é a mesma da página de avisos (PUSH_ADMIN no servidor) e é conferida pelo servidor.
