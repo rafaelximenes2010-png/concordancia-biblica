@@ -43,6 +43,7 @@
 - `min` = palavras ÷ 170, arredondado, no mínimo 1.
 
 ## Regras de conteúdo
+0. **Referências bíblicas viram link sozinhas** (regra do Rafael, 27/12/2026: "Sempre que tiver uma referência bíblica já faça o link com a palavra"). Desde a 3.91.0 o app liga ao texto toda referência escrita em artigos, devocionais, estudos, planos, Pensadores, editorial, catecismos, mapas e notícias. Para isso, escrever sempre **Livro capítulo:versículo**, com o nome do livro com inicial maiúscula: `Romanos 8:28-30`, `1 Coríntios 13:4-7`, `Salmo 23`, `Jo 3.16`, `Rm 3:23; 6:23`, `Rm 8:28, 29`. Abreviaturas que também são palavras comuns (Os, Ex, At, Am, Is, Ed, Ne, Na, Ag, Ob, Et, Ct, Ec, Jl, Jn, Hc, Sf, Tt, Fm, Jd) só viram link com o versículo (`Is 53:5`, `At 2:42`); para citar o capítulo inteiro desses livros, usar o nome completo (`Isaías 53`, `Atos 2`). Não é preciso pôr link manual no corpo do texto.
 1. **Português do Brasil**, com tom que varia conforme o texto (ver "Diversidade literária"), sempre claro e pastoral no cuidado com o leitor.
 2. **Textos originais do SOLA.** Nunca copiar nem traduzir artigos protegidos. Apresentar as ideias do autor com palavras próprias. Citações diretas só de obras em domínio público, com no máximo uma frase curta.
 3. **Precisão.** Só citar obras, datas e fatos de que se tenha certeza. Na dúvida, falar do tema do autor sem citar um título. Nunca atribuir a um pensador uma frase ou texto escrito pelo SOLA: deixar claro o que é citação (só domínio público), tradução, paráfrase, síntese ou comentário editorial do SOLA.
