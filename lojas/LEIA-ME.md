@@ -42,8 +42,8 @@ O fluxo `.github/workflows/lojas-build.yml` compila os dois projetos (sem assina
 
 ## Riscos na revisão
 1. **Apple 4.2 (funcionalidade mínima):** apps que só abrem um site podem ser recusados. A favor do SOLA: conteúdo grande e próprio, lembrete local, áudio com tela bloqueada, uso off-line e compartilhamento. Se recusar, o caminho é pôr o app inteiro dentro do pacote e acrescentar mais recursos nativos (widget do Texto do dia, por exemplo).
-2. **Apple 5.2.3 (áudio de terceiros):** as rádios ao vivo tocam emissoras de outras pessoas. A Apple pode pedir autorização das emissoras. Opções: pedir por e-mail a autorização de cada rádio, ou esconder as rádios só no app do iPhone.
-3. **Saltério da IPR Recife:** convém ter por escrito a autorização da igreja para publicar.
+2. **Apple 5.2.3 (áudio de terceiros):** as rádios ficam no app do iPhone (decidido em 28/12: as transmissões são abertas ao público). A Apple ainda pode pedir prova de que o app pode tocar essas transmissões; vale ter à mão o link oficial de cada emissora ou a permissão delas.
+3. **Saltério da IPR Recife:** aprovado pela igreja (confirmado em 28/12). Guarde a autorização para o caso de a loja pedir.
 4. **Novo Cântico e versões da SBB:** o app só tem os títulos do Novo Cântico e não tem ARA/NAA. Os pedidos de licença seguem sem resposta.
 5. **Nome "SOLA":** pode já existir na App Store; o nome completo "SOLA: Bíblia e Teologia" diminui o risco.
 
