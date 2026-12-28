@@ -1,0 +1,13 @@
+import { readFileSync } from "node:fs";
+let sw = 'const CACHE = "sola-v326";', idx = 'const APP_VERSION = "3.93.1";', baixou = { sw: 0, idx: 0 }, barra = 0;
+globalThis.fetch = async u => { const k = u.startsWith("sw.js") ? "sw" : "idx"; baixou[k]++; return { ok: true, text: async () => k === "sw" ? sw : idx }; };
+globalThis.$ = () => barra ? {} : null; globalThis.esc = x => x;
+globalThis.document = { createElement: () => ({ querySelector: () => ({}) }), body: { appendChild: () => { barra++; } } };
+const APP_VERSION = "3.93.1";
+const checkNewVersion = new Function("APP_VERSION", (()=>{ const s=readFileSync(new URL('../index.html', import.meta.url),'utf8'); return s.slice(s.indexOf('let CNV_SW=""'), s.indexOf('setTimeout(checkNewVersion,8000)')); })() + "; return checkNewVersion;")(APP_VERSION);
+let f = 0; const ok = (c, m) => { console.log((c ? "✓ " : "✗ ") + m); if (!c) f++; };
+await checkNewVersion(); ok(baixou.idx === 1, "1ª checagem da sessão baixa o index.html uma vez");
+for (let i = 0; i < 10; i++) await checkNewVersion(); ok(baixou.idx === 1 && baixou.sw === 11, "10 checagens seguidas sem versão nova: só o sw.js (6 KB)");
+sw = 'const CACHE = "sola-v327";'; idx = 'const APP_VERSION = "3.94.0";'; await checkNewVersion();
+ok(baixou.idx === 2 && barra === 1, "versão nova: baixa o index.html e mostra o aviso");
+process.exit(f ? 1 : 0);

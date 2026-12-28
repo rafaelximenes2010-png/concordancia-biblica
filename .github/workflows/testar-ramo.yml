@@ -1,0 +1,18 @@
+# Roda o teste automático do app em ramos de trabalho (não publica nada).
+name: Testar ramo
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Teste automático do app
+        run: |
+          pip install -q playwright
+          python3 tests/smoke.py
+      - name: Testes do pacote de capacidade
+        run: |
+          node tests/capacidade-versao.mjs
+          node --no-warnings tradutor/capacidade/teste.mjs

@@ -9535,8 +9535,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.93.1";
+const APP_VERSION = "3.94.0";
 const CHANGELOG = [
+  { v:"3.94.0", d:"dezembro de 2026", items:["O SOLA ficou mais leve para o servidor: confere versões novas sem baixar o app inteiro de novo e manda menos dados de uso. Prepara o app para muita gente usando ao mesmo tempo."] },
   { v:"3.93.1", d:"dezembro de 2026", items:["Filosofia, política e economia fica só em Estudos › Artigos, como um dos temas. O cartão da série saiu de Pensadores."] },
   { v:"3.93.0", d:"dezembro de 2026", items:["Novo cartão no Início, “Encontre o seu plano para 2027”, que leva a uma busca de planos de leitura por tempo por dia (até 5 minutos ou uns 15), por tema (começar o ano, Jesus, personagens da Bíblia, sabedoria, fé e esperança, profetas, Bíblia inteira) e por nome, livro ou assunto. O cartão pode ser fechado no ✕, e a busca fica também em Estudos › Planos."] },
   { v:"3.92.0", d:"dezembro de 2026", items:["Política de privacidade e termos de uso revistos (LGPD), agora também em inglês, e nova página Créditos e licenças, com a fonte e a licença de cada conteúdo: em Configurações › Privacidade e termos.","Preparação do SOLA para chegar à App Store e ao Google Play."] },
@@ -10396,7 +10397,7 @@ document.addEventListener("visibilitychange",()=>{ if(!Sync.code()) return; if(d
 const Uso = {
   fila:{}, t:null,
   ok(){ return store.get("usoAnon",true)!==false && /^https:/.test(location.protocol) && !/localhost/.test(location.hostname); },
-  conta(tela){ if(!this.ok() || !tela) return; this.fila[tela]=(this.fila[tela]||0)+1; clearTimeout(this.t); this.t=setTimeout(()=>this.envia(),20000); },
+  conta(tela){ if(!this.ok() || !tela) return; this.fila[tela]=(this.fila[tela]||0)+1; clearTimeout(this.t); this.t=setTimeout(()=>this.envia(),120000);   /* capacidade: 1 envio a cada 2 min (e ao sair do app), não a cada 20 s */ },
   envia(){ const f=this.fila; if(!Object.keys(f).length) return; this.fila={};
     const inst=matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
     const body=JSON.stringify({ dev:store.get("devId",""), inst, telas:f, lang:(document.documentElement.lang||"pt").slice(0,2) });
@@ -10428,8 +10429,14 @@ if("serviceWorker" in navigator){ let reloaded=false; const hadCtl=!!navigator.s
     addEventListener("focus",()=>r.update().catch(()=>{}));            // notebook: app instalado que fica aberto
     setInterval(()=>r.update().catch(()=>{}), 15*60*1000); }); }
 /* Aviso de versão nova: compara com o servidor (útil no app instalado no computador, que fica aberto por horas) */
+/* Capacidade (100+ pessoas): o sw.js (6 KB) muda a cada versão (CACHE). Só baixa o index.html inteiro
+   (1,4 MB) na primeira checagem da sessão ou quando o sw.js mudou, e não mais a cada 15 minutos e a cada foco. */
+let CNV_SW="";
 async function checkNewVersion(){
-  try{ const t=await fetch("index.html?check="+Date.now(),{ cache:"no-store" }).then(r=>r.ok?r.text():""); const m=t.match(/APP_VERSION = "([^"]+)"/);
+  try{ const sw=await fetch("sw.js?check="+Date.now(),{ cache:"no-store" }).then(r=>r.ok?r.text():"").catch(()=>""); const c=(sw.match(/const CACHE = "([^"]+)"/)||[])[1]||"";
+    if(c && CNV_SW && c===CNV_SW) return;
+    const t=await fetch("index.html?check="+Date.now(),{ cache:"no-store" }).then(r=>r.ok?r.text():""); const m=t.match(/APP_VERSION = "([^"]+)"/);
+    if(c && m) CNV_SW=c;
     if(!m || m[1]===APP_VERSION || $("#updBar")) return;
     const bar=document.createElement("div"); bar.id="updBar"; bar.className="upd-bar";
     bar.innerHTML=`<span>Nova versão do SOLA disponível (${esc(m[1])}).</span><button type="button" class="btn btn-sm btn-primary">Atualizar agora</button><button type="button" class="upd-x" aria-label="Depois">✕</button>`;
