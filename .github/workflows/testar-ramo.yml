@@ -16,3 +16,5 @@ jobs:
         run: |
           node tests/capacidade-versao.mjs
           node --no-warnings tradutor/capacidade/teste.mjs
+      - name: Testes da Conta SOLA (servidor)
+        run: node --no-warnings tradutor/conta/teste.mjs

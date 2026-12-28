@@ -76,6 +76,29 @@ async def main():
                 await pg.evaluate(f"showView('{v}')"); await pg.wait_for_timeout(500)
             ok(True, "telas abrem")
 
+            print("Conta SOLA (tela de entrada do site)")
+            import json as _json
+            async def conta(route):
+                u = route.request.url
+                if u.endswith("/conta/codigo"): r = {"ok": True}
+                elif u.endswith("/conta/entrar"): r = {"ok": True, "token": "a" * 32 + "." + "b" * 48, "email": "teste@exemplo.com", "sync": "ABCD-EFGH-JKLM-NPQR"}
+                elif u.endswith("/conta/eu"): r = {"ok": True, "email": "teste@exemplo.com", "sync": "ABCD-EFGH-JKLM-NPQR"}
+                else: r = {"ok": True}
+                await route.fulfill(status=200, content_type="application/json", body=_json.dumps(r))
+            await pg.route("**/conta/*", conta)
+            await pg.route("**/sync", lambda route: route.fulfill(status=200, content_type="application/json", body='{"ok":true,"data":{},"ts":{}}'))
+            await pg.goto(base + "?entrar=1#inicio"); await pg.wait_for_timeout(3500)
+            ok(await pg.is_visible("#contaGate"), "?entrar=1: tela de entrada aparece")
+            await pg.fill("#cgEmail", "teste@exemplo.com"); await pg.click("#cgEnviar"); await pg.wait_for_timeout(600)
+            ok(await pg.is_visible("#cgCodigo"), "pedir código mostra o campo do código")
+            await pg.fill("#cgCodigo", "123456"); await pg.wait_for_timeout(1200)
+            ok(not await pg.is_visible("#contaGate"), "código aceito: entra no app")
+            ok(await pg.evaluate("Conta.logado() && Sync.code()==='ABCD-EFGH-JKLM-NPQR'"), "conta ligou a sincronização")
+            await pg.evaluate("showView('config')"); await pg.wait_for_timeout(500)
+            ok("teste@exemplo.com" in await pg.inner_text("#contaBox"), "Configurações mostram a conta")
+            await pg.evaluate("store.set('contaTok',''); store.set('contaEmail',''); store.set('syncCode',''); sessionStorage.removeItem('cb:entrarTeste')")
+            await pg.unroute("**/conta/*"); await pg.unroute("**/sync")
+
             print("Erros de programa")
             for e in erros: print("    ", e[:200])
             ok(not erros, f"nenhum erro de JavaScript ({len(erros)})")

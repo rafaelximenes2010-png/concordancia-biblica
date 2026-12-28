@@ -2762,9 +2762,54 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
   .hm-lado::before{content:"Seu espaço";font:700 11px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:2px 4px 0}
   .hm-lado>.home-card{box-shadow:none}
 }
+/* Conta SOLA: tela de entrada (site) e janela opcional (app instalado) */
+html.conta-gate-on,html.conta-gate-on body{overflow:hidden}
+.conta-gate{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 0%,#22396a 0%,#0f1b33 62%);overflow-y:auto}
+.conta-gate[hidden]{display:none}
+.cg-box{position:relative;width:100%;max-width:420px;margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:22px;padding:28px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.cg-box img{margin:0 auto 10px;border-radius:14px}
+.cg-box h2{margin:0 0 6px;font-size:24px}
+.cg-sub{margin:0 0 18px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.cg-box form{display:grid;gap:10px;text-align:left}
+.cg-box label{font-weight:600;font-size:14px}
+.cg-box input{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink)}
+#cgCodigo{font:700 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:8px;text-align:center}
+.cg-box .btn-primary{justify-content:center;width:100%;padding:12px;font-size:16px}
+.cg-box button[aria-busy="true"]{opacity:.6}
+.cg-links{text-align:center;font-size:14px;color:var(--ink-3)}
+.cg-msg{min-height:1.4em;margin:10px 0 0;font-size:14px;color:var(--coral)}
+.cg-msg.ok{color:var(--ink-2)}
+.cg-app{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:14px;line-height:1.5;text-align:left}
+.cg-como{margin:8px 0 0}
+.cg-rodape{margin:14px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
+.cg-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;color:var(--ink-3);cursor:pointer;padding:6px}
 </style>
 </head>
 <body>
+<div class="conta-gate" id="contaGate" hidden role="dialog" aria-modal="true" aria-labelledby="cgTitulo">
+  <div class="cg-box">
+    <button type="button" class="cg-x" id="cgFechar" hidden aria-label="Fechar">✕</button>
+    <img src="icons/mark.svg?v=3" alt="" width="56" height="56">
+    <h2 id="cgTitulo">Entre no SOLA</h2>
+    <p class="cg-sub" id="cgSub">Na web, o SOLA pede uma conta grátis. Sem senha: você recebe um código de 6 números no seu e-mail.</p>
+    <form id="cgPasso1" novalidate>
+      <label for="cgEmail">Seu e-mail</label>
+      <input type="email" id="cgEmail" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="nome@exemplo.com" data-i18n-skip>
+      <button class="btn btn-primary" type="submit" id="cgEnviar">Enviar código</button>
+    </form>
+    <form id="cgPasso2" hidden novalidate>
+      <p id="cgEnviado" style="margin:0;font-size:14px;line-height:1.5"></p>
+      <label for="cgCodigo">Código de 6 números</label>
+      <input type="text" id="cgCodigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" data-i18n-skip>
+      <button class="btn btn-primary" type="submit" id="cgEntrar">Entrar</button>
+      <div class="cg-links"><button type="button" class="link-btn" id="cgReenviar">Reenviar código</button> · <button type="button" class="link-btn" id="cgOutro">Usar outro e-mail</button></div>
+    </form>
+    <p class="cg-msg" id="cgMsg" role="alert"></p>
+    <div class="cg-app" id="cgApp"><strong>Prefere sem conta?</strong> Instale o SOLA no celular ou no computador: o app instalado abre sem login. <button type="button" class="link-btn" id="cgInstalar">Como instalar</button><p class="cg-como" id="cgComo" hidden></p></div>
+    <p class="cg-rodape">Ao entrar, você aceita os <a href="site/termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="site/privacidade.html#conta" target="_blank" rel="noopener">Política de privacidade</a>. · <a href="site/">Conheça o SOLA</a></p>
+  </div>
+</div>
 <div class="welcome" id="welcomeMsg" hidden role="status" aria-live="polite"><img src="icons/mark.svg?v=3" alt="" width="34" height="34"><div><b id="welcomeT"></b><small id="welcomeS"></small></div></div>
 <div class="full-player" id="fullPlayer" hidden role="dialog" aria-modal="true" aria-label="Tocador">
   <div class="fp-top"><button type="button" class="fp-down" id="fpDown" aria-label="Minimizar">⌄</button><span>Tocando agora</span><button type="button" class="fp-down" id="fpStop" aria-label="Parar e fechar">✕</button></div>
@@ -4031,6 +4076,11 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
         <label class="radio"><input type="checkbox" id="cfgUso"><span>Ajudar a melhorar o SOLA: enviar contagens anônimas de uso (quais telas são abertas; sem nome, e-mail ou conteúdo)</span></label>
         <button type="button" class="btn btn-sm btn-danger" id="cfgWipe">Apagar todos os dados deste aparelho</button>
       </div>
+    </section>
+
+    <section class="cfg-card" id="cfgConta" aria-labelledby="cfgContaT">
+      <h3 id="cfgContaT"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Conta SOLA</h3>
+      <div id="contaBox"></div>
     </section>
 
     <section class="cfg-card" id="cfgSync" aria-labelledby="cfgSyncT">
@@ -10385,6 +10435,159 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("[data-syn
 Sync.pinta();
 if(Sync.code()) setTimeout(()=>Sync.agora(),2500);
 document.addEventListener("visibilitychange",()=>{ if(!Sync.code()) return; if(document.visibilityState==="hidden"){ if(Sync.t){ clearTimeout(Sync.t); Sync.agora(); } } else Sync.agenda(1500); });
+
+/* =====================================================================
+   CONTA SOLA — entrar com o e-mail e um código de 6 números (sem senha)
+   ---------------------------------------------------------------------
+   • No site (navegador), o SOLA pede a conta. O app instalado (tela de
+     início, App Store, Google Play) abre sem login; nele a conta é opcional.
+   • Entrar liga a sincronização: a conta guarda o código do cofre (Sync),
+     e notas, grifos, favoritos e planos passam a ir para todos os aparelhos.
+   • Servidor: rotas /conta/* do Worker (tradutor/conta/conta.js).
+   • Testar fora do site: ?entrar=1 mostra a tela de entrada (?entrar=0 desliga).
+   ===================================================================== */
+const Conta = {
+  HOSTS:["solabiblia.net.br","www.solabiblia.net.br","rafaelximenes2010-png.github.io"],
+  url(p){ return TR_PROXY.replace(/\/$/,"")+"/conta/"+p; },
+  tok(){ return store.get("contaTok",""); },
+  email(){ return store.get("contaEmail",""); },
+  logado(){ return !!this.tok(); },
+  instalado(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone===true || document.documentElement.classList.contains("app-loja"); },
+  exige(){
+    try{ const q=new URLSearchParams(location.search).get("entrar"); if(q==="1") sessionStorage.setItem("cb:entrarTeste","1"); if(q==="0") sessionStorage.removeItem("cb:entrarTeste"); }catch(_){}
+    if(this.instalado()) return false;
+    let framed=false; try{ framed = window.self!==window.top; }catch(e){ framed=true; }
+    let teste=false; try{ teste = sessionStorage.getItem("cb:entrarTeste")==="1"; }catch(_){}
+    if(teste) return true;
+    return !framed && this.HOSTS.includes(location.hostname);
+  },
+  aparelho(){ const u=navigator.userAgent;
+    const so=/iPhone/.test(u)?"iPhone":/iPad/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac OS X/.test(u)?"Mac":/Linux/.test(u)?"Linux":"Aparelho";
+    const nav=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Firefox|FxiOS/.test(u)?"Firefox":/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"navegador";
+    return `${so} · ${this.instalado()?"app":nav}`; },
+  async post(p, body){
+    let r; try{ r=await fetch(this.url(p),{ method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) }); }
+    catch(_){ return { ok:false, erro:"rede" }; }
+    const j=await r.json().catch(()=>null); return j || { ok:false, erro:"rede", status:r.status };
+  },
+  msg(e){ const M={
+      email:_t("Confira o e-mail digitado."),
+      espere:_t("Espere {seg} segundos para pedir outro código.",{ seg:e.seg||60 }),
+      muitos:_t("Muitos pedidos de código agora. Tente de novo daqui a uma hora."),
+      "limite-dia":_t("O SOLA chegou ao limite de e-mails de hoje. Tente amanhã, ou instale o app, que abre sem login."),
+      envio:_t("Não consegui enviar o e-mail agora. Tente de novo em alguns minutos."),
+      "sem-envio":_t("Não consegui enviar o e-mail agora. Tente de novo em alguns minutos."),
+      errado:e.restam?_t("Código errado. Restam {n} tentativas.",{ n:e.restam }):_t("Código errado."),
+      expirado:_t("Este código não vale mais. Peça um novo."),
+      rede:_t("Sem conexão com o servidor do SOLA. Confira a internet e tente de novo.") };
+    return M[e.erro] || _t("Algo deu errado. Tente de novo."); },
+  guarda(r){ store.set("contaTok", r.token); store.set("contaEmail", r.email); store.set("contaDesde", Date.now()); },
+  limpa(){ store.set("contaTok",""); store.set("contaEmail",""); },
+  ligaSync(code){ if(code && Sync.limpa(code)!==Sync.limpa(Sync.code())) return Sync.ligar(Sync.limpa(code)); Sync.pinta(); return Sync.agora(); },
+  async conferir(){
+    if(!this.logado() || !navigator.onLine) return;
+    const r=await this.post("eu",{ token:this.tok() });
+    if(r.ok){ if(r.email) store.set("contaEmail", r.email); if(r.sync && Sync.limpa(r.sync)!==Sync.limpa(Sync.code())) this.ligaSync(r.sync); this.pinta(); return; }
+    if(r.erro==="sessao"){ this.limpa(); store.set("syncCode",""); Sync.pinta(); this.pinta(); if(this.exige()) Gate.abre(true); toast(_t("Sua sessão terminou. Entre de novo com seu e-mail.")); }
+  },
+  async sair(){
+    if(!confirm(_t("Sair da sua conta neste aparelho? Suas notas e marcações continuam guardadas na conta."))) return;
+    try{ await Sync.agora(); }catch(_){}
+    const t=this.tok(); this.limpa(); store.set("syncCode",""); store.set("syncUlt",0);
+    this.post("sair",{ token:t });
+    if(!this.instalado()){ Sync.aplicando=true; Sync.KEYS.forEach(k=>{ try{ localStorage.removeItem("cb:"+k); }catch(_){} }); localStorage.removeItem("cb:syncMt"); Sync.aplicando=false;
+      try{ state.favorites=[]; renderFavs?.(); renderHome(); }catch(_){} }   // navegador pode ser de outra pessoa: não deixa as notas para trás
+    Sync.pinta(); this.pinta(); toast(_t("Você saiu da conta."));
+    if(this.exige()) Gate.abre(true);
+  },
+  async apagar(){
+    if(!confirm(_t("Excluir a sua conta do SOLA? Isso apaga o seu e-mail e todos os dados guardados na nuvem (notas, grifos, favoritos e planos), inclusive as cópias semanais. Não dá para desfazer. Neste aparelho, nada é apagado."))) return;
+    const r=await this.post("apagar",{ token:this.tok() });
+    if(!r.ok){ toast(r.erro==="sessao"?_t("Sua sessão terminou. Entre de novo para excluir a conta."):this.msg(r)); if(r.erro==="sessao"){ this.limpa(); this.pinta(); } return; }
+    this.limpa(); store.set("syncCode",""); store.set("syncUlt",0); Sync.pinta(); this.pinta();
+    toast(_t("Pronto: sua conta e os dados da nuvem foram excluídos."),4000);
+    if(this.exige()) Gate.abre(true);
+  },
+  pinta(){ const b=$("#contaBox"); if(!b) return;
+    if(this.logado()){ b.innerHTML=`<p>${_t("Você entrou como")} <strong data-i18n-skip>${esc(this.email())}</strong>.</p>
+      <p class="muted">${_t("Suas notas, grifos, favoritos e planos ficam sincronizados com os aparelhos em que você entrar com este e-mail.")}</p>
+      <div class="cfg-form"><button type="button" class="btn btn-sm" data-conta="sair">${_t("Sair da conta")}</button>
+      <button type="button" class="btn btn-sm btn-danger" data-conta="apagar">${_t("Excluir minha conta")}</button></div>
+      <p class="muted" style="font-size:13px;margin-top:8px"><a href="site/privacidade.html#conta" target="_blank" rel="noopener">${_t("Como a conta trata seus dados")}</a></p>`; return; }
+    b.innerHTML = `<p class="muted">${this.instalado()?_t("Opcional. Entre com seu e-mail para levar notas, grifos e planos para outros aparelhos e usar o SOLA também no site. Sem senha: você recebe um código de 6 números."):_t("Entre com seu e-mail para usar o SOLA no site.")}</p>
+      <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-conta="entrar">${_t("Entrar com e-mail")}</button></div>`;
+  }
+};
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-conta]"); if(!b) return; const a=b.dataset.conta;
+  if(a==="entrar") return Gate.abre(false);
+  if(a==="sair") return Conta.sair();
+  if(a==="apagar") return Conta.apagar(); });
+
+/* Tela de entrada (obrigatória no site; janela opcional no app instalado) */
+const Gate = {
+  emailAtual:"", obrig:false,
+  el(id){ return document.getElementById(id); },
+  abre(obrig){ const g=this.el("contaGate"); if(!g) return; this.obrig=!!obrig;
+    g.hidden=false; document.documentElement.classList.add("conta-gate-on"); this.el("cgFechar").hidden=this.obrig;
+    this.el("cgSub").textContent = this.obrig ? _t("Na web, o SOLA pede uma conta grátis. Sem senha: você recebe um código de 6 números no seu e-mail.")
+      : _t("Entre com seu e-mail para sincronizar suas notas e marcações entre aparelhos. Sem senha: você recebe um código de 6 números.");
+    this.el("cgApp").hidden=!this.obrig; this.passo(1); this.aviso("");
+    const em=Conta.email()||(typeof Profile!=="undefined" && Profile.get().email)||""; if(em && !this.el("cgEmail").value) this.el("cgEmail").value=em;
+    setTimeout(()=>{ try{ this.el("cgEmail").focus(); }catch(_){} },60); },
+  fecha(){ const g=this.el("contaGate"); if(!g) return; g.hidden=true; document.documentElement.classList.remove("conta-gate-on"); },
+  passo(n){ this.el("cgPasso1").hidden=n!==1; this.el("cgPasso2").hidden=n!==2; if(n===2){ this.el("cgCodigo").value=""; setTimeout(()=>{ try{ this.el("cgCodigo").focus(); }catch(_){} },60); } },
+  aviso(t, bom){ const m=this.el("cgMsg"); m.textContent=t||""; m.classList.toggle("ok",!!bom); },
+  ocupado(btn, on){ btn.disabled=on; btn.setAttribute("aria-busy", on?"true":"false"); },
+  async pede(reenvio){
+    const email=(reenvio?this.emailAtual:this.el("cgEmail").value).trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ this.aviso(Conta.msg({ erro:"email" })); return; }
+    const btn=this.el(reenvio?"cgReenviar":"cgEnviar"); this.ocupado(btn,true); this.aviso(reenvio?_t("Enviando um novo código…"):_t("Enviando o código…"),true);
+    const r=await Conta.post("codigo",{ email, lang:(window.SOLA_I18N&&SOLA_I18N.lang)||"pt" }); this.ocupado(btn,false);
+    if(!r.ok){ this.aviso(Conta.msg(r)); return; }
+    this.emailAtual=email; this.el("cgEnviado").innerHTML=_t("Enviamos um código para {email}. Ele chega em até 1 minuto; se não aparecer, olhe a caixa de spam.",{ email:`<strong data-i18n-skip>${esc(email)}</strong>` });
+    this.passo(2); this.aviso(r.teste?`Teste: código ${r.teste}`:"", true);
+  },
+  async entra(){
+    const cod=this.el("cgCodigo").value.replace(/\D/g,""); if(cod.length!==6){ this.aviso(_t("Digite os 6 números do código.")); return; }
+    const btn=this.el("cgEntrar"); this.ocupado(btn,true); this.aviso(_t("Entrando…"),true);
+    const r=await Conta.post("entrar",{ email:this.emailAtual, codigo:cod, sync:Sync.code()||"", aparelho:Conta.aparelho() }); this.ocupado(btn,false);
+    if(!r.ok){ this.aviso(Conta.msg(r)); if(r.erro==="expirado") this.passo(1); return; }
+    Conta.guarda(r); this.fecha(); Conta.pinta();
+    toast(_t("Pronto! Você entrou como {email}.",{ email:r.email }),3500);
+    Conta.ligaSync(r.sync);
+  }
+};
+(function contaInicio(){
+  const g=Gate.el("contaGate"); if(!g) return;
+  Gate.el("cgPasso1").addEventListener("submit",e=>{ e.preventDefault(); Gate.pede(false); });
+  Gate.el("cgPasso2").addEventListener("submit",e=>{ e.preventDefault(); Gate.entra(); });
+  Gate.el("cgCodigo").addEventListener("input",e=>{ const v=e.target.value.replace(/\D/g,"").slice(0,6); if(v!==e.target.value) e.target.value=v; if(v.length===6) Gate.entra(); });
+  Gate.el("cgReenviar").addEventListener("click",()=>Gate.pede(true));
+  Gate.el("cgOutro").addEventListener("click",()=>{ Gate.passo(1); Gate.aviso(""); });
+  Gate.el("cgFechar").addEventListener("click",()=>{ if(!Gate.obrig) Gate.fecha(); });
+  g.addEventListener("keydown",e=>{ if(e.key==="Escape" && !Gate.obrig) Gate.fecha(); });
+  /* "Prefere sem conta?": instalar o app, que abre sem login */
+  let adiado=null; window.addEventListener("beforeinstallprompt",ev=>{ adiado=ev; });
+  Gate.el("cgInstalar").addEventListener("click",async()=>{
+    if(adiado){ adiado.prompt(); try{ await adiado.userChoice; }catch(_){} adiado=null; return; }
+    const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    Gate.el("cgComo").hidden=false;
+    Gate.el("cgComo").innerHTML = ios ? _t("No iPhone ou iPad: abra este endereço no <strong>Safari</strong>, toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.")
+      : /android/i.test(ua) ? _t("No Android: no <strong>Chrome</strong>, toque no menu <strong>⋮</strong> e depois em <strong>Instalar app</strong> (ou Adicionar à tela inicial).")
+      : _t("No computador: no Chrome ou no Edge, clique no ícone de instalar na barra de endereço, ou no menu e depois em <strong>Instalar SOLA</strong>.");
+  });
+  if(Conta.exige() && !Conta.logado()){ Gate.abre(true); if(/[?&]instalar\b/.test(location.search)) Gate.el("cgInstalar").click(); }   // ?instalar (botões do site): mostra logo como instalar
+  Conta.pinta(); Sync.pinta();
+  if(Conta.logado()) setTimeout(()=>Conta.conferir(),3000);
+})();
+/* Com a conta, a sincronização vem pela conta: some o código secreto e o "desligar" */
+{ const pinta0=Sync.pinta;
+  Sync.pinta=function(){ if(!Conta.logado()) return pinta0.call(Sync); const b=$("#syncBox"); if(!b) return; const u=store.get("syncUlt",0);
+    b.innerHTML=`<p>${_t("Sincronização ligada pela sua conta.")}${u?` ${_t("Última vez:")} ${esc(new Date(u).toLocaleString(LOC(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}.`:""}</p>
+      <div class="cfg-form"><button type="button" class="btn btn-sm btn-primary" data-sync="agora">${_t("Sincronizar agora")}</button>
+      <button type="button" class="btn btn-sm" data-sync="copias">${_t("Cópias semanais")}</button></div><div id="syncCopias"></div>`; };
+  Sync.pinta(); }
+
 
 /* =====================================================================
    MEDIÇÃO ANÔNIMA DE USO — só contagens (telas abertas, aparelhos por dia,
