@@ -975,7 +975,7 @@
 "Todas as palavras": "All words",
 "Todos": "All",
 "Todos os livros": "All books",
-"Todos os temas": "All topics",
+"Todos os temas": "All themes",
 "Todos os tipos": "All types",
 "Toque e segure no campo de mensagem": "Tap and hold the message field",
 "Toque em": "Tap",
@@ -2065,6 +2065,28 @@
 "Hinos clássicos de domínio público · ordem litúrgica própria": "Classic public domain hymns · SOLA's own liturgical order",
 "Procurar: número, título, palavra ou nº do Novo Cântico": "Search: number, title, word or Novo Cântico no.",
 "Créditos e licenças ↗": "Credits and licenses ↗",
+"Encontre o seu plano para 2027": "Find your plan for 2027",
+"Cinco minutos ou quinze por dia: escolha um plano pelo tempo que você tem e pelo tema que quer estudar.": "Five minutes or fifteen a day: choose a plan by the time you have and the theme you want to study.",
+"Encontrar um plano": "Find a plan",
+"‹ Encontrar um plano": "‹ Find a plan",
+"Comece 2027 na Palavra": "Start 2027 in the Word",
+"Encontre um plano": "Find a plan",
+"Escolha quanto tempo você tem por dia e o assunto que quer estudar.": "Choose how much time you have each day and the subject you want to study.",
+"Buscar por nome, livro ou assunto": "Search by name, book or subject",
+"Buscar plano por nome, livro ou assunto": "Search plans by name, book or subject",
+"Tempo por dia": "Time per day",
+"Qualquer tempo": "Any time",
+"Até 5 min": "Up to 5 min",
+"Uns 15 min": "About 15 min",
+"Começar o ano": "Starting the year",
+"Personagens da Bíblia": "Bible characters",
+"Fé e esperança": "Faith and hope",
+"Profetas": "Prophets",
+"Nenhum plano com essa combinação.": "No plan matches this combination.",
+"Tente outro tema, outro tempo ou outra palavra.": "Try another theme, time or word.",
+"Limpar a busca": "Clear the search",
+"Tudo bem. A busca de planos continua em Estudos › Planos.": "All right. The plan search is still in Studies › Plans.",
+"1 plano": "1 plan",
 "o Bom Pastor": "the Good Shepherd",
 "Na Bíblia, pastorear é uma imagem de liderança. Abel, Abraão, Moisés e Davi cuidaram de ovelhas antes de cuidar de pessoas, e os reis de Israel eram chamados a ser pastores do povo.": "In the Bible, shepherding is an image of leadership. Abel, Abraham, Moses and David tended sheep before they cared for people, and Israel's kings were called to be shepherds of the people.",
 "O Salmo 23 nasce dessa esperança. Davi, o rei-pastor, olha para cima e confessa que ele mesmo precisa de um Pastor. O verbo hebraico ra‘ah fala de guiar, alimentar e proteger: tudo o que uma ovelha frágil não consegue fazer sozinha.": "Psalm 23 is born of that hope. David, the shepherd-king, looks up and confesses that he himself needs a Shepherd. The Hebrew verb ra‘ah speaks of guiding, feeding and protecting: everything a fragile sheep cannot do on its own.",
@@ -4350,6 +4372,18 @@
 [
 "^(\\d+) de (\\d+) notas de honra$",
 "$1 of $2 honor certificates"
+],
+[
+"^(\\d+) planos$",
+"$1 plans"
+],
+[
+"^Uns (\\d+) min por dia$",
+"About $1 min a day"
+],
+[
+"^Tema de (.+)$",
+"$1 theme"
 ]
 ]
 }

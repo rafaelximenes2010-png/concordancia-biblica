@@ -1898,6 +1898,20 @@ dialog.reader.has-sel .reader-nav{display:none}
 .devo-qs li{margin:0 0 8px}.devo-qs li:last-child{margin:0}
 .ba-ordem{display:flex;gap:6px;margin-top:14px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}.ba-ordem .btn{flex:1;justify-content:center;border:0;background:transparent}.ba-ordem .btn.on{background:var(--accent);color:var(--accent-ink)}
 .ba-card .pl-art svg{display:block;width:100%;height:118px}.ba-head .pl-art svg{display:block;width:100%;height:auto;border-radius:14px}.ba-grid{grid-template-columns:1fr}
+.pa-home{display:flex;gap:14px;align-items:stretch;margin:0 0 14px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);position:relative}
+.pa-home .pa-arte{flex:none;width:104px;border-radius:12px;overflow:hidden;align-self:stretch;min-height:118px}
+.pa-home .pa-arte svg{display:block;width:100%;height:100%}
+.pa-home .pa-tx{flex:1;min-width:0;padding-right:26px;display:flex;flex-direction:column;gap:6px}
+.pa-home h3{margin:0;font-size:18px;line-height:1.25}
+.pa-home p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.pa-home .btn{align-self:flex-start;margin-top:2px}
+.pa-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--accent-soft);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pa-busca{display:flex;flex-direction:column;gap:4px;margin:12px 0 6px}
+.pa-busca input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.pa-busca .pa-g{font-size:13px;font-weight:700;color:var(--ink-2);margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.pa-busca .chips{margin:4px 0 0}
+.pa-n{color:var(--ink-2);margin:14px 0 8px}
+.pa-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold-ink,#8a6412);background:var(--gold-soft);border-radius:999px;padding:2px 8px;margin-top:6px}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pl-card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;color:inherit;font:inherit}
 .pl-card .pl-art svg{display:block;width:100%;height:110px}
@@ -3039,6 +3053,7 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   </div>
   <div id="newsBanner"></div>
   <div id="remBanner"></div>
+  <div id="plAchaHome"></div>
   <nav class="atalhos" aria-label="Atalhos do SOLA">
     <button type="button" class="atalho" data-view="biblia" style="--c:var(--c-biblia)"><span class="at-ic"><svg class="at-g" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M6.5 2.8h11a2.2 2.2 0 0 1 2.2 2.2v14a2.2 2.2 0 0 1-2.2 2.2h-11A2.5 2.5 0 0 1 4 18.7V5.3a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M4.4 17.6c.6-.7 1.3-1 2.4-1h12.9" style="stroke:var(--c)" stroke-width="1.3" stroke-opacity=".55" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.3 6.2v8M9.2 9.1h6.2" style="stroke:var(--c)" stroke-width="2.1" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="at-l">Bíblia</span></button>
     <button type="button" class="atalho" data-view="texto" style="--c:var(--c-texto)"><span class="at-ic"><svg class="at-g" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="at-l">Texto do dia</span></button>
@@ -6946,13 +6961,14 @@ function plOfertados(list){
     const n=new Date().getFullYear()*12+new Date().getMonth(); of=Array.from({length:Math.min(4,list.length)},(_,k)=>list[(n*4+k)%list.length]); }
   return of;
 }
-function plCard(pl){
+function plCard(pl,extra){
   const tot=PL.days(pl).length, dn=PL.done(pl.id).length, pct=Math.round(dn/tot*100);
   return `<button type="button" class="pl-card" data-plopen="${esc(pl.id)}">${PL.salvo(pl.id)?`<span class="pl-save"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Salvo</span>`:PL.concluido(pl)?`<span class="pl-save"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Concluído</span>`:""}<span class="pl-art">${devoArt({ title:pl.title, art:pl.art, palette:pl.palette }).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}</span>
-    <span class="pl-tx"><b>${esc(pl.title)}</b><small>${esc(pl.subtitle||"")}</small><br><small>${pl.chapters.length} capítulos · ${tot} dias${dn?` · ${pct}%`:""}</small>${dn?`<span class="pl-bar"><i style="width:${pct}%"></i></span>`:""}</span></button>`;
+    <span class="pl-tx"><b>${esc(pl.title)}</b><small>${esc(pl.subtitle||"")}</small><br><small>${pl.chapters.length} capítulos · ${tot} dias${dn?` · ${pct}%`:""}</small>${extra||""}${dn?`<span class="pl-bar"><i style="width:${pct}%"></i></span>`:""}</span></button>`;
 }
 async function renderPlanos(){
-  PL.at=null; const box=$("#plBox"); const list=await PL.load();
+  if(PL.abrirAcha){ PL.abrirAcha=false; return plAchar({ home:true }); }
+  PL.at=null; PL.acha=false; PL.achaHome=false; const box=$("#plBox"); const list=await PL.load();
   if(!list.length){ box.innerHTML=`<p class="muted">Os planos não puderam ser carregados agora. Tente de novo em instantes.</p>`; return; }
   const pr=PL.prog(), tot=pl=>PL.days(pl).length;
   // Meus planos: salvos ou em andamento ficam aqui até terminar, mesmo quando os temas do mês mudam
@@ -6960,15 +6976,128 @@ async function renderPlanos(){
   const of=plOfertados(list).filter(pl=>!fazendo.includes(pl));
   const feitos=list.filter(pl=>(pr[pl.id]?.done||[]).length>=tot(pl) && !of.includes(pl));
   const mName=new Date().toLocaleDateString(LOC(),{month:"long"});
-  box.innerHTML=`${conquistasHtml(list)}<h3 class="st-h" style="margin-top:18px">Leitura da Bíblia <small>a Bíblia inteira em um ano</small></h3><div class="pl-grid">${baCardHtml()}</div>${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
+  box.innerHTML=`${conquistasHtml(list)}<button type="button" class="btn btn-primary" data-placha style="margin-top:14px"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Encontrar um plano</button><h3 class="st-h" style="margin-top:18px">Leitura da Bíblia <small>a Bíblia inteira em um ano</small></h3><div class="pl-grid">${baCardHtml()}</div>${fazendo.length?`<h3 class="st-h" style="margin-top:18px">Meus planos <small>salvos e em andamento</small></h3><div class="pl-grid">${fazendo.map(plCard).join("")}</div>`:""}
     <h3 class="st-h" style="margin-top:18px">Temas de ${esc(mName)} <small>novos temas todo mês</small></h3><div class="pl-grid">${of.map(plCard).join("")}</div>
     ${feitos.length?`<h3 class="st-h" style="margin-top:18px">Planos concluídos</h3><div class="pl-grid">${feitos.map(plCard).join("")}</div>`:""}`;
 }
+/* =====================================================================
+   ENCONTRE UM PLANO — cartão fechável no Início (até o fim de janeiro de 2027)
+   e uma busca de planos por tempo por dia, tema e palavra.
+   O tempo por dia é estimado pelo tamanho do texto de cada dia (leitura + reflexão).
+   ===================================================================== */
+const PA_TEMAS=[["ano","Começar o ano"],["jesus","Jesus"],["personagens","Personagens da Bíblia"],["sabedoria","Sabedoria"],["esperanca","Fé e esperança"],["profetas","Profetas"],["biblia","Bíblia inteira"]];
+const PA_DO_PLANO={ "virada-ano":["ano","esperanca"], "contar-os-dias":["ano","sabedoria"], reconstruir:["ano","personagens"], esperar:["esperanca","jesus"],
+  patriarcas:["personagens"], herois:["personagens","esperanca"], apostolos:["personagens"], rute:["personagens"], jonas:["profetas","personagens"],
+  profetas:["profetas"], proverbios:["sabedoria"], eclesiastes:["sabedoria"], paixao:["jesus"], natal:["jesus"], "sermao-monte":["jesus","sabedoria"] };
+const PA_TEMPOS=[["5","Até 5 min"],["15","Uns 15 min"]];
+const PA={ q:"", tempo:"", tema:"" };
+function paMin(pl){ if(pl._min) return pl._min; const ds=PL.days(pl);
+  const w=ds.reduce((a,d)=>a+devoTexto(d).join(" ").split(/\s+/).length+((d.p.v2-d.p.v1+1)*22),0)/Math.max(1,ds.length);
+  return pl._min=Math.max(2,Math.ceil(w/170)+2); }   /* leitura a ~170 palavras por minuto + uns 2 minutos para orar e pensar nas perguntas */
+function paTemas(pl){ return PA_DO_PLANO[pl.id]||[]; }
+function paAtivo(){ return new Date()<new Date(2027,1,1) && !store.get("plAchaFechado",false); }
+function renderPlAchaHome(){
+  const box=$("#plAchaHome"); if(!box) return;
+  if(!paAtivo()){ box.innerHTML=""; return; }
+  box.innerHTML=`<aside class="pa-home" aria-labelledby="paHomeT">
+    <span class="pa-arte" aria-hidden="true">${paArte()}</span>
+    <div class="pa-tx"><h3 id="paHomeT">Encontre o seu plano para 2027</h3>
+    <p>Cinco minutos ou quinze por dia: escolha um plano pelo tempo que você tem e pelo tema que quer estudar.</p>
+    <button type="button" class="btn btn-sm btn-primary" data-paabrir>Encontrar um plano</button></div>
+    <button type="button" class="pa-x" data-pafechar aria-label="Fechar">✕</button></aside>`;
+}
+/* Arte própria: aurora de ano novo sobre uma Bíblia aberta, com as 12 marcas do ano */
+function paArte(){
+  const id="pa"+Math.random().toString(36).slice(2,7);
+  const marcas=Array.from({length:12},(_,i)=>{ const a=Math.PI*(1-(i+.5)/12), x=52+34*Math.cos(a), y=86-34*Math.sin(a); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===0?3.4:2.2}" fill="${i===0?"#f2c14e":"rgba(255,255,255,.4)"}"/>`; }).join("");
+  return `<svg viewBox="0 0 104 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--deep-c)"/><stop offset=".62" style="stop-color:var(--deep-e)"/><stop offset="1" stop-color="#c9893a"/></linearGradient>
+  <radialGradient id="${id}s" cx="50%" cy="66%" r="55%"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".95"/><stop offset=".35" stop-color="#f2c14e" stop-opacity=".45"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfc6"/></linearGradient></defs>
+  <rect width="104" height="140" fill="url(#${id}c)"/>
+  <g opacity=".55">${Array.from({length:12},(_,i)=>`<circle cx="${(i*29+7)%104}" cy="${(i*17)%44+6}" r="${i%3?0.7:1.1}" fill="#fff"/>`).join("")}</g>
+  <rect width="104" height="140" fill="url(#${id}s)"/>
+  <path d="M18 86 A34 34 0 0 1 86 86" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 3"/>${marcas}
+  <circle cx="52" cy="88" r="13" fill="#ffe7a8"/>
+  <path d="M0 92 Q26 86 52 92 T104 92 V140 H0Z" fill="#1b2a44" fill-opacity=".55"/>
+  <g transform="translate(52 112)">
+    <path d="M0 -10 C-9 -15 -26 -16 -37 -11 L-37 9 C-26 4 -9 5 0 10 Z" fill="url(#${id}p)"/>
+    <path d="M0 -10 C9 -15 26 -16 37 -11 L37 9 C26 4 9 5 0 10 Z" fill="url(#${id}p)"/>
+    <path d="M-37 9 C-26 4 -9 5 0 10 C9 5 26 4 37 9 L37 12 C26 7 9 8 0 13 C-9 8 -26 7 -37 12 Z" fill="#b8892f"/>
+    <path d="M0 -10 L0 10" stroke="#c9b48a" stroke-width="1"/>
+    ${[-30,-24,-18].map((x,k)=>`<path d="M${x} ${-8+k*.5} C${x+7} ${-10+k*.5} ${x+15} ${-10+k*.5} ${x+24-k*6} ${-7+k}" stroke="#c9bfa8" stroke-width=".8" fill="none"/>`).join("")}
+    ${[6,12,18].map((x,k)=>`<path d="M${x-1} ${-7+k} C${x+7} ${-10+k*.5} ${x+15} ${-10+k*.5} ${x+24-k*6} ${-8+k*.5}" stroke="#c9bfa8" stroke-width=".8" fill="none"/>`).join("")}
+    <path d="M2 -9 L2 16 L4 13 L6 16 L6 -9.5" fill="#8c2f39"/>
+  </g>
+  <text x="52" y="30" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="800" letter-spacing="1.5" fill="#f2c14e">2027</text>
+  </svg>`;
+}
+function paLista(list){
+  const mk=monthKey(new Date()), of=plOfertados(list);
+  const vale=list.filter(p=>of.includes(p) || (p.meses||[]).some(m=>m>=mk));
+  const ult=p=>(p.meses||[]).slice().sort().pop()||"";
+  return vale.map((p,i)=>({ p, i })).sort((a,b)=>ult(b.p).localeCompare(ult(a.p))||a.i-b.i).map(x=>x.p);
+}
+function paTexto(pl){ return [pl.title,pl.subtitle,pl.intro,...pl.chapters.flatMap(c=>[c.title,...c.days.map(d=>d.title+" "+passageLabel({ b:d.ref.split(" ")[0], c:+d.ref.split(" ")[1], v1:+String(d.ref.split(" ")[2]).split("-")[0], v2:+(String(d.ref.split(" ")[2]).split("-")[1]||String(d.ref.split(" ")[2]).split("-")[0]) }))])].join(" "); }
+const paNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+async function plAchar(o){
+  o=o||{}; const list=await PL.load(); if(o.home) PL.achaHome=true; else if(o.novo) PL.achaHome=false; PL.at={ acha:1, home:!!PL.achaHome }; PL.acha=true;
+  const box=$("#plBox");
+  if(!box.querySelector("#paRes")){
+    box.innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
+    <div class="view-head" style="margin-top:12px;border-left-color:var(--c-planos)"><div><p class="eyebrow" style="color:var(--c-planos)">Comece 2027 na Palavra</p><h3 style="font-size:24px;margin:2px 0 4px">Encontre um plano</h3>
+    <p class="muted" style="margin:0">Escolha quanto tempo você tem por dia e o assunto que quer estudar.</p></div></div>
+    <div class="pa-busca">
+      <input type="search" id="paQ" placeholder="Buscar por nome, livro ou assunto" aria-label="Buscar plano por nome, livro ou assunto" autocomplete="off" enterkeyhint="search">
+      <p class="pa-g" id="paGT">Tempo por dia</p>
+      <div class="chips" role="group" aria-labelledby="paGT"><button type="button" class="chip" data-patempo="">Qualquer tempo</button>${PA_TEMPOS.map(([k,t])=>`<button type="button" class="chip" data-patempo="${k}">${esc(t)}</button>`).join("")}</div>
+      <p class="pa-g" id="paGM">Tema</p>
+      <div class="chips" role="group" aria-labelledby="paGM"><button type="button" class="chip" data-patema="">Todos os temas</button>${PA_TEMAS.map(([k,t])=>`<button type="button" class="chip" data-patema="${k}">${esc(t)}</button>`).join("")}</div>
+    </div>
+    <div id="paRes"></div>`;
+    const q=$("#paQ"); q.value=PA.q; q.addEventListener("input",()=>{ PA.q=q.value; paFiltra(list); });
+    q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); q.blur(); } });
+    window.scrollTo({top:0});
+  }
+  paFiltra(list);
+}
+function paFiltra(list){
+  const box=$("#plBox"), res=$("#paRes"); if(!res) return;
+  box.querySelectorAll("[data-patempo]").forEach(b=>{ const on=b.dataset.patempo===PA.tempo; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  box.querySelectorAll("[data-patema]").forEach(b=>{ const on=b.dataset.patema===PA.tema; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  const termos=paNorm(PA.q).split(/\s+/).filter(Boolean);
+  const mk=monthKey(new Date()), prox=monthKey(new Date(new Date().getFullYear(),new Date().getMonth()+1,1));
+  const nomeProx=new Date(new Date().getFullYear(),new Date().getMonth()+1,1).toLocaleDateString(LOC(),{month:"long"});
+  const cands=paLista(list).filter(pl=>{
+    if(PA.tempo==="15") return false;
+    if(PA.tema && !paTemas(pl).includes(PA.tema)) return false;
+    if(termos.length){ const t=paNorm(pl._busca||(pl._busca=paTexto(pl))); if(!termos.every(x=>t.includes(x))) return false; }
+    return true; });
+  const baTxt=paNorm("Bíblia em 1 ano a Bíblia inteira em 365 dias Gênesis a Apocalipse ordem canônica cronológica leitura anual");
+  const comBA=(PA.tempo!=="5") && (!PA.tema || PA.tema==="biblia" || PA.tema==="ano") && termos.every(x=>baTxt.includes(x));
+  const n=cands.length+(comBA?1:0);
+  const extra=pl=>{ const novo=!(pl.meses||[]).includes(mk) && (pl.meses||[]).includes(prox);
+    return `<br><small>Uns ${paMin(pl)} min por dia</small>${novo?`<br><span class="pa-tag">Tema de ${esc(nomeProx)}</span>`:""}`; };
+  res.innerHTML = n ? `<p class="pa-n" aria-live="polite">${n===1?"1 plano":n+" planos"}</p><div class="pl-grid">${comBA?baCardHtml():""}${cands.map(pl=>plCard(pl,extra(pl))).join("")}</div>`
+    : `<p class="pa-n" aria-live="polite">Nenhum plano com essa combinação.</p><p class="muted">Tente outro tema, outro tempo ou outra palavra.</p><button type="button" class="btn btn-sm" data-palimpa>Limpar a busca</button>`;
+}
+$("#plBox").addEventListener("click",e=>{
+  const t=e.target.closest("[data-placha],[data-patempo],[data-patema],[data-palimpa]"); if(!t) return;
+  if(t.dataset.placha!=null){ PA.q=""; PA.tempo=""; PA.tema=""; return plAchar({ novo:1 }); }
+  if(t.dataset.palimpa!=null){ PA.q=""; PA.tempo=""; PA.tema=""; const q=$("#paQ"); if(q) q.value=""; return PL.load().then(paFiltra); }
+  if(t.dataset.patempo!=null) PA.tempo=PA.tempo===t.dataset.patempo?"":t.dataset.patempo;
+  if(t.dataset.patema!=null) PA.tema=PA.tema===t.dataset.patema?"":t.dataset.patema;
+  PL.load().then(paFiltra);
+});
+$("#plAchaHome")?.addEventListener("click",e=>{
+  if(e.target.closest("[data-pafechar]")){ store.set("plAchaFechado",true); renderPlAchaHome(); toast("Tudo bem. A busca de planos continua em Estudos › Planos."); return; }
+  if(e.target.closest("[data-paabrir]")){ PA.q=""; PA.tempo=""; PA.tema=""; PL.abrirAcha=true; showView("planos"); }
+});
 async function plOpen(id){
   const list=await PL.load(), pl=list.find(x=>x.id===id); if(!pl) return renderPlanos();
   PL.at={ id }; const ds=PL.days(pl), dn=new Set(PL.done(id)), next=ds.find(d=>!dn.has(d.key))||ds[0];
   const pct=Math.round(dn.size/ds.length*100);
-  $("#plBox").innerHTML=`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>
+  $("#plBox").innerHTML=`${PL.acha?`<button type="button" class="btn btn-sm" data-paback>‹ Encontrar um plano</button>`:`<button type="button" class="btn btn-sm" data-plhome>‹ Todos os planos</button>`}
     <div class="pl-head" style="margin-top:12px"><figure class="pl-art" style="margin:0">${devoArt({ title:pl.title, art:pl.art, palette:pl.palette })}</figure>
     <h3 style="font-size:24px;margin:12px 0 2px">${esc(pl.title)}</h3><p class="muted" style="margin:0 0 8px">${esc(pl.subtitle||"")}</p>
     <p style="font-family:var(--font-text);font-size:17px;line-height:1.65">${esc(pl.intro||"")}</p>
@@ -7007,12 +7136,13 @@ function plShareText(pl,d,ps){
   return `📖 *SOLA | Bíblia & Teologia*\n_${_t("Plano")}: ${pl.title} · ${d.chapter}_\n\n*${d.title}*\n${ps?`“${ps.text}” (${ps.label})\n\n`:""}${d.meditation}\n\n${d.questions.map((q,k)=>`${k+1}. ${q}`).join("\n")}\n\n${APP_URL}#planos`;
 }
 $("#plBox").addEventListener("click",e=>{
-  const t=e.target.closest("[data-plopen],[data-plday],[data-plhome],[data-pldone],[data-plreset],[data-plshare],[data-plnote],[data-plsave],[data-hnopen]"); if(!t) return;
+  const t=e.target.closest("[data-plopen],[data-plday],[data-plhome],[data-pldone],[data-plreset],[data-plshare],[data-plnote],[data-plsave],[data-hnopen],[data-paback]"); if(!t) return;
+  if(t.dataset.paback!=null) return plAchar();
   if(t.dataset.hnopen) return Honra.show(t.dataset.hnopen);
   if(t.dataset.plsave!=null){ const on=!PL.salvo(PL.at.id); PL.salvar(PL.at.id,on); toast(on?"Plano salvo. Ele fica em Meus planos até você terminar.":"O plano saiu de Meus planos."); return plOpen(PL.at.id); }
   const box=$("#plBox");
   if(t.dataset.plhome!=null) return renderPlanos();
-  if(t.dataset.plopen) return plOpen(t.dataset.plopen);
+  if(t.dataset.plopen){ if(!t.closest("#paRes") && !PL.at?.id) PL.acha=false; return plOpen(t.dataset.plopen); }
   if(t.dataset.plday){ if(!PL.done(PL.at.id).length) PL.salvar(PL.at.id,true); return plDay(PL.at.id,t.dataset.plday); }
   if(t.dataset.plreset!=null){ const pr=PL.prog(); delete pr[PL.at.id]; PL.setProg(pr); return plOpen(PL.at.id); }
   const c=box._pl; if(!c) return;
@@ -7488,7 +7618,7 @@ async function renderHome(){
   { const nm=(Profile.get().name||"").trim().split(/\s+/)[0]; $("#greet").textContent = (h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(nm?`, ${nm}`:""); }
   $("#heroDate").textContent = fmtDate(new Date()).replace(/^./,c=>c.toUpperCase());
   { const nt=natalAtivo(); $(".hero").classList.toggle("natal",nt); const ne=$("#natalEstudo"); ne.hidden=!(nt||NE_LINK); const k=edKey(new Date()); if(!ne.hidden && ne._dia!==k){ const troca=!!ne._dia; ne._dia=k; if(!(troca && NE_LINK)) renderNatalEstudo(neDiaPadrao()); } }
-  renderStreak(); renderReminderBanner(); $("#newsBanner").innerHTML=newsBanner(); renderNoite(); renderEditorial._k=edKey(new Date()); renderEditorial();
+  renderStreak(); renderReminderBanner(); try{ renderPlAchaHome(); }catch(_){} $("#newsBanner").innerHTML=newsBanner(); renderNoite(); renderEditorial._k=edKey(new Date()); renderEditorial();
   const ht=$("#homeTexto"), hd=$("#homeDevo");
   try{
     const p=votdFor(new Date()), ps=await getPassage(p), animo=animoFor(new Date()); ht._ps=ps; ht._p=p; ht._animo=animo;
@@ -9406,8 +9536,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.92.0";
+const APP_VERSION = "3.93.0";
 const CHANGELOG = [
+  { v:"3.93.0", d:"dezembro de 2026", items:["Novo cartão no Início, “Encontre o seu plano para 2027”, que leva a uma busca de planos de leitura por tempo por dia (até 5 minutos ou uns 15), por tema (começar o ano, Jesus, personagens da Bíblia, sabedoria, fé e esperança, profetas, Bíblia inteira) e por nome, livro ou assunto. O cartão pode ser fechado no ✕, e a busca fica também em Estudos › Planos."] },
   { v:"3.92.0", d:"dezembro de 2026", items:["Política de privacidade e termos de uso revistos (LGPD), agora também em inglês, e nova página Créditos e licenças, com a fonte e a licença de cada conteúdo: em Configurações › Privacidade e termos.","Preparação do SOLA para chegar à App Store e ao Google Play."] },
   { v:"3.91.0", d:"dezembro de 2026", items:["Toda referência bíblica escrita no app agora é um toque que abre a Bíblia no trecho, com os versículos marcados: artigos, Pensadores, editorial do dia, devocionais, Texto do dia, estudos, catecismos e confissões, mapas e notícias. Vale para formatos como João 3:16, Jo 3.16, 1 Coríntios 13:4-7, Sl 23 e listas como Rm 3:23; 6:23. O ‹ do alto e o voltar do celular trazem de volta ao ponto onde você estava."] },
   { v:"3.90.0", d:"dezembro de 2026", items:["Novo Cântico dentro do SOLA, sem abrir outro site: em Cânticos, Credos e Catecismos, o índice completo dos 409 hinos, por assunto, com busca por número ou título. Os 94 que também estão no Hinário SOLA abrem com a letra; os outros mostram o número e o título para achar no hinário impresso."] },
@@ -10779,7 +10910,7 @@ function goBack(){
   if(el.dlg.open && !el.dlg.classList.contains("as-view")){ closeReader(); return; }
   if(currentView==="catecismos" && !$("#catDoc").hidden){ catBackToList(); return; }
   if(currentView==="artigos" && !$("#artReader").hidden){ artBackToList(); return; }
-  if(currentView==="planos" && PL.at){ PL.at.d!=null ? plOpen(PL.at.id) : renderPlanos(); window.scrollTo({top:0}); return; }
+  if(currentView==="planos" && PL.at && !(PL.at.acha && PL.at.home)){ PL.at.d!=null ? plOpen(PL.at.id) : (PL.at.id && PL.acha ? plAchar() : renderPlanos()); window.scrollTo({top:0}); return; }
   if(currentView==="mapas" && $("#mpHome").hidden){ if(document.querySelector("#mpStage.mp-full")){ mpFullscreen(); return; } if(!$("#mpViewer").hidden && MP.fromProfile){ mpOpenProfile(MP.fromProfile); return; } renderMapas(); return; }
   if(currentView==="config" && $("#cfgTop") && !$("#cfgTop").hidden){ cfgToIndex(); return; }
   if(navStack.length){ try{ history.back(); return; }catch(e){} const prev=navStack.pop(); showView(prev,{push:false}); try{ history.replaceState(null,"","#"+prev); }catch(e){} return; }
