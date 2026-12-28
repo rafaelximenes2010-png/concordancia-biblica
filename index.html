@@ -3709,7 +3709,6 @@ function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("nat
   <div class="view-head"><div><p class="eyebrow">Estudos · cosmovisão reformada</p><h2 id="penTitle">Pensadores</h2>
     <p>Filósofos, estudiosos da psicologia e da alma e pensadores da política, da economia e da sociedade, segundo a fé reformada. Toque no nome para saber quem é.</p></div></div>
   <div id="penHoje"></div>
-  <div id="penCosmo"></div>
   <div class="pen-tools">
     <label class="picker-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Procurar pensador</span><input id="penQ" type="search" placeholder="Procurar por nome, tema ou obra…" autocomplete="off"></label>
     <div class="hl-filter" id="penChips" role="group" aria-label="Área"></div>
@@ -9536,8 +9535,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.93.0";
+const APP_VERSION = "3.93.1";
 const CHANGELOG = [
+  { v:"3.93.1", d:"dezembro de 2026", items:["Filosofia, política e economia fica só em Estudos › Artigos, como um dos temas. O cartão da série saiu de Pensadores."] },
   { v:"3.93.0", d:"dezembro de 2026", items:["Novo cartão no Início, “Encontre o seu plano para 2027”, que leva a uma busca de planos de leitura por tempo por dia (até 5 minutos ou uns 15), por tema (começar o ano, Jesus, personagens da Bíblia, sabedoria, fé e esperança, profetas, Bíblia inteira) e por nome, livro ou assunto. O cartão pode ser fechado no ✕, e a busca fica também em Estudos › Planos."] },
   { v:"3.92.0", d:"dezembro de 2026", items:["Política de privacidade e termos de uso revistos (LGPD), agora também em inglês, e nova página Créditos e licenças, com a fonte e a licença de cada conteúdo: em Configurações › Privacidade e termos.","Preparação do SOLA para chegar à App Store e ao Google Play."] },
   { v:"3.91.0", d:"dezembro de 2026", items:["Toda referência bíblica escrita no app agora é um toque que abre a Bíblia no trecho, com os versículos marcados: artigos, Pensadores, editorial do dia, devocionais, Texto do dia, estudos, catecismos e confissões, mapas e notícias. Vale para formatos como João 3:16, Jo 3.16, 1 Coríntios 13:4-7, Sl 23 e listas como Rm 3:23; 6:23. O ‹ do alto e o voltar do celular trazem de volta ao ponto onde você estava."] },
@@ -11819,25 +11819,8 @@ async function renderPenHoje(){
   </article>`;
 }
 $("#penHoje").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="pensadores"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
-/* Filosofia, política e economia: série de artigos (t:24) que mostra Cristo como Senhor de toda a vida, da sociedade, do trabalho e da riqueza */
-async function renderPenCosmo(){
-  const box=$("#penCosmo"); if(!box) return; let list=[]; try{ list=await artsLoad(); }catch(e){ box.innerHTML=""; return; }
-  const mk=monthKey(new Date()), arts=list.map((x,k)=>({...x,_k:k})).filter(x=>x.t===ART_COSMO && (x.mes||"")<=mk).sort((a,b)=>(b.mes||"").localeCompare(a.mes||"")||b._k-a._k);
-  if(!arts.length){ box.innerHTML=""; return; }
-  const x=arts[0], resumo=x.body.split(/\n\s*\n/)[0].replace(/^## .*\n/,"").trim();
-  box.innerHTML=`<article class="pen-hoje pen-cosmo">
-    <p class="eyebrow">${esc(_t("Cristo, Senhor de toda a vida"))} · ${arts.length} ${esc(arts.length>1?_t("artigos"):_t("artigo"))}</p>
-    <h3 class="pen-cosmo-h">${esc(_t("Filosofia, política e economia"))}</h3>
-    <p class="pen-cosmo-sub">${esc(_t("Pensadores, economistas e filósofos reformados que tiram as vendas dos olhos: a Reforma trouxe ordem, trabalho digno, famílias firmes e boas universidades, e Cristo é o caminho para fora do mal e da pobreza."))}</p>
-    <button type="button" class="pen-cosmo-art" data-penart="${esc(x.id)}"><span class="pen-hoje-ic" aria-hidden="true">${esc(x.author.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join(""))}</span><span><b>${esc(x.title)}</b><small>${esc(x.author)} · ${esc(x.work)}</small></span></button>
-    <p class="pen-hoje-tx">${esc(resumo)}</p>
-    <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" data-penart="${esc(x.id)}">${esc(_t("Ler o artigo"))} · ${x.min} min</button><button type="button" class="btn btn-sm" data-penart="${esc(x.id)}">🎧 ${esc(_t("Ouvir"))}</button></div>
-    ${arts.length>1?`<details class="pen-hoje-old" open><summary>${esc(_t("Todos os artigos da série"))} (${arts.length})</summary>${arts.map(a=>`<button type="button" class="pen-hoje-row" data-penart="${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.author)} · ${a.min} min</small></button>`).join("")}</details>`:`<p class="pen-cosmo-next">${esc(_t("Novos artigos da série em breve."))}</p>`}
-  </article>`;
-}
-$("#penCosmo").addEventListener("click",async e=>{ const b=e.target.closest("[data-penart]"); if(!b) return; showView("artigos"); artFrom="pensadores"; artLastId=b.dataset.penart; await openArticle(b.dataset.penart); });
 function renderPensadores(){
-  renderPenHoje(); renderPenCosmo();
+  renderPenHoje();
   if(PenMes===null){ PenMes=false; fetch("estudos/pensadores-mes.json").then(r=>r.ok?r.json():{}).then(j=>{ PenMes=j; renderPensadores(); }).catch(()=>{}); }
   if(PenAn===null){ PenAn=false; fetch("estudos/pensadores-animo.json").then(r=>r.ok?r.json():{}).then(j=>{ PenAn=j; renderPensadores(); }).catch(()=>{}); }
   if(PenFr===null){ PenFr=false; fetch("estudos/pensadores-frases.json").then(r=>r.ok?r.json():{}).then(j=>{ PenFr=j; renderPensadores(); }).catch(()=>{}); }

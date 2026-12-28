@@ -23,7 +23,7 @@
 | 22 | Violência doméstica (sempre com acolhimento à vítima, contatos 180/190 e chamado ao arrependimento do agressor) | | |
 
 ## Filosofia, política e economia (tema 24)
-- Série em destaque em **Estudos › Pensadores** (logo abaixo do Artigo do dia) e também como tema em **Estudos › Artigos**. Pedido do Rafael em 27/12/2026.
+- Fica só em **Estudos › Artigos**, como um dos temas (pedido do Rafael em 28/12/2026: "Mantenha só em um lugar"). Sem aba própria e sem cartão em Pensadores.
 - Artigos fortes de pensadores, economistas, administradores e filósofos reformados (Kuyper, Van Til, Schaeffer, Dooyeweerd, Groen van Prinsterer, Bavinck, Goudzwaard, Althusius, Rutherford e outros), mostrando que Cristo é o caminho e que a Reforma trouxe ordem, bons costumes, trabalho digno e boas universidades.
 - Cada artigo apresenta o contexto histórico, as ideias centrais do autor, as referências bíblicas e a aplicação para hoje. Sem a regra de 2 por mês: entram conforme forem escritos, com `mes` do mês de publicação. O app mostra todos, do mais novo ao mais antigo.
 - Política: apresentar o pensamento do autor e a Bíblia, sem tomar partido de candidatos ou partidos de hoje.
