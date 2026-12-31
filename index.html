@@ -9390,7 +9390,8 @@ const PRONUNCIA = [
   [/\bFrancis Schaeffer\b/g,"Frâncis Xêifer"],[/\bSchaeffer\b/g,"Xêifer"],[/\bC\. Everett Koop\b/g,"Ci Évret Kúp"],[/\bKoop\b/g,"Kúp"],[/\bL[’']Abri\b/g,"Labrí"],
   [/\bDave Harvey\b/g,"Dêiv Hárvi"],[/\bHarvey\b/g,"Hárvi"],[/\bGary Thomas\b/g,"Gári Tômas"],[/\bSovereign Grace\b/g,"Sóvren Grêis"],[/\bCambridge\b/g,"Kêimbridj"],[/\bLuella\b/g,"Luéla"],[/\bTim\b/g,"Tim"],
   [/\bDesiring God\b/g,"Dizáiring Gód"],[/\bLigonier\b/g,"Ligonír"],[/\bWestminster\b/g,"Uéstminster"],[/\bHeidelberg\b/g,"Ráidelberg"],
-  [/\bMinneapolis\b/g,"Mineápolis"],[/\bLondres\b/g,"Londres"],[/\bOxford\b/g,"Ócsford"],[/\bLiverpool\b/g,"Líverpul"]
+  [/\bMinneapolis\b/g,"Mineápolis"],[/\bLondres\b/g,"Londres"],[/\bOxford\b/g,"Ócsford"],[/\bLiverpool\b/g,"Líverpul"],
+  [/\bJeremiah Burroughs\b/g,"Djeremáia Bârrous"],[/\bBurroughs\b/g,"Bârrous"]
 ];
 function pronuncia(t){ let x=String(t); for(const [re,v] of PRONUNCIA) x=x.replace(re,v); return x; }
 /* Texto pensado para o ouvido: tira referências entre parênteses e notas, ajusta títulos em CAIXA ALTA e abreviações. */
