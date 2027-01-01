@@ -2835,7 +2835,11 @@ dialog.reader .rd-aa-t{font:700 16px/1 var(--font-text);letter-spacing:-.02em}
 /* Natal: de 1º de dezembro a 6 de janeiro (Epifania). ?natal=1 mostra e ?natal=0 esconde, para conferir. */
 function natalAtivo(d){ try{ var q=new URLSearchParams(location.search).get("natal"); if(q==="1") return true; if(q==="0") return false; }catch(e){}
   d=d||new Date(); var m=d.getMonth(), dia=d.getDate(); return m===11 || (m===0 && dia<=6); }
-(function(){ var sp=document.getElementById("splash"); if(sp && natalAtivo()) sp.classList.add("sp-natal"); var quick=false; try{ quick=sessionStorage.getItem("cb:splash")==="1"; sessionStorage.setItem("cb:splash","1"); }catch(e){}
+/* Enfeites de Natal (luzinhas, ramos, estrela e presépio no topo e na abertura): só em dezembro. Saíram em 1º/1/2027 (3.94.2), a pedido.
+   O cartão do especial (Natal e depois Virada de Ano) continua seguindo natalAtivo(). ?natal=1 mostra e ?natal=0 esconde, para conferir. */
+function enfeitesNatal(d){ try{ var q=new URLSearchParams(location.search).get("natal"); if(q==="1") return true; if(q==="0") return false; }catch(e){}
+  d=d||new Date(); return d.getMonth()===11; }
+(function(){ var sp=document.getElementById("splash"); if(sp && enfeitesNatal()) sp.classList.add("sp-natal"); var quick=false; try{ quick=sessionStorage.getItem("cb:splash")==="1"; sessionStorage.setItem("cb:splash","1"); }catch(e){}
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; var ms=rm?500:(quick?900:2300);
   function out(){ if(!sp.parentNode) return; sp.classList.add("sp-out"); setTimeout(function(){ if(sp.parentNode) sp.remove(); },520); }
   setTimeout(out, ms); sp.addEventListener("click", out);
@@ -7612,7 +7616,7 @@ async function renderHome(){
   const h=new Date().getHours();
   { const nm=(Profile.get().name||"").trim().split(/\s+/)[0]; $("#greet").textContent = (h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(nm?`, ${nm}`:""); }
   $("#heroDate").textContent = fmtDate(new Date()).replace(/^./,c=>c.toUpperCase());
-  { const nt=natalAtivo(); $(".hero").classList.toggle("natal",nt); const ne=$("#natalEstudo"); ne.hidden=!(nt||NE_LINK); const k=edKey(new Date()); if(!ne.hidden && ne._dia!==k){ const troca=!!ne._dia; ne._dia=k; if(!(troca && NE_LINK)) renderNatalEstudo(neDiaPadrao()); } }
+  { const nt=natalAtivo(); $(".hero").classList.toggle("natal",enfeitesNatal()); const ne=$("#natalEstudo"); ne.hidden=!(nt||NE_LINK); const k=edKey(new Date()); if(!ne.hidden && ne._dia!==k){ const troca=!!ne._dia; ne._dia=k; if(!(troca && NE_LINK)) renderNatalEstudo(neDiaPadrao()); } }
   renderStreak(); renderReminderBanner(); try{ renderPlAchaHome(); }catch(_){} $("#newsBanner").innerHTML=newsBanner(); renderNoite(); renderEditorial._k=edKey(new Date()); renderEditorial();
   const ht=$("#homeTexto"), hd=$("#homeDevo");
   try{
@@ -9532,8 +9536,9 @@ document.addEventListener("click",e=>{ const da=e.target.closest("[data-da]"); i
 /* =====================================================================
    PERFIL, GRIFOS, COMENTÁRIOS SALVOS, LOUVORES, AJUDA E CONFIGURAÇÕES
    ===================================================================== */
-const APP_VERSION = "3.94.1";
+const APP_VERSION = "3.94.2";
 const CHANGELOG = [
+  { v:"3.94.2", d:"janeiro de 2027", items:["Os enfeites de Natal saíram do SOLA: as luzinhas, os ramos, a estrela e o presépio não aparecem mais no topo do Início nem na abertura do app."] },
   { v:"3.94.1", d:"dezembro de 2026", items:["Os flocos de neve saíram do Início. As luzinhas de Natal continuam no topo até 6 de janeiro."] },
   { v:"3.94.0", d:"dezembro de 2026", items:["O SOLA ficou mais leve para o servidor: confere versões novas sem baixar o app inteiro de novo e manda menos dados de uso. Prepara o app para muita gente usando ao mesmo tempo."] },
   { v:"3.93.1", d:"dezembro de 2026", items:["Filosofia, política e economia fica só em Estudos › Artigos, como um dos temas. O cartão da série saiu de Pensadores."] },
@@ -12693,7 +12698,7 @@ renderReminders(); Reminders.schedule();
 <script>
 /* Luzinhas de Natal (3.78): de vez em quando brilham mais forte no Início. A neve saiu na 3.94.1, a pedido. */
 (function(){
-  if(typeof natalAtivo!=="function" || !natalAtivo()) return;
+  if(typeof enfeitesNatal!=="function" || !enfeitesNatal()) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const noInicio=()=>{ const v=document.getElementById("view-inicio"); return !!v && !v.hidden && document.visibilityState==="visible"; };
   function brilho(){ const h=document.querySelector(".hero.natal"); if(!h) return; h.classList.add("brilho"); setTimeout(()=>h.classList.remove("brilho"),6500); }
