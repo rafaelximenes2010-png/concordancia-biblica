@@ -1,0 +1,21 @@
+name: Narração de vídeo (Macério, temporário)
+on:
+  push:
+    branches: [video-narracao]
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p saida
+          n=$(jq length video-narracao/textos.json)
+          for i in $(seq 0 $((n-1))); do
+            jq -c --argjson i "$i" '{text: .[$i], voice: "pt-BR-MacerioMultilingualNeural", dev: "sola-instagram"}' video-narracao/textos.json > corpo.json
+            curl -sS -f -X POST https://tradutor.rafael-ximenes-2010.workers.dev/tts -H "Content-Type: application/json" -H "Origin: https://solabiblia.net.br" --data @corpo.json -o saida/seg$i.mp3
+            ls -la saida/seg$i.mp3
+            sleep 4
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: narracao, path: saida/, retention-days: 3 }
